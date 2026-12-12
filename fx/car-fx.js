@@ -400,6 +400,7 @@
     rows.forEach(function (row, i) {
       var landAt = land + (last - i) * 85;                     // bottom line first, the one above lands on it
       row.forEach(function (w) {
+        w.style.visibility = '';
         var r = w.getBoundingClientRect(), D = r.bottom + 60, dur = FALL + SETTLE, o = FALL / dur;
         w.getAnimations().forEach(function (x) { x.cancel(); });
         w.animate([
@@ -464,7 +465,9 @@
     }
     ws.forEach(function (w) {                                   // the points are the headline now
       w.getAnimations().forEach(function (x) { x.cancel(); });
-      w.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'both' });
+      // hidden with a plain style, not a held animation: a cancelled opacity animation can leave
+      // the composited layer invisible in Chrome even though the computed style says otherwise
+      w.style.visibility = 'hidden';
     });
     bursts.push({ parts: parts, t0: performance.now() });
     if (!pcv) {
@@ -578,13 +581,16 @@
   /* ---------- switching ---------- */
   function settle(to) {
     shown = to; busy = false; entered = true;
-    NAMES.forEach(function (n) {                               // one headline, one back line at rest, whatever happened on the way
+    NAMES.forEach(function (n) {
+      words(n).forEach(function (w) { w.style.visibility = ''; });   // nothing stays hidden past a transition                               // one headline, one back line at rest, whatever happened on the way
       titles[n].classList.toggle('is-on', n === to);
       titles[n].classList.remove('is-arriving');
       if (back[n] && n !== to && n !== wanted) back[n].classList.remove('is-on');
       if (n !== to) words(n).concat(glyphs(n)).forEach(function (el) { el.getAnimations().forEach(function (x) { x.cancel(); }); });
     });
     if (back[to] && to === wanted) back[to].classList.add('is-on');
+    words(to).concat(glyphs(to)).forEach(function (el) { el.getAnimations().forEach(function (x) { if (x.playState !== 'running') x.cancel(); }); });
+    void titles[to].offsetHeight;                              // flush: the resting headline is laid out and painted now
     plateRest(to);
     if (live) draw('plain', shown, shown, 1);
     run();                                                     // the pointer may have moved on meanwhile
