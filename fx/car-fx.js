@@ -400,7 +400,7 @@
     rows.forEach(function (row, i) {
       var landAt = land + (last - i) * 85;                     // bottom line first, the one above lands on it
       row.forEach(function (w) {
-        w.style.visibility = '';
+        w.style.visibility = 'visible';                        // explicit: see settle()
         var r = w.getBoundingClientRect(), D = r.bottom + 60, dur = FALL + SETTLE, o = FALL / dur;
         w.getAnimations().forEach(function (x) { x.cancel(); });
         w.animate([
@@ -582,7 +582,11 @@
   function settle(to) {
     shown = to; busy = false; entered = true;
     NAMES.forEach(function (n) {
-      words(n).forEach(function (w) { w.style.visibility = ''; });   // nothing stays hidden past a transition                               // one headline, one back line at rest, whatever happened on the way
+      // The headline on screen states its visibility on every word instead of inheriting it from
+      // its block. Chrome was seen leaving the inherited value stale ("hidden") on these spans after
+      // the block switched back to visible, with nothing in the DOM, the style attribute or the
+      // animation list to show for it — the headline was laid out and simply not painted.
+      words(n).forEach(function (w) { w.style.visibility = n === to ? 'visible' : ''; });                               // one headline, one back line at rest, whatever happened on the way
       titles[n].classList.toggle('is-on', n === to);
       titles[n].classList.remove('is-arriving');
       if (back[n] && n !== to && n !== wanted) back[n].classList.remove('is-on');
@@ -591,6 +595,9 @@
     if (back[to] && to === wanted) back[to].classList.add('is-on');
     words(to).concat(glyphs(to)).forEach(function (el) { el.getAnimations().forEach(function (x) { if (x.playState !== 'running') x.cancel(); }); });
     void titles[to].offsetHeight;                              // flush: the resting headline is laid out and painted now
+    requestAnimationFrame(function () {                        // and once more a frame later, in case a late style pass undid it
+      if (shown === to && !busy) words(to).forEach(function (w) { w.style.visibility = 'visible'; });
+    });
     plateRest(to);
     if (live) draw('plain', shown, shown, 1);
     run();                                                     // the pointer may have moved on meanwhile
