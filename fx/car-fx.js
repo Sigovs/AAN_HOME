@@ -578,6 +578,32 @@
     ], { duration: 460 });
   }
 
+  /* THE SLASH CUTS. On a new selection the diagonal divider darts toward the chosen service,
+     stretches and flashes gold, and comes back to rest; the chosen service's text is opened by
+     a slanted cut travelling away from the slash, at the slash's own 29 degrees. */
+  var serviceRow = doc.querySelector('.banner-section .banner-bottom > .row');
+  function slice(to) {
+    if (!serviceRow || REDUCED.matches || !DESKTOP.matches) return;
+    var dir = to === 'porsche' ? 1 : -1, SK = ' skewX(-29deg)';
+    serviceRow.getAnimations({ subtree: false }).forEach(function (x) { if (x.effect && x.effect.pseudoElement === '::before') x.cancel(); });
+    try {
+      serviceRow.animate([
+        { transform: 'translateX(0)' + SK + ' scaleY(1)', backgroundColor: 'rgba(255,255,255,.4)', easing: 'cubic-bezier(.7,0,.2,1)' },
+        { transform: 'translateX(' + (dir * 54) + 'px)' + SK + ' scaleY(1.42)', backgroundColor: '#edb000', offset: 0.34, easing: 'cubic-bezier(.3,0,.2,1)' },
+        { transform: 'translateX(' + (dir * 46) + 'px)' + SK + ' scaleY(1.3)', backgroundColor: '#edb000', offset: 0.52, easing: 'cubic-bezier(.4,0,.2,1)' },
+        { transform: 'translateX(0)' + SK + ' scaleY(1)', backgroundColor: 'rgba(255,255,255,.4)' }
+      ], { duration: 620, pseudoElement: '::before' });
+    } catch (e) {}
+    var blk = blocks[to];
+    blk.getAnimations().forEach(function (x) { if (x.id === 'cut') x.cancel(); });
+    // the cut starts at the slash's side of the block and runs to its far side
+    var kf = dir > 0
+      ? [{ clipPath: 'polygon(-6% -10%, -6% -10%, -26% 110%, -26% 110%)' }, { clipPath: 'polygon(-6% -10%, 132% -10%, 112% 110%, -26% 110%)' }]
+      : [{ clipPath: 'polygon(126% -10%, 126% -10%, 106% 110%, 106% 110%)' }, { clipPath: 'polygon(-12% -10%, 126% -10%, 106% 110%, -32% 110%)' }];
+    var an = blk.animate(kf, { duration: 520, delay: 150, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    an.id = 'cut';
+  }
+
   /* ---------- switching ---------- */
   function settle(to) {
     shown = to; busy = false; entered = true;
@@ -617,6 +643,7 @@
       return;
     }
     var liftEnd = MS * 0.27, impact = MS * IMPACT;
+    slice(to);
     glitchOut(from);
     plateOut(); plateIn(to, impact - 220);
     titles[to].classList.add('is-arriving');                   // on screen, its letters still held invisible until they strike

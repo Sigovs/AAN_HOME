@@ -1,0 +1,191 @@
+/* Headlight glow and night light around the EXISTING car images (fx/car-lights.js).
+   Nothing here touches the car pixels: every effect is a separate layer registered
+   to the same footage frame as the car canvas. All geometry is in footage pixels
+   (1920x1080 frame) multiplied by --k, the frame-to-screen scale the script reads
+   off the car canvas, so the lights follow the car at every window size. */
+
+.lx { display: none; }
+
+@media (min-width: 992px) {
+  .lx {
+    /* tuned by Alex in the lighting lab, 12 Dec 2026 (the lab panel can override them live) */
+    --glow: 1.05;         /* headlight intensity */
+    --bloom: 2.3;         /* bloom radius */
+    --tint: 15;           /* 0 = neutral white, 100 = ice blue */
+    --streak: 1.2;        /* horizontal streak length */
+    --refl: 0.52;         /* ground reflection opacity */
+    --spread: 2.2;        /* ground reflection spread */
+    --ign: 1600ms;        /* ignition duration */
+    --lc: color-mix(in srgb, #6fd2ff calc(var(--tint) * 1%), #ffffff);
+    --k: 1;
+
+    display: block; position: fixed; pointer-events: none;
+    --frame-w: calc(var(--frame-h) * 16 / 9);
+    left: calc(50% + (160 / 1920 - 0.5) * var(--frame-w));
+    top: var(--frame-top);
+    width: calc((1600 / 1920) * var(--frame-w));
+    height: calc((700 / 1080) * var(--frame-h));
+    mix-blend-mode: screen;                 /* light adds to the scene, it never darkens it */
+  }
+  html:not(.car-fx-on) .lx { display: none; }
+  .lx[data-off] { display: none; }           /* Original / Enhanced comparison */
+
+  .lx-car { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+  .lx-car.is-on { opacity: 1; visibility: visible; }
+  .lx-car.is-out { transition: opacity 45ms linear; opacity: 0; }   /* out before the car has moved */
+
+  /* place an element by its footage coordinates: --x / --y are frame px */
+  .lx i, .lx b { position: absolute; display: block; }
+  .lx [style*="--x"] { left: calc((var(--x) - 160) * var(--k) * 1px); top: calc(var(--y) * var(--k) * 1px); }
+
+  /* ---------- one headlight ---------- */
+  .lx-h { width: 0; height: 0; --s: 1; }
+  .lx-h > i { left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: plus-lighter; }
+
+  /* concentrated white-blue core */
+  .lx-core {
+    width: calc(15px * var(--s) * var(--k)); height: calc(11px * var(--s) * var(--k));
+    background: radial-gradient(closest-side, #fff 0 30%, var(--lc) 58%, transparent 100%);
+    opacity: min(1, calc(var(--glow) * 0.95));
+  }
+  /* soft ice-blue bloom round it */
+  .lx-bloom {
+    width: calc(120px * var(--s) * var(--bloom) * var(--k)); height: calc(96px * var(--s) * var(--bloom) * var(--k));
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--lc) 62%, transparent) 0, color-mix(in srgb, var(--lc) 22%, transparent) 34%, transparent 100%);
+    opacity: min(1, calc(var(--glow) * 0.4));
+  }
+  /* thin horizontal streak through the lamp */
+  .lx-streak {
+    width: calc(250px * var(--s) * var(--streak) * var(--k)); height: calc(4px * var(--s) * var(--k)); border-radius: 0;
+    background: linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--lc) 55%, transparent) 30%, #fff 50%, color-mix(in srgb, var(--lc) 55%, transparent) 70%, transparent 100%);
+    filter: blur(calc(0.7px * var(--k)));
+    opacity: min(1, calc(var(--glow) * 0.5));
+  }
+  /* light thrown forward of the car (the cars face screen-left) */
+  .lx-haze {
+    width: calc(330px * var(--s) * var(--bloom) * var(--k)); height: calc(120px * var(--s) * var(--bloom) * var(--k));
+    transform: translate(-82%, -44%) !important;
+    background: radial-gradient(closest-side at 78% 50%, color-mix(in srgb, var(--lc) 26%, transparent) 0, color-mix(in srgb, var(--lc) 9%, transparent) 46%, transparent 100%);
+    opacity: min(1, calc(var(--glow) * 0.42));
+  }
+
+  /* ---------- light on the car itself, clipped by the car's own alpha ---------- */
+  .lx-skin {                                  /* covers exactly the car texture region */
+    left: calc((300 - 160) * var(--k) * 1px); top: calc(360 * var(--k) * 1px);
+    width: calc(1200 * var(--k) * 1px); height: calc(300 * var(--k) * 1px);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .lx-ferrari .lx-skin { -webkit-mask-image: url("car-ferrari.png"); mask-image: url("car-ferrari.png"); }
+  .lx-porsche .lx-skin { -webkit-mask-image: url("car-porsche.png"); mask-image: url("car-porsche.png"); }
+  /* cool light spilling on the front bumper (--bx / --by: its centre inside the texture, in %) */
+  .lx-bumper {
+    background: radial-gradient(ellipse 9% 22% at var(--bx) var(--by), color-mix(in srgb, var(--lc) 46%, transparent) 0, color-mix(in srgb, var(--lc) 14%, transparent) 55%, transparent 100%);
+    opacity: min(1, calc(var(--glow) * 0.42));
+  }
+  /* very restrained bloom on the brightest body highlights: the car image itself, blurred and
+     pushed to its highlights, added back at low strength. The car underneath stays untouched. */
+  .lx-body {
+    background-size: 100% 100%;
+    filter: blur(calc(6px * var(--k))) brightness(0.62) contrast(4.2) saturate(0.5);   /* only the hottest highlights survive */
+    opacity: min(0.34, calc(var(--glow) * 0.16));
+  }
+  .lx-ferrari .lx-body { background-image: url("car-ferrari.png"); }
+  .lx-porsche .lx-body { background-image: url("car-porsche.png"); }
+
+  /* ---------- reflections on the pit-lane floor (a layer UNDER the car) ---------- */
+  .lx-under { mix-blend-mode: screen; }
+  .lx-ground {
+    width: calc(var(--w, 300) * var(--spread) * var(--k) * 1px); height: calc(var(--h, 40) * var(--spread) * var(--k) * 1px);
+    transform: translate(-50%, -50%) rotate(var(--rot, -4deg));
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--lc) 60%, transparent) 0, color-mix(in srgb, var(--lc) 22%, transparent) 42%, transparent 100%);
+    filter: blur(calc(3px * var(--k)));
+    opacity: calc(var(--refl) * var(--o, 1));
+  }
+
+  /* ---------- ignition: lamps strike, overshoot once, settle. No looping. ---------- */
+  /* the whole group is driven, never the single layers: each layer keeps its own tuned opacity,
+     and nothing is held after the animation ends */
+  .lx-car.is-on.is-igniting { animation: lx-ignite var(--ign) cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes lx-ignite {
+    0% { opacity: 0; filter: brightness(1); }
+    22% { opacity: 1; filter: brightness(2.1); }
+    40% { opacity: 0.55; filter: brightness(1); }
+    62% { opacity: 1; filter: brightness(1.35); }
+    100% { opacity: 1; filter: brightness(1); }
+  }
+
+  /* effect toggles */
+  .lx[data-no~="core"] .lx-core, .lx[data-no~="bloom"] .lx-bloom, .lx[data-no~="streak"] .lx-streak,
+  .lx[data-no~="haze"] .lx-haze, .lx[data-no~="ground"] .lx-ground, .lx[data-no~="bumper"] .lx-bumper,
+  .lx[data-no~="body"] .lx-body { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-car.is-on.is-igniting { animation: none !important; }
+}
+
+/* ============================================================================
+   CAR GRADE — light and tone laid over the existing car image, never baked into it.
+   Four separate layers, each exactly the size of the car texture and registered to
+   the footage like the car itself; each can be switched off on its own.
+   Strengths are the --cg-* variables on :root (the lab panel can drive them).
+   ============================================================================ */
+.cg { display: none; }
+@media (min-width: 992px) {
+  :root { --cg-contrast: 0.7; --cg-tone: 0.72; --cg-rim: 1; --cg-shadow: 0.85; }
+  html.car-fx-on .cg {
+    display: block; position: fixed; pointer-events: none;
+    --frame-w: calc(var(--frame-h) * 16 / 9);
+    left: calc(50% + (300 / 1920 - 0.5) * var(--frame-w));
+    top: calc(var(--frame-top) + (360 / 1080) * var(--frame-h));
+    width: calc((1200 / 1920) * var(--frame-w));
+    height: calc((300 / 1080) * var(--frame-h));
+    background-size: 100% 100%; background-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    opacity: 0; visibility: hidden;
+  }
+  html.car-fx-on .cg.is-on { visibility: visible; transition: opacity 260ms ease; }
+
+  /* 1 · contrast and body highlights: the car laid over itself in soft-light. Darks go a
+        little deeper, lights a little brighter, colour a touch richer — only where the car is. */
+  .cg-contrast { mix-blend-mode: overlay; }
+  html.car-fx-on .cg-contrast.is-on { opacity: var(--cg-contrast); }
+  .cg-contrast.cg-ferrari { background-image: url("car-ferrari.png"); }
+  .cg-contrast.cg-porsche { background-image: url("car-porsche.png"); }
+
+  /* 2 · tone: the studio-white car is pulled into the night — cooler overall and
+        falling off toward the floor, where the pit lane gives it no light. */
+  .cg-tone { mix-blend-mode: multiply; background-image: linear-gradient(180deg, #e9eef9 0%, #c3cde3 38%, #6f7c9c 74%, #3a4666 100%); }
+  html.car-fx-on .cg-tone.is-on { opacity: var(--cg-tone); }
+  .cg-tone.cg-ferrari, .cg-rim.cg-ferrari { --car: url("car-ferrari.png"); }
+  .cg-tone.cg-porsche, .cg-rim.cg-porsche { --car: url("car-porsche.png"); }
+  .cg-tone { -webkit-mask-image: var(--car); mask-image: var(--car); }
+
+  /* 3 · rim light from the strip lamps above the boxes: a warm line on the car's upward-facing
+        edges only. The mask is the car's alpha minus the same alpha moved down a few pixels,
+        which leaves exactly the top edge. Stronger toward the lit garages on the right. */
+  .cg-rim {
+    --rim: calc(var(--frame-h) / 1080 * 6px);
+    mix-blend-mode: screen;
+    background-image: linear-gradient(98deg, rgba(255, 236, 198, 0.25) 0%, rgba(255, 240, 208, 0.75) 38%, #fff3d6 72%, #fff7e6 100%);
+    -webkit-mask-image: var(--car), var(--car); mask-image: var(--car), var(--car);
+    -webkit-mask-position: 0 0, 0 var(--rim); mask-position: 0 0, 0 var(--rim);
+    -webkit-mask-composite: source-out; mask-composite: subtract;
+    filter: blur(calc(var(--frame-h) / 1080 * 0.9px)) brightness(1.5);
+  }
+  html.car-fx-on .cg-rim.is-on { opacity: min(1, var(--cg-rim)); }
+
+  /* 4 · contact shadow: denser darkness on the floor directly under the car (a layer UNDER it).
+        --sx/--sy: centre, --sw/--sh: radii, all in % of the car texture. */
+  .cg-shadow {
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(ellipse var(--sw) var(--sh) at var(--sx) var(--sy), rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.78) 50%, rgba(0, 0, 0, 0) 100%);
+  }
+  html.car-fx-on .cg-shadow.is-on { opacity: var(--cg-shadow); }
+
+  /* per-layer switches */
+  html[data-cg-no~="contrast"] .cg-contrast, html[data-cg-no~="tone"] .cg-tone,
+  html[data-cg-no~="rim"] .cg-rim, html[data-cg-no~="shadow"] .cg-shadow { display: none; }
+  html[data-cg-off] .cg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cg.is-on { transition: none; } }
