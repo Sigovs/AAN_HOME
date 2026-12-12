@@ -2,8 +2,8 @@
    Choosing a service hoists the car on screen out through the top and drops the
    next one onto the same mark: it falls with a trail, lands, squats on its
    suspension and throws dust off the floor. The thin line behind the car arrives
-   as a short signal glitch; the old headline breaks into points and drifts off
-   while the new one is already falling in from above.
+   as a short signal glitch; the new headline falls in from above and smashes the
+   old one into points.
    One WebGL canvas registered to the footage carries the car; nothing else on the
    page is distorted. Desktop (>= 992px). Reduced motion: a short cross-dissolve,
    no trail, dust or glitch. Without WebGL the static image swaps. */
@@ -206,6 +206,12 @@
   var back = {}, baseRatio = 0.8, capRatio = 0.714;
   var plate = null, plateW = {}, plateGen = 0;            // one black plate shared by both lines: same height and place, only its length changes
   function buildBack() {
+    // service atmosphere over the footage: the night deepens toward AAN blue for marketing and
+    // lifts toward the brand gold for design (CSS keys them to html[data-car])
+    ['a', 'b'].forEach(function (k) {
+      var g = doc.createElement('div'); g.className = 'car-grade car-grade--' + k; g.setAttribute('aria-hidden', 'true');
+      host.parentNode.insertBefore(g, canvas);
+    });
     plate = doc.createElement('div'); plate.className = 'bk-plate'; plate.setAttribute('aria-hidden', 'true');
     host.parentNode.insertBefore(plate, canvas);
     NAMES.forEach(function (n) {
@@ -410,8 +416,8 @@
      stand; the points let go in a ragged sweep, drift downwind and thin out. The letters
      themselves are hidden the moment the points take over, so nothing is seen twice. */
   var pcv = null, pctx = null, bursts = [], praf = 0, pdpr = 1;
-  function dissolve(n) {
-    var h = titles[n].querySelector('h1'), ws = words(n);
+  function dissolve(n, ws) {                                 // ws: the words of one line (or the whole headline)
+    var h = titles[n].querySelector('h1'); ws = ws || words(n);
     if (!h || !ws.length) return;
     var hb = h.getBoundingClientRect(), fs = parseFloat(getComputedStyle(h).fontSize) || 60;
     var W = Math.ceil(hb.width) + 8, Hh = Math.ceil(hb.height) + 8;
@@ -430,14 +436,29 @@
       });
     });
     var data = c.getImageData(0, 0, W, Hh).data, step = fs > 84 ? 4 : 3, parts = [];
+    var bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+    ws.forEach(function (w) { var r = w.getBoundingClientRect(); bx0 = Math.min(bx0, r.left); bx1 = Math.max(bx1, r.right); by0 = Math.min(by0, r.top); by1 = Math.max(by1, r.bottom); });
+    var cx0 = (bx0 + bx1) / 2 - hb.left, cy0 = (by0 + by1) / 2 - hb.top;   // the struck line's own middle
+    var cell = Math.max(26, fs * 0.55), clumps = {};
     for (var y = 0; y < Hh; y += step) {
       for (var x = 0; x < W; x += step) {
         if (data[(y * W + x) * 4 + 3] < 110) continue;
+        // the headline bursts unevenly: it lets go in clumps, each point flies its own way —
+        // mostly outward from the middle of the line, a few thrown far, most staying close
+        var key = Math.floor(x / cell) + ':' + Math.floor(y / cell);
+        var cl = clumps[key] || (clumps[key] = { t: Math.random() * 0.09, a: Math.random() * 6.283, k: 0.35 + Math.random() * 1.2 });
+        var out = Math.atan2((y - cy0) * 2.2, x - cx0);          // outward direction (the line is wide and flat)
+        var r = Math.random(), ang = out + (Math.random() - 0.5) * 2.6 + (r < 0.28 ? cl.a : 0);
+        var sp = (60 + 760 * Math.pow(Math.random(), 2.4)) * cl.k;
         parts.push({
           x: hb.left + x, y: hb.top + y,
-          t0: 0.03 + 0.3 * Math.random() + 0.2 * (x / W),       // a ragged sweep, left to right
-          vx: 36 + 170 * Math.random(), vy: -(8 + 86 * Math.random()),
-          life: 0.42 + 0.5 * Math.random(), s: step - 0.4, ph: Math.random() * 6.283
+          t0: cl.t + 0.05 * Math.random(),                        // it is struck: everything lets go almost at once
+          vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * 0.82,
+          drag: 1.6 + 2.6 * Math.random(),                       // each slows down at its own rate
+          g: 40 + 190 * Math.random(),                           // and sinks a little, unevenly
+          life: 0.38 + 0.85 * Math.pow(Math.random(), 1.4),
+          s: (step - 0.4) * (Math.random() < 0.12 ? 1.7 : 0.75 + 0.5 * Math.random()),
+          ph: Math.random() * 6.283
         });
       }
     }
@@ -467,7 +488,8 @@
         if (a >= q.life) continue;
         var k = a / q.life, sz = q.s * (1 - 0.55 * k);
         pctx.globalAlpha = (1 - k) * (1 - k);
-        pctx.fillRect(q.x + q.vx * a + 12 * Math.sin(q.ph + a * 7) * k, q.y + q.vy * a - 26 * a * a, sz, sz);
+        var d = (1 - Math.exp(-q.drag * a)) / q.drag;            // distance under drag
+        pctx.fillRect(q.x + q.vx * d + 9 * Math.sin(q.ph + a * 6) * k, q.y + q.vy * d + q.g * a * a + 7 * Math.cos(q.ph * 1.7 + a * 5) * k, sz, sz);
         alive = true;
       }
       return alive;
@@ -582,11 +604,17 @@
       return;
     }
     var liftEnd = MS * 0.27, impact = MS * IMPACT;
-    dissolve(from);                                            // the old headline goes to dust where it stands
     glitchOut(from);
     plateOut(); plateIn(to, impact - 220);
     titles[to].classList.add('is-arriving');                   // on screen, its letters still held invisible until they strike
-    dropIn(to, impact - 70);                                   // while the new one is already falling in from above
+    // The new headline falls in from above and SMASHES the old one: each old line stands, solid,
+    // until the line coming down reaches it, and bursts on that frame.
+    var land = impact - 70, rowsOut = lineGroups(from), lastIn = lineGroups(to).length - 1;
+    dropIn(to, land);
+    rowsOut.forEach(function (row, i) {
+      var hitAt = land + (lastIn - Math.min(i, lastIn)) * 85 - 26;     // just as the falling line arrives
+      setTimeout(function () { if (busy && shown === from) dissolve(from, row); }, Math.max(0, hitAt));
+    });
     glitchIn(to, impact - 140);
     clip('drop', from, to, 0, MS, function () { dust(to); jolt(); }, function () { settle(to); });
   }

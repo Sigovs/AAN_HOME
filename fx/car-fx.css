@@ -1,7 +1,7 @@
 /* Car swap effect (fx/car-fx.js): canvas placement and the shared headline cell. */
 
 /* canvas that carries the car, registered to the footage */
-.car-fx, .bk, .bk-plate, .car-dust { display: none; }             /* desktop-only layers: nothing of them on phone or tablet */
+.car-fx, .bk, .bk-plate, .car-dust, .car-grade { display: none; }             /* desktop-only layers: nothing of them on phone or tablet */
 @media (min-width: 992px) {
   .car-fx-on .car-fx {
     display: block; position: fixed; pointer-events: none;
@@ -29,6 +29,17 @@
   .car-fx-ready .banner-top.website-content-title.is-on,
   .car-fx-ready .banner-top.automotive-content-title.is-arriving,
   .car-fx-ready .banner-top.website-content-title.is-arriving { opacity: 1; visibility: visible; }
+
+  /* service atmosphere: a tint over the footage that changes with the selected service */
+  .car-depth .car-grade {
+    display: block; position: fixed; inset: 0; pointer-events: none; opacity: 0;
+    transition: opacity 700ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .car-grade--a { background: #004994; mix-blend-mode: multiply; }      /* marketing: deeper, bluer night */
+  .car-grade--b { background: #edb000; mix-blend-mode: soft-light; }    /* design: warmer, lifted */
+  html.car-depth:not([data-car="porsche"]) .car-grade--a { opacity: 0.22; }
+  html.car-depth[data-car="porsche"] .car-grade--b { opacity: 0.12; }
+  @media (prefers-reduced-motion: reduce) { .car-depth .car-grade { transition-duration: 200ms; } }
 
   /* THREE PLANES (html.car-depth, set by the script when the canvas is live):
      footage  <  the thin sub-line (.bk)  <  the car  <  headline and interface. */
