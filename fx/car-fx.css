@@ -1,0 +1,77 @@
+/* Car swap effect (fx/car-fx.js): canvas placement and the shared headline cell. */
+
+/* canvas that carries the car, registered to the footage */
+.car-fx, .bk, .car-dust { display: none; }             /* desktop-only layers: nothing of them on phone or tablet */
+@media (min-width: 992px) {
+  .car-fx-on .car-fx {
+    display: block; position: fixed; pointer-events: none;
+    --frame-w: calc(var(--frame-h) * 16 / 9);
+    left: calc(50% + (160 / 1920 - 0.5) * var(--frame-w));
+    top: var(--frame-top);                                  /* from the top of the frame: the car leaves and arrives through it */
+    width: calc((1600 / 1920) * var(--frame-w));
+    height: calc((700 / 1080) * var(--frame-h));
+  }
+  .car-fx-on .home-banner-car { background-image: none !important; transition: none !important; }
+  /* no WebGL: the static overlay swaps instead */
+  html.car-fx-ready:not(.car-fx-on) .home-banner-car { transition: none !important; }
+  html.car-fx-ready:not(.car-fx-on)[data-car="porsche"] .home-banner-car {
+    background-image: url("../wp-content/themes/hello-elementor/assets/images/porsche_no_lights.png") !important;
+  }
+
+  /* the two headlines share one cell; the script moves between them */
+  .car-fx-ready .banner-section .d-none.d-lg-block { display: grid !important; }
+  .car-fx-ready .banner-top.automotive-content-title,
+  .car-fx-ready .banner-top.website-content-title {
+    grid-area: 1 / 1; display: block !important;
+    opacity: 0; visibility: hidden; will-change: transform, clip-path, opacity;
+  }
+  .car-fx-ready .banner-top.automotive-content-title.is-on,
+  .car-fx-ready .banner-top.website-content-title.is-on,
+  .car-fx-ready .banner-top.automotive-content-title.is-arriving,
+  .car-fx-ready .banner-top.website-content-title.is-arriving { opacity: 1; visibility: visible; }
+
+  /* THREE PLANES (html.car-depth, set by the script when the canvas is live):
+     footage  <  the thin sub-line (.bk)  <  the car  <  headline and interface. */
+  .bk { display: block; }
+  .car-dust { display: block; }
+  .bk {
+    position: fixed; z-index: 0; pointer-events: none; white-space: nowrap;
+    font-family: 'Zalando Sans Expanded', system-ui, sans-serif;
+    font-weight: 250; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #d3d3d3;
+    visibility: hidden;
+  }
+  .bk.is-on { visibility: visible; }
+  /* black plate under the back line, cut at the page's 29deg; it sits on the back plane, so the car passes in front of it */
+  .bk { isolation: isolate; }
+  .bk::before {
+    content: ""; position: absolute; z-index: -1;
+    left: max(-0.36em, -22px); right: -0.32em; top: -0.1em; bottom: -0.06em;   /* real padding round the letters on every side */
+    background: #000; transform: skewX(-29deg);
+  }
+  .bk-line { display: inline-block; will-change: clip-path, transform, opacity; }
+  /* the sub-line now lives on the back plane; its words stay in the headline block for assistive tech */
+  .car-depth-flat .bk { display: none; }                   /* window too short for the pair: plain headline + plate */
+  .car-depth:not(.car-depth-flat) .banner-section .banner-top .banner-top-hover p {
+    position: absolute !important; width: 1px; height: 1px; margin: -1px !important; padding: 0 !important;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .car-depth:not(.car-depth-flat) .banner-section .banner-top .banner-top-hover p::before { display: none; }
+  /* the headline and the back line scale as one pair when a window cannot hold both (--pair, set by the script) */
+  html.car-depth .banner-section .banner-top .banner-top-hover h1 {
+    font-size: calc(clamp(34px, min(5vw, 8.4vh), 104px) * var(--pair, 1)) !important;
+    line-height: 0.96; margin: 0;
+  }
+  /* headline letters: .ch keeps the letter's place, .gl is the glyph that is hammered in */
+  .car-depth h1 .wd { display: inline-block; white-space: nowrap; }
+  .car-depth h1 .ch { display: inline-block; position: relative; }
+  .car-depth h1 .gl { display: inline-block; will-change: transform, opacity; transform-origin: 50% 60%; }
+
+  /* landing dust: soft flat clouds in the colour of the lit concrete */
+  .car-dust { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .car-dust-p {
+    position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+    background: radial-gradient(closest-side, rgba(214, 204, 178, .8) 0%, rgba(214, 204, 178, .46) 36%, rgba(214, 204, 178, .14) 68%, rgba(214, 204, 178, 0) 100%);
+    filter: blur(2px);
+  }
+}

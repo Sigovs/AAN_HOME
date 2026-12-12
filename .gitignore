@@ -1,0 +1,5 @@
+# Experiments are kept locally, not published with the home page
+concepts/
+# Licensed font packs from the original site mirror; the page no longer uses them
+_ext/pro.fontawesome.com/
+_ext/use.typekit.net/

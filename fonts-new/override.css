@@ -1,0 +1,273 @@
+/* One typeface on the whole page: Zalando Sans Expanded. Loaded last. */
+html, body, p, a, li, span, h1, h2, h3, h4, h5, h6, button, input, textarea, label {
+  font-family: 'Zalando Sans Expanded', system-ui, sans-serif !important;
+}
+h1, .banner-top h1 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; }
+/* an expanded face runs wide: running text and UI are set a step smaller and lighter */
+#menu-header-menu a { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.login-btn span, .call-us-btn { font-size: 14px; letter-spacing: .02em; }
+footer .footer-main p, footer .footer-main a { font-size: 14px; }
+.banner-section .banner-bottom .banner-bottom-content h2 { font-weight: 400; letter-spacing: -0.01em; }
+.banner-section .banner-bottom .banner-bottom-content p { font-size: 15px; font-weight: 300; }
+
+/* Text blocks carry text only: no dot ornament, no arrow glyph. */
+.banner-section .banner-bottom .banner-bottom-content > span { display: none !important; }
+.banner-section .banner-bottom .banner-bottom-content .see-more a:before,
+.banner-section .banner-bottom .banner-bottom-content .see-more a:after { display: none !important; }
+.banner-section .banner-bottom .banner-bottom-content .see-more a {
+  display: inline-block; font-size: 14px; font-weight: 400; letter-spacing: .06em;
+  padding: 6px 0; text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 6px; transition: text-decoration-color .3s ease;
+}
+.banner-section .banner-bottom .banner-bottom-content .see-more a:hover,
+.banner-section .banner-bottom .banner-bottom-content .see-more a:focus-visible { text-decoration-color: currentColor; }
+
+/* Sub-line under the headline: same face as the title, set lower. */
+.banner-section .banner-top .banner-top-hover p {
+  font-weight: 400; font-size: 17px; letter-spacing: 0; line-height: 1.3;
+  margin-top: 6px; margin-bottom: 1.5rem; padding-bottom: 0;
+}
+@media (min-width: 992px) { .banner-section .banner-top .banner-top-hover p { margin-bottom: 0; } }
+.banner-section .banner-top .banner-top-hover h1 { margin-bottom: 0; line-height: 1.08; }
+
+/* Desktop: one screen, no scroll. The footage always fills the window and the
+   two glass cards sit just under the car, wherever the car lands. */
+@media (min-width: 992px) {
+  :root {
+    --side: clamp(24px, 4vw, 48px);              /* text never reaches the window edge */
+    --reserve: 352px;                            /* cards + footer that must fit under the car */
+    --car-foot: 0.56;                            /* car's tyres sit 56% down the frame */
+    --gap: clamp(42px, 9vh, 118px);             /* air between tyres and cards */
+    /* footage height: covers the window, and is large enough to lift the car clear of the cards */
+    --frame-h: max(100vh, 56.25vw, calc(var(--reserve) / 0.44));
+    --want: min(calc(50vh + 0.06 * var(--frame-h)), calc(100vh - var(--reserve)));
+    --frame-top: max(calc(100vh - var(--frame-h)), min(0px, calc(var(--want) - var(--car-foot) * var(--frame-h))));
+    --car-y: calc(var(--frame-top) + var(--car-foot) * var(--frame-h));
+    --section-pt: clamp(118px, 17vh, 184px);
+  }
+  .container-new { width: calc(100% - 2 * var(--side)) !important; padding-left: 0 !important; padding-right: 0 !important; }
+  #home-video {
+    position: fixed !important; top: var(--frame-top); left: 50%;
+    width: calc(var(--frame-h) * 16 / 9) !important; max-width: none !important;
+    height: var(--frame-h) !important;
+    transform: translateX(-50%);
+    object-fit: cover;
+  }
+  /* the light/shadow overlay PNG stays registered with the footage */
+  .home-banner-car {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    background-size: calc(var(--frame-h) * 16 / 9) var(--frame-h) !important;
+    background-position: 50% var(--frame-top) !important;
+    background-attachment: fixed;
+  }
+  .home-banner-car > .banner-section { flex: 1 0 auto; display: flex; flex-direction: column; padding-top: var(--section-pt) !important; }
+  .home-banner-car > .banner-section > .container-new { position: relative; }
+  .home-banner-car > .banner-section > .container-new > .row { margin-left: 0; margin-right: 0; }
+  .home-banner-car > .banner-section > .container-new > .row,
+  .home-banner-car > .banner-section > .container-new > .row > .col-12 { position: static; padding-left: 0; padding-right: 0; }
+  .banner-section .banner-bottom {
+    position: absolute; left: 0; right: 0;
+    top: calc(var(--car-y) + var(--gap) - var(--section-pt));
+    padding-top: 0 !important;
+  }
+  .banner-section .banner-bottom > .row { margin: 0 -24px; }
+  .banner-section .banner-bottom > .row > [class*="col-"] { padding: 0 24px; margin-bottom: 0 !important; display: flex; flex-direction: column; }
+
+  /* text blocks: plain text on the footage, no card */
+  .banner-section .banner-bottom .banner-bottom-content,
+  .banner-section .banner-bottom .banner-bottom-content.banner-bottom-right {
+    flex: 1 1 auto; padding: 0 !important; border: 0 !important; opacity: 1;
+    max-width: 34rem;
+  }
+  .banner-section .banner-bottom .banner-bottom-content h2 { font-size: clamp(17px, 1.7vw, 27px); line-height: 1.25; margin: 0 0 14px; }
+  .banner-section .banner-bottom .banner-bottom-content p { padding-right: 0; opacity: .86; line-height: 1.65; margin-bottom: 14px; }
+
+  .banner-section .banner-bottom .banner-bottom-content p { text-wrap: pretty; }
+  /* Two services and the slash between them: text | / | text.
+     The slash is the navigation's stroke (2px, 40% white, 29deg), drawn from the
+     top of the titles down the full height of the block, with equal air on both sides. */
+  .banner-section .banner-bottom > .row {
+    --slash: clamp(150px, 11vw, 200px);          /* width of the middle column */
+    --slash-air: 38px;                           /* clear space each side of the stroke */
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--slash) minmax(0, 1fr);
+    align-items: stretch; margin: 0 !important;
+  }
+  .banner-section .banner-bottom > .row > [class*="col-"] {
+    grid-row: 1; max-width: none; width: auto; flex: none; padding: 0 !important;
+  }
+  .banner-section .banner-bottom > .row > [class*="col-"]:first-child { grid-column: 1; }
+  .banner-section .banner-bottom > .row > [class*="col-"]:last-child { grid-column: 3; }
+  .banner-section .banner-bottom > .row::before {
+    content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: stretch;
+    width: 2px; margin-top: 4px;
+    /* never taller than the column can hold at 29deg with its air */
+    max-height: calc((var(--slash) - 2 * var(--slash-air)) / 0.554);
+    background: rgba(255, 255, 255, 0.4);
+    transform: skewX(-29deg); transform-origin: 50% 50%;
+    pointer-events: none;
+  }
+  .banner-section .banner-bottom .banner-bottom-content,
+  .banner-section .banner-bottom .banner-bottom-content.banner-bottom-right { max-width: none; }
+  /* both SEE MORE links sit on one line: each column stretches to the taller
+     one and the link is pushed to its bottom */
+  .banner-section .banner-bottom > .row > [class*="col-"] { display: flex; flex-direction: column; }
+  .banner-section .banner-bottom .banner-bottom-content { display: flex; flex-direction: column; flex: 1 1 auto; }
+  .banner-section .banner-bottom .banner-bottom-content > div { display: flex; flex-direction: column; flex: 1 1 auto; }
+  .banner-section .banner-bottom .banner-bottom-content .see-more { margin-top: auto; }
+  .home-banner-car > .banner-section > footer { margin-top: auto; }
+  /* footer stays one line on every desktop width */
+  footer .footer-main { flex-flow: row !important; align-items: center !important; }
+  footer .footer-main .footer-left, footer .footer-main .footer-right .footer-center { margin: 0 !important; }
+  footer .footer-main .footer-left p span { display: inline !important; margin: 0 !important; }
+  footer .footer-main .footer-right { flex-flow: row !important; align-items: center !important; }
+}
+
+/* No glowing rule under the headline's sub-line. */
+.banner-section .banner-top .banner-top-hover p span { display: none !important; }
+
+/* Header controls: phone and LOGIN as two parallel slanted plates, cut at the
+   same 29deg as the navigation slashes. Desktop header only. */
+@media (min-width: 992px) {
+  header .navigation-login { gap: 10px; }
+  header .navigation-login .call-btn,
+  header .navigation-login .login-btn {
+    position: relative; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; margin: 0; border: 0 !important; border-radius: 0; background: none !important;
+    transition: color .3s ease;
+  }
+  header .navigation-login .call-btn::before,
+  header .navigation-login .login-btn::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    transform: skewX(-29deg);
+    transition: background-color .3s ease, border-color .3s ease;
+  }
+  header .navigation-login .call-btn { width: 54px; color: #fff; }
+  header .navigation-login .call-btn::before { border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; }
+  header .navigation-login .call-btn:hover::before,
+  header .navigation-login .call-btn:focus-visible::before { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+  header .navigation-login .login-btn {
+    padding: 0 30px; color: #fff;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  header .navigation-login .login-btn::before { background: #004994; }
+  header .navigation-login .login-btn svg { display: block; margin: 0 10px 0 0; }
+  header .navigation-login .login-btn span { width: auto; font-size: inherit; letter-spacing: inherit; margin-right: -0.12em; }
+  header .navigation-login .login-btn:hover,
+  header .navigation-login .login-btn:focus-visible { color: #004994; }
+  header .navigation-login .login-btn:hover::before,
+  header .navigation-login .login-btn:focus-visible::before { background: #fff; }
+  header .navigation-login a:focus-visible { outline: 2px solid #edb000; outline-offset: 6px; }
+}
+
+/* Icons: one line set (Feather, MIT), 1.5 stroke, coloured by their control. */
+.ico { flex: 0 0 auto; }
+.ico, .ico * { fill: none !important; stroke: currentColor !important; transition: none !important; }
+.call-us-btn .ico { margin-right: 8px; vertical-align: -3px; }
+footer .footer-center a { display: inline-flex; align-items: center; gap: 10px; }
+footer .footer-center .ico { opacity: .8; }
+
+/* Sub-line plate: "What is yours?" / "Design yours!" sits on a black plate,
+   cut at the same 29deg as the header plates. */
+.banner-section .banner-top .banner-top-hover p {
+  position: relative; isolation: isolate; display: inline-block;
+  padding: 8px 18px; margin-top: 12px; margin-left: 11px;   /* the slanted plate starts on the title's left edge */
+}
+.banner-section .banner-top .banner-top-hover p::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #000; transform: skewX(-29deg);
+}
+
+/* Titles in capitals: the two headlines and the two service titles. */
+.banner-section .banner-top .banner-top-hover h1,
+.banner-section .banner-bottom .banner-bottom-content h2 { text-transform: uppercase; }
+.banner-section .banner-top .banner-top-hover h1 { letter-spacing: -0.01em; }
+.banner-section .banner-bottom .banner-bottom-content h2 { letter-spacing: 0.01em; }
+/* capitals run wider: phone and tablet titles are sized to the window so no word overflows */
+@media (max-width: 991px) {
+  .banner-section .banner-top .banner-top-hover h1 { font-size: clamp(26px, 7.4vw, 40px) !important; }
+  .banner-section .banner-bottom .banner-bottom-content h2 { font-size: clamp(20px, 5.4vw, 30px) !important; line-height: 1.22; }
+}
+
+/* SEE MORE: at rest only a gold double chevron; on hover or focus the words
+   appear on the text edge and the chevron moves along to follow them. */
+.banner-section .banner-bottom .banner-bottom-content .see-more a.see-chev {
+  --word: 113px;                                  /* room the words take, incl. gap */
+  position: relative; display: inline-flex; align-items: center; justify-content: flex-start;
+  width: calc(var(--word) + 44px); height: 44px; padding: 0; margin-left: -8px;   /* the glyph, not its box, starts on the text edge */
+  color: #edb000; text-decoration: none;
+}
+.see-chev .see-word {
+  position: absolute; left: 8px; top: 50%; margin: 0 !important; white-space: nowrap;   /* the theme gives every span here a 10px margin */
+  font-size: 14px; font-weight: 400; letter-spacing: .06em; line-height: 1;
+  opacity: 0; transform: translate(-10px, -50%);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22,.9,.3,1);
+}
+.see-chev .ico { width: 32px; height: 32px; transition: transform .4s cubic-bezier(.22,.9,.3,1) !important; }
+.see-chev:hover .see-word, .see-chev:focus-visible .see-word,
+.banner-bottom-content:hover .see-chev .see-word { opacity: 1; transform: translate(0, -50%); }
+.see-chev:hover .ico, .see-chev:focus-visible .ico,
+.banner-bottom-content:hover .see-chev .ico { transform: translateX(var(--word)); }
+.see-chev:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+/* no hover on touch: the words are simply there */
+@media (hover: none) {
+  .see-chev .see-word { opacity: 1; transform: translate(0, -50%); }
+  .see-chev .ico { transform: translateX(var(--word)); }
+}
+@media (prefers-reduced-motion: reduce) { .see-chev .ico, .see-chev .see-word { transition: none !important; } }
+
+/* Heavier voice, as in concept A: black headline, extra-bold service titles,
+   medium for the small supporting lines. Same family, heavy end of its range. */
+.banner-section .banner-top .banner-top-hover h1 { font-weight: 900 !important; letter-spacing: -0.01em; }
+.banner-section .banner-bottom .banner-bottom-content h2 { font-weight: 800 !important; letter-spacing: 0.04em; }
+.banner-section .banner-top .banner-top-hover p { font-weight: 500; }
+#menu-header-menu a { font-weight: 500; }
+.see-chev .see-word { font-weight: 700; letter-spacing: .12em; }
+@media (min-width: 992px) {
+  header .navigation-login .login-btn { font-weight: 700; }
+  /* heavier titles run wider: one step smaller so each stays on one line */
+  .banner-section .banner-bottom .banner-bottom-content h2 { font-size: clamp(14px, 1.34vw, 21.5px); white-space: nowrap; }
+}
+
+/* Larger headline, as in concept A: two deliberate lines, sized by the window's
+   width AND height so it always clears the car beneath it. */
+@media (min-width: 992px) {
+  .banner-section .banner-top .banner-top-hover h1 {
+    font-size: clamp(34px, min(5vw, 8.4vh), 104px) !important;
+    line-height: 1.0; max-width: 10.4em; text-wrap: balance;
+  }
+  .banner-section .banner-top .banner-top-hover p { font-size: clamp(16px, 1.15vw, 20px); margin-top: 16px; }
+}
+
+/* Service numbers and selection state. The script sets html[data-car]; with no
+   attribute (first paint, no script) service 01 is the selected one. */
+.banner-section .banner-bottom .banner-bottom-content h2 { display: flex; align-items: baseline; gap: 0.5em; color: #fff !important; }
+.banner-section .banner-bottom .banner-bottom-content h2::before {
+  flex: 0 0 auto; font-weight: 900; font-size: 1.5em; line-height: 0.8; letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.5); transition: color .4s ease;
+}
+#auto_marketing h2::before { content: "01"; }
+#web_development h2::before { content: "02"; }
+@media (min-width: 992px) {
+  .banner-section .banner-bottom .banner-bottom-content h2,
+  .banner-section .banner-bottom .banner-bottom-content p,
+  .banner-section .banner-bottom .banner-bottom-content .see-chev { transition: opacity .4s ease, color .4s ease; }
+  /* selected: full strength, gold number */
+  html:not([data-car="porsche"]) #auto_marketing h2::before,
+  html[data-car="porsche"] #web_development h2::before { color: #edb000; }
+  /* not selected: stepped back, still readable */
+  html:not([data-car="porsche"]) #web_development h2,
+  html[data-car="porsche"] #auto_marketing h2 { opacity: 0.62; }
+  html:not([data-car="porsche"]) #web_development p,
+  html[data-car="porsche"] #auto_marketing p { opacity: 0.6 !important; }
+  html:not([data-car="porsche"]) #web_development .see-chev,
+  html[data-car="porsche"] #auto_marketing .see-chev { color: rgba(255, 255, 255, 0.7) !important; }
+}
+@media (max-width: 991px) {
+  /* phone and tablet: the number sits above its title so the title keeps the full width */
+  .banner-section .banner-bottom .banner-bottom-content h2 { display: block; }
+  .banner-section .banner-bottom .banner-bottom-content h2::before { display: block; margin-bottom: 0.45em; color: #edb000; }
+}
+@media (prefers-reduced-motion: reduce) { .banner-section .banner-bottom .banner-bottom-content * { transition: none !important; } }
