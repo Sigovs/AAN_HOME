@@ -269,3 +269,23 @@ footer .footer-center .ico { opacity: .8; }
   .banner-section .banner-bottom .banner-bottom-content h2::before { display: block; margin-bottom: 0.45em; color: #edb000; }
 }
 @media (prefers-reduced-motion: reduce) { .banner-section .banner-bottom .banner-bottom-content * { transition: none !important; } }
+
+/* Service selection: the divider rides to the unchosen side and stays; the chosen block is
+   opened by a slanted cut (fx/car-fx.js slice); the block that is not chosen steps back and away. */
+@media (min-width: 992px) {
+  .banner-section .banner-bottom .banner-bottom-content { position: relative; transform-origin: 50% 40%; transition: transform .6s cubic-bezier(.16,.84,.3,1); }
+  html:not([data-car="porsche"]) #web_development { transform: translateX(16px) scale(0.975); }
+  html[data-car="porsche"] #auto_marketing { transform: translateX(-16px) scale(0.975); }
+  /* the divider as a lever: two rest positions, a smooth ride between them, no stretch, no flash */
+  .banner-section .banner-bottom > .row::before {
+    --slash-x: 30px;
+    transform: translateX(var(--slash-x)) skewX(-29deg);
+    transition: transform .62s cubic-bezier(.34, 1.28, .44, 1);
+  }
+  html:not([data-car="porsche"]) .banner-section .banner-bottom > .row::before { --slash-x: 30px; }    /* 01 chosen: over toward 02 */
+  html[data-car="porsche"] .banner-section .banner-bottom > .row::before { --slash-x: -30px; }          /* 02 chosen: over toward 01 */
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-section .banner-bottom .banner-bottom-content { transition: none; transform: none !important; }
+  .banner-section .banner-bottom > .row::before { transition: none; }
+}

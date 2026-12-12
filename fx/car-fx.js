@@ -578,30 +578,41 @@
     ], { duration: 460 });
   }
 
-  /* THE SLASH CUTS. On a new selection the diagonal divider darts toward the chosen service,
-     stretches and flashes gold, and comes back to rest; the chosen service's text is opened by
-     a slanted cut travelling away from the slash, at the slash's own 29 degrees. */
+  /* SERVICE SELECTION. The diagonal divider is a lever with two rest positions: it glides to
+     the side of the service that is NOT chosen and stays there, giving the chosen one the room
+     (CSS, keyed to html[data-car]). The chosen service's text is opened by a slanted cut at the
+     divider's own 29 degrees, and its number, title, text and link arrive from the divider's side. */
   var serviceRow = doc.querySelector('.banner-section .banner-bottom > .row');
   function slice(to) {
     if (!serviceRow || REDUCED.matches || !DESKTOP.matches) return;
-    var dir = to === 'porsche' ? 1 : -1, SK = ' skewX(-29deg)';
-    serviceRow.getAnimations({ subtree: false }).forEach(function (x) { if (x.effect && x.effect.pseudoElement === '::before') x.cancel(); });
-    try {
-      serviceRow.animate([
-        { transform: 'translateX(0)' + SK + ' scaleY(1)', backgroundColor: 'rgba(255,255,255,.4)', easing: 'cubic-bezier(.7,0,.2,1)' },
-        { transform: 'translateX(' + (dir * 54) + 'px)' + SK + ' scaleY(1.42)', backgroundColor: '#edb000', offset: 0.34, easing: 'cubic-bezier(.3,0,.2,1)' },
-        { transform: 'translateX(' + (dir * 46) + 'px)' + SK + ' scaleY(1.3)', backgroundColor: '#edb000', offset: 0.52, easing: 'cubic-bezier(.4,0,.2,1)' },
-        { transform: 'translateX(0)' + SK + ' scaleY(1)', backgroundColor: 'rgba(255,255,255,.4)' }
-      ], { duration: 620, pseudoElement: '::before' });
-    } catch (e) {}
-    var blk = blocks[to];
-    blk.getAnimations().forEach(function (x) { if (x.id === 'cut') x.cancel(); });
-    // the cut starts at the slash's side of the block and runs to its far side
-    var kf = dir > 0
-      ? [{ clipPath: 'polygon(-6% -10%, -6% -10%, -26% 110%, -26% 110%)' }, { clipPath: 'polygon(-6% -10%, 132% -10%, 112% 110%, -26% 110%)' }]
-      : [{ clipPath: 'polygon(126% -10%, 126% -10%, 106% 110%, 106% 110%)' }, { clipPath: 'polygon(-12% -10%, 126% -10%, 106% 110%, -32% 110%)' }];
-    var an = blk.animate(kf, { duration: 520, delay: 150, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-    an.id = 'cut';
+    var dir = to === 'porsche' ? 1 : -1;
+    // the divider itself is moved by CSS (it glides to its other rest position, see override.css)
+
+    var blk = blocks[to], W = blk.getBoundingClientRect().width;
+    var h2 = blk.querySelector('h2'), para = blk.querySelector('p'), more = blk.querySelector('.see-more');
+    [blk, h2, para, more].forEach(function (el) { if (el) el.getAnimations().forEach(function (x) { if (x.id === 'cut') x.cancel(); }); });
+    function go(el, frames, opts, pseudo) {
+      if (!el) return;
+      opts.fill = 'backwards'; if (pseudo) opts.pseudoElement = pseudo;
+      try { var an = el.animate(frames, opts); an.id = 'cut'; return an; } catch (e) {}
+    }
+    var soft = 'cubic-bezier(.16,.84,.3,1)';
+
+    // 1 · the chosen block is opened by a slanted cut, from the divider's side to the far side
+    go(blk, dir > 0
+      ? [{ clipPath: 'polygon(-6% -14%, -6% -14%, -26% 114%, -26% 114%)' }, { clipPath: 'polygon(-6% -14%, 134% -14%, 114% 114%, -26% 114%)' }]
+      : [{ clipPath: 'polygon(126% -14%, 126% -14%, 106% 114%, 106% 114%)' }, { clipPath: 'polygon(-14% -14%, 126% -14%, 106% 114%, -34% 114%)' }],
+      { duration: 520, delay: 150, easing: 'cubic-bezier(.3,.7,.2,1)' });
+
+    // 2 · what the cut uncovers is still travelling: number first, then title, text, link
+    go(h2, [{ transform: 'translateY(70%) scale(1.9)', opacity: 0 }, { transform: 'translateY(-10%) scale(1.15)', opacity: 1, offset: 0.6 }, { transform: 'none', opacity: 1 }],
+      { duration: 560, delay: 170, easing: soft }, '::before');
+    go(h2, [{ transform: 'translateX(' + (-dir * 64) + 'px) skewX(-10deg)' }, { transform: 'translateX(' + (dir * 7) + 'px) skewX(1.5deg)', offset: 0.68 }, { transform: 'none' }],
+      { duration: 600, delay: 150, easing: soft });
+    go(para, [{ transform: 'translateX(' + (-dir * 84) + 'px)', opacity: 0 }, { transform: 'translateX(' + (dir * 5) + 'px)', opacity: 1, offset: 0.72 }, { transform: 'none', opacity: 1 }],
+      { duration: 680, delay: 230, easing: soft });
+    go(more, [{ transform: 'translateX(' + (-dir * 110) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 620, delay: 330, easing: soft });
   }
 
   /* ---------- switching ---------- */
