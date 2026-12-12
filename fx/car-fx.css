@@ -1,7 +1,7 @@
 /* Car swap effect (fx/car-fx.js): canvas placement and the shared headline cell. */
 
 /* canvas that carries the car, registered to the footage */
-.car-fx, .bk, .car-dust { display: none; }             /* desktop-only layers: nothing of them on phone or tablet */
+.car-fx, .bk, .bk-plate, .car-dust { display: none; }             /* desktop-only layers: nothing of them on phone or tablet */
 @media (min-width: 992px) {
   .car-fx-on .car-fx {
     display: block; position: fixed; pointer-events: none;
@@ -42,13 +42,14 @@
     visibility: hidden;
   }
   .bk.is-on { visibility: visible; }
-  /* black plate under the back line, cut at the page's 29deg; it sits on the back plane, so the car passes in front of it */
-  .bk { isolation: isolate; }
-  .bk::before {
-    content: ""; position: absolute; z-index: -1;
-    left: max(-0.36em, -22px); right: -0.32em; top: -0.1em; bottom: -0.06em;   /* real padding round the letters on every side */
-    background: #000; transform: skewX(-29deg);
+  /* one black plate under the back line: a plain rectangle, same height and place for both
+     services; the script changes only its length and runs it in and out with the text */
+  .bk-plate { display: none; }
+  .car-depth .bk-plate {
+    display: block; position: fixed; z-index: 0; pointer-events: none;
+    background: #000; transform-origin: 0 50%; will-change: transform, width;
   }
+  .car-depth-flat .bk-plate { display: none; }
   .bk-line { display: inline-block; will-change: clip-path, transform, opacity; }
   /* the sub-line now lives on the back plane; its words stay in the headline block for assistive tech */
   .car-depth-flat .bk { display: none; }                   /* window too short for the pair: plain headline + plate */
@@ -63,9 +64,12 @@
     line-height: 0.96; margin: 0;
   }
   /* headline letters: .ch keeps the letter's place, .gl is the glyph that is hammered in */
-  .car-depth h1 .wd { display: inline-block; white-space: nowrap; }
+  .car-depth h1 .wd { display: inline-block; white-space: nowrap; transform-origin: 50% 100%; will-change: transform; }
   .car-depth h1 .ch { display: inline-block; position: relative; }
   .car-depth h1 .gl { display: inline-block; will-change: transform, opacity; transform-origin: 50% 60%; }
+
+  /* the points the old headline breaks into (2D canvas over the page, never interactive) */
+  .car-points { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; pointer-events: none; }
 
   /* landing dust: soft flat clouds in the colour of the lit concrete */
   .car-dust { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }

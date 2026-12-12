@@ -2,8 +2,8 @@
    Choosing a service hoists the car on screen out through the top and drops the
    next one onto the same mark: it falls with a trail, lands, squats on its
    suspension and throws dust off the floor. The thin line behind the car arrives
-   as a short signal glitch; the headline is hammered in letter by letter and its
-   last letter strikes on the landing.
+   as a short signal glitch; the old headline breaks into points and drifts off
+   while the new one is already falling in from above.
    One WebGL canvas registered to the footage carries the car; nothing else on the
    page is distorted. Desktop (>= 992px). Reduced motion: a short cross-dissolve,
    no trail, dust or glitch. Without WebGL the static image swaps. */
@@ -204,7 +204,10 @@
 
   /* ---------- the back plane: the sub-line, set behind the car ---------- */
   var back = {}, baseRatio = 0.8, capRatio = 0.714;
+  var plate = null, plateW = {}, plateGen = 0;            // one black plate shared by both lines: same height and place, only its length changes
   function buildBack() {
+    plate = doc.createElement('div'); plate.className = 'bk-plate'; plate.setAttribute('aria-hidden', 'true');
+    host.parentNode.insertBefore(plate, canvas);
     NAMES.forEach(function (n) {
       var src = titles[n].querySelector('p');
       var el = doc.createElement('div');
@@ -259,15 +262,24 @@
     if (flat) { root.style.setProperty('--pair', '1'); NAMES.forEach(kern); return; }
     pair = Math.min(1, pair);
     root.style.setProperty('--pair', pair.toFixed(3));
-    var top = Infinity;
+    // both lines share one size and one baseline, so nothing jumps in height when the service changes
+    var f = Math.min(geo.ferrari.f, geo.porsche.f) * pair;
+    var roof = (geo.ferrari.roofY + geo.porsche.roofY) / 2, gap = Math.max(geo.ferrari.gap, geo.porsche.gap) * pair;
+    var base = roof + 0.3 * capRatio * f;                              // baseline a little under the roof line
+    var padX = Math.min(22, 0.3 * f), padTop = 0.2 * f, padBottom = 0.16 * f;
     NAMES.forEach(function (n) {
-      var g = geo[n], f = g.f * pair, base = g.roofY + 0.3 * capRatio * f;   // baseline a little under the roof line
       var b = back[n];
       b.style.fontSize = f.toFixed(2) + 'px';
       b.style.left = left.toFixed(1) + 'px';
       b.style.top = (base - baseRatio * f).toFixed(1) + 'px';
-      top = Math.min(top, base - capRatio * f - g.gap * pair - H * pair);
+      var r = doc.createRange(); r.selectNodeContents(b.firstChild);
+      plateW[n] = r.getBoundingClientRect().width + 2 * padX;
     });
+    plate.style.left = (left - padX).toFixed(1) + 'px';
+    plate.style.top = (base - capRatio * f - padTop).toFixed(1) + 'px';
+    plate.style.height = (capRatio * f + padTop + padBottom).toFixed(1) + 'px';
+    if (!busy) plate.style.width = plateW[shown].toFixed(1) + 'px';
+    var top = base - capRatio * f - padTop - gap - H * pair;
     root.style.setProperty('--section-pt', Math.round(Math.max(topMin, top)) + 'px');
     NAMES.forEach(kern);
   }
@@ -297,6 +309,35 @@
       if (backGen[n] === gen) b.classList.remove('is-on');          // stays off unless it was asked back meanwhile
       line.getAnimations().forEach(function (x) { x.cancel(); });
     };
+  }
+
+  /* the plate travels with the text: it retracts to its left edge as the old line goes,
+     and runs out to the new line's length as that one arrives */
+  function plateOut() {
+    if (!plate) return;
+    plateGen++;
+    plate.getAnimations().forEach(function (x) { x.cancel(); });
+    plate.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 200, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+  }
+  function plateIn(n, delay) {
+    if (!plate) return;
+    var gen = ++plateGen;
+    setTimeout(function () {
+      if (gen !== plateGen) return;
+      plate.getAnimations().forEach(function (x) { x.cancel(); });
+      plate.style.width = (plateW[n] || 0).toFixed(1) + 'px';
+      plate.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 460, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' });
+    }, Math.max(0, delay));
+    if (delay > 0) {                                           // hold it shut until then
+      plate.getAnimations().forEach(function (x) { x.cancel(); });
+      plate.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(0)' }], { duration: delay + 30, fill: 'forwards' });
+    }
+  }
+  function plateRest(n) {
+    if (!plate) return;
+    plateGen++;
+    plate.getAnimations().forEach(function (x) { x.cancel(); });
+    plate.style.width = (plateW[n] || 0).toFixed(1) + 'px';
   }
 
   /* ---------- the headline: letters hammered in ---------- */
@@ -331,6 +372,120 @@
       var cs = wd.querySelectorAll('.ch'), origin = wd.getBoundingClientRect().left;
       Array.prototype.forEach.call(cs, function (c) { c.style.left = '0'; });
       Array.prototype.forEach.call(cs, function (c, k) { c.style.left = ((nat[k] - (c.getBoundingClientRect().left - origin)) / fs).toFixed(4) + 'em'; });
+    });
+  }
+  /* THE HEADLINE FOLLOWS THE CAR. It leaves the way the car leaves — pulled up and out
+     through the top — and arrives the way the car arrives: each line falls from above the
+     window, stretched by its speed, the lower line first and the upper one onto it, a beat
+     after the car has hit the floor; each lands, squats and settles. */
+  function words(n) { return Array.prototype.slice.call(titles[n].querySelectorAll('h1 .wd')); }
+  function lineGroups(n) {                                   // words grouped into the lines the browser has set
+    var rows = [], tops = [];
+    words(n).forEach(function (w) {
+      var t = Math.round(w.getBoundingClientRect().top), i = -1;
+      for (var k = 0; k < tops.length; k++) if (Math.abs(tops[k] - t) < 6) i = k;
+      if (i < 0) { tops.push(t); rows.push([]); i = rows.length - 1; }
+      rows[i].push(w);
+    });
+    return rows;
+  }
+  function dropIn(n, land) {
+    var rows = lineGroups(n), last = rows.length - 1, FALL = 300, SETTLE = 280;
+    rows.forEach(function (row, i) {
+      var landAt = land + (last - i) * 85;                     // bottom line first, the one above lands on it
+      row.forEach(function (w) {
+        var r = w.getBoundingClientRect(), D = r.bottom + 60, dur = FALL + SETTLE, o = FALL / dur;
+        w.getAnimations().forEach(function (x) { x.cancel(); });
+        w.animate([
+          { transform: 'translateY(' + (-D) + 'px) scaleY(1.45)', easing: 'cubic-bezier(.55,0,.95,.62)' },
+          { transform: 'translateY(0) scaleY(1)', offset: o, easing: 'cubic-bezier(.2,.8,.4,1)' },
+          { transform: 'translateY(0) scaleY(.88)', offset: o + (1 - o) * 0.22, easing: 'cubic-bezier(.4,0,.6,1)' },
+          { transform: 'translateY(0) scaleY(1.035)', offset: o + (1 - o) * 0.58, easing: 'cubic-bezier(.4,0,.6,1)' },
+          { transform: 'none' }
+        ], { duration: dur, delay: Math.max(0, landAt - FALL), fill: 'backwards' });
+      });
+    });
+  }
+  /* THE OLD HEADLINE GOES TO DUST. Its letters are sampled into points exactly where they
+     stand; the points let go in a ragged sweep, drift downwind and thin out. The letters
+     themselves are hidden the moment the points take over, so nothing is seen twice. */
+  var pcv = null, pctx = null, bursts = [], praf = 0, pdpr = 1;
+  function dissolve(n) {
+    var h = titles[n].querySelector('h1'), ws = words(n);
+    if (!h || !ws.length) return;
+    var hb = h.getBoundingClientRect(), fs = parseFloat(getComputedStyle(h).fontSize) || 60;
+    var W = Math.ceil(hb.width) + 8, Hh = Math.ceil(hb.height) + 8;
+    var off = doc.createElement('canvas'); off.width = W; off.height = Hh;
+    var c = off.getContext('2d', { willReadFrequently: true });
+    c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+    c.font = '900 ' + fs + 'px "Zalando Sans Expanded", system-ui, sans-serif';
+    ws.forEach(function (w) {
+      var probe = doc.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      w.appendChild(probe);
+      var by = probe.getBoundingClientRect().top - hb.top;      // this word's baseline
+      probe.remove();
+      Array.prototype.forEach.call(w.querySelectorAll('.gl'), function (g) {
+        c.fillText(g.textContent.toUpperCase(), g.getBoundingClientRect().left - hb.left, by);
+      });
+    });
+    var data = c.getImageData(0, 0, W, Hh).data, step = fs > 84 ? 4 : 3, parts = [];
+    for (var y = 0; y < Hh; y += step) {
+      for (var x = 0; x < W; x += step) {
+        if (data[(y * W + x) * 4 + 3] < 110) continue;
+        parts.push({
+          x: hb.left + x, y: hb.top + y,
+          t0: 0.03 + 0.3 * Math.random() + 0.2 * (x / W),       // a ragged sweep, left to right
+          vx: 36 + 170 * Math.random(), vy: -(8 + 86 * Math.random()),
+          life: 0.42 + 0.5 * Math.random(), s: step - 0.4, ph: Math.random() * 6.283
+        });
+      }
+    }
+    ws.forEach(function (w) {                                   // the points are the headline now
+      w.getAnimations().forEach(function (x) { x.cancel(); });
+      w.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'both' });
+    });
+    bursts.push({ parts: parts, t0: performance.now() });
+    if (!pcv) {
+      pcv = doc.createElement('canvas'); pcv.className = 'car-points'; pcv.setAttribute('aria-hidden', 'true');
+      doc.body.appendChild(pcv);
+      pdpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      pcv.width = Math.round(window.innerWidth * pdpr); pcv.height = Math.round(window.innerHeight * pdpr);
+      pctx = pcv.getContext('2d');
+    }
+    if (!praf) praf = requestAnimationFrame(points);
+  }
+  function points(now) {
+    pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+    pctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    pctx.fillStyle = '#fff';
+    bursts = bursts.filter(function (b) {
+      var t = (now - b.t0) / 1000, alive = false, P = b.parts;
+      for (var i = 0; i < P.length; i++) {
+        var q = P[i], a = t - q.t0;
+        if (a < 0) { pctx.globalAlpha = 1; pctx.fillRect(q.x, q.y, q.s, q.s); alive = true; continue; }
+        if (a >= q.life) continue;
+        var k = a / q.life, sz = q.s * (1 - 0.55 * k);
+        pctx.globalAlpha = (1 - k) * (1 - k);
+        pctx.fillRect(q.x + q.vx * a + 12 * Math.sin(q.ph + a * 7) * k, q.y + q.vy * a - 26 * a * a, sz, sz);
+        alive = true;
+      }
+      return alive;
+    });
+    if (bursts.length) { praf = requestAnimationFrame(points); return; }
+    praf = 0;
+    if (pcv) { pcv.remove(); pcv = null; pctx = null; }
+  }
+  function liftOut(n, start) {
+    lineGroups(n).forEach(function (row, i) {
+      row.forEach(function (w) {
+        var r = w.getBoundingClientRect(), D = r.bottom + 60;
+        w.getAnimations().forEach(function (x) { x.cancel(); });
+        w.animate([
+          { transform: 'translateY(0) scaleY(1)', easing: 'cubic-bezier(.6,0,.95,.5)' },
+          { transform: 'translateY(' + (-D) + 'px) scaleY(1.4)' }
+        ], { duration: 250, delay: start + i * 55, fill: 'both' });   // upper line goes first
+      });
     });
   }
   function hammerIn(n, start, impact) {
@@ -383,6 +538,21 @@
     }
   }
 
+  /* the floor takes the hit: the service blocks under the car are knocked down a few
+     pixels on the landing frame and ring back to rest */
+  var lower = doc.querySelector('.banner-section .banner-bottom');
+  function jolt() {
+    if (!lower || REDUCED.matches || !DESKTOP.matches) return;
+    lower.getAnimations().forEach(function (x) { x.cancel(); });
+    lower.animate([
+      { transform: 'translateY(0)', easing: 'cubic-bezier(.2,.9,.3,1)' },
+      { transform: 'translateY(8px)', offset: 0.16, easing: 'cubic-bezier(.4,0,.6,1)' },
+      { transform: 'translateY(-3px)', offset: 0.46, easing: 'cubic-bezier(.4,0,.6,1)' },
+      { transform: 'translateY(1.2px)', offset: 0.72, easing: 'cubic-bezier(.4,0,.6,1)' },
+      { transform: 'translateY(0)' }
+    ], { duration: 460 });
+  }
+
   /* ---------- switching ---------- */
   function settle(to) {
     shown = to; busy = false; entered = true;
@@ -390,9 +560,10 @@
       titles[n].classList.toggle('is-on', n === to);
       titles[n].classList.remove('is-arriving');
       if (back[n] && n !== to && n !== wanted) back[n].classList.remove('is-on');
-      if (n !== to) glyphs(n).forEach(function (el) { el.getAnimations().forEach(function (x) { x.cancel(); }); });
+      if (n !== to) words(n).concat(glyphs(n)).forEach(function (el) { el.getAnimations().forEach(function (x) { x.cancel(); }); });
     });
     if (back[to] && to === wanted) back[to].classList.add('is-on');
+    plateRest(to);
     if (live) draw('plain', shown, shown, 1);
     run();                                                     // the pointer may have moved on meanwhile
   }
@@ -405,17 +576,19 @@
       titles[from].classList.remove('is-on'); titles[to].classList.add('is-on');
       if (back[from]) back[from].classList.remove('is-on');
       if (back[to]) back[to].classList.add('is-on');
+      plateRest(to);
       if (!live || !desk) { settle(to); return; }
       clip('plain', from, to, 0, REDUCED_MS, null, function () { settle(to); });
       return;
     }
     var liftEnd = MS * 0.27, impact = MS * IMPACT;
-    tearOut(from, liftEnd);                                    // the old headline is pulled off, last letter first
+    dissolve(from);                                            // the old headline goes to dust where it stands
     glitchOut(from);
+    plateOut(); plateIn(to, impact - 220);
     titles[to].classList.add('is-arriving');                   // on screen, its letters still held invisible until they strike
-    hammerIn(to, liftEnd - 10, impact);
+    dropIn(to, impact - 70);                                   // while the new one is already falling in from above
     glitchIn(to, impact - 140);
-    clip('drop', from, to, 0, MS, function () { dust(to); }, function () { settle(to); });
+    clip('drop', from, to, 0, MS, function () { dust(to); jolt(); }, function () { settle(to); });
   }
   function ask(name, delay) {
     clearTimeout(intent);
@@ -431,11 +604,12 @@
     var start = 140, ms = 820, p0 = 0.30;                      // the car is already falling when its clock starts
     var impact = start + ms * (IMPACT - p0) / (1 - p0);
     resize(); draw('plain', 'none', 'none', 1);
-    hammerIn('ferrari', start, impact);
+    dropIn('ferrari', impact + 90);
     glitchIn('ferrari', impact - 140);
+    plateIn('ferrari', Math.max(1, impact - 220));
     busy = true;
     setTimeout(function () {
-      clip('drop', 'none', 'ferrari', p0, ms, function () { dust('ferrari'); }, function () { settle('ferrari'); });
+      clip('drop', 'none', 'ferrari', p0, ms, function () { dust('ferrari'); jolt(); }, function () { settle('ferrari'); });
     }, start);
   }
 

@@ -126,8 +126,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
 /* No glowing rule under the headline's sub-line. */
 .banner-section .banner-top .banner-top-hover p span { display: none !important; }
 
-/* Header controls: phone and LOGIN as two parallel slanted plates, cut at the
-   same 29deg as the navigation slashes. Desktop header only. */
+/* Header controls: phone and LOGIN as two square-cut plates. Desktop header only. */
 @media (min-width: 992px) {
   header .navigation-login { gap: 10px; }
   header .navigation-login .call-btn,
@@ -139,17 +138,16 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
   }
   header .navigation-login .call-btn::before,
   header .navigation-login .login-btn::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    transform: skewX(-29deg);
+    content: ""; position: absolute; inset: 0; z-index: -1;      /* plain rectangles, no slanted cut */
     transition: background-color .3s ease, border-color .3s ease;
   }
-  header .navigation-login .call-btn { width: 54px; color: #fff; }
+  header .navigation-login .call-btn { width: 48px; color: #fff; }
   header .navigation-login .call-btn::before { border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; }
   header .navigation-login .call-btn:hover::before,
   header .navigation-login .call-btn:focus-visible::before { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
 
   header .navigation-login .login-btn {
-    padding: 0 30px; color: #fff;
+    padding: 0 24px; color: #fff;
     font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
   }
   header .navigation-login .login-btn::before { background: #004994; }
@@ -173,11 +171,11 @@ footer .footer-center .ico { opacity: .8; }
    cut at the same 29deg as the header plates. */
 .banner-section .banner-top .banner-top-hover p {
   position: relative; isolation: isolate; display: inline-block;
-  padding: 8px 18px; margin-top: 12px; margin-left: 11px;   /* the slanted plate starts on the title's left edge */
+  padding: 8px 18px; margin-top: 12px; margin-left: 0;
 }
 .banner-section .banner-top .banner-top-hover p::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: #000; transform: skewX(-29deg);
+  background: #000;                              /* plain rectangle */
 }
 
 /* Titles in capitals: the two headlines and the two service titles. */
