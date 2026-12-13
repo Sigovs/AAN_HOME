@@ -80,5 +80,7 @@
   });
 
   setTimeout(function () { document.documentElement.classList.remove('is-intro'); }, 3000);
+  // if the 3D scene has neither started nor given up after a while (its script never arrived), show the picture
+  setTimeout(function () { if (!dx.classList.contains('has-3d')) dx.classList.add('no-3d'); }, 9000);
   window.__detail = { go: go, state: function () { return scene; } };
 })();

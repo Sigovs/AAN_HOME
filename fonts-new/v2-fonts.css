@@ -232,3 +232,26 @@ html[data-v2="inner"]:not([data-v3]) .lg-pill { padding: 0 20px; }
   html[data-v2]:not([data-v3]) .plate, html[data-v2]:not([data-v3]) .lg-pill, html[data-v2]:not([data-v3]) .lg-go, html[data-v2]:not([data-v3]) .plate::after, html[data-v2]:not([data-v3]) .lg-pill::after, html[data-v2]:not([data-v3]) .lg-go::after,
   html[data-v2="home"]:not([data-v3]) header .navigation-login a, html[data-v2="home"]:not([data-v3]) header .navigation-login a::before, html[data-v2="home"]:not([data-v3]) header .navigation-login a::after { transition: none !important; transform: none !important; }
 }
+
+/* =====================================================================================================
+   V2, Web Site Development: its own colour scheme — PIT LANE, NIGHT (art director's call). The page is
+   the V2 home page's place: the pit garage at night. Two lights, one above the other: navy night in the
+   top of the frame, where the header sits, and a wide pool of sodium light on the floor, where the car
+   stands. The car is drawn in sodium cream, never orange; wheels stay gold. The warmth stays in the floor
+   pool, below the car line: if it climbs, the page turns sepia. V1 is the screen (blue), V3 the studio (grey).
+   ===================================================================================================== */
+html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #07090d; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) {
+  --navy: #07090d; --glow: #d08a1e;
+  --car-line: #f3d3a0; --car-pale: #fff6e6; --car-body: #0b0a07;
+  --wheel-line: #e09a2c; --wheel-dot: #5e5444; --wheel-lo: 0.45; --wheel-po: 0.10;
+  --floor-dot: #e3bd78; --floor-glow: #c47a12;
+  background: radial-gradient(64% 50% at 60% 66%, #4a3a1e 0%, #251d10 42%, rgba(20, 16, 10, 0) 78%), linear-gradient(180deg, #070b16 0%, #0b0c10 42%, #12100b 100%);
+}
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(232, 200, 140, 0.38) 1px, rgba(232, 200, 140, 0) 1.6px); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b { color: rgba(0, 0, 0, 0.45); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b sup i, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost span { color: rgba(240, 222, 190, 0.42); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud { color: rgba(240, 222, 190, 0.72); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud .r b { color: #fff6e8; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) h1, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts h2, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-kicker, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-go, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-num b { color: #fbf5ea; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts p { color: rgba(246, 238, 224, 0.86); }

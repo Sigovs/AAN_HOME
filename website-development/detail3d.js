@@ -16,14 +16,14 @@ function start() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) { return; }
+  } catch (e) { dx.classList.add('no-3d'); return; }
   // a software renderer (office PCs over RDP/VDI, no GPU) cannot hold this scene at speed: keep the still picture
   try {
     const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
     const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-    if (/swiftshader|llvmpipe|software|basic render/i.test(name) && !/[?&]gpu=force/.test(location.search)) { renderer.dispose(); host.remove(); return; }
+    if (/swiftshader|llvmpipe|software|basic render/i.test(name) && !/[?&]gpu=force/.test(location.search)) { renderer.dispose(); host.remove(); dx.classList.add('no-3d'); return; }
   } catch (e) {}
-  renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; dx.classList.remove('has-3d'); host.remove(); });
+  renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; dx.classList.remove('has-3d'); dx.classList.add('no-3d'); host.remove(); });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
@@ -32,6 +32,8 @@ function start() {
   const tint = function (name, fallback) { const v = getComputedStyle(dx).getPropertyValue(name).trim(); return new THREE.Color(v || fallback); };
   const BLUE = tint('--car-line', '#5f93ff'), PALE = tint('--car-pale', '#a9c6ff'), GOLD = tint('--car-wheel', '#edb000');
   const BODY = tint('--car-body', '#060b1c');
+  const num = function (name, fallback) { const v = parseFloat(getComputedStyle(dx).getPropertyValue(name)); return isFinite(v) ? v : fallback; };
+  const WHEEL = tint('--wheel-line', '#d6a640'), TYRE = tint('--wheel-dot', '#4e6596');
   // on a light page light cannot be added to the ground: the drawing is laid down as ink instead
   const INK = getComputedStyle(dx).getPropertyValue('--car-blend').trim() === 'normal';
   const BLEND = INK ? THREE.NormalBlending : THREE.AdditiveBlending;
@@ -94,6 +96,7 @@ function start() {
     const pm = new THREE.PointsMaterial({ color: opts.dot, size: opts.size, sizeAttenuation: false, transparent: true, opacity: 0, blending: BLEND, depthWrite: false });
     const dots = new THREE.Points(geo, pm);
     lm.userData.o = opts.lo; pm.userData.o = opts.po;
+    lm.userData.cap = opts.cap || 1;      // how bright the pulse may push this line
     lineMats.push(lm); pointMats.push(pm);
     parent.add(fill, lines, dots);
   }
@@ -225,7 +228,9 @@ function start() {
       tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       o.geometry.applyMatrix4(o.matrixWorld);
       sample(o.geometry);
-      if (o.name === 'wheels') wheels(o.geometry, { line: GOLD, dot: GOLD, angle: 24, size: 1.2, lo: 0.5, po: 0.28 });
+      // the wheels: the rim is the one gold drawing on the car; the tyre's dense cloud of points is a dim tone of
+      // the scheme, like dark rubber. (All gold, the points stacked up into acid yellow.)
+      if (o.name === 'wheels') wheels(o.geometry, { line: WHEEL, dot: TYRE, angle: 24, size: num('--wheel-size', 1), lo: num('--wheel-lo', 0.45), po: num('--wheel-po', 0.12), cap: 0.6 });
       else if (o.name === 'glass') dress(o.geometry, { line: PALE, dot: PALE, angle: 20, size: 1, lo: 0.3, po: 0.12 });
       else dress(o.geometry, { line: BLUE, dot: PALE, angle: 16, size: 1.25, lo: 0.62, po: 0.34 });
     });
@@ -245,7 +250,7 @@ function start() {
     dx.classList.add('has-3d');
     size();
     kick();
-  }, undefined, function () { host.remove(); });
+  }, undefined, function () { host.remove(); dx.classList.add('no-3d'); });
 
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -448,7 +453,7 @@ function start() {
     else if (pulse0) {
       const k = Math.min(1, (now - pulse0) / 1100), flare = Math.pow(1 - k, 2) * (0.6 + 0.4 * Math.cos(k * 18));
       floorMat.uniforms.uWave.value = k < 1 ? Math.max(0.002, 1 - Math.pow(1 - k, 2.2)) : 0;
-      lineMats.forEach(function (m) { m.opacity = Math.min(1, m.userData.o * reveal * (1 + flare * 1.5)); });
+      lineMats.forEach(function (m) { m.opacity = Math.min(m.userData.cap, m.userData.o * reveal * (1 + flare * 1.5)); });
       pointMats.forEach(function (m) { m.opacity = Math.min(1, m.userData.o * reveal * (1 + flare * 2.2)); });
       if (k < 1) busy = true; else pulse0 = 0;
     }

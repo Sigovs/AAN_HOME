@@ -55,6 +55,11 @@
 .dx-car3d { position: absolute; inset: 0; }
 .dx-car3d canvas { display: block; width: 100%; height: 100%; }
 .dx.has-3d .dx-car-in, .dx.has-3d .dx-floor { visibility: hidden; }
+/* the flat picture of the car is a fallback, not a first frame: on a desktop with motion allowed it stays
+   out of sight while the 3D scene loads, and shows only if the scene cannot run (.no-3d) */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .dx:not(.no-3d) .dx-car-in, .dx:not(.no-3d) .lg-still { visibility: hidden; }
+}
 /* the instrument frame. It is drawn round the car's own box, a little wider, and moves with the scene. */
 .dx-hud {
   position: absolute; left: var(--c3x, 62%); top: var(--c3y, 55%); width: calc(var(--c3w, 40vw) + 56px); height: calc(var(--c3h, 30vh) + 44px);
