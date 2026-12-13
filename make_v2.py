@@ -9,7 +9,8 @@ original page, run this again and its v2 copy follows. All v2 type rules live in
 import io, re
 
 PAGES = ['index.html', 'services/index.html', 'website-development/index.html', 'login/index.html',
-         'search-engine-optimization/index.html', 'digital-marketing/index.html']
+         'search-engine-optimization/index.html', 'digital-marketing/index.html',
+         'social-media-technology/index.html']
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">\n')
@@ -25,7 +26,7 @@ for page in PAGES:
     head_end = html.index('</head>')
     html = html[:head_end] + extra + html[head_end:]
     # links between the four pages go to the v2 copies
-    html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|search-engine-optimization/|digital-marketing/)?)index\.html"', r'href="\1index_v2.html"', html)
+    html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|search-engine-optimization/|digital-marketing/|social-media-technology/)?)index\.html"', r'href="\1index_v2.html"', html)
     html = html.replace('<html', '<html data-v2="' + ('home' if page == 'index.html' else 'inner') + '"', 1)
     out = page.replace('index.html', 'index_v2.html')
     io.open(out, 'w', encoding='utf-8', newline='').write(html)
