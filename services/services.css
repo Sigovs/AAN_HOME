@@ -140,7 +140,7 @@ h1 .ln { display: block; white-space: nowrap; }
 .name { display: block; margin-top: clamp(8px, 1.6vh, 16px); font-weight: 800; letter-spacing: 0.01em; line-height: 1.22; text-transform: uppercase; opacity: 0.72; transition: opacity .4s ease; }
 .name .l { display: block; white-space: nowrap; }
 .keys {
-  display: block; width: 16.4em; margin-top: clamp(6px, 1.1vh, 12px); min-height: 3em;
+  display: block; width: 13em; text-wrap: balance; margin-top: clamp(6px, 1.1vh, 12px); min-height: 3em;      /* every description stands in two even lines */
   font-size: 15px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, 0.9);
   opacity: 0; filter: blur(10px); transform: translateX(-14px); transition: opacity .3s ease, transform .55s var(--soft), filter .5s ease;
 }
@@ -153,7 +153,8 @@ h1 .ln { display: block; white-space: nowrap; }
 /* ---------- footer (as on the home page) ---------- */
 .foot { position: relative; z-index: 5; padding-bottom: 25px; }
 .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.foot p, .foot p a { color: var(--mute); font-size: 14px; line-height: 17px; }
+/* the old footer grey measured 2.2-2.7:1 over the lit floors; this is readable on every page */
+.foot p, .foot p a { color: rgba(255, 255, 255, 0.62); font-size: 14px; line-height: 17px; }
 .foot p { text-wrap: balance; }
 .foot p a { transition: color .3s ease; }
 .foot p a:hover { color: var(--gold); }
@@ -181,7 +182,7 @@ h1 .ln { display: block; white-space: nowrap; }
   .row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; padding-bottom: 10px; }
   .num { grid-row: 1 / span 2; min-width: 1.5em; }
   .name { margin-top: 2px; }
-  .keys { grid-column: 2; width: auto; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
   .chev { display: none; }
   .lane.is-on + .lane::before, .lane.is-on::before { transform: skewX(-29deg); }
 }
@@ -219,7 +220,7 @@ h1 .ln { display: block; white-space: nowrap; }
   .num { grid-row: 1 / span 2; min-width: 1.75em; color: var(--gold); }
   .name { margin-top: 0; opacity: 1; }
   .name .l { display: inline; white-space: normal; }
-  .keys { grid-column: 2; width: auto; max-width: none; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
   .ghost { display: none; }
   .intro { transform: none; }
   .chev { position: static; grid-column: 3; grid-row: 1 / span 2; align-self: center; opacity: 1; transform: none; }

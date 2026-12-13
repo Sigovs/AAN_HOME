@@ -307,3 +307,10 @@ header.fixed-top { view-transition-name: masthead; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* the logo was missing between 992 and 1199px: the theme shows its desktop logo block only from 1200 and
+   its phone block only below 992. The desktop block shows from 992 now. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  header.fixed-top .d-none.d-xl-flex { display: flex !important; }
+  header.fixed-top .d-none.d-xl-flex img.img-fluid { width: 124px; height: auto; }      /* the inner pages' size here, so the row sits at one height */
+}

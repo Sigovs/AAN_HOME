@@ -17,6 +17,13 @@ function start() {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { return; }
+  // a software renderer (office PCs over RDP/VDI, no GPU) cannot hold this scene at speed: keep the still picture
+  try {
+    const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    if (/swiftshader|llvmpipe|software|basic render/i.test(name) && !/[?&]gpu=force/.test(location.search)) { renderer.dispose(); host.remove(); return; }
+  } catch (e) {}
+  renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; dx.classList.remove('has-3d'); host.remove(); });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
@@ -33,6 +40,8 @@ function start() {
     { az: 16, el: 5, d: 5.9, t: [0, 0.5, 1.3] },        // in on the nose
     { az: 148, el: 14, d: 7.6, t: [0, 0.6, -0.9] }      // round to the tail and the wing
   ];
+  // a page may bring its own views: data-poses on the stage, same fields
+  try { const own = JSON.parse(dx.dataset.poses || 'null'); if (own && own.length) { POSES.length = 0; own.forEach(function (p) { POSES.push(p); }); } } catch (e) {}
   const cur = Object.assign({}, POSES[0], { t: POSES[0].t.slice() });
   let from = null, to = POSES[0], t0 = 0, moving = false;
   const DUR = 1500, SPEED = 1.5;
@@ -65,7 +74,10 @@ function start() {
     const fold = Math.abs(deg) > 90 ? Math.sign(deg) * (180 - Math.abs(deg)) : deg;
     return Math.max(-30, Math.min(30, fold));
   }
-  let pulse0 = 0, lap0 = 0, lapSpin = 0, lapFrom = 0, lapAz = 0, lapK = 0;
+  const FREE = dx.hasAttribute('data-free');
+  let freeAz = null, markAz = 1e9;
+  let lastT = 0;
+  let pulse0 = 0, lap0 = 0, lapSpin = 0, lapFrom = 0, lapAz = 0, lapK = 0, oneWay = false, away = false;
   const LAP = 3600;
   function dress(geo, opts, parent) {
     parent = parent || car;
@@ -138,17 +150,17 @@ function start() {
   });
   const floorMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uGo: shadowU.uGo, uBox: shadowU.uBox, uWh: shadowU.uWh, uT: { value: 0 }, uWave: { value: 0 }, uShow: { value: 0 }, uNose: { value: new THREE.Vector2(0, 1.6) },
+    uniforms: { uOff: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(0, 1) }, uGo: shadowU.uGo, uBox: shadowU.uBox, uWh: shadowU.uWh, uT: { value: 0 }, uWave: { value: 0 }, uShow: { value: 0 }, uNose: { value: new THREE.Vector2(0, 1.6) },
       uDot: { value: new THREE.Color('#8fb2ff') }, uGlow: { value: new THREE.Color('#3f7dff') } },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: [
-      'varying vec3 vW; uniform float uT, uShow, uWave; uniform vec2 uNose; uniform vec3 uDot, uGlow;',
+      'varying vec3 vW; uniform float uT, uShow, uWave; uniform vec2 uOff, uDir; uniform vec2 uNose; uniform vec3 uDot, uGlow;',
       SHADOW,
       'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
       'void main(){',
       '  vec2 p = vW.xz; float r = length(p);',
       '  float fade = smoothstep(17.0, 2.5, r);',
-      '  vec2 rd = vec2(p.x, p.y + uT);',
+      '  vec2 rd = p + uOff;',      // the ground has moved this far under the car; the wheels decide which way
       '  float ax = fwidth(p.x);',
       '  float lane = smoothstep(0.03 + ax, 0.03 - ax, abs(abs(p.x) - 3.3));',
       '  float road = 0.0;',
@@ -163,7 +175,14 @@ function start() {
       // a fine field of dots runs under it all with the road; the beam lifts the dots it passes over
       '    vec2 q = rd / 0.068; float fq = fwidth(q.x) + fwidth(q.y);',
       '    float qa = max(fq * 0.6, 0.02);',
-      '    float dots = smoothstep(0.06 + qa, 0.06 - qa, length(fract(q) - 0.5)) * smoothstep(1.3, 0.2, fq);',
+      // an even field sliding along itself cannot be seen to move. So no two dots are alike: each has its own
+      // brightness and a few burn bright; each is drawn out a little along the road; and bands of light run
+      // back through the field faster than the road itself. The eye follows them, and the ground is going.
+      '    vec2 qi = floor(q); vec2 qf = fract(q) - 0.5;',
+      '    float rn = h21(mod(qi, 512.0));',
+      '    float lit = 0.3 + 0.7 * rn + step(0.93, rn) * 1.9;',
+      '    float flow = pow(0.5 + 0.5 * sin((dot(p, uDir) + uT * 2.6) * 1.15), 3.0);',
+      '    float dots = smoothstep(0.06 + qa, 0.06 - qa, length(vec2(qf.x, qf.y * 0.5))) * smoothstep(1.3, 0.2, fq) * lit * (0.55 + 0.9 * flow);',
       '    road = rings * (0.16 + beam * 0.75) + beam * 0.09 + spoke * 0.07 + dots * (0.36 + beam * 0.6);',
       '  }',
       // the platform: a dial round the car that does not run with the road — a tick each 5 degrees, longer each 15, longest each 45
@@ -191,7 +210,7 @@ function start() {
   shade.renderOrder = -2;
   scene.add(shade, floor);
 
-  new GLTFLoader().load('gt3r.glb', function (gltf) {
+  new GLTFLoader().load(new URL('gt3r.glb', import.meta.url).href, function (gltf) {
     gltf.scene.updateMatrixWorld(true);
     let tris = 0;
     gltf.scene.traverse(function (o) {
@@ -249,10 +268,67 @@ function start() {
     const right = (count ? count.getBoundingClientRect().left : w * 0.94) - hr.left - gap;
     const top = (mast ? mast.getBoundingClientRect().bottom + 8 : h * 0.12) - hr.top;
     const floor = (hint ? hint.getBoundingClientRect().top : foot ? foot.getBoundingClientRect().top : h * 0.9) - hr.top - gap * 0.6;
+    // or the page marks the car's place itself: an element with data-car-zone
+    const zone = dx.querySelector('[data-car-zone]');
+    let zl = left, zr = right, zt = top, zb = floor, bias = 0.56;
+    if (zone) { const r = zone.getBoundingClientRect(); zl = r.left - hr.left; zr = r.right - hr.left; zt = r.top - hr.top; zb = r.bottom - hr.top; bias = 0.5; }
     car.updateMatrixWorld(true);
     probe.aspect = w / h; probe.updateProjectionMatrix();
-    POSES.forEach(function (p, n) {
-      const sw = Math.max(120, right - left), sh = Math.max(90, floor - top);
+    B = { zl: zl, zr: zr, zt: zt, zb: zb, bias: bias, w: w, h: h };
+    POSES.forEach(function (p, n) { fitPose(p, FIT[n]); });
+    if (FREE) fitTurntable(FIT[0]);
+    mark();
+  }
+  // free turning (a page with data-free): one size and one place for every side of the car. The fit is
+  // taken over everything the car covers as it goes all the way round (and as the pointer tips the
+  // camera), so turning it never makes it grow, shrink or slide.
+  function fitTurntable(f) {
+    const p = POSES[0], w = B.w, h = B.h;
+    const sw = Math.max(120, B.zr - B.zl), sh = Math.max(90, B.zb - B.zt);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    [Math.max(2.5, p.el - 6.5), p.el, p.el + 6.5].forEach(function (eld) {
+      const el = THREE.MathUtils.degToRad(eld), c = Math.cos(el);
+      for (let a = 0; a < 360; a += 12) {
+        const az = THREE.MathUtils.degToRad(a);
+        probe.position.set(p.t[0] + Math.sin(az) * c * p.d, p.t[1] + Math.sin(el) * p.d, p.t[2] + Math.cos(az) * c * p.d);
+        probe.lookAt(p.t[0], p.t[1], p.t[2]);
+        probe.updateMatrixWorld(true);
+        for (let i = 0; i < samples.length; i += 2) {
+          v.copy(samples[i]).applyMatrix4(car.matrixWorld).project(probe);
+          const X = (v.x + 1) * 0.5 * w, Y = (1 - v.y) * 0.5 * h;
+          if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+        }
+      }
+    });
+    const bw = x1 - x0, bh = y1 - y0, z = Math.min(sw / bw, sh / bh);
+    const cx = w / 2 + ((x0 + x1) / 2 - w / 2) * z, cy = h / 2 + ((y0 + y1) / 2 - h / 2) * z;
+    const gx = B.zl + sw / 2, gy = B.zt + sh / 2;
+    f.z = z; f.ox = cx - gx; f.oy = cy - gy;
+    hug(f);
+  }
+  // the instrument frame keeps to the side of the car that is showing (the car itself keeps its size)
+  function hug(f) {
+    const p = POSES[0], w = B.w, h = B.h;
+    const az = THREE.MathUtils.degToRad(cur.az), el = THREE.MathUtils.degToRad(p.el), c = Math.cos(el);
+    probe.position.set(p.t[0] + Math.sin(az) * c * p.d, p.t[1] + Math.sin(el) * p.d, p.t[2] + Math.cos(az) * c * p.d);
+    probe.lookAt(p.t[0], p.t[1], p.t[2]);
+    probe.updateMatrixWorld(true);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < samples.length; i += 2) {
+      v.copy(samples[i]).applyMatrix4(car.matrixWorld).project(probe);
+      const X = (v.x + 1) * 0.5 * w, Y = (1 - v.y) * 0.5 * h;
+      if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+    }
+    f.cx = w / 2 + ((x0 + x1) / 2 - w / 2) * f.z - f.ox; f.cy = h / 2 + ((y0 + y1) / 2 - h / 2) * f.z - f.oy;
+    f.w = (x1 - x0) * f.z; f.h = (y1 - y0) * f.z;
+  }
+  // where one view of the car has to sit, and how large, to stand in the free part of the screen
+  let B = null;
+  function fitPose(p, f) {
+    if (!B) return;
+    const zl = B.zl, zr = B.zr, zt = B.zt, zb = B.zb, bias = B.bias, w = B.w, h = B.h;
+    {
+      const sw = Math.max(120, zr - zl), sh = Math.max(90, zb - zt);
       const az = THREE.MathUtils.degToRad(p.az), el = THREE.MathUtils.degToRad(p.el), c = Math.cos(el);
       probe.position.set(p.t[0] + Math.sin(az) * c * p.d, p.t[1] + Math.sin(el) * p.d, p.t[2] + Math.cos(az) * c * p.d);
       probe.lookAt(p.t[0], p.t[1], p.t[2]);
@@ -266,12 +342,10 @@ function start() {
       const bw = x1 - x0, bh = y1 - y0;
       const z = Math.min(sw / bw, sh / bh);
       const cx = w / 2 + ((x0 + x1) / 2 - w / 2) * z, cy = h / 2 + ((y0 + y1) / 2 - h / 2) * z;
-      const gx = left + sw / 2, gy = top + (sh - bh * z) * 0.56 + bh * z / 2;
-      const f = FIT[n];
+      const gx = zl + sw / 2, gy = zt + (sh - bh * z) * bias + bh * z / 2;
       f.z = z; f.ox = cx - gx; f.oy = cy - gy;
       f.cx = gx; f.cy = gy; f.w = bw * z; f.h = bh * z;
-    });
-    mark();
+    }
   }
 
   // the instrument frame round the car follows the scene; its readouts are the camera's own numbers
@@ -322,11 +396,23 @@ function start() {
       if (reveal < 1) busy = true;
     }
     floorMat.uniforms.uShow.value = reveal; shadowMat.uniforms.uShow.value = reveal;
+    if (FREE && ready && !lap0) {
+      if (freeAz !== null && !drag && !moving) {
+        const gapAz = freeAz - cur.az;
+        if (Math.abs(gapAz) > 0.03) { cur.az += gapAz * (calm.matches ? 1 : 0.085); busy = true; } else cur.az = freeAz;
+      }
+      POSES[0].az = cur.az;      // wherever it is left is its view now; its size and place stay as fitted (fitTurntable)
+      const kf = calm.matches ? 1 : 0.14;
+      cur.z += (FIT[0].z - cur.z) * kf; cur.ox += (FIT[0].ox - cur.ox) * kf; cur.oy += (FIT[0].oy - cur.oy) * kf;
+      if (Math.abs(FIT[0].z - cur.z) > 0.0005) busy = true;
+      if (Math.abs(cur.az - markAz) > 2) { markAz = cur.az; hug(FIT[0]); mark(); }
+    }
     // the lap (click the car). First the camera lines up with the car — dead behind it, or dead ahead, whichever
     // is nearer — so the drive runs straight up or down the screen, in the car's own column and clear of the type.
     // Then it goes: away to the horizon growing small, or at you growing large; and it comes back in from behind.
     if (lap0) {
-      const k = Math.min(1, (now - lap0) / LAP);
+      let k = Math.min(1, (now - lap0) / LAP);
+      if (oneWay && k >= 0.5) { k = 0.5; away = true; }      // gone, and staying gone until it is called back
       const s3 = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
       const lineUp = s3(k / 0.2) * (1 - s3((k - 0.8) / 0.2));
       cur.az = lapFrom + (lapAz - lapFrom) * lineUp;
@@ -345,6 +431,7 @@ function start() {
     let lock;
     if (lap0) lock = 0;      // it drives straight
     else if (drag) lock = Math.max(-30, Math.min(30, drag.v * 2.4));      // dragged round: the wheels turn with the turn
+    else if (FREE && freeAz !== null && Math.abs(freeAz - cur.az) > 0.6) lock = Math.max(-30, Math.min(30, -(freeAz - cur.az) * 1.6));      // turning on the wheel: the wheels lead the turn
     else if (moving) lock = -turn * 30 * Math.sin(Math.min(1, (now - t0) / DUR) * Math.PI);      // turning to the next scene
     else lock = aim();      // at rest: look at the pointer
     if (calm.matches) steer = lock; else { steer += (lock - steer) * 0.1; if (Math.abs(lock - steer) > 0.05) busy = true; }
@@ -360,6 +447,12 @@ function start() {
     }
     if (!calm.matches) {      // the road keeps running, and the wheels turn at the road's speed
       floorMat.uniforms.uT.value = now / 1000 * SPEED; busy = true;
+      // the car goes where its front wheels point, so the ground runs back along that line, not straight astern
+      const dt = Math.min(0.05, (now - (lastT || now)) / 1000); lastT = now;
+      const head = THREE.MathUtils.degToRad(steer) * 0.85;
+      const dirX = Math.sin(head), dirZ = Math.cos(head);
+      floorMat.uniforms.uDir.value.set(dirX, dirZ);
+      floorMat.uniforms.uOff.value.x += dirX * SPEED * dt; floorMat.uniforms.uOff.value.y += dirZ * SPEED * dt;
       spinners.forEach(function (a) { a.rotation.x = -(now / 1000 * SPEED / (a.userData.r || 0.34) + lapSpin) % (Math.PI * 2); });
     }
     place();
@@ -435,17 +528,25 @@ function start() {
     const click = drag.far < 6 && performance.now() - drag.at < 450 && e.type === 'pointerup';
     drag = null;
     dx.classList.remove('is-drag');
+    if (FREE) { freeAz = cur.az; POSES[0].az = cur.az; }
     settle();
-    if (click && !calm.matches && !lap0) {
-      // settle() has just sent the camera home; the lap takes it from where it is now
-      moving = false;
-      lapFrom = to.az + wrap(cur.az - to.az);
-      lapAz = Math.abs(wrap(lapFrom)) > 90 ? lapFrom + wrap(180 - lapFrom) : lapFrom + wrap(0 - lapFrom);
-      lap0 = performance.now(); pulse0 = lap0; dx.classList.add('is-lap'); kick();
-    }
+    if (click && !calm.matches && !lap0) startLap(false);
+  }
+  function startLap(one) {
+    if (lap0 || !ready || calm.matches) return false;
+    moving = false;      // the lap takes the camera from where it is now
+    lapFrom = to.az + wrap(cur.az - to.az);
+    lapAz = Math.abs(wrap(lapFrom)) > 90 ? lapFrom + wrap(180 - lapFrom) : lapFrom + wrap(0 - lapFrom);
+    oneWay = one; away = false;
+    lap0 = performance.now(); pulse0 = lap0; dx.classList.add('is-lap'); kick();
+    return true;
   }
   dx.addEventListener('pointerup', drop);
   dx.addEventListener('pointercancel', drop);
 
-  window.__car3d = { poses: POSES, fit: FIT, state: function () { return { steer: steer, ready: ready, reveal: reveal, moving: moving, cur: cur }; } };
+  window.__car3d = { poses: POSES, fit: FIT,
+    turn: function (deg) { if (!FREE || !ready || lap0) return; if (freeAz === null) freeAz = cur.az; freeAz += deg; kick(); },      // free turning
+    leave: function () { return startLap(true); },                                              // drive off and stay away
+    back: function () { if (away) { oneWay = false; away = false; lap0 = performance.now() - LAP * 0.5; kick(); } },      // and return
+    pulse: function () { if (!calm.matches && ready) { pulse0 = performance.now(); kick(); } }, state: function () { return { steer: steer, ready: ready, reveal: reveal, moving: moving, cur: cur }; } };
 }

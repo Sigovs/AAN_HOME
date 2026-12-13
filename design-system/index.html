@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System | All Auto Network</title>
+<meta name="robots" content="noindex">
+<!-- The site's design system, first version. Everything shown here is drawn with the site's own
+     stylesheets, so this page cannot drift from the pages: change a rule there and it changes here.
+     The switch at the top sets the whole page in either type variant (v1 Zalando, v2 Big Shoulders + Archivo). -->
+<link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../services/services.css?v=23">
+<link rel="stylesheet" href="../website-development/detail.css?v=25">
+<link rel="stylesheet" href="../login/login.css?v=18">
+<link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=7">
+<link rel="stylesheet" href="system.css?v=1">
+</head>
+<body class="ds-body">
+<header class="ds-top">
+  <div class="ds-wrap ds-top-row">
+    <a class="logo" href="../index.html"><img src="../wp-content/themes/hello-elementor/assets/images/brand-logo.svg" alt="All Auto Network home" width="149" height="51"></a>
+    <p class="ds-title">Design system <span>first version</span></p>
+    <div class="ds-switch" role="group" aria-label="Type variant">
+      <button type="button" class="ds-sw is-on" data-set="v1" aria-pressed="true">V1 Zalando</button>
+      <button type="button" class="ds-sw" data-set="v2" aria-pressed="false">V2 Big Shoulders + Archivo</button>
+    </div>
+  </div>
+</header>
+
+<main class="ds-wrap ds-main">
+
+  <section class="ds-sec" aria-labelledby="s-color">
+    <h2 class="ds-h" id="s-color">01 Colour</h2>
+    <p class="ds-note">Six colours and two hairlines. Gold is an accent and a state, never a surface larger than a tag. Blue is the one action colour.</p>
+    <div class="ds-swatches">
+      <div class="ds-swatch" style="--c:#141416"><i></i><b>Ink</b><code>#141416</code><span>Page ground (Home, Services)</span></div>
+      <div class="ds-swatch" style="--c:#070b16"><i></i><b>Navy</b><code>#070b16</code><span>Stage ground (service, Login)</span></div>
+      <div class="ds-swatch" style="--c:#004994"><i></i><b>Blue</b><code>#004994</code><span>Action: Login, primary button</span></div>
+      <div class="ds-swatch" style="--c:#2f6bff"><i></i><b>Glow</b><code>#2f6bff</code><span>Light on the floor, wireframe</span></div>
+      <div class="ds-swatch" style="--c:#edb000"><i></i><b>Gold</b><code>#edb000</code><span>Accent, current item, tag</span></div>
+      <div class="ds-swatch" style="--c:#ffffff"><i></i><b>White</b><code>#ffffff</code><span>Text; 80% for body, 62% for footer</span></div>
+      <div class="ds-swatch ds-swatch--line" style="--c:rgba(255,255,255,.4)"><i></i><b>Line</b><code>white 40%</code><span>Plates, dividers in the header</span></div>
+      <div class="ds-swatch ds-swatch--line" style="--c:rgba(255,255,255,.16)"><i></i><b>Hairline</b><code>white 16%</code><span>Glass card edge, quiet rules</span></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="s-type">
+    <h2 class="ds-h" id="s-type">02 Type</h2>
+    <p class="ds-note" data-v="v1">One family: Zalando Sans Expanded, weights 200 to 900. Hierarchy comes from weight against weight.</p>
+    <p class="ds-note" data-v="v2">Two families: Big Shoulders Display for display type, set light against black; Archivo for everything that is read.</p>
+    <div class="ds-type">
+      <div class="ds-row"><span class="ds-k">Display, two weights</span><p class="lg-slogan"><span class="ln"><i>One</i> <b>Team.</b></span> <span class="ln"><i>One</i> <b>System.</b></span></p></div>
+      <div class="ds-row dx"><span class="ds-k">Page headline</span><h1 class="ds-h1"><span class="ln">Work with</span> <span class="ln">the experts</span></h1></div>
+      <div class="ds-row"><span class="ds-k">Kicker</span><p class="dx-kicker"><span class="dx-kicker-num">01</span> Web Site Development</p></div>
+      <div class="ds-row"><span class="ds-k">Section name</span><div class="dx-facts ds-facts"><h2>Engagement</h2></div></div>
+      <div class="ds-row"><span class="ds-k">Body</span><p class="lg-say-p">AAN is here to support the largest and the smallest dealers with boutique customized websites, support, and marketing strategy.</p></div>
+      <div class="ds-row"><span class="ds-k">Label</span><p class="ds-label">User Name</p></div>
+      <div class="ds-row"><span class="ds-k">Small print (floor: 14px)</span><p class="ds-small">&copy; 2026 All Auto Network. All Rights Reserved.</p></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="s-space">
+    <h2 class="ds-h" id="s-space">03 Space and shape</h2>
+    <p class="ds-note">Square corners everywhere. Text never touches the edge of its container. Page side margin <code>clamp(24px, 4vw, 48px)</code>; content column 1210px, 1390px above 1440.</p>
+    <div class="ds-space">
+      <div class="ds-bar" style="--w:8px"><i></i><code>8</code></div>
+      <div class="ds-bar" style="--w:12px"><i></i><code>12</code></div>
+      <div class="ds-bar" style="--w:16px"><i></i><code>16</code></div>
+      <div class="ds-bar" style="--w:24px"><i></i><code>24</code></div>
+      <div class="ds-bar" style="--w:32px"><i></i><code>32 card padding</code></div>
+      <div class="ds-bar" style="--w:44px"><i></i><code>44 smallest target</code></div>
+      <div class="ds-bar" style="--w:48px"><i></i><code>48 field, plate</code></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="s-comp">
+    <h2 class="ds-h" id="s-comp">04 Components</h2>
+    <div class="ds-grid">
+      <div class="ds-cell"><span class="ds-k">Plates (header)</span>
+        <div class="ds-inline">
+          <a class="plate plate--line" href="#s-comp" aria-label="Call"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+          <a class="plate plate--blue" href="#s-comp"><span>Login</span></a>
+          <a class="plate plate--blue" href="#s-comp" aria-current="page"><span>Login</span></a>
+        </div>
+        <p class="ds-cap">Line plate, action plate, action plate as the current page.</p>
+      </div>
+      <div class="ds-cell"><span class="ds-k">Tag</span>
+        <p class="lg-tag">Custom Automotive Websites</p>
+        <p class="ds-cap">Gold ground, ink text. The only place gold is a surface.</p>
+      </div>
+      <div class="ds-cell"><span class="ds-k">Text call to action</span>
+        <a class="dx-go ds-go" href="#s-comp"><span>View Portfolio</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></i></a>
+        <p class="ds-cap">Word and ring. Hover turns the gold arc.</p>
+      </div>
+      <div class="ds-cell"><span class="ds-k">Support pills</span>
+        <div class="ds-inline"><a class="lg-pill" href="#s-comp"><span>Message support</span></a><a class="lg-pill" href="#s-comp"><span>(847) 782-0300</span></a></div>
+        <p class="ds-cap">Glass, 44px high.</p>
+      </div>
+      <div class="ds-cell ds-cell--wide lg"><span class="ds-k">Glass card with form</span>
+        <section class="lg-card ds-card">
+          <h1>Login <span>to your account</span></h1>
+          <form id="lg-form" onsubmit="return false">
+            <div class="lg-row"><label for="ds-user">User Name</label><input id="ds-user" type="text" autocomplete="off"></div>
+            <div class="lg-row"><label for="ds-pw">Password</label><div class="lg-pw"><input id="ds-pw" type="password" autocomplete="off"></div></div>
+            <p class="lg-msg">Enter your user name and password.</p>
+            <button class="lg-go" type="submit"><span>Login</span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>
+          </form>
+        </section>
+        <p class="ds-cap">Dark glass: 52% black, 10px blur, hairline edge, a faint light on top. One strong colour on it: the blue button. The message line keeps its place.</p>
+      </div>
+      <div class="ds-cell"><span class="ds-k">Lane number and name</span>
+        <div class="lane is-on ds-lane"><span class="num">01</span><span class="name">Web Site<br>Development</span></div>
+        <p class="ds-cap">Gold when the lane is open, 30% white at rest.</p>
+      </div>
+      <div class="ds-cell"><span class="ds-k">Footer line</span>
+        <div class="foot ds-foot"><p>&copy; 2026 All Auto Network. All Rights Reserved. | <a href="#s-comp">Privacy Policy</a> | <a href="#s-comp">Sitemap</a></p></div>
+        <p class="ds-cap">White at 62%. The same on every page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="s-motion">
+    <h2 class="ds-h" id="s-motion">05 Motion</h2>
+    <ul class="ds-list">
+      <li><b>Between pages:</b> a horizontal whip (Home to Services), a diagonal cut on the 29° slant (into a service page). The header does not move.</li>
+      <li><b>The stage:</b> the pointer swings the camera; the road runs under the car along the line its front wheels point; wheels turn at the road's speed.</li>
+      <li><b>State changes:</b> 120 to 300ms, opacity and line; nothing may move the layout.</li>
+      <li><b>Reduced motion:</b> every page has a still state; the 3D scene is not loaded.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.ds-sw');
+  function set(v) {
+    if (v === 'v2') root.setAttribute('data-v2', 'inner'); else root.removeAttribute('data-v2');
+    root.setAttribute('data-ds', v);
+    btns.forEach(function (b) { var on = b.getAttribute('data-set') === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-set')); }); });
+  set(/[?&]v=2/.test(location.search) ? 'v2' : 'v1');
+})();
+</script>
+</body>
+</html>

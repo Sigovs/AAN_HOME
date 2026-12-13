@@ -37,6 +37,13 @@
 /* the figure is darker than the ground, like something stamped into it; its label is laid across it, thin and wide */
 .dx-ghost b { display: block; font-size: min(22vw, 39vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; color: rgba(2, 5, 13, 0.56); }
 .dx-ghost b sup { position: relative; top: 0.06em; margin-left: 0.1em; font-size: 0.22em; line-height: 1; letter-spacing: 0; vertical-align: top; }
+/* the unit's own word stands under it, beside the figure: thin and wide */
+.dx-ghost b sup i { position: absolute; left: 0.04em; top: 100%; margin-top: 0.5em; font-style: normal; font-size: clamp(15px, 1.5vw, 24px); font-weight: 300; line-height: 1; letter-spacing: 0.55em; white-space: nowrap; color: rgba(205, 216, 240, 0.34); }
+/* a figure with no unit: its two words stand where the unit would, at the figure's top right, in two lines */
+.dx-ghost b sup.is-note i { top: 0.35em; margin-top: 0; line-height: 1.9; }
+/* a word is wide: it is set a step smaller, so its two lines have room at its right */
+.dx .dx-ghost p.is-word b { font-size: min(5.4vw, 10.4vh); }
+.dx-ghost .is-word b sup.is-note { font-size: 0.3em; }
 .dx-ghost span { position: absolute; left: 0.9em; top: 47%; font-size: clamp(15px, 1.5vw, 24px); font-weight: 300; line-height: 1; letter-spacing: 0.55em; text-transform: uppercase; white-space: nowrap; color: rgba(205, 216, 240, 0.34); }
 .dx-ghost .is-word b { font-size: min(11.5vw, 21vh); line-height: 0.9; }
 .dx-ghost .is-word span { top: 40%; }

@@ -1,0 +1,96 @@
+/* V3, a third home variant (index_v3.html), from the Figma frame "Home — V3 TEST" (1920 x 1080).
+   It is the V2 home (Big Shoulders + Archivo, headline, gold line on its glass plate, new logo) with one
+   change of composition: the two services leave the bottom of the page and stand on the right as two
+   glass cards, one above the other. The chosen service's card is the light one and is open (number, title,
+   sentence, arrow); the other is dark and closed (number and title). Header and footer keep the page column. */
+
+@media (min-width: 992px) {
+  /* the header as in the frame: the new mark in the column, square plates */
+  html[data-v3] header.fixed-top img.img-fluid { margin-left: -11px; }
+
+  /* the cards' column: right edge of the page column, top level with the headline */
+  html[data-v3] .banner-section .banner-bottom {
+    position: fixed !important; z-index: 6; margin: 0 !important; padding: 0 !important;
+    top: min(18.15vh, 10.2vw); left: auto !important; bottom: auto !important;
+    right: calc(14px + max(clamp(24px, 4vw, 48px), (100vw - 1390px) / 2));
+    width: clamp(340px, 23.75vw, 456px); height: auto !important; min-height: 0 !important;
+  }
+  html[data-v3] .banner-section .banner-bottom > .row { display: flex !important; flex-direction: column; gap: clamp(16px, 2.5vh, 27px); margin: 0 !important; }
+  html[data-v3] .banner-section .banner-bottom > .row::before { display: none !important; }
+  html[data-v3] .banner-section .banner-bottom > .row > [class*="col-"] { display: block; width: 100%; max-width: none; flex: none; padding: 0 !important; }
+
+  /* a card */
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content,
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content.banner-bottom-right {
+    position: relative; margin: 0 !important; max-width: none !important; width: auto !important;
+    padding: clamp(22px, 3vh, 33px) clamp(26px, 2.2vw, 42px) clamp(18px, 2.4vh, 26px) !important;
+    border-radius: 20px;
+    /* the closed card: smoked glass. The warm wall behind is cooled and darkened before it shows through,
+       so the glass reads as the site's ink and navy, not as beige. */
+    background: linear-gradient(160deg, rgba(10, 14, 26, 0.62), rgba(10, 14, 26, 0.46));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(16px) saturate(0.55) brightness(0.72); backdrop-filter: blur(16px) saturate(0.55) brightness(0.72);
+    transform: none !important; opacity: 1 !important; cursor: pointer;
+    transition: background-color .5s ease, box-shadow .5s ease;
+  }
+  /* number over title */
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content h2 {
+    display: block !important; margin: 0 !important; white-space: normal !important; opacity: 1 !important;
+    font-size: clamp(26px, 1.875vw, 36px) !important; line-height: 1.1 !important; max-width: 8.6em; text-wrap: balance; color: rgba(255, 255, 255, 0.72) !important; transition: color .5s ease;      /* every title in two lines */
+  }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content h2::before {
+    display: block; margin: 0 0 6px; font-size: 1.7em !important; font-weight: 300 !important; line-height: 1 !important; color: rgba(255, 255, 255, 0.5) !important; transition: color .5s ease;
+  }
+  /* the sentence and arrow: open in the chosen card, folded away in the other */
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content > div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.16, .84, .3, 1), opacity .35s ease; }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content > div > * { min-height: 0; overflow: hidden; }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content > div > p { grid-row: 1; margin: 0 !important; padding-top: 18px; opacity: 1 !important; color: rgba(255, 255, 255, 0.9); }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content > div { grid-template-columns: 1fr; }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content .see-more { grid-row: 2; margin: 0 !important; padding: 0; max-height: 0; transition: max-height .6s cubic-bezier(.16, .84, .3, 1), padding .6s cubic-bezier(.16, .84, .3, 1); }
+
+  /* the chosen card: the same glass, deeper and tinted with the brand blue. No stroke of colour on it:
+     when it opens, a short beam of light runs once round its edge and is gone (the "border beam" idea);
+     the number in gold (the site's mark for the chosen thing), title and sentence in white */
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing,
+  html[data-v3][data-car="porsche"] #web_development {
+    background: linear-gradient(160deg, rgba(8, 30, 74, 0.74), rgba(7, 13, 30, 0.66)) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing h2,
+  html[data-v3][data-car="porsche"] #web_development h2 { color: #fff !important; }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing h2::before,
+  html[data-v3][data-car="porsche"] #web_development h2::before { color: #edb000 !important; }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing > div,
+  html[data-v3][data-car="porsche"] #web_development > div { grid-template-rows: 1fr; opacity: 1; }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing .see-more,
+  html[data-v3][data-car="porsche"] #web_development .see-more { max-height: 60px; padding-top: 10px; }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing .see-chev,
+  html[data-v3][data-car="porsche"] #web_development .see-chev { color: #edb000 !important; }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content .see-chev .see-word { color: #edb000; }
+}
+/* the beam: a ring on the card's edge, lit only in a short arc; the arc goes once round as the card opens */
+@property --v3-beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (min-width: 992px) {
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content::after {
+    content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1.5px; box-sizing: border-box; pointer-events: none; opacity: 0;
+    background: conic-gradient(from var(--v3-beam) at 50% 50%, rgba(237, 176, 0, 0) 0deg 285deg, rgba(237, 176, 0, 0.9) 330deg, #fff 352deg, rgba(255, 255, 255, 0) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  html[data-v3]:not([data-car="porsche"]) #auto_marketing::after,
+  html[data-v3][data-car="porsche"] #web_development::after { animation: v3-beam 1.5s cubic-bezier(.4, 0, .2, 1) .1s 1 both; }
+  @keyframes v3-beam { 0% { --v3-beam: -60deg; opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { --v3-beam: 300deg; opacity: 0; } }
+
+  /* "See more" opens only when the arrow itself is under the pointer (or focused), not on the whole card */
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content:hover .see-chev:not(:hover):not(:focus-visible) .see-word { opacity: 0; transform: translate(-10px, -50%); }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content:hover .see-chev:not(:hover):not(:focus-visible) .ico { transform: none; }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content::after { animation: none !important; }
+  html[data-v3] .banner-section .banner-bottom .banner-bottom-content, html[data-v3] .banner-section .banner-bottom .banner-bottom-content * { transition: none !important; }
+}
+
+/* V3 on the inner pages (Services, Web Site Development, Login): the V2 type and the new mark, with the
+   header and footer in the page column and the square plates, as in the V3 frame. */
+html[data-v3] .mast .logo { margin-left: 3px; }
+@media (min-width: 992px) { html[data-v3] .mast .plate--blue { width: 126px; padding-inline: 0; justify-content: center; } }

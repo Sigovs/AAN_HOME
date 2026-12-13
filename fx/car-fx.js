@@ -219,7 +219,10 @@
       var el = doc.createElement('div');
       el.className = 'bk'; el.setAttribute('aria-hidden', 'true');     // display type; the words are read once, from the headline block
       var line = doc.createElement('span'); line.className = 'bk-line';
-      line.textContent = (src ? src.textContent : '').replace(/\s+/g, ' ').trim();
+      (src ? src.textContent : '').replace(/\s+/g, ' ').trim().split(' ').forEach(function (w, k) {      // one span a word
+        if (k) line.appendChild(doc.createTextNode(' '));
+        var s = doc.createElement('span'); s.className = 'bw'; s.textContent = w; line.appendChild(s);
+      });
       el.appendChild(line);
       host.parentNode.insertBefore(el, canvas);                         // footage < back line < car
       back[n] = el;
