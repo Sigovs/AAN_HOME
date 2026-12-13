@@ -123,7 +123,7 @@ html:not([data-v2]) .sx-pos em { padding-left: 0; border-left: 0; letter-spacing
    --band is the colour of the search band and its tab; --duo-a/--duo-b are the two inks of the picture. */
 .sx-body {
   --bg: #edb000; --fg: #141416; --fg2: rgba(20, 20, 22, 0.9); --rule: rgba(20, 20, 22, 0.36);
-  --acc: #004994; --band: #004994; --band-on: #fff; --cut: #fff; --deep: #0c0b08; --still: #6b5200;
+  --acc: #141416; --band: #141416; --band-on: #fff; --cut: #fff; --deep: #0c0b08; --still: #6b5200;      /* on gold the accent is ink, not blue: two colours only, and it reads sharper */
   --duo-a: 0.05, 0.04, 0.03; --duo-b: 1, 0.95, 0.74;
   background: var(--bg) !important;
 }
@@ -233,3 +233,8 @@ html[data-v2] .dx.sx h1 { font-size: clamp(54px, min(6vw, 10.6vh), 90px); }
 /* v2 and v3 (the newer plate mark): on the emerald ground and on the red field the reverse is used, at every width:
    a white plate with the letters in ink and the name in white (fonts-new/logo-v2-reverse.svg) */
 html[data-v2] .sx-body .logo img { content: url(../fonts-new/logo-v2-reverse.svg) !important; }
+
+/* v1, gold: with the accent in ink the current page in the menu can no longer be told by colour, so it is underlined */
+@media (min-width: 992px) {
+  html:not([data-v2]) .sx-body .mast .nav ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+}

@@ -167,26 +167,26 @@ html[data-v2="inner"]:not([data-v3]) .mast .nav { margin-left: auto; }
    stands. The car is drawn in sodium cream, never orange; wheels stay gold. The warmth stays in the floor
    pool, below the car line: if it climbs, the page turns sepia. V1 is the screen (blue), V3 the studio (grey).
    ===================================================================================================== */
-/* (The sodium-amber "pit lane at night" scheme that stood here was dropped: the floor read as brown.)
-   RACING GREEN: a dark paddock at night under green light. Near-black ground with a pool of deep emerald on the floor
-   where the car stands; the car drawn in a cool pale mint, almost white; the wheels stay gold, the one warm thing on the
-   page. It is the same family as the v2 Search Engine Optimization page. V1 is the screen (blue), V3 the studio (grey). */
-html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #050a08; }
+/* (Two schemes stood here and were dropped: sodium amber, whose floor read as brown, and racing green, which service 02
+   already owns.) ULTRAVIOLET: a dark hall under violet light. Near-black ground with a pool of deep violet on the floor
+   where the car stands; the car drawn in a cool pale lilac, almost white; the wheels stay gold, which is violet's own
+   opposite, so they are the one warm thing on the page. V1 is the screen (blue), V3 the studio (grey). */
+html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #07050c; }
 html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) {
-  --navy: #050a08; --glow: #1fae6e;
-  --car-line: #dff3e9; --car-pale: #ffffff; --car-wheel: #edb000; --car-body: #060d0a;
-  --floor-dot: #86dcb2; --floor-glow: #0f8f58;
-  background: radial-gradient(64% 50% at 60% 66%, #12503a 0%, #0a2a1f 42%, rgba(7, 20, 15, 0) 78%), linear-gradient(180deg, #05080a 0%, #060c0a 42%, #07130e 100%);
+  --navy: #07050c; --glow: #8a4dff;
+  --car-line: #ebe4fb; --car-pale: #ffffff; --car-wheel: #edb000; --car-body: #09060f;
+  --floor-dot: #b79cf2; --floor-glow: #6a2fd6;
+  background: radial-gradient(64% 50% at 60% 66%, #3a1f78 0%, #1c1040 42%, rgba(14, 8, 30, 0) 78%), linear-gradient(180deg, #06050a 0%, #08060e 42%, #0e0a1b 100%);
 }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(150, 226, 188, 0.38) 1px, rgba(150, 226, 188, 0) 1.6px); }
-/* the figure behind the car: on this near-black ground a darker stamp cannot be seen, so it is lit instead, a dim emerald */
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b { color: rgba(38, 122, 88, 0.5); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b sup i, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost span { color: rgba(206, 238, 222, 0.42); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud { color: rgba(200, 236, 218, 0.72); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud .r b { color: #f2fff8; }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) h1, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts h2, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-kicker, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-go, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-num b { color: #f5faf7; }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts p { color: rgba(234, 245, 239, 0.88); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(190, 166, 246, 0.38) 1px, rgba(190, 166, 246, 0) 1.6px); }
+/* the figure behind the car: on this near-black ground a darker stamp cannot be seen, so it is lit instead, a dim violet */
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b { color: rgba(98, 64, 178, 0.5); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b sup i, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost span { color: rgba(222, 212, 246, 0.42); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud { color: rgba(214, 202, 244, 0.72); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud .r b { color: #f8f4ff; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) h1, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts h2, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-kicker, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-go, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-num b { color: #f7f5fb; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts p { color: rgba(240, 236, 248, 0.88); }
 
-/* The racing-green service page takes the reverse of the plate mark, as every coloured ground does (the pair:
+/* The violet service page takes the reverse of the plate mark, as every coloured ground does (the pair:
    logo-v2.svg on the blue, dark and photographic pages; logo-v2-reverse.svg on a coloured ground). */
 html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) header .logo img { content: url(logo-v2-reverse.svg); }

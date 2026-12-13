@@ -269,10 +269,10 @@ function landscape() {
   if (wide.matches) {
     const L = Math.max(18, (copy ? copy.l : Math.round(W * 0.12)) - 7), R0 = (count ? count.r : rr) + 9, Rw = Math.max(18, W - R0);
     // left margin: sand, a big red parasol above, three bales, a small blue parasol low down
-    sand(Math.round(L * 0.78), Math.round(H * 0.6), Math.round(L * 0.52), Math.round(H * 0.13));
+    sand(Math.round(L * 0.9), H, Math.round(L * 0.92), Math.round(H * 0.2));      // at the foot of the page, half of it below the edge
     parasol(Math.round(L * 0.3), Math.round(H * 0.31), 13, RED);
-    [0, 1, 2].forEach(function (n) { bale(Math.round(L * 0.66), Math.round(H * 0.4) + n * 13); });
-    parasol(Math.round(L * 0.6), Math.round(H * 0.86), 9, BLUE);
+    [0, 1, 2].forEach(function (n) { bale(Math.round(L * 0.66), Math.round(H * 0.67) + n * 13); });
+    parasol(Math.round(L * 0.24), Math.round(H * 0.62), 9, BLUE);
     // right margin: a blue parasol, sand at the foot with two bales, a red parasol cut by the page's corner
     sand(R0 + Math.round(Rw * 0.5), Math.round(H * 0.84), Math.round(Rw * 0.42), Math.round(H * 0.09));
     parasol(R0 + Math.round(Rw * 0.36), Math.round(H * 0.56), 13, BLUE);

@@ -1,0 +1,293 @@
+/* All Auto Network — service 03, Digital Marketing. Technique: a printed poster, dark and gritty. Near-black paper
+   with grain; a torn field of orange paper; our own car on it in black-and-white halftone; rows of small technical
+   type between hairlines; a word set very wide and very heavy; a yellow tape; and our own paid advertisements as
+   scraps. Each scene lays the pieces out anew, in steps, like stop-motion.
+   Header, footer and tokens come from services.css; the text column, the counter and the page-to-page cut come from
+   website-development/detail.css, so the text blocks are the same on every service. dm.js places the pieces.
+   Every word on the poster is taken from this page's own copy: no figures, dates or claims are invented for it. */
+
+.dm-body { background: #121212 !important; }
+.dx.dm {
+  --sheet: #121212; --paper: #ece6d8; --ink: #141416; --hot: #f0441c; --tape: #f2c300;
+  --gold: var(--hot);      /* the accent on this sheet is the orange-red of the torn field */
+  /* grain and a few specks, as on a cheap print */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .19 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 30%, rgba(255, 255, 255, 0.5) 0 0.6px, transparent 1px) 0 0 / 190px 170px,
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.4) 0 0.8px, transparent 1.2px) 0 0 / 260px 230px,
+    var(--sheet) !important;
+}
+
+/* ---------- the text column ---------- */
+.dm h1, .dm .dx-kicker, .dm .dx-facts h2, .dm .dx-go, .dm .dx-num b { color: var(--paper) !important; }
+.dm .dx-facts p { color: rgba(236, 230, 216, 0.9) !important; }
+.dm .dx-kicker-num, .dm .dx-back { color: var(--hot) !important; }
+.dm .dx-ring { color: var(--hot); }
+/* the headline is long: a step smaller, so it keeps clear of the poster */
+.dx.dm h1 { font-size: clamp(28px, min(2.4vw, 5vh), 44px); }
+html[data-v2] .dx.dm h1 { font-size: clamp(44px, min(4.3vw, 8vh), 82px); }
+.dx.dm .dx-facts p { max-width: 23em; }
+@media (max-width: 991px) {
+  .dx.dm h1 .ln, html[data-v2] .dx.dm h1 .ln { white-space: normal; }
+  html[data-v2] .dx.dm h1 { font-size: clamp(36px, 10.6vw, 62px); }
+}
+
+/* ---------- the stage ---------- */
+.dm-stage { position: absolute; inset: 0; overflow: hidden; z-index: 1; }      /* its own layer, under the text column and the counter */
+
+/* rows of small type between hairlines, at the head of the poster */
+.dm-rows { position: absolute; left: 53vw; right: 16.6vw; top: clamp(108px, 13.5vh, 150px); color: var(--paper); }
+.dm-rows p { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0; padding: 9px 0 8px; border-top: 1px solid rgba(236, 230, 216, 0.34); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.dm-rows p:last-child { border-bottom: 1px solid rgba(236, 230, 216, 0.34); }
+.dm-rows .is-mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.22em; color: rgba(236, 230, 216, 0.82); }
+.dm-chip { padding: 4px 8px 3px; background: var(--paper); color: var(--ink); font-weight: 900; font-style: italic; letter-spacing: 0; }
+.dm-chk { width: 22px; height: 15px; background: conic-gradient(var(--paper) 25%, transparent 0 50%, var(--paper) 0 75%, transparent 0) 0 0 / 7.4px 7.5px; }
+.dm-aim { width: 15px; height: 15px; border: 1.5px solid var(--hot); border-radius: 50%; background: linear-gradient(var(--hot), var(--hot)) 50% 50% / 1.5px 23px no-repeat, linear-gradient(var(--hot), var(--hot)) 50% 50% / 23px 1.5px no-repeat; }
+.dm-bar { flex: 0 1 26%; height: 11px; background: linear-gradient(90deg, #e0201a, #f47a1c 70%, rgba(244, 122, 28, 0)); }
+.dm-star { width: 13px; height: 13px; background: linear-gradient(var(--hot), var(--hot)) 50% 50% / 2px 13px no-repeat, linear-gradient(var(--hot), var(--hot)) 50% 50% / 13px 2px no-repeat; transform: rotate(45deg); }
+
+.dm-field, .dm-p, .dm-note, .dm-tape, .dm-ab, .dm-brush, .dm-arrow, .dm-stamp, .dm-code, .dm-cmyk, .dm-disc, .dm-lines, .dm-plan, .dm-col {
+  position: absolute; left: 0; top: 0; margin: 0; will-change: transform;
+  transition: left .6s steps(6, end), top .6s steps(6, end), transform .6s steps(6, end), opacity .3s steps(3, end), width .6s steps(6, end), height .6s steps(6, end);
+}
+/* the torn field: a pale paper edge, and inside it red running to orange under a coarse halftone (dm.js tears both) */
+.dm-field { background: var(--paper); }
+.dm-field::before { content: ""; position: absolute; inset: 5px; clip-path: var(--tear, none); background: radial-gradient(circle, rgba(20, 8, 4, 0.34) 1.1px, transparent 1.7px) 0 0 / 7px 7px, linear-gradient(100deg, #de1f18 0%, #f0441c 46%, #f6861f 100%); }
+/* the photograph of the race car is a print like the others, only larger and with a coarser screen */
+.dm-hero .dm-in { padding: 1.4%; }
+.dm-hero .dm-in::before, .dm-hero .dm-in::after { inset: 1.4%; }
+.dm-hero .dm-in::after { background-size: 5px 5px; opacity: 0.5; }
+/* a print: a piece of our own work, printed on the same press as the rest of the sheet. Black and white, pushed hard, the whites taken
+   down to the paper's own tone, a screen of dots over it; a narrow paper edge, torn (dm.js cuts it). Under the pointer
+   it shows its own colours */
+.dm-p { filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.5)); }
+.dm-in { position: relative; display: block; padding: 2.2%; background: var(--paper); }
+.dm-in img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.25) brightness(1.25); transition: filter .25s steps(3, end); }
+.dm-hero .dm-in img { filter: grayscale(1) contrast(1.55) brightness(1.12); }
+.dm-in::before, .dm-in::after { content: ""; position: absolute; inset: 2.2%; pointer-events: none; transition: opacity .25s steps(3, end); }
+.dm-in::before { background: var(--paper); mix-blend-mode: multiply; }
+.dm-in::after { background: radial-gradient(circle, rgba(0, 0, 0, 0.8) 0.75px, transparent 1.2px) 0 0 / 4px 4px; opacity: 0.42; }
+@media (hover: hover) {
+  .dm-p:hover .dm-in img { filter: none; }
+  .dm-p:hover .dm-in::before, .dm-p:hover .dm-in::after { opacity: 0; }
+}
+/* a paper scrap with the parts of the job, in the page's own words */
+.dm-note { padding: 14px 16px 16px; background: var(--paper); color: var(--ink); filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.5)); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; }
+.dm-note b { display: block; padding-bottom: 8px; border-bottom: 1px dashed rgba(20, 20, 22, 0.5); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.dm-note ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: n; }
+.dm-note li { counter-increment: n; display: flex; gap: 10px; padding: 4px 0; font-size: 12px; font-weight: 600; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.dm-note li::before { content: "0" counter(n); color: #c41d14; font-weight: 900; }
+/* the yellow tape, with its hazard stripes */
+.dm-tape { display: flex; align-items: center; gap: 12px; padding: 9px 16px 8px 12px; background: var(--tape); color: var(--ink); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.45)); }
+.dm-tape i { flex: none; width: 30px; height: 20px; background: repeating-linear-gradient(-60deg, var(--ink) 0 3px, transparent 3px 7px); }
+/* ---------- mixed media: materials other than paper ---------- */
+.dm-defs { position: absolute; }
+/* paint: one swipe of a loaded brush, pale, dragged dry at its ends */
+.dm-brush { background: linear-gradient(90deg, rgba(236, 230, 216, 0) 0, rgba(236, 230, 216, 0.92) 9%, rgba(236, 230, 216, 0.96) 62%, rgba(236, 230, 216, 0.55) 84%, rgba(236, 230, 216, 0) 100%); -webkit-mask: repeating-linear-gradient(180deg, #000 0 7px, rgba(0, 0, 0, 0.55) 7px 9px, #000 9px 15px, rgba(0, 0, 0, 0.2) 15px 16px); mask: repeating-linear-gradient(180deg, #000 0 7px, rgba(0, 0, 0, 0.55) 7px 9px, #000 9px 15px, rgba(0, 0, 0, 0.2) 15px 16px); filter: url(#dm-rough); border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%; }
+/* marker: an arrow drawn by hand */
+.dm-arrow { overflow: visible; filter: url(#dm-rough) drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35)); }
+.dm-arrow path { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+/* a rubber stamp, in black ink, worn */
+.dm-stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; border: 0.32em solid var(--ink); border-radius: 50%; outline: 0.12em solid var(--ink); outline-offset: -0.75em; color: var(--ink); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 10px; text-transform: uppercase; text-align: center; line-height: 1; filter: url(#dm-worn); }
+.dm-stamp span { font-size: 0.9em; font-weight: 700; letter-spacing: 0.12em; }
+.dm-stamp b { padding: 0.3em 0; border-block: 0.14em solid var(--ink); font-size: 1.75em; font-weight: 900; letter-spacing: -0.01em; }
+/* a barcode, with our own telephone number under it */
+.dm-code { padding: 5px 7px 4px; background: var(--paper); color: var(--ink); font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10px; letter-spacing: 0.2em; line-height: 1; text-align: center; white-space: nowrap; }
+.dm-code i { display: block; height: 22px; margin-bottom: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); }
+/* the printer's colour strip */
+.dm-cmyk { background: linear-gradient(90deg, #00a7d6 0 12.5%, #d6227f 0 25%, #f2d000 0 37.5%, #141416 0 50%, #ece6d8 0 62.5%, #a8a297 0 75%, #6c675f 0 87.5%, #34322e 0); outline: 1px solid rgba(236, 230, 216, 0.5); outline-offset: 2px; }
+/* masking tape: every print is held down by a strip of it, the photograph by two */
+.dm-p::before, .dm-hero::after { content: ""; position: absolute; z-index: 2; left: 14%; top: -11px; width: 74px; height: 24px; background: linear-gradient(90deg, rgba(232, 221, 186, 0.5), rgba(232, 221, 186, 0.86) 12% 88%, rgba(232, 221, 186, 0.5)); transform: rotate(-7deg); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3); -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, rgba(0, 0, 0, 0.82) 3px 4px); mask: repeating-linear-gradient(90deg, #000 0 3px, rgba(0, 0, 0, 0.82) 3px 4px); }
+.dm-p:nth-of-type(odd)::before { left: auto; right: 10%; transform: rotate(9deg); }
+.dm-hero::after { left: auto; right: -22px; top: 44%; transform: rotate(84deg); }
+/* the list is written on squared paper and stapled */
+.dm-note { background: linear-gradient(rgba(0, 73, 148, 0.16) 1px, transparent 1px) 0 0 / 100% 11px, linear-gradient(90deg, rgba(0, 73, 148, 0.16) 1px, transparent 1px) 0 0 / 11px 100%, var(--paper); }
+.dm-note::after { content: ""; position: absolute; left: 14px; top: 7px; width: 22px; height: 4px; border-radius: 2px; background: linear-gradient(#d9d9d9, #8c8c8c); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); transform: rotate(-12deg); }
+
+/* the two letters of the test */
+.dm-ab { display: flex; align-items: center; justify-content: center; background: var(--paper); color: var(--ink); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-weight: 900; line-height: 1; font-size: 4.6vh; filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.5)); }
+.dm-ab[data-k="lb"] { background: var(--hot); color: var(--paper); }
+
+/* the word, set as wide and as heavy as the face goes; one for each scene */
+.dm-word {
+  position: absolute; left: 52.6vw; bottom: clamp(58px, 8.4vh, 96px); margin: 0; z-index: 9;
+  font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: min(8.8vw, 15.5vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.02em; text-transform: uppercase; color: var(--paper);
+  clip-path: inset(0 100% 0 0); transition: clip-path .5s steps(6, end);
+}
+.dx[data-scene="0"] .dm-word:nth-of-type(1), .dx[data-scene="1"] .dm-word:nth-of-type(2), .dx[data-scene="2"] .dm-word:nth-of-type(3) { clip-path: inset(0); transition-delay: .2s; }
+
+.dm-stage.can-shuffle .dm-p { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-field, .dm-p, .dm-note, .dm-tape, .dm-ab, .dm-word, .dm-brush, .dm-arrow, .dm-stamp, .dm-code, .dm-cmyk { transition: none !important; }
+}
+/* a narrower desktop: the rows give up their last line */
+@media (min-width: 992px) and (max-width: 1365px) { .dm-rows p { font-size: 11px; gap: 8px; } .dm-rows .is-mono { display: none; } .dm-rows p:nth-child(2) { border-bottom: 1px solid rgba(236, 230, 216, 0.34); } }
+
+/* ---------- phone and tablet: the poster on top, as one still sheet; the text under it ---------- */
+@media (max-width: 991px) {
+  .dm-stage { position: relative; inset: auto; height: 92vw; max-height: 620px; }
+  .dm-rows, .dm-word, .dm-ab, .dm-note, .dm-code, .dm-cmyk { display: none; }
+  .dm .dx-board { padding-top: 0; }
+}
+
+/* =====================================================================================================
+   ONE PHOTOGRAPH: the sheet chosen for all three design versions (2026-12-13). The dark print's pieces above are kept
+   in the file but put away; the two other sheets tried are in _checkpoints/dm-three-sheets-2026-12-13. The whole ground is a single picture: the nose of a race car, its headlight
+   taped over with a cross. It stands at the right and runs out into black at the left, where the text column is.
+   Very little is pasted on it: the rows of small type, a strip of real torn paper (scanned) with the scene's word,
+   and prints of our own work, taped. The picture and the paper were supplied by Alex (MOOD!!!!/DIGITAL MARKETING
+   COLLAGE: tape1.png, 1.png, 2.png); the car picture is AI-generated (Alex, 2026-12-13), not a photograph of a real car.
+   ===================================================================================================== */
+html .dm-field, html .dm-brush, html .dm-arrow, html .dm-stamp, html .dm-code, html .dm-cmyk,
+html .dm-tape, html .dm-note, html .dm-hero { display: none; }
+html .dm-body { background: #070605 !important; }
+/* the ground behind the car: black above, and low down a floor lit warm, amber going to brown, as in a dark garage */
+html .dx.dm {
+  background:
+    radial-gradient(60% 34% at 30% 100%, rgba(178, 116, 58, 0.62) 0%, rgba(110, 66, 32, 0.4) 44%, rgba(40, 24, 14, 0) 100%),
+    radial-gradient(90% 46% at 62% 104%, rgba(214, 96, 28, 0.3) 0%, rgba(120, 52, 18, 0.16) 50%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, #050404 0%, #0a0706 46%, #1c120b 74%, #3a2616 100%) !important;
+}
+/* the car is a cut-out (tape2_transparent.png): it stands on that ground, at the right */
+html .dm-stage::before {
+  content: ""; position: absolute; left: 30vw; top: 50%; width: var(--cw); aspect-ratio: 1672 / 941; transform: translateY(-50%);
+  background: url(work/bg.webp) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+}
+html .dm-p, html .dm-ab { display: none; }
+/* grain over everything, as on the other sheets */
+html .dm-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html .dm-rows { left: 58vw; right: 5vw; top: clamp(104px, 13vh, 146px); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+html .dm-word { display: none; }
+/* THE ACTION. A race car is advertising space, so the page uses it as one. The deck lies exactly over the car; with each
+   scene more paper labels are slapped onto the bodywork (they come down from above the sheet, in steps, and stay).
+   A click on the car sticks a cross of black tape where you clicked. */
+.dm-deck { display: none; }
+html .dm-deck { display: block; position: absolute; z-index: 3; left: 30vw; top: 50%; width: var(--cw); aspect-ratio: 1672 / 941; transform: translateY(-50%); pointer-events: none; }
+.dm-st, .dm-tx, .dm-lamp, .dm-half, .dm-ad, .dm-list { position: absolute; left: var(--x); top: var(--y); }
+.dm-st {
+  padding: 0.7em 1.1em 0.6em; color: #17161a; white-space: nowrap; isolation: isolate;
+  font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: clamp(15px, 1.35vw, 28px); font-weight: 900; line-height: 1; text-transform: uppercase;
+  filter: drop-shadow(3px 6px 4px rgba(0, 0, 0, 0.55));
+  transform: translate(-50%, -50%) rotate(calc(var(--r) + 14deg)) scale(1.9); opacity: 0;
+  transition: transform .3s steps(4, end) var(--d, 0s), opacity .1s steps(1, end) var(--d, 0s);
+}
+.dm-st.is-big { font-size: min(calc(4.4 * var(--u)), 7.8vh); padding: 0.4em 0.6em 0.32em; }
+.dm-st.is-sq { font-size: clamp(22px, calc(2.5 * var(--u)), 50px); padding: 0.5em 0.62em 0.42em; }
+.dm-st.is-sq::before { width: 1.5em; height: 0.44em; margin-left: -0.75em; top: -0.18em; }
+/* every label is held by a strip of masking tape */
+.dm-st::before { content: ""; position: absolute; left: 50%; top: -0.5em; width: 3.4em; height: 1em; margin-left: -1.7em; background: rgba(232, 221, 186, 0.86); transform: rotate(-5deg); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3); }
+.dm-st.is-big::before { width: 1.5em; height: 0.42em; margin-left: -0.75em; top: -0.16em; }
+/* the paper is its own layer under the words, and the words are pinned above it in ink: nothing may paint over them or
+   recolour them (they were coming out blank in Alex's browser when the paper was the element's own background) */
+.dm-bg { position: absolute; inset: 0; z-index: 0; background: var(--bg) center / 100% 100% no-repeat; }
+.dm-t { position: relative; z-index: 1; color: #17161a !important; -webkit-text-fill-color: #17161a; }
+.dm-st::before, .dm-lamp::before, .dm-lamp::after { z-index: 1; }
+/* everything on the deck arrives the same way: slapped down from above the sheet, in steps */
+.dm-lamp, .dm-half, .dm-ad, .dm-list { transform: translate(-50%, -50%) rotate(calc(var(--r) + 14deg)) scale(1.8); opacity: 0; transition: transform .3s steps(4, end) var(--d, 0s), opacity .1s steps(1, end) var(--d, 0s); filter: drop-shadow(4px 8px 5px rgba(0, 0, 0, 0.55)); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; }
+.dx[data-scene] .s0, .dx[data-scene="1"] .s1, .dx[data-scene="2"] .s1, .dx[data-scene="2"] .s2 { transform: translate(-50%, -50%) rotate(var(--r)); opacity: 1; }
+/* layer 1 on the headlight: a sheet of torn paper, taped at two corners, with the ad's words */
+.dm-lamp { width: calc(19.5 * var(--u)); aspect-ratio: 1 / 0.95; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(0.5 * var(--u)); color: #17161a; isolation: isolate; text-align: center; text-transform: uppercase; line-height: 1; }
+.dm-lamp span { font-size: clamp(12px, calc(0.8 * var(--u)), 16px); font-weight: 700; letter-spacing: 0.12em; }
+.dm-lamp b { font-size: clamp(26px, calc(2.7 * var(--u)), 56px); font-weight: 900; letter-spacing: -0.02em; }
+.dm-lamp::before, .dm-lamp::after { content: ""; position: absolute; width: calc(5 * var(--u)); height: calc(1.5 * var(--u)); background: rgba(232, 221, 186, 0.9); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3); }
+.dm-lamp::before { left: 6%; top: 4%; transform: rotate(-38deg); } .dm-lamp::after { right: 4%; bottom: 8%; transform: rotate(-40deg); }
+/* layer 2: two other materials over it, one for each version. A is paper; B is hazard tape */
+.dm-half { width: calc(10.6 * var(--u)); aspect-ratio: 1 / 1.5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(0.6 * var(--u)); color: #17161a; text-transform: uppercase; line-height: 1; }
+.dm-half b { font-size: clamp(40px, calc(5.2 * var(--u)), 104px); font-weight: 900; }
+.dm-half span { font-size: clamp(12px, calc(0.8 * var(--u)), 16px); font-weight: 800; letter-spacing: 0.12em; }
+.dm-half { isolation: isolate; }
+.dm-half.is-a { z-index: 2; }
+.dm-half.is-b { background: linear-gradient(#f2c300, #f2c300) 50% 50% / 100% 62% no-repeat, repeating-linear-gradient(-55deg, #17161a 0 calc(0.9 * var(--u)), #f2c300 calc(0.9 * var(--u)) calc(1.8 * var(--u))); clip-path: polygon(0 2%, 100% 0, 98% 100%, 2% 98%); }
+/* a search ad, as a card */
+.dm-ad { width: calc(17 * var(--u)); padding: calc(1 * var(--u)) calc(1.2 * var(--u)) calc(1.1 * var(--u)); border-radius: calc(0.7 * var(--u)); background: #ece6d8; color: #17161a; text-align: left; }
+.dm-ad small { display: block; font-family: 'Archivo', system-ui, sans-serif; font-size: clamp(12px, calc(0.72 * var(--u)), 14px); color: rgba(23, 22, 26, 0.75); }
+.dm-ad small b { font-weight: 800; color: #17161a; }
+.dm-ad strong { display: block; margin: calc(0.45 * var(--u)) 0 calc(0.4 * var(--u)); font-size: clamp(14px, calc(1.05 * var(--u)), 21px); font-weight: 800; line-height: 1.12; color: #0b3a8c; }
+.dm-ad span { display: block; font-family: 'Archivo', system-ui, sans-serif; font-size: clamp(12px, calc(0.76 * var(--u)), 15px); line-height: 1.35; }
+.dm-ad.is-dark { background: #1d1b1a; color: #ece6d8; outline: 1px solid rgba(236, 230, 216, 0.35); }
+.dm-ad.is-dark small, .dm-ad.is-dark small b { color: rgba(236, 230, 216, 0.8); } .dm-ad.is-dark strong { color: #ece6d8; }
+/* the yellow note: a real sheet of torn, creased paper (a scan, tinted), held by one strip of masking tape that the
+   paper shows through. The words are printed in ink that has sunk in a little; the boxes are drawn a touch unevenly;
+   each tick is made by hand with a red pencil, and is drawn in when its scene comes. */
+.dm-list { width: calc(16.5 * var(--u)); padding: calc(2.5 * var(--u)) calc(2.2 * var(--u)) calc(2.6 * var(--u)) calc(2.5 * var(--u)); color: #17161a; text-transform: uppercase; isolation: isolate; filter: drop-shadow(2px 5px 4px rgba(0, 0, 0, 0.45)); }
+.dm-list .dm-t { opacity: 0.88; }
+.dm-tp { position: absolute; z-index: 2; left: 36%; top: calc(0.5 * var(--u)); width: calc(5.4 * var(--u)); height: calc(1.9 * var(--u)); transform: rotate(-5deg);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, rgba(120, 100, 60, 0.06) 1px 3px), linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 40%, rgba(90, 70, 30, 0.14)), rgba(233, 222, 190, 0.74);
+  clip-path: var(--te1); }
+.dm-list b { display: block; margin-bottom: calc(0.9 * var(--u)); font-size: clamp(14px, calc(1.08 * var(--u)), 22px); font-weight: 900; }
+.dm-list ul { position: relative; z-index: 1; margin: 0; padding: 0; list-style: none; }
+.dm-list li { position: relative; padding: calc(0.42 * var(--u)) 0 calc(0.42 * var(--u)) calc(2.1 * var(--u)); font-size: clamp(12px, calc(0.86 * var(--u)), 17px); font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; }
+.dm-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: calc(1.15 * var(--u)); height: calc(1.15 * var(--u)); margin-top: calc(-0.6 * var(--u)); border: 2px solid rgba(23, 22, 26, 0.85); border-radius: 1px 3px 2px 3px; transform: rotate(-2deg); }
+.dm-list li:nth-child(even)::before { transform: rotate(2deg); border-radius: 3px 1px 3px 2px; }
+.dm-list li::after { content: ""; position: absolute; left: calc(0.05 * var(--u)); top: 50%; width: calc(1.9 * var(--u)); height: calc(1.6 * var(--u)); margin-top: calc(-1.15 * var(--u)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 26 C 12 30, 17 38, 21 44 C 27 28, 40 12, 56 4' fill='none' stroke='%23c5251b' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 24 C 14 29, 18 36, 22 41' fill='none' stroke='%23c5251b' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .28s steps(5, end) .5s; }
+.dx[data-scene] .dm-list .c0::after, .dx[data-scene="1"] .dm-list .c1::after, .dx[data-scene="2"] .dm-list .c1::after, .dx[data-scene="2"] .dm-list .c2::after { clip-path: inset(0); }
+/* a cross of black tape, stuck on by a click */
+.dm-tx { width: 0; height: 0; transform: rotate(var(--r)); animation: dm-slap .26s steps(4, end) backwards; }      /* tape lies flat on the bodywork: it casts no shadow */
+.dm-tx i { position: absolute; left: 0; top: 0; }
+@keyframes dm-slap { from { transform: rotate(calc(var(--r) + 20deg)) scale(2.2); opacity: 0; } }
+html .dx.dm { cursor: crosshair; }
+html .dx.dm a, html .dx.dm button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .dm-st, .dm-lamp, .dm-half, .dm-ad, .dm-list, .dm-list li::after { transition: none; } .dm-tx { animation: none; } }
+@media (max-width: 991px) { html .dm-deck { left: auto; width: 150vw; right: -22vw; } .dm-lamp, .dm-half, .dm-ad, .dm-list { display: none; } }
+html .dm-ab { font-size: 3.6vh; }
+@media (max-width: 991px) { html .dm-stage::before { left: auto; width: 150vw; right: -22vw; } }
+
+/* the list (v2) is written on a piece of real torn paper */
+.dm-note { background: url(work/paper1.png) center / 100% 100% no-repeat; clip-path: none !important; padding: 26px 30px 30px 34px; }
+
+/* ---------- the taped headlight (every version). Before a race a headlight is taped over with a cross; here it is a
+   disc of paper stuck on the race car's own headlight, with a cross of black tape. It sits on the photograph and
+   moves with it. Placed by eye on the car's left-hand lamp. ---------- */
+.dm-x { position: absolute; z-index: 3; left: 59.6%; top: 57.6%; width: 8.6%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) rotate(-8deg);
+  background: linear-gradient(#141416, #141416) 50% 50% / 76% 17% no-repeat, linear-gradient(#141416, #141416) 50% 50% / 17% 76% no-repeat, #ece6d8;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 20, 22, 0.25); }
+.dm-x { background: linear-gradient(45deg, transparent 43%, #141416 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #141416 43% 57%, transparent 57%), #ece6d8; }
+/* v1: the mark before the word is the same taped lamp, small */
+
+/* v1: its own car (a cut-out supplied by Alex, MOOD!!!!/DIGITAL MARKETING COLLAGE/porsche1.png, source and licence to be
+   confirmed). It comes already cut out and already has its headlights taped, so it is shown in its own colours, without
+   the paper cross, and without the shadow box of a print. The second copy is for the A/B scene only. */
+.dm-heroB { display: none; }
+/* when A and B are stuck over the sheet, the sheet's own words would show in the gap between them: they are covered */
+.dx[data-scene="2"] .dm-lamp .dm-t { opacity: 0; }
+.dm-half.is-a { width: calc(12.4 * var(--u)); }
+/* the masking tape on the labels: the same torn outline and the same see-through cloth as the tape on the note */
+.dm-st::before, .dm-lamp::before, .dm-lamp::after { box-shadow: none; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, rgba(120, 100, 60, 0.06) 1px 3px), linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 40%, rgba(90, 70, 30, 0.14)), rgba(233, 222, 190, 0.78); }
+.dm-st::before { clip-path: var(--te2); } .dm-lamp::before { clip-path: var(--te3); } .dm-lamp::after { clip-path: var(--te4); }
+/* depth: the two ad cards are behind the car, the car is in the middle, the labels and tape are on it */
+html .dm-stage::before { z-index: 2; }
+html .dm-under { z-index: 1; }
+
+/* ---------- v3: the opening. On load the page assembles itself, once, in this order:
+   the ground is there · the car drives in from the right and settles · the rows of type are ruled in ·
+   the white ad card slides out from behind the car · the PPC label and the yellow note are slapped on.
+   Everything ends in its ordinary place (animations fill backwards only, so nothing is held afterwards).
+   With reduced motion there is no opening: the page is simply there. ---------- */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  html.is-intro .dm-stage::before { animation: dm-car-in 1.15s .2s cubic-bezier(.16, .84, .3, 1) backwards; }
+  html.is-intro .dm-under .dm-ad { animation: dm-card-out .6s 1.3s cubic-bezier(.2, .8, .2, 1) backwards; }
+  html.is-intro .dm-st.s0 { animation: dm-slap-in .3s 1.45s steps(4, end) backwards; }
+  html.is-intro .dm-list { animation: dm-slap-in .3s 1.62s steps(4, end) backwards; }
+  /* the rows of type come last, piece by piece (dm.js). Until dm.js has taken them over they are held out of sight;
+     if it never does, they simply appear */
+  html.is-intro .dm-rows:not(.is-go) { animation: dm-wait 2.7s steps(1, end) backwards; }
+  @keyframes dm-wait { from { opacity: 0; } }
+  @keyframes dm-car-in { from { transform: translate(78vw, -50%); } 72% { transform: translate(-1.2vw, -50%); } to { transform: translate(0, -50%); } }
+  @keyframes dm-card-out { from { transform: translate(-50%, -50%) translateX(24vw) rotate(4deg); opacity: 0; } 2% { opacity: 1; } }
+  @keyframes dm-slap-in { from { transform: translate(-50%, -50%) rotate(calc(var(--r) + 16deg)) scale(2); opacity: 0; } }
+}
+/* v3: the rows stand in front of the car again (they had slipped under it), and their hairlines are drawn as their own
+   strokes, in the borders' exact place and colour, so that each can be ruled in from the left */
+html .dm-rows { z-index: 3; }
+html .dm-rows p { position: relative; border-top-color: transparent; }
+html .dm-rows p:last-child { border-bottom-color: transparent; }
+html .dm-rows p::before, html .dm-rows p:last-child::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(236, 230, 216, 0.34); transform-origin: 0 50%; }
+html .dm-rows p:last-child::after { top: auto; bottom: -1px; }
+.dm-bar { transform-origin: 0 50%; }
+/* v3: the car fills the frame at any window. It is as wide as it was on a wide screen (74vw), but never shorter than the
+   window needs: on a narrower or taller window it grows and runs off the right-hand edge, its left side staying where
+   it was, clear of the text. --u is one hundredth-and-a-bit of the car: everything stuck on it is sized in that unit. */
+html .dx.dm { --cw: max(74vw, 132vh); --u: calc(var(--cw) / 74); }
+@media (max-width: 991px) { html .dx.dm { --cw: 150vw; } }
