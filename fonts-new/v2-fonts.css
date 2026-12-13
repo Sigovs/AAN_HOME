@@ -169,11 +169,13 @@ html[data-v2="inner"]:not([data-v3]) .mast .nav { margin-left: auto; }
 @property --gb-a1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
 html[data-v2] {
   --gb-ease: cubic-bezier(.25, 1, .5, 1); --gb-time: .4s; --gb-rim: 1px;
-  --gb-body: linear-gradient(-75deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
-  --gb-body-blue: linear-gradient(-75deg, rgba(0, 73, 148, 0.5), rgba(24, 110, 200, 0.72), rgba(0, 73, 148, 0.5));
+  /* real glass: almost no colour of its own. A bright band of light across the top half, a fainter one along the foot,
+     and what is behind it seen through, blurred and brightened (the backdrop filter below) */
+  --gb-body: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.16) 100%), linear-gradient(-75deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  --gb-body-blue: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.16) 100%), linear-gradient(-75deg, rgba(47, 107, 255, 0.14), rgba(110, 165, 255, 0.3), rgba(47, 107, 255, 0.14));
   --gb-sheen: linear-gradient(-45deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 40% 50%, rgba(255, 255, 255, 0) 55%);
-  --gb-shadow: inset 0 .125em .125em rgba(0, 0, 0, 0.05), inset 0 -.125em .125em rgba(255, 255, 255, 0.14), 0 .25em .125em -.125em rgba(0, 0, 0, 0.5), 0 0 .1em .25em rgba(255, 255, 255, 0.06) inset;
-  --gb-shadow-hover: inset 0 .125em .125em rgba(0, 0, 0, 0.05), inset 0 -.125em .125em rgba(255, 255, 255, 0.2), 0 .15em .05em -.1em rgba(0, 0, 0, 0.55), 0 0 .05em .1em rgba(255, 255, 255, 0.16) inset;
+  --gb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 1px rgba(0, 0, 0, 0.4), inset 0 0 .7em rgba(255, 255, 255, 0.1), 0 .4em .7em -.35em rgba(0, 0, 0, 0.65);
+  --gb-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 1px rgba(0, 0, 0, 0.4), inset 0 0 .9em rgba(255, 255, 255, 0.18), 0 .25em .4em -.25em rgba(0, 0, 0, 0.7);
   --gb-shadow-press: inset 0 .125em .125em rgba(0, 0, 0, 0.05), inset 0 -.125em .125em rgba(255, 255, 255, 0.14), 0 .1em .1em -.1em rgba(0, 0, 0, 0.5), inset 0 .25em .05em rgba(0, 0, 0, 0.3);
   --gb-ring: conic-gradient(from var(--gb-a1) at 50% 50%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 5% 40%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 60% 95%, rgba(255, 255, 255, 0.75) 100%), linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2));
 }
@@ -183,7 +185,7 @@ html[data-v2="inner"]:not([data-v3]) .mast .plate, html[data-v2="inner"]:not([da
   position: relative; isolation: isolate; border: 0; border-radius: 9999px;
   background: var(--gb-sheen) 0% 50% / 200% 200% no-repeat, var(--gb-body);
   box-shadow: var(--gb-shadow);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.3); backdrop-filter: blur(14px) saturate(1.8) brightness(1.3);
   text-shadow: 0 .2em .05em rgba(0, 0, 0, 0.25);
   transition: transform var(--gb-time) var(--gb-ease), box-shadow var(--gb-time) var(--gb-ease), background-position calc(var(--gb-time) * 1.25) var(--gb-ease), color var(--gb-time) var(--gb-ease);
 }
@@ -215,7 +217,7 @@ html[data-v2="inner"]:not([data-v3]) .lg-pill { padding: 0 20px; }
   html[data-v2="home"]:not([data-v3]) header .navigation-login .call-btn::before,
   html[data-v2="home"]:not([data-v3]) header .navigation-login .login-btn::before {
     border: 0 !important; border-radius: 9999px; background: var(--gb-sheen) 0% 50% / 200% 200% no-repeat, var(--gb-body) !important; box-shadow: var(--gb-shadow);
-    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.3); backdrop-filter: blur(14px) saturate(1.8) brightness(1.3);
     transition: box-shadow var(--gb-time) var(--gb-ease), background-position calc(var(--gb-time) * 1.25) var(--gb-ease);
   }
   html[data-v2="home"]:not([data-v3]) header .navigation-login .login-btn::before { background: var(--gb-sheen) 0% 50% / 200% 200% no-repeat, var(--gb-body-blue) !important; }
@@ -240,17 +242,31 @@ html[data-v2="inner"]:not([data-v3]) .lg-pill { padding: 0 20px; }
    stands. The car is drawn in sodium cream, never orange; wheels stay gold. The warmth stays in the floor
    pool, below the car line: if it climbs, the page turns sepia. V1 is the screen (blue), V3 the studio (grey).
    ===================================================================================================== */
-html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #07090d; }
+/* (The sodium-amber "pit lane at night" scheme that stood here was dropped: the floor read as brown.)
+   RACING GREEN: a dark paddock at night under green light. Near-black ground with a pool of deep emerald on the floor
+   where the car stands; the car drawn in a cool pale mint, almost white; the wheels stay gold, the one warm thing on the
+   page. It is the same family as the v2 Search Engine Optimization page. V1 is the screen (blue), V3 the studio (grey). */
+html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #050a08; }
 html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) {
-  --navy: #07090d; --glow: #d08a1e;
-  --car-line: #f3d3a0; --car-pale: #fff6e6; --car-wheel: #edb000; --car-body: #0b0a07;
-  --floor-dot: #e3bd78; --floor-glow: #c47a12;
-  background: radial-gradient(64% 50% at 60% 66%, #4a3a1e 0%, #251d10 42%, rgba(20, 16, 10, 0) 78%), linear-gradient(180deg, #070b16 0%, #0b0c10 42%, #12100b 100%);
+  --navy: #050a08; --glow: #1fae6e;
+  --car-line: #dff3e9; --car-pale: #ffffff; --car-wheel: #edb000; --car-body: #060d0a;
+  --floor-dot: #86dcb2; --floor-glow: #0f8f58;
+  background: radial-gradient(64% 50% at 60% 66%, #12503a 0%, #0a2a1f 42%, rgba(7, 20, 15, 0) 78%), linear-gradient(180deg, #05080a 0%, #060c0a 42%, #07130e 100%);
 }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(232, 200, 140, 0.38) 1px, rgba(232, 200, 140, 0) 1.6px); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(150, 226, 188, 0.38) 1px, rgba(150, 226, 188, 0) 1.6px); }
 html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b { color: rgba(0, 0, 0, 0.45); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b sup i, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost span { color: rgba(240, 222, 190, 0.42); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud { color: rgba(240, 222, 190, 0.72); }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud .r b { color: #fff6e8; }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) h1, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts h2, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-kicker, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-go, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-num b { color: #fbf5ea; }
-html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts p { color: rgba(246, 238, 224, 0.86); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost b sup i, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-ghost span { color: rgba(206, 238, 222, 0.42); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud { color: rgba(200, 236, 218, 0.72); }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-hud .r b { color: #f2fff8; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) h1, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts h2, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-kicker, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-go, html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-num b { color: #f5faf7; }
+html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) .dx-facts p { color: rgba(234, 245, 239, 0.88); }
+
+/* Services, v2: the flag hangs higher, so that as it sways its upper edge passes behind the two glass buttons and away
+   again. That is what shows them to be glass: the chequers are seen through them, blurred. */
+@media (min-width: 992px) {
+  html[data-v2="inner"]:not([data-v3]) .flag { top: -3.5vh; }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  html[data-v2="inner"]:not([data-v3]) .flag-cloth { animation-name: flag-sway-v2; }
+  @keyframes flag-sway-v2 { from { transform: rotate(-9deg) skewY(-1.6deg) scaleX(0.97); } to { transform: rotate(-1deg) skewY(1.8deg) scaleX(1.03); } }
+}
