@@ -12,13 +12,15 @@ PAGES = ['index.html', 'services/index.html', 'website-development/index.html', 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">\n')
-VERSION = '32'
+VERSION = '36'
 
 for page in PAGES:
     html = io.open(page, encoding='utf-8').read()
     up = '../' if '/' in page else ''
     extra = ('<!-- v2: Big Shoulders Display + Archivo. Built by make_v2.py from ' + page.split('/')[-1] + '; do not edit by hand -->\n'
              + FONTS + '<link rel="stylesheet" href="' + up + 'fonts-new/v2-fonts.css?v=' + VERSION + '">\n')
+    if page == 'index.html':
+        extra += '<script src="fx/v2-line.js?v=' + VERSION + '" defer></script>\n'
     head_end = html.index('</head>')
     html = html[:head_end] + extra + html[head_end:]
     # links between the four pages go to the v2 copies

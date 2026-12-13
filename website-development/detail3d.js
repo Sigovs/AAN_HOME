@@ -28,6 +28,13 @@ function start() {
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
 
+  // the scene's colours come from the page (CSS custom properties on the stage), so a page can re-colour it
+  const tint = function (name, fallback) { const v = getComputedStyle(dx).getPropertyValue(name).trim(); return new THREE.Color(v || fallback); };
+  const BLUE = tint('--car-line', '#5f93ff'), PALE = tint('--car-pale', '#a9c6ff'), GOLD = tint('--car-wheel', '#edb000');
+  const BODY = tint('--car-body', '#060b1c');
+  // on a light page light cannot be added to the ground: the drawing is laid down as ink instead
+  const INK = getComputedStyle(dx).getPropertyValue('--car-blend').trim() === 'normal';
+  const BLEND = INK ? THREE.NormalBlending : THREE.AdditiveBlending;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const car = new THREE.Group();
@@ -55,7 +62,7 @@ function start() {
   let idx = 0, fromFit = FIT[0];
   cur.z = 1; cur.ox = 0; cur.oy = 0;
 
-  const BLUE = new THREE.Color('#5f93ff'), PALE = new THREE.Color('#a9c6ff'), GOLD = new THREE.Color('#edb000');
+
   const lineMats = [], pointMats = [];
   const spinners = [], steerers = [];
   // steering has a reason. At rest the front wheels point at the spot on the ground under the pointer:
@@ -81,10 +88,10 @@ function start() {
   const LAP = 3600;
   function dress(geo, opts, parent) {
     parent = parent || car;
-    const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x060b1c, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }));
-    const lm = new THREE.LineBasicMaterial({ color: opts.line, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: BODY, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }));
+    const lm = new THREE.LineBasicMaterial({ color: opts.line, transparent: true, opacity: 0, blending: BLEND, depthWrite: false });
     const lines = new THREE.LineSegments(new THREE.EdgesGeometry(geo, opts.angle), lm);
-    const pm = new THREE.PointsMaterial({ color: opts.dot, size: opts.size, sizeAttenuation: false, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const pm = new THREE.PointsMaterial({ color: opts.dot, size: opts.size, sizeAttenuation: false, transparent: true, opacity: 0, blending: BLEND, depthWrite: false });
     const dots = new THREE.Points(geo, pm);
     lm.userData.o = opts.lo; pm.userData.o = opts.po;
     lineMats.push(lm); pointMats.push(pm);
@@ -149,9 +156,9 @@ function start() {
     fragmentShader: 'varying vec3 vW; uniform float uShow;\n' + SHADOW + '\nvoid main(){ gl_FragColor = vec4(0.0, 0.01, 0.03, carShadow(vW.xz) * 0.92 * uShow); }'
   });
   const floorMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    transparent: true, depthWrite: false, blending: BLEND,
     uniforms: { uOff: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(0, 1) }, uGo: shadowU.uGo, uBox: shadowU.uBox, uWh: shadowU.uWh, uT: { value: 0 }, uWave: { value: 0 }, uShow: { value: 0 }, uNose: { value: new THREE.Vector2(0, 1.6) },
-      uDot: { value: new THREE.Color('#8fb2ff') }, uGlow: { value: new THREE.Color('#3f7dff') } },
+      uDot: { value: tint('--floor-dot', '#8fb2ff') }, uGlow: { value: tint('--floor-glow', '#3f7dff') } },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: [
       'varying vec3 vW; uniform float uT, uShow, uWave; uniform vec2 uOff, uDir; uniform vec2 uNose; uniform vec3 uDot, uGlow;',

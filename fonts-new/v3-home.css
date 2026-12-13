@@ -94,3 +94,21 @@
    header and footer in the page column and the square plates, as in the V3 frame. */
 html[data-v3] .mast .logo { margin-left: 3px; }
 @media (min-width: 992px) { html[data-v3] .mast .plate--blue { width: 126px; padding-inline: 0; justify-content: center; } }
+
+/* =====================================================================================================
+   V3, Web Site Development: another colour scheme — GRAPHITE. The navy stage becomes the site's own ink
+   and warm grey (the Home page's night garage, the Services page's ground), the car is drawn in silver
+   with its wheels in the brand gold, and the one colour on the floor is a low amber light under the nose.
+   Gold stays what it is everywhere on the site: the mark of the chosen thing. Login keeps its own stage.
+   ===================================================================================================== */
+html[data-v3] .dx-body:not(.lg-body) { background: #101012; }
+html[data-v3] .dx:not(.lg) {
+  --navy: #101012; --glow: #edb000;
+  --car-line: #d9dde6; --car-pale: #ffffff; --car-wheel: #edb000; --car-body: #0d0d0f;
+  --floor-dot: #c9ccd4; --floor-glow: #b8860b;
+  background: radial-gradient(78% 70% at 60% 46%, #34353b 0%, #1e1f23 46%, #101012 82%);
+}
+html[data-v3] .dx:not(.lg) .dx-floor { background-image: radial-gradient(circle, rgba(220, 222, 228, 0.45) 1px, rgba(220, 222, 228, 0) 1.6px); }
+html[data-v3] .dx:not(.lg) .dx-ghost b { color: rgba(0, 0, 0, 0.42); }
+html[data-v3] .dx:not(.lg) .dx-ghost b sup i, html[data-v3] .dx:not(.lg) .dx-ghost span { color: rgba(235, 236, 240, 0.4); }
+html[data-v3] .dx:not(.lg) .dx-hud { color: rgba(225, 227, 232, 0.66); }
