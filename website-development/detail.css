@@ -56,6 +56,7 @@
   color: rgba(170, 198, 255, 0.72); opacity: 0; pointer-events: none;
 }
 .dx.has-3d .dx-hud { opacity: 1; }
+.dx.has-3d.is-lap .dx-hud { opacity: 0; transition-duration: 1.5s, 1.5s, 1.5s, 1.5s, .3s; }
 .dx-hud .c { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
 .dx-hud .c1 { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
 .dx-hud .c2 { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }

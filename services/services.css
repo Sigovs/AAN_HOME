@@ -106,10 +106,10 @@ h1, p { margin: 0; }
   position: relative; z-index: 5; flex: 1 1 auto; display: flex; flex-direction: column;
   padding-top: clamp(108px, 18.9vh, 214px); padding-bottom: clamp(24px, 15vh, 190px);
 }
-h1 { font-size: clamp(34px, min(5vw, 8.4vh), 104px); font-weight: 900; line-height: 0.96; letter-spacing: -0.01em; text-transform: uppercase; }
+h1 { font-size: clamp(30px, min(3.3vw, 5.8vh), 66px); font-weight: 900; line-height: 0.96; letter-spacing: -0.01em; text-transform: uppercase; }
 h1 .ln { display: block; white-space: nowrap; }
 /* the thin gold line on its black plate, at the size it has on the home page */
-.lead { margin-top: clamp(14px, 2.9vh, 30px); font-size: clamp(30px, min(4.8vw, 8vh), 100px); line-height: 1; }
+.lead { margin-top: clamp(12px, 2.2vh, 24px); font-size: clamp(26px, min(3.1vw, 5.4vh), 62px); line-height: 1; }
 .lead span {
   display: inline-block; margin-left: -0.3em; padding: 0.04em 0.3em 0.03em;
   background: #000; color: var(--gold);

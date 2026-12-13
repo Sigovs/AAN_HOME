@@ -48,8 +48,25 @@ function start() {
 
   const BLUE = new THREE.Color('#5f93ff'), PALE = new THREE.Color('#a9c6ff'), GOLD = new THREE.Color('#edb000');
   const lineMats = [], pointMats = [];
-  const spinners = [];
-  let pulse0 = 0;
+  const spinners = [], steerers = [];
+  // steering has a reason. At rest the front wheels point at the spot on the ground under the pointer:
+  // the car is ready to drive to where you are looking. Between scenes they turn the way the car is
+  // turning to show its next side, and straighten as it arrives.
+  let steer = 0, turn = 0, hasPointer = false;
+  const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ndc = new THREE.Vector2(), hit = new THREE.Vector3(), axle0 = new THREE.Vector3();
+  function aim() {
+    if (!hasPointer || !steerers.length) return 0;
+    ray.setFromCamera(ndc, camera);
+    let px0, pz0;
+    if (ray.ray.intersectPlane(ground, hit)) { px0 = hit.x; pz0 = hit.z; }
+    else { px0 = ray.ray.origin.x + ray.ray.direction.x * 60; pz0 = ray.ray.origin.z + ray.ray.direction.z * 60; }      // above the horizon: aim along the look
+    const deg = THREE.MathUtils.radToDeg(Math.atan2(px0 - axle0.x, pz0 - axle0.z));      // 0 is straight ahead, the nose points down +Z
+    // a spot behind the car is reached by backing up: the wheels ease back to straight as it goes dead astern
+    const fold = Math.abs(deg) > 90 ? Math.sign(deg) * (180 - Math.abs(deg)) : deg;
+    return Math.max(-30, Math.min(30, fold));
+  }
+  let pulse0 = 0, lap0 = 0, lapSpin = 0, lapFrom = 0, lapAz = 0, lapK = 0;
+  const LAP = 3600;
   function dress(geo, opts, parent) {
     parent = parent || car;
     const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x060b1c, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }));
@@ -83,41 +100,72 @@ function start() {
       w.computeBoundingBox();
       const c = w.boundingBox.getCenter(new THREE.Vector3());
       w.translate(-c.x, -c.y, -c.z);
-      const axle = new THREE.Group();
-      axle.position.copy(c);
+      // hub turns the wheel left and right (the front pair steers); the axle inside it spins
+      const hub = new THREE.Group(), axle = new THREE.Group();
+      hub.position.copy(c);
+      hub.add(axle);
       axle.userData.r = (w.boundingBox.max.y - w.boundingBox.min.y) / 2;
-      car.add(axle);
+      car.add(hub);
       spinners.push(axle);
+      if (c.z < mid.z) steerers.push(hub);      // the model's nose points down -Z
       dress(w, opts, axle);
     });
   }
 
   // the ground the car stands on, drawn in one pass: a field of dots, the lane's lines, and a pool of
   // light under the nose. It runs backward under the car, so the car is driving while it stands still.
+  // the car's shadow: its own footprint, soft at the rim and darkest where the body sits low, with a
+  // tighter, darker patch where each tyre meets the ground
+  const SHADOW = [
+    'uniform vec4 uBox; uniform vec2 uWh[4]; uniform vec3 uGo;',
+    'float carShadow(vec2 p){',
+    '  p -= uGo.xy;',
+    '  vec2 d = abs(p - uBox.xy) - (uBox.zw - 0.32);',
+    '  float sd = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 0.32;',
+    '  float body = smoothstep(1.05, -0.2, sd);',
+    '  body = body * body * (3.0 - 2.0 * body);',
+    '  float core = smoothstep(0.1, -0.7, sd);',
+    '  float w = 0.0;',
+    '  for (int i = 0; i < 4; i++) { vec2 e = (p - uWh[i]) / vec2(0.3, 0.46); w = max(w, smoothstep(1.25, 0.25, length(e))); }',
+    '  return clamp(body * 0.66 + core * 0.2 + w * 0.34, 0.0, 1.0) * uGo.z;',
+    '}'].join('\n');
+  const shadowU = { uGo: { value: new THREE.Vector3(0, 0, 1) }, uBox: { value: new THREE.Vector4(0, 0, 1, 2.3) }, uWh: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] } };
+  const shadowMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uGo: shadowU.uGo, uBox: shadowU.uBox, uWh: shadowU.uWh, uShow: { value: 0 } },
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'varying vec3 vW; uniform float uShow;\n' + SHADOW + '\nvoid main(){ gl_FragColor = vec4(0.0, 0.01, 0.03, carShadow(vW.xz) * 0.92 * uShow); }'
+  });
   const floorMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uT: { value: 0 }, uWave: { value: 0 }, uShow: { value: 0 }, uNose: { value: new THREE.Vector2(0, 1.6) },
+    uniforms: { uGo: shadowU.uGo, uBox: shadowU.uBox, uWh: shadowU.uWh, uT: { value: 0 }, uWave: { value: 0 }, uShow: { value: 0 }, uNose: { value: new THREE.Vector2(0, 1.6) },
       uDot: { value: new THREE.Color('#8fb2ff') }, uGlow: { value: new THREE.Color('#3f7dff') } },
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: [
       'varying vec3 vW; uniform float uT, uShow, uWave; uniform vec2 uNose; uniform vec3 uDot, uGlow;',
+      SHADOW,
+      'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
       'void main(){',
       '  vec2 p = vW.xz; float r = length(p);',
       '  float fade = smoothstep(17.0, 2.5, r);',
-      // the road: a fine field of dots, a wider survey grid with a cross at each crossing — all of it running
       '  vec2 rd = vec2(p.x, p.y + uT);',
-      '  vec2 q = rd / 0.24;',
-      '  float fw = fwidth(q.x) + fwidth(q.y);',
-      '  float aa = max(fw * 0.6, 0.02);',
-      '  float dots = smoothstep(0.07 + aa, 0.07 - aa, length(fract(q) - 0.5)) * smoothstep(0.9, 0.15, fw);',
-      '  vec2 q2 = rd / 2.4; vec2 f2 = abs(fract(q2 - 0.5) - 0.5); vec2 w2 = fwidth(q2);',
-      '  vec2 l2 = smoothstep(w2 * 1.4, w2 * 0.4, f2);',
-      '  float grid = max(l2.x, l2.y) * 0.5;',
-      '  float cross = max(l2.x * step(f2.y, 0.07), l2.y * step(f2.x, 0.07));',
       '  float ax = fwidth(p.x);',
-      '  float lane = smoothstep(0.035 + ax, 0.035 - ax, abs(abs(p.x) - 3.3));',
-      '  float dash = smoothstep(0.06 + ax, 0.06 - ax, abs(abs(p.x) - 7.2)) * step(fract(rd.y / 5.5), 0.42);',
-      '  float mid = smoothstep(0.03 + ax, 0.03 - ax, abs(p.x)) * step(fract(rd.y / 2.2), 0.3) * step(2.9, abs(p.y));',
+      '  float lane = smoothstep(0.03 + ax, 0.03 - ax, abs(abs(p.x) - 3.3));',
+      '  float road = 0.0;',
+      // the radar: rings leave the car one after another, a beam goes round and lights them as it passes
+      '  {',
+      '    float k = r * 0.85 - uT * 0.32; float fk = fwidth(k) + 0.0001;',
+      '    float rings = smoothstep(fk * 1.6, 0.0, abs(fract(k) - 0.5)) * smoothstep(0.5, 0.08, fk);',
+      '    float a = atan(p.y, p.x) / 6.2831853;',
+      '    float beam = pow(fract(a - uT * 0.07), 7.0);',
+      '    float sp = abs(fract(a * 12.0 + 0.5) - 0.5); float fs = fwidth(a * 12.0) + 0.0001;',
+      '    float spoke = smoothstep(fs * 1.5, 0.0, sp) * step(1.6, r) * step(fs, 0.5);',
+      // a fine field of dots runs under it all with the road; the beam lifts the dots it passes over
+      '    vec2 q = rd / 0.068; float fq = fwidth(q.x) + fwidth(q.y);',
+      '    float qa = max(fq * 0.6, 0.02);',
+      '    float dots = smoothstep(0.06 + qa, 0.06 - qa, length(fract(q) - 0.5)) * smoothstep(1.3, 0.2, fq);',
+      '    road = rings * (0.16 + beam * 0.75) + beam * 0.09 + spoke * 0.07 + dots * (0.36 + beam * 0.6);',
+      '  }',
       // the platform: a dial round the car that does not run with the road — a tick each 5 degrees, longer each 15, longest each 45
       '  float ar = fwidth(r) + 0.0001;',
       '  float ring = smoothstep(0.012 + ar, 0.012 - ar, abs(r - 3.55)) + 0.6 * smoothstep(0.01 + ar, 0.01 - ar, abs(r - 4.9));',
@@ -131,14 +179,17 @@ function start() {
       '  vec2 g = (p - uNose) / vec2(3.1, 2.1);',
       '  float glow = exp(-dot(g, g) * 1.6);',
       '  glow *= 1.0 + (1.0 - uWave) * step(0.001, uWave) * 1.6;',
-      '  vec3 c = (uDot * ((dots * 0.34 + grid * 0.1 + cross * 0.45 + lane * 0.13 + dash * 0.16 + mid * 0.14) * fade + (ring * 0.15 + tick * 0.26 + arc * 0.24) * smoothstep(13.0, 4.0, r) + wave) + uGlow * glow * 0.36) * uShow;',
+      '  vec3 c = (uDot * ((road + lane * 0.14) * fade + (ring * 0.15 + tick * 0.26 + arc * 0.24) * smoothstep(13.0, 4.0, r) + wave) + uGlow * glow * 0.36) * uShow;',
+      '  c *= 1.0 - carShadow(p) * 0.9;',      // no light on the ground where the car stands over it
       '  float a = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);',
       '  gl_FragColor = vec4(c / max(a, 0.0001), a);',      // only the light is laid down: the page shows through the dark
       '}'].join('\n')
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), floorMat);
   floor.renderOrder = -1;
-  scene.add(floor);
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowMat);
+  shade.renderOrder = -2;
+  scene.add(shade, floor);
 
   new GLTFLoader().load('gt3r.glb', function (gltf) {
     gltf.scene.updateMatrixWorld(true);
@@ -155,9 +206,14 @@ function start() {
     if (hudTris) hudTris.textContent = Math.round(tris).toLocaleString('en-US');
     // stand the ground under the tyres, and the light under the nose
     car.updateMatrixWorld(true);
-    let lowY = Infinity, noseZ = -Infinity;
-    samples.forEach(function (sp) { v.copy(sp).applyMatrix4(car.matrixWorld); if (v.y < lowY) lowY = v.y; if (v.z > noseZ) noseZ = v.z; });
+    let lowY = Infinity, noseZ = -Infinity, x0 = Infinity, x1 = -Infinity, z0 = Infinity;
+    samples.forEach(function (sp) { v.copy(sp).applyMatrix4(car.matrixWorld); if (v.y < lowY) lowY = v.y; if (v.z > noseZ) noseZ = v.z; if (v.z < z0) z0 = v.z; if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x; });
     floor.position.y = lowY - 0.005;
+    shade.position.y = lowY - 0.008;
+    ground.constant = -floor.position.y;
+    axle0.set(0, 0, 0); steerers.forEach(function (h) { v.setFromMatrixPosition(h.matrixWorld); axle0.add(v); }); if (steerers.length) axle0.multiplyScalar(1 / steerers.length);
+    shadowU.uBox.value.set((x0 + x1) / 2, (z0 + noseZ) / 2, (x1 - x0) / 2 * 0.94, (noseZ - z0) / 2 * 0.97);
+    spinners.forEach(function (a, i) { if (i < 4) { v.setFromMatrixPosition(a.matrixWorld); shadowU.uWh.value[i].set(v.x, v.z); } });
     floorMat.uniforms.uNose.value.set(0, noseZ - 0.9);
     ready = true;
     dx.classList.add('has-3d');
@@ -236,7 +292,7 @@ function start() {
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function place() {
     // the pointer swings the camera round the car and over it, with a lag: the whole scene answers, not a layer
-    const azd = cur.az + px * 40, eld = Math.max(2.5, cur.el - py * 13);
+    const azd = cur.az + px * 40 * (1 - lapK), eld = Math.max(2.5, cur.el - py * 13 * (1 - lapK));
     readout(azd, eld);
     const az = THREE.MathUtils.degToRad(azd), el = THREE.MathUtils.degToRad(eld);
     const c = Math.cos(el);
@@ -265,7 +321,34 @@ function start() {
       pointMats.forEach(function (m) { m.opacity = m.userData.o * reveal; });
       if (reveal < 1) busy = true;
     }
-    floorMat.uniforms.uShow.value = reveal;
+    floorMat.uniforms.uShow.value = reveal; shadowMat.uniforms.uShow.value = reveal;
+    // the lap (click the car). First the camera lines up with the car — dead behind it, or dead ahead, whichever
+    // is nearer — so the drive runs straight up or down the screen, in the car's own column and clear of the type.
+    // Then it goes: away to the horizon growing small, or at you growing large; and it comes back in from behind.
+    if (lap0) {
+      const k = Math.min(1, (now - lap0) / LAP);
+      const s3 = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      const lineUp = s3(k / 0.2) * (1 - s3((k - 0.8) / 0.2));
+      cur.az = lapFrom + (lapAz - lapFrom) * lineUp;
+      lapK = lineUp;
+      let dist = 0, vis = 1;
+      if (k > 0.14 && k <= 0.5) { const u = (k - 0.14) / 0.36, e = u * u * u; dist = e * 34; vis = 1 - Math.pow(u, 4); }
+      else if (k > 0.5 && k < 0.86) { const u = (k - 0.5) / 0.36, e = 1 - Math.pow(1 - u, 3); dist = -(1 - e) * 30; vis = Math.min(1, u * 2.5); }
+      car.position.set(0, 0, dist);
+      lineMats.forEach(function (m) { m.opacity = m.userData.o * reveal * vis; });
+      pointMats.forEach(function (m) { m.opacity = m.userData.o * reveal * vis; });
+      shadowU.uGo.value.set(0, dist, vis);
+      lapSpin += 0.12 + Math.min(0.6, Math.abs(dist) * 0.05);
+      if (k >= 1) { lap0 = 0; lapK = 0; cur.az = to.az; dx.classList.remove('is-lap'); car.position.set(0, 0, 0); shadowU.uGo.value.set(0, 0, 1); pulse0 = now; }
+      busy = true;
+    }
+    let lock;
+    if (lap0) lock = 0;      // it drives straight
+    else if (drag) lock = Math.max(-30, Math.min(30, drag.v * 2.4));      // dragged round: the wheels turn with the turn
+    else if (moving) lock = -turn * 30 * Math.sin(Math.min(1, (now - t0) / DUR) * Math.PI);      // turning to the next scene
+    else lock = aim();      // at rest: look at the pointer
+    if (calm.matches) steer = lock; else { steer += (lock - steer) * 0.1; if (Math.abs(lock - steer) > 0.05) busy = true; }
+    steerers.forEach(function (h) { h.rotation.y = THREE.MathUtils.degToRad(steer); });
     // the pulse on a change of scene: the car's lines flare and settle, a ring of light runs out over the ground
     if (pulse0 && now < pulse0) busy = true;
     else if (pulse0) {
@@ -276,8 +359,8 @@ function start() {
       if (k < 1) busy = true; else pulse0 = 0;
     }
     if (!calm.matches) {      // the road keeps running, and the wheels turn at the road's speed
-      floorMat.uniforms.uT.value = (now / 1000 * SPEED) % 22; busy = true;
-      spinners.forEach(function (a) { a.rotation.x = -(now / 1000 * SPEED / (a.userData.r || 0.34)) % (Math.PI * 2); });
+      floorMat.uniforms.uT.value = now / 1000 * SPEED; busy = true;
+      spinners.forEach(function (a) { a.rotation.x = -(now / 1000 * SPEED / (a.userData.r || 0.34) + lapSpin) % (Math.PI * 2); });
     }
     place();
     camera.zoom = cur.z;
@@ -294,16 +377,19 @@ function start() {
     to = POSES[n];
     fromFit = { z: cur.z, ox: cur.ox, oy: cur.oy };
     idx = n; mark();
+    if (lap0) { Object.assign(cur, { el: to.el, d: to.d, t: to.t.slice() }); return; }
     if (!calm.matches) { pulse0 = performance.now() + (drag ? 0 : 520); }      // when the camera travels, the pulse lands as it arrives
     if (drag) return;      // the hand has the car: the words follow, the camera stays with the hand
     if (calm.matches) { Object.assign(cur, to, { t: to.t.slice() }, { z: FIT[n].z, ox: FIT[n].ox, oy: FIT[n].oy }); moving = false; }
-    else { t0 = performance.now(); moving = true; }
+    else { t0 = performance.now(); moving = true; turn = Math.sign(to.az - from.az) || 0; }
     kick();
   }).observe(dx, { attributes: true, attributeFilter: ['data-scene'] });
 
   addEventListener('pointermove', function (e) {
     if (calm.matches || e.pointerType === 'touch') return;
     tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+    const hr = host.getBoundingClientRect();
+    ndc.set((e.clientX - hr.left) / hr.width * 2 - 1, -((e.clientY - hr.top) / hr.height * 2 - 1)); hasPointer = true;
     kick();
   });
 
@@ -321,12 +407,13 @@ function start() {
     from = { az: to.az + wrap(cur.az - to.az), el: cur.el, d: cur.d, t: cur.t.slice() };
     fromFit = { z: cur.z, ox: cur.ox, oy: cur.oy };
     if (calm.matches) { Object.assign(cur, to, { t: to.t.slice() }, { z: FIT[idx].z, ox: FIT[idx].ox, oy: FIT[idx].oy }); moving = false; }
-    else { t0 = performance.now(); moving = true; }
+    else { t0 = performance.now(); moving = true; turn = Math.sign(to.az - from.az) || 0; }
     kick();
   }
   dx.addEventListener('pointerdown', function (e) {
     if (e.button || !over(e)) return;
-    drag = { x: e.clientX, az: cur.az, id: e.pointerId };
+    if (lap0) return;
+    drag = { x: e.clientX, az: cur.az, id: e.pointerId, lx: e.clientX, v: 0, far: 0, at: performance.now() };
     moving = false;
     try { dx.setPointerCapture(e.pointerId); } catch (err) {}
     dx.classList.add('is-drag', 'has-turned');
@@ -335,7 +422,9 @@ function start() {
   dx.addEventListener('pointermove', function (e) {
     if (!drag) { dx.classList.toggle('can-drag', over(e)); return; }
     if (e.pointerId !== drag.id) return;
+    drag.far = Math.max(drag.far, Math.abs(e.clientX - drag.x));
     cur.az = drag.az - (e.clientX - drag.x) * 0.32;
+    drag.v = drag.v * 0.7 + (e.clientX - drag.lx) * 0.3; drag.lx = e.clientX;
     let best = 0, bd = 1e9;
     POSES.forEach(function (p, n) { const d = Math.abs(wrap(cur.az - p.az)); if (d < bd) { bd = d; best = n; } });
     if (best !== idx && window.__detail) window.__detail.go(best, true);
@@ -343,12 +432,20 @@ function start() {
   });
   function drop(e) {
     if (!drag || e.pointerId !== drag.id) return;
+    const click = drag.far < 6 && performance.now() - drag.at < 450 && e.type === 'pointerup';
     drag = null;
     dx.classList.remove('is-drag');
     settle();
+    if (click && !calm.matches && !lap0) {
+      // settle() has just sent the camera home; the lap takes it from where it is now
+      moving = false;
+      lapFrom = to.az + wrap(cur.az - to.az);
+      lapAz = Math.abs(wrap(lapFrom)) > 90 ? lapFrom + wrap(180 - lapFrom) : lapFrom + wrap(0 - lapFrom);
+      lap0 = performance.now(); pulse0 = lap0; dx.classList.add('is-lap'); kick();
+    }
   }
   dx.addEventListener('pointerup', drop);
   dx.addEventListener('pointercancel', drop);
 
-  window.__car3d = { poses: POSES, fit: FIT, state: function () { return { ready: ready, reveal: reveal, moving: moving, cur: cur }; } };
+  window.__car3d = { poses: POSES, fit: FIT, state: function () { return { steer: steer, ready: ready, reveal: reveal, moving: moving, cur: cur }; } };
 }
