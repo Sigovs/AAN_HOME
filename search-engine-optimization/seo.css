@@ -131,19 +131,19 @@ html:not([data-v2]) .sx-pos em { padding-left: 0; border-left: 0; letter-spacing
    ported to CSS and set in our own colours: a dark middle, and a rim of blue, red and gold that slowly breathes */
 @property --sx-gap { syntax: "<percentage>"; inherits: false; initial-value: 125%; }
 html[data-v2]:not([data-v3]) .sx-body {
-  --bg: #0b2016; --fg: #fff; --fg2: rgba(255, 255, 255, 0.92); --rule: rgba(255, 255, 255, 0.4);
+  --bg: #0a1c14; --fg: #fff; --fg2: rgba(255, 255, 255, 0.92); --rule: rgba(255, 255, 255, 0.4);
   --acc: #edb000; --band: #edb000; --band-on: #141416; --cut: #fff; --deep: #000; --still: #2a2a2e;
   --duo-a: 0.02, 0.02, 0.03; --duo-b: 1, 0.95, 0.9;
 }
 /* v2: the field is the night landscape of the same race, drawn in dots by grid.js (the 21st.dev gradient it replaced
    is gone). The road runs out of the old screen, up and down the page; the text column stands on plain grass */
-html[data-v2]:not([data-v3]) .dx.sx { background: #0b2016 !important; }
+html[data-v2]:not([data-v3]) .dx.sx { background: #0a1c14 !important; }
 /* ---------- the v2 look (grid.js sets data-sx-var="plain"): a deep emerald ground at every time of day, a thin square frame in place of the
    cabinet, the figure meeting the screen on a glyph boundary (grid.js), a pit board beside the screen, a muted field, and a
    text column set a step larger ---------- */
-html[data-v2]:not([data-v3])[data-sx-var="plain"] .sx-body { --bg: #07150f; }
+html[data-v2]:not([data-v3])[data-sx-var="plain"] .sx-body { --bg: #0a1c14; }
 html[data-v2]:not([data-v3])[data-sx-var="plain"] .dx.sx,
-html[data-v2]:not([data-v3])[data-sx-var="plain"] .dx.sx[data-scene] { --acc: #edb000; background: #07150f !important; }
+html[data-v2]:not([data-v3])[data-sx-var="plain"] .dx.sx[data-scene] { --acc: #edb000; background: #0a1c14 !important; }
 html[data-sx-var="plain"] .sx-win.has-grid { border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.42); }
 @media (min-width: 992px) {
   /* the start lights stand where the small vertical line of type stood; the scene counter comes down to stand under them */
@@ -178,8 +178,10 @@ html[data-v3] .sx-body {
   .sx-body .mast .nav ul a:hover, .sx-body .mast .nav ul a[aria-current="page"] { color: var(--acc); }
   .sx-body .mast .plate--line { color: var(--fg); }
   .sx-body .mast .plate--blue { background: #141416; color: #fff; }
-  /* on the red field the mark is black and white */
-  html[data-v3] .sx-body .logo img { filter: grayscale(1) brightness(1.9) contrast(1.1); }
+  /* Each version has a pair of marks, a primary and a reverse, and a coloured field takes the reverse.
+     v1 (the older, wide mark): reverse = the two A's white, the N and the name in ink (fonts-new/logo-v1-reverse.svg).
+     On a phone the header keeps its own black bar, so the primary stays there. */
+  html:not([data-v2]) .sx-body .logo img { content: url(../fonts-new/logo-v1-reverse.svg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -227,3 +229,7 @@ html[data-v2] .dx.sx h1 { font-size: clamp(54px, min(6vw, 10.6vh), 90px); }
   .sx-side { display: none; }
   .sx .dx-board { padding-top: 0; }
 }
+
+/* v2 and v3 (the newer plate mark): on the emerald ground and on the red field the reverse is used, at every width:
+   a white plate with the letters in ink and the name in white (fonts-new/logo-v2-reverse.svg) */
+html[data-v2] .sx-body .logo img { content: url(../fonts-new/logo-v2-reverse.svg) !important; }

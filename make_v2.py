@@ -13,7 +13,7 @@ PAGES = ['index.html', 'services/index.html', 'website-development/index.html', 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">\n')
-VERSION = '48'
+VERSION = '51'
 
 for page in PAGES:
     html = io.open(page, encoding='utf-8').read()

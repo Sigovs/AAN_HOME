@@ -164,11 +164,11 @@ function chequer(z) {
 /* ---------- the ground (v2 only): the same race, outside the old screen, drawn dot by dot at the screen's own scale.
    Deep emerald in squares that are barely told apart, a few trees at the page's edges, and one pit board held out beside
    the screen that names the three kinds of search. There is no road on the page: the screen is the only place the race is
-   seen. The ground darkens a step with each scene. Nothing here moves.
+   seen. The ground is the same in every scene. Nothing here moves.
    (Four other ways of joining screen and road were tried and dropped; they are kept in _checkpoints/.) ---------- */
 const landOn = document.documentElement.hasAttribute('data-v2') && !document.documentElement.hasAttribute('data-v3');
 const FIELD_Q = ['#5f6f8c', '#8d9199', '#80605c', '#5a7564', '#86735c', '#5d7d84'];      // the field is secondary there: muted bodies
-const GROUND = [{ g1: '#0a1c14', g2: '#0b1e16' }, { g1: '#081811', g2: '#091a13' }, { g1: '#06130d', g2: '#07150f' }];
+const GROUND = { g1: '#0a1c14', g2: '#0b1e16' };      // one ground for every scene: it does not change as the page is scrolled
 let land = null, lights = null;
 /* The start lights: a post of three lamps beside the screen, one for each kind of search. They are the scene's switch
    and the race's start in one: before a race they come on red from the top down, go green as it starts, and then the
@@ -202,7 +202,7 @@ function landscape() {
   if (!land) { land = document.createElement('canvas'); land.className = 'sx-land'; stage.insertBefore(land, stage.firstChild); }
   const sb = stage.getBoundingClientRect(), wb = win.getBoundingClientRect();
   if (!wb.width) return;
-  const scene = wide.matches ? (Number(dx.getAttribute('data-scene')) || 0) : 2, c = GROUND[scene];
+  const c = GROUND;
   const dot = wb.width / RW, W = Math.ceil(sb.width / dot), H = Math.ceil(sb.height / dot);
   land.width = W; land.height = H;
   const g = land.getContext('2d');
@@ -210,6 +210,7 @@ function landscape() {
   const box = function (sel) { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? { l: X(r.left), r: X(r.right), t: Y(r.top), b: Y(r.bottom) } : null; };
   for (let y = 0; y < H; y += 12) for (let x = 0; x < W; x += 12) { g.fillStyle = ((x + y) / 12) % 2 ? c.g2 : c.g1; g.fillRect(x, y, 12, 12); }
   const l = X(wb.left), rr = X(wb.right), count = box('.dx-count'), copy = box('.dx-copy');
+  g.globalAlpha = 0.42;      // everything that stands on the ground is held well back: it is scenery, the screen is the subject
   // The figure meets the screen on purpose. Its last part (90|% · 3|:1 · SE|O) begins exactly at the screen's edge, so the
   // edge falls between two glyphs: the first part is print, the rest is the screen's own dots, and the whole still reads
   Array.prototype.forEach.call(document.querySelectorAll('.sx-fig p'), function (pp) {
@@ -230,6 +231,54 @@ function landscape() {
   const top = Math.round(150 / dot);
   const free = function (x, y, ww, hh) { if (x < 2 || y < top || x + ww > W - 1 || y + hh > H - 2) return false; return keep.every(function (k) { return x + ww < k.l - 4 || x > k.r + 4 || y + hh < k.t - 4 || y > k.b + 4; }); };
   const TREE = ['....DDDD....', '..DDDDLDDD..', '.DDLLDDDDDD.', 'DDDLDDDDDLDD', 'DDDDDDDLDDDD', 'DDLDDDDDDDDD', '.DDDDDLDDDD.', '..DDDDDDDD..', '....DTTD....', '.....TT.....', '.....TT.....'];
+  /* The trackside, in the same dots (our own drawing; the mood board gave the list, not the pictures): patches of sand,
+     parasols seen from above with their shadows, hay bales. They stand in
+     the two margins, left of the text column and right of the scene counter; only the sand may run a little under the text.
+     Colours are held down for the night ground, so the screen stays the brightest thing on the page. */
+  const h2 = function (x, y) { const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return n - Math.floor(n); };
+  const sand = function (cx, cy, a, b) {
+    for (let y = Math.floor(cy - b - 2); y <= cy + b + 2; y++) for (let x = Math.floor(cx - a - 2); x <= cx + a + 2; x++) {
+      if (y < top || x < 0 || x >= W || y >= H) continue;
+      const d = Math.pow((x - cx) / a, 2) + Math.pow((y - cy) / b, 2) + (h2(Math.floor(x / 3), Math.floor(y / 3)) - 0.5) * 0.22;
+      if (d > 1) continue;
+      const n = h2(x, y);
+      g.fillStyle = d > 0.86 ? '#2a2c1a' : (n > 0.93 ? '#55492a' : (n < 0.06 ? '#2c2716' : '#3d351f')); g.fillRect(x, y, 1, 1);
+    }
+  };
+  const parasol = function (cx, cy, R, c1) {
+    const inside = function (dx_, dy_, r) { const ax = Math.abs(dx_), ay = Math.abs(dy_); return Math.max(ax, ay, (ax + ay) * 0.7071) <= r; };
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (inside(x, y, R) && cy + y + 4 >= top) { g.fillStyle = 'rgba(0, 0, 0, 0.42)'; g.fillRect(cx + x + 4, cy + y + 4, 1, 1); }
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+      if (!inside(x, y, R) || cy + y < top) continue;
+      const seg = Math.floor((Math.atan2(y, x) + Math.PI + Math.PI / 8) / (Math.PI / 4)) % 2, lit = x + y < -R * 0.25, dim = x + y > R * 0.55;
+      g.fillStyle = seg ? (lit ? c1[1] : (dim ? c1[2] : c1[0])) : (lit ? '#c9ccc6' : (dim ? '#70746f' : '#9da19b'));
+      g.fillRect(cx + x, cy + y, 1, 1);
+    }
+    g.fillStyle = '#16191a'; g.fillRect(cx - 1, cy - 1, 2, 2);
+    keep.push({ l: cx - R, r: cx + R + 4, t: cy - R, b: cy + R + 4 });
+  };
+  const RED = ['#a32a20', '#cf3a2d', '#6c1a14'], BLUE = ['#2456a8', '#3672d6', '#17376d'];
+  const bale = function (x, y) {
+    if (y < top) return;
+    g.fillStyle = 'rgba(0, 0, 0, 0.4)'; g.fillRect(x + 2, y + 2, 10, 10);
+    g.fillStyle = '#7a6328'; g.fillRect(x + 1, y, 8, 10); g.fillRect(x, y + 1, 10, 8);
+    g.fillStyle = '#9a7f38'; g.fillRect(x + 1, y + 1, 8, 1); g.fillRect(x + 1, y + 1, 1, 7);
+    g.fillStyle = '#4f3f18'; g.fillRect(x + 3, y, 1, 10); g.fillRect(x + 6, y, 1, 10); g.fillRect(x, y + 5, 10, 1);
+    keep.push({ l: x, r: x + 12, t: y, b: y + 12 });
+  };
+  if (wide.matches) {
+    const L = Math.max(18, (copy ? copy.l : Math.round(W * 0.12)) - 7), R0 = (count ? count.r : rr) + 9, Rw = Math.max(18, W - R0);
+    // left margin: sand, a big red parasol above, three bales, a small blue parasol low down
+    sand(Math.round(L * 0.78), Math.round(H * 0.6), Math.round(L * 0.52), Math.round(H * 0.13));
+    parasol(Math.round(L * 0.3), Math.round(H * 0.31), 13, RED);
+    [0, 1, 2].forEach(function (n) { bale(Math.round(L * 0.66), Math.round(H * 0.4) + n * 13); });
+    parasol(Math.round(L * 0.6), Math.round(H * 0.86), 9, BLUE);
+    // right margin: a blue parasol, sand at the foot with two bales, a red parasol cut by the page's corner
+    sand(R0 + Math.round(Rw * 0.5), Math.round(H * 0.84), Math.round(Rw * 0.42), Math.round(H * 0.09));
+    parasol(R0 + Math.round(Rw * 0.36), Math.round(H * 0.56), 13, BLUE);
+    [0, 1].forEach(function (n) { bale(R0 + Math.round(Rw * 0.2) + n * 13, Math.round(H * 0.8)); });
+    parasol(W - 5, Math.round(H * 0.4), 10, RED);
+  }
   // three small stands, each set by hand: top left, bottom left, bottom right. Given as shares of the page
   [[0.018, 0.2], [0.05, 0.255], [0.012, 0.33], [0.03, 0.74], [0.066, 0.8], [0.02, 0.87], [0.925, 0.7], [0.962, 0.76], [0.94, 0.85]].forEach(function (q) {
     const x = Math.round(q[0] * W), y = Math.round(q[1] * H);
@@ -240,6 +289,7 @@ function landscape() {
     }
     keep.push({ l: x, r: x + 12, t: y, b: y + 11 });
   });
+  g.globalAlpha = 1;
   drawLights();
 }
 
