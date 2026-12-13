@@ -86,8 +86,7 @@ html[data-v3] .mast .logo { margin-left: 3px; }
 html[data-v3] .dx-body:not(.lg-body) { background: #101012; }
 html[data-v3] .dx:not(.lg) {
   --navy: #101012; --glow: #edb000;
-  --car-line: #d9dde6; --car-pale: #ffffff; --car-body: #0d0d0f;
-  --wheel-line: #d6a640; --wheel-dot: #6f727a; --wheel-lo: 0.42; --wheel-po: 0.12;
+  --car-line: #d9dde6; --car-pale: #ffffff; --car-wheel: #edb000; --car-body: #0d0d0f;
   --floor-dot: #c9ccd4; --floor-glow: #b8860b;
   background: radial-gradient(78% 70% at 60% 46%, #34353b 0%, #1e1f23 46%, #101012 82%);
 }

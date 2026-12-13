@@ -243,8 +243,7 @@ html[data-v2="inner"]:not([data-v3]) .lg-pill { padding: 0 20px; }
 html[data-v2="inner"]:not([data-v3]) .dx-body:not(.lg-body) { background: #07090d; }
 html[data-v2="inner"]:not([data-v3]) .dx:not(.lg) {
   --navy: #07090d; --glow: #d08a1e;
-  --car-line: #f3d3a0; --car-pale: #fff6e6; --car-body: #0b0a07;
-  --wheel-line: #e09a2c; --wheel-dot: #5e5444; --wheel-lo: 0.45; --wheel-po: 0.10;
+  --car-line: #f3d3a0; --car-pale: #fff6e6; --car-wheel: #edb000; --car-body: #0b0a07;
   --floor-dot: #e3bd78; --floor-glow: #c47a12;
   background: radial-gradient(64% 50% at 60% 66%, #4a3a1e 0%, #251d10 42%, rgba(20, 16, 10, 0) 78%), linear-gradient(180deg, #070b16 0%, #0b0c10 42%, #12100b 100%);
 }

@@ -95,7 +95,7 @@
   // the car is an extra: it loads once the page has loaded and the fields are already usable.
   // With "reduce motion" the page keeps its still picture.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 992px)').matches) {
-    var later = function () { import('../website-development/detail3d.js?v=49').catch(function () { document.querySelector('.dx').classList.add('no-3d'); }); };
+    var later = function () { import('../website-development/detail3d.js?v=50').catch(function () { document.querySelector('.dx').classList.add('no-3d'); }); };
     setTimeout(function () { var s = document.querySelector('.dx'); if (!s.classList.contains('has-3d')) s.classList.add('no-3d'); }, 9000);
     if (document.readyState === 'complete') setTimeout(later, 200); else window.addEventListener('load', function () { setTimeout(later, 200); });
   }

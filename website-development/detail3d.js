@@ -33,7 +33,6 @@ function start() {
   const BLUE = tint('--car-line', '#5f93ff'), PALE = tint('--car-pale', '#a9c6ff'), GOLD = tint('--car-wheel', '#edb000');
   const BODY = tint('--car-body', '#060b1c');
   const num = function (name, fallback) { const v = parseFloat(getComputedStyle(dx).getPropertyValue(name)); return isFinite(v) ? v : fallback; };
-  const WHEEL = tint('--wheel-line', '#d6a640'), TYRE = tint('--wheel-dot', '#4e6596');
   // on a light page light cannot be added to the ground: the drawing is laid down as ink instead
   const INK = getComputedStyle(dx).getPropertyValue('--car-blend').trim() === 'normal';
   const BLEND = INK ? THREE.NormalBlending : THREE.AdditiveBlending;
@@ -228,9 +227,7 @@ function start() {
       tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       o.geometry.applyMatrix4(o.matrixWorld);
       sample(o.geometry);
-      // the wheels: the rim is the one gold drawing on the car; the tyre's dense cloud of points is a dim tone of
-      // the scheme, like dark rubber. (All gold, the points stacked up into acid yellow.)
-      if (o.name === 'wheels') wheels(o.geometry, { line: WHEEL, dot: TYRE, angle: 24, size: num('--wheel-size', 1), lo: num('--wheel-lo', 0.45), po: num('--wheel-po', 0.12), cap: 0.6 });
+      if (o.name === 'wheels') wheels(o.geometry, { line: GOLD, dot: GOLD, angle: 24, size: 1.2, lo: 0.5, po: 0.28 });
       else if (o.name === 'glass') dress(o.geometry, { line: PALE, dot: PALE, angle: 20, size: 1, lo: 0.3, po: 0.12 });
       else dress(o.geometry, { line: BLUE, dot: PALE, angle: 16, size: 1.25, lo: 0.62, po: 0.34 });
     });
