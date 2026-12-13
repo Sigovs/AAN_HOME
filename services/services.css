@@ -1,0 +1,276 @@
+/* All Auto Network — Services. The home page's sibling: same face, header, footer, gold, slash and
+   black plate, and the same skeleton — headline, thin gold line on its plate, the scene with the
+   AAN car in the middle band, services in the lower third either side of one slash. */
+
+:root {
+  --ink: #141416;              /* page ground (same as home) */
+  --gold: #edb000;
+  --blue: #004994;
+  --line: rgba(255, 255, 255, 0.4);
+  --mute: #727272;
+  --side: clamp(24px, 4vw, 48px);
+  --soft: cubic-bezier(.16, .84, .3, 1);
+  --lever: cubic-bezier(.34, 1.28, .44, 1);
+  --slant: 0.554;              /* tan 29deg */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: #fff; font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, p { margin: 0; }
+.ico { flex: 0 0 auto; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.wrap { width: min(100% - 2 * var(--side), 1210px); margin-inline: auto; }
+@media (min-width: 1441px) { .wrap { width: min(100% - 2 * var(--side), 1390px); } }
+
+.skip { position: absolute; left: var(--side); top: -80px; z-index: 50; padding: 12px 18px; background: var(--gold); color: var(--ink); font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* ---------- header (as on the home page) ---------- */
+.mast { position: absolute; inset: 0 0 auto 0; z-index: 20; }
+.mast-row { display: flex; align-items: center; min-height: 74px; margin-top: 20px; }
+.logo { display: block; margin-left: 14px; line-height: 0; }
+.logo img { width: 149px; height: auto; }
+.nav { display: flex; align-items: center; margin-left: auto; }
+.nav ul { display: flex; align-items: center; }
+.nav li { position: relative; padding: 0 25px; }
+.nav li::before { content: ""; position: absolute; right: 0; top: 6.5px; height: 38px; border: 1px solid var(--line); transform: rotate(29deg); }
+.nav li:last-child::before { display: none; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; transition: color .3s ease; }
+.nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--gold); }
+.tools { display: flex; align-items: center; gap: 10px; margin-left: 100px; margin-right: 14px; }
+.plate { display: inline-flex; align-items: center; justify-content: center; height: 44px; color: #fff; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+.plate--line { width: 48px; border: 1px solid var(--line); }
+.plate--line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+.plate--blue { gap: 10px; padding: 0 24px; background: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.plate--blue:hover { background: #fff; color: var(--blue); }
+.burger { display: none; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: hidden; }
+
+/* the pit stop. The photograph is supplied very dark; it is lifted here, raised so the car sits in
+   the middle band, and let down into the ground at the bottom, where the services stand. */
+.stage { --px: 0px; --py: 0px; }
+.scene { position: absolute; inset: 0; }
+.scene-img {
+  position: absolute; left: -1.5%; top: -24%; width: 103%; max-width: none; height: 103%;
+  object-fit: cover; object-position: 50% 50%;
+  filter: brightness(2.5) saturate(1.06) contrast(1.05);
+  transform: translate3d(calc(var(--px) * -1), calc(var(--py) * -1), 0);
+  will-change: transform;
+}
+.scene-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, var(--ink) 0%, var(--ink) 14%, rgba(20, 20, 22, 0.88) 38%, rgba(20, 20, 22, 0.4) 52%, rgba(20, 20, 22, 0) 66%),
+    linear-gradient(90deg, rgba(20, 20, 22, 0.86) 0%, rgba(20, 20, 22, 0.62) 24%, rgba(20, 20, 22, 0.14) 46%, rgba(20, 20, 22, 0) 58%),
+    linear-gradient(180deg, rgba(20, 20, 22, 0.86) 0%, rgba(20, 20, 22, 0.3) 16%, rgba(20, 20, 22, 0) 30%);
+}
+
+/* depth: the number of the chosen service stands huge and faint between the photograph and the type,
+   and moves most; the photograph moves against the pointer, the headline a little with it */
+.ghost {
+  position: absolute; right: 2vw; top: 11vh; z-index: 3;
+  font-size: min(40vw, 70vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.05); white-space: nowrap; pointer-events: none; user-select: none;
+  transform: translate3d(calc(var(--px) * 2.6), calc(var(--py) * 2.2), 0);
+  will-change: transform, filter, opacity;
+}
+.scene-shade { z-index: 2; }
+.intro { transform: translate3d(calc(var(--px) * 0.5), calc(var(--py) * 0.5), 0); will-change: transform; }
+
+/* the nearest plane: a chequered flag coming in from the right edge, soft because it is close.
+   It sways from the edge it hangs from, and the cloth ripples through a moving displacement map. */
+.flag-defs { position: absolute; }
+.flag {
+  position: absolute; z-index: 4; right: -19vw; top: 4vh; width: min(50vw, 92vh); pointer-events: none;
+  transform: translate3d(calc(var(--px) * 3.4), calc(var(--py) * 3), 0);
+  filter: blur(3px) drop-shadow(0 22px 30px rgba(0, 0, 0, 0.5)); will-change: transform;
+}
+.flag-cloth { display: block; width: 100%; height: auto; transform-origin: 100% 40%; transform: rotate(-4deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .flag-cloth { filter: url(#flag-wind); animation: flag-sway 6.5s ease-in-out infinite alternate; }
+  @keyframes flag-sway { from { transform: rotate(-6deg) skewY(-1.6deg) scaleX(0.97); } to { transform: rotate(-2deg) skewY(1.8deg) scaleX(1.03); } }
+  .is-intro .flag { animation: flag-in 1.7s .5s var(--soft) backwards; }
+  @keyframes flag-in { from { translate: 34vw -4vh; opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .flag { transform: none; } }
+@media (max-width: 991px) { .flag, .flag-defs { display: none; } }
+
+/* ---------- the board: the home page's skeleton ---------- */
+.board {
+  position: relative; z-index: 5; flex: 1 1 auto; display: flex; flex-direction: column;
+  padding-top: clamp(108px, 18.9vh, 214px); padding-bottom: clamp(24px, 15vh, 190px);
+}
+h1 { font-size: clamp(34px, min(5vw, 8.4vh), 104px); font-weight: 900; line-height: 0.96; letter-spacing: -0.01em; text-transform: uppercase; }
+h1 .ln { display: block; white-space: nowrap; }
+/* the thin gold line on its black plate, at the size it has on the home page */
+.lead { margin-top: clamp(14px, 2.9vh, 30px); font-size: clamp(30px, min(4.8vw, 8vh), 100px); line-height: 1; }
+.lead span {
+  display: inline-block; margin-left: -0.3em; padding: 0.04em 0.3em 0.03em;
+  background: #000; color: var(--gold);
+  font-weight: 250; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+
+/* the pit lane: six lanes under one rule, a slash between each; the chosen lane opens */
+.list { display: flex; align-items: stretch; margin-top: auto; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.lane { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow .7s var(--soft); }
+.lane.is-on { flex-grow: 1.6; }
+.lane::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--soft); }
+.lane.is-on::after { transform: scaleX(1); }
+/* the slash that parts two lanes, standing beside the numbers as it stands beside the menu words */
+.lane + .lane::before {
+  content: ""; position: absolute; left: 0; top: var(--pad); width: 2px; height: var(--num); background: var(--line);
+  transform: skewX(-29deg); transition: transform .62s var(--lever);
+}
+.lane.is-on + .lane::before { transform: translateX(10px) skewX(-29deg); }
+.lane.is-on::before { transform: translateX(-10px) skewX(-29deg); }
+.list { --pad: clamp(14px, 2.6vh, 28px); --num: clamp(40px, min(4.3vw, 7.4vh), 78px); --gut: clamp(26px, 2.1vw, 44px); }
+.row {
+  position: relative; display: block; height: 100%; overflow: hidden;
+  padding: var(--pad) 0 2px var(--gut);
+  font-size: clamp(14px, 1vw, 15.5px);
+}
+.lane:first-child .row { padding-left: 0; }
+.num { display: block; font-size: var(--num); font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.3); transition: color .4s ease; }
+.name { display: block; margin-top: clamp(8px, 1.6vh, 16px); font-weight: 800; letter-spacing: 0.01em; line-height: 1.22; text-transform: uppercase; opacity: 0.72; transition: opacity .4s ease; }
+.name .l { display: block; white-space: nowrap; }
+.keys {
+  display: block; width: 16.4em; margin-top: clamp(6px, 1.1vh, 12px); min-height: 3em;
+  font-size: 15px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, 0.9);
+  opacity: 0; filter: blur(10px); transform: translateX(-14px); transition: opacity .3s ease, transform .55s var(--soft), filter .5s ease;
+}
+.chev { position: absolute; right: 14px; top: calc(var(--pad) + (var(--num) - 28px) / 2); color: var(--gold); opacity: 0; transform: translateX(-14px); transition: opacity .3s ease, transform .55s var(--soft); }
+.lane.is-on .num { color: var(--gold); }
+.lane.is-on .name { opacity: 1; }
+.lane.is-on .keys, .lane.is-on .chev { opacity: 1; transform: none; transition-delay: .14s; }
+.lane.is-on .keys { filter: blur(0); }
+
+/* ---------- footer (as on the home page) ---------- */
+.foot { position: relative; z-index: 5; padding-bottom: 25px; }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.foot p, .foot p a { color: var(--mute); font-size: 14px; line-height: 17px; }
+.foot p { text-wrap: balance; }
+.foot p a { transition: color .3s ease; }
+.foot p a:hover { color: var(--gold); }
+.foot-tel { display: inline-flex; align-items: center; gap: 10px; min-height: 17px; font-size: 14px; line-height: 17px; white-space: nowrap; }
+.foot-tel .ico { opacity: 0.8; }
+
+/* one screen, no scroll — whenever the window is tall enough to hold the board */
+@media (min-width: 992px) and (min-height: 600px) {
+  html, body { height: 100%; overflow: hidden; }
+  .stage { height: 100vh; height: 100dvh; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .nav li { padding: 0 15px; }
+  .tools { margin-left: 50px; }
+  .mast-row { margin-top: 14px; min-height: 58px; }
+  .logo img { width: 124px; }
+}
+/* narrower desktop: the lanes will not hold the names, so they stand three by two, all open */
+@media (min-width: 992px) and (max-width: 1279px) {
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --num: clamp(30px, 3.4vw, 44px); --pad: 12px; row-gap: 4px; }
+  .lane, .lane.is-on { flex: none; }
+  .lane:nth-child(n+4) { border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .lane:nth-child(4)::before { display: none; }
+  .lane:nth-child(4) .row { padding-left: 0; }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; padding-bottom: 10px; }
+  .num { grid-row: 1 / span 2; min-width: 1.5em; }
+  .name { margin-top: 2px; }
+  .keys { grid-column: 2; width: auto; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .chev { display: none; }
+  .lane.is-on + .lane::before, .lane.is-on::before { transform: skewX(-29deg); }
+}
+
+/* ---------- phone and tablet: composed on their own ---------- */
+@media (max-width: 991px) {
+  .mast { position: relative; background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+  .mast-row { margin-top: 0; min-height: 88px; justify-content: space-between; }
+  .logo { margin-left: 0; }
+  .burger {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 88px; height: 44px; padding: 0 18px;
+    border: 1px solid var(--line); background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+  }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; flex-direction: column; align-items: stretch; margin: 0; padding: 8px var(--side) 24px; background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+  .nav.is-open { display: flex; }
+  .nav ul { flex-direction: column; align-items: stretch; }
+  .nav li { padding: 0; }
+  .nav li::before { display: none; }
+  .nav a { min-height: 52px; font-size: 18px; }
+  .tools { margin: 16px 0 0; }
+
+  .stage { overflow: visible; }
+  .scene { position: relative; inset: auto; height: clamp(240px, 52vw, 440px); overflow: hidden; }
+  .scene-img { left: 0; top: 0; width: 100%; height: 100%; object-position: 62% 60%; transform: none; filter: brightness(2.2) saturate(1.06); }
+  .scene-shade { background: linear-gradient(0deg, var(--ink) 0%, rgba(20, 20, 22, 0) 40%); }
+  .board { display: block; padding: 20px 0 40px; }
+  h1 { font-size: clamp(30px, 8.6vw, 56px); }
+  h1 .ln { white-space: normal; }
+  .lead { margin-top: 14px; font-size: clamp(24px, 7vw, 44px); }
+  .lead span { margin-left: 0; padding: 0.1em 0.36em; }
+  .list { display: block; margin-top: 32px; border-top: 0; --num: 1.5em; }
+  .lane, .lane.is-on { flex: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .lane::before, .lane::after { display: none !important; }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.6em; align-items: start; padding: 16px 0; font-size: clamp(16px, 4.2vw, 22px); overflow: visible; }
+  .num { grid-row: 1 / span 2; min-width: 1.75em; color: var(--gold); }
+  .name { margin-top: 0; opacity: 1; }
+  .name .l { display: inline; white-space: normal; }
+  .keys { grid-column: 2; width: auto; max-width: none; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .ghost { display: none; }
+  .intro { transform: none; }
+  .chev { position: static; grid-column: 3; grid-row: 1 / span 2; align-self: center; opacity: 1; transform: none; }
+  .foot { padding: 8px 0 28px; }
+  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
+  .foot-tel { min-height: 44px; }
+  .foot p a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ---------- first load (class set by the script; without it the page is simply there) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro h1 .ln { animation: fall .58s cubic-bezier(.55, 0, .95, .62) backwards, land .28s var(--soft) backwards; transform-origin: 50% 100%; }
+  .is-intro h1 .ln:nth-child(1) { animation-delay: .2s, .78s; }
+  .is-intro h1 .ln:nth-child(2) { animation-delay: .1s, .68s; }
+  .is-intro .scene-img { animation: focus 1.3s var(--soft) backwards; }
+  .is-intro .ghost { animation: focus 1.5s .3s var(--soft) backwards; }
+  @keyframes focus { from { filter: blur(28px) brightness(1.2); opacity: 0; scale: 1.08; } }
+  .is-intro .lead span { animation: cut .55s .8s var(--soft) backwards; }
+  .is-intro .lane { animation: cut .55s var(--soft) backwards; }
+  .is-intro .lane:nth-child(1) { animation-delay: .72s; }
+  .is-intro .lane:nth-child(2) { animation-delay: .78s; }
+  .is-intro .lane:nth-child(3) { animation-delay: .84s; }
+  .is-intro .lane:nth-child(4) { animation-delay: .9s; }
+  .is-intro .lane:nth-child(5) { animation-delay: .96s; }
+  .is-intro .lane:nth-child(6) { animation-delay: 1.02s; }
+  @keyframes fall { from { transform: translateY(-140vh) scaleY(1.45); } to { transform: translateY(0) scaleY(1); } }
+  @keyframes land { 0% { transform: scaleY(1); } 30% { transform: scaleY(.88); } 65% { transform: scaleY(1.035); } 100% { transform: scaleY(1); } }
+  @keyframes cut { from { clip-path: polygon(-6% -20%, -6% -20%, -26% 120%, -26% 120%); } to { clip-path: polygon(-6% -20%, 134% -20%, 114% 120%, -26% 120%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-img, .lane, .lane::before, .lane::after, .row, .num, .name, .keys, .chev, .nav a, .plate { transition: none !important; }
+  .scene-img, .ghost, .intro { transform: none; }
+  .keys { filter: none; }
+}
+
+/* ---------- moving between pages: a whip pan. The scene you leave streaks away sideways, the next
+   one gathers out of the streaks; the header stays where it is. (blur, then a wide horizontal
+   stretch, reads as motion blur along one axis) ---------- */
+@view-transition { navigation: auto; }
+.mast { view-transition-name: masthead; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-image-pair(root) { isolation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; transform-origin: 50% 50%; }
+  ::view-transition-old(root) { animation: vt-whip-out .46s cubic-bezier(.7, 0, .9, .4) both; }
+  ::view-transition-new(root) { animation: vt-whip-in .78s .3s cubic-bezier(.12, .7, .2, 1) both; }
+  html:active-view-transition-type(from-home)::view-transition-old(root) { display: none; }
+  html:active-view-transition-type(from-home)::view-transition-new(root) { animation-delay: 0s; }
+  ::view-transition-group(masthead) { animation-duration: .3s; }
+  @keyframes vt-whip-out { 60% { opacity: 1; } to { transform: translateX(-60%) scaleX(3.4); filter: blur(16px); opacity: 0; } }
+  @keyframes vt-whip-in { from { transform: translateX(60%) scaleX(3.4); filter: blur(16px); opacity: 0; } 35% { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

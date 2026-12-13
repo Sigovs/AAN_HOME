@@ -289,3 +289,21 @@ footer .footer-center .ico { opacity: .8; }
   .banner-section .banner-bottom .banner-bottom-content { transition: none; transform: none !important; }
   .banner-section .banner-bottom > .row::before { transition: none; }
 }
+
+/* ---------- moving between pages: a whip pan. The scene you leave streaks away sideways, the next
+   one gathers out of the streaks; the header stays where it is. (blur, then a wide horizontal
+   stretch, reads as motion blur along one axis) ---------- */
+@view-transition { navigation: auto; }
+header.fixed-top { view-transition-name: masthead; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-image-pair(root) { isolation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; transform-origin: 50% 50%; }
+  ::view-transition-old(root) { animation: vt-whip-out .46s cubic-bezier(.7, 0, .9, .4) both; }
+  ::view-transition-new(root) { animation: vt-whip-in .78s .3s cubic-bezier(.12, .7, .2, 1) both; }
+  ::view-transition-group(masthead) { animation-duration: .3s; }
+  @keyframes vt-whip-out { 60% { opacity: 1; } to { transform: translateX(60%) scaleX(3.4); filter: blur(16px); opacity: 0; } }
+  @keyframes vt-whip-in { from { transform: translateX(-60%) scaleX(3.4); filter: blur(16px); opacity: 0; } 35% { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

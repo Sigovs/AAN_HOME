@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Dealer Inventory Management | Car Dealer Inventory Management | Auto Inventory Software</title>
+<meta name="description" content="All Auto Network provides a Premier Auto Inventory Management System that allows Car Dealers the ability to easily manage and syndicate their Auto Inventory online. Our Inventory Management System allows Dealers the tools they need to succeed!">
+<link rel="apple-touch-icon" sizes="180x180" href="../wp-content/uploads/fbrfg/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../wp-content/uploads/fbrfg/favicon-16x16.png">
+<link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro');</script>
+<script>
+/* arriving from the home page: it has already streaked away on its own, so only the arrival plays */
+addEventListener('pagereveal', function (e) {
+  try {
+    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    var from = new URL(navigation.activation.from.url).pathname;
+    if (!/\/(services|website-development)\//.test(from)) e.viewTransition.types.add('from-home');
+  } catch (err) {}
+});
+</script>
+<link rel="stylesheet" href="services.css?v=16">
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="../index.html"><img src="../wp-content/themes/hello-elementor/assets/images/brand-logo.svg" alt="All Auto Network home" width="149" height="51"></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="https://www.allautonetwork.com/portfolios/">Portfolio</a></li>
+        <li><a href="index.html" aria-current="page">Services</a></li>
+        <li><a href="https://www.allautonetwork.com/about/">About</a></li>
+        <li><a href="https://www.allautonetwork.com/contact/">Contact</a></li>
+      </ul>
+      <div class="tools">
+        <a class="plate plate--line" href="tel:8477820300" aria-label="Call (847) 782-0300">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="plate plate--blue" href="https://www.allautonetwork.com/login/">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="services" class="stage">
+  <!-- the pit stop: the AAN car and its crew, the same car that stands in the garage on the home page -->
+  <div class="scene" aria-hidden="true">
+    <img class="scene-img" src="pit-stop.jpg" alt="" width="1920" height="1080">
+    <span class="ghost">01</span>
+    <div class="scene-shade"></div>
+    <!-- a chequered flag in the foreground, out of focus; the cloth is rippled by a moving displacement map -->
+    <svg class="flag-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="flag-wind" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="9s" values="0.006 0.012;0.0085 0.017;0.006 0.012" repeatCount="indefinite"/></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></svg>
+    <div class="flag"><img class="flag-cloth" src="flag.webp" alt="" width="1080" height="499"></div>
+  </div>
+
+  <div class="wrap board">
+    <div class="intro">
+      <h1><span class="ln">Six services</span> <span class="ln">One crew</span></h1>
+      <p class="lead"><span>Which is yours?</span></p>
+    </div>
+
+    <!-- the pit lane: six lanes, a slash between each; the chosen lane opens -->
+    <ol class="list" aria-label="Services">
+      <li class="lane"><a class="row" href="../website-development/index.html"><span class="num" aria-hidden="true">01</span><span class="name"><span class="l">Web Site</span> <span class="l">Development</span></span><span class="keys">Design / Engagement / Conversion</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+      <li class="lane"><a class="row" href="https://www.allautonetwork.com/search-engine-optimization/"><span class="num" aria-hidden="true">02</span><span class="name"><span class="l">Search Engine</span> <span class="l">Optimization</span></span><span class="keys">Organic / Contextual / Google my Business</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+      <li class="lane"><a class="row" href="https://www.allautonetwork.com/digital-marketing/"><span class="num" aria-hidden="true">03</span><span class="name"><span class="l">Digital</span> <span class="l">Marketing</span></span><span class="keys">Paid search strategy management</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+      <li class="lane"><a class="row" href="https://www.allautonetwork.com/social-media-technology/"><span class="num" aria-hidden="true">04</span><span class="name"><span class="l">Social Media</span> <span class="l">Technology</span></span><span class="keys">Get connected / Get visible</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+      <li class="lane"><a class="row" href="https://www.allautonetwork.com/aan-website-system/"><span class="num" aria-hidden="true">05</span><span class="name"><span class="l">AAN Web Site</span> <span class="l">System</span></span><span class="keys">Inventory / Web site management</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+      <li class="lane"><a class="row" href="https://www.allautonetwork.com/responsive-engineering/"><span class="num" aria-hidden="true">06</span><span class="name"><span class="l">Responsive</span> <span class="l">Engineering</span></span><span class="keys">Mobile / Desktop / Tablet</span><svg class="ico chev" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></a></li>
+    </ol>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>&copy; 2026 All Auto Network. All Rights Reserved. | <a href="https://www.allautonetwork.com/privacy-policy">Privacy Policy</a> | <a href="https://www.allautonetwork.com/sitemap.xml">Sitemap</a></p>
+      <a class="foot-tel" href="tel:8477820300">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (847) 782-0300
+      </a>
+    </div>
+  </footer>
+</main>
+
+<script src="services.js?v=15" defer></script>
+</body>
+</html>
