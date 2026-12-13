@@ -314,3 +314,6 @@ header.fixed-top { view-transition-name: masthead; }
   header.fixed-top .d-none.d-xl-flex { display: flex !important; }
   header.fixed-top .d-none.d-xl-flex img.img-fluid { width: 124px; height: auto; }      /* the inner pages' size here, so the row sits at one height */
 }
+
+/* links to pages that are not built yet lead nowhere for now (data-off): they look the same, they do not act */
+a[data-off] { cursor: default; }
