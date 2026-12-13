@@ -191,8 +191,7 @@ function start() {
     lines.forEach(function (l) { left = Math.max(left, textRight(l)); });
     left = (left || w * 0.36) - hr.left + gap;
     const right = (count ? count.getBoundingClientRect().left : w * 0.94) - hr.left - gap;
-    const tag = dx.querySelector('.dx-ghost span');      // the fact's label stays readable above the roof
-    const top = (tag ? tag.getBoundingClientRect().bottom + 14 : mast ? mast.getBoundingClientRect().bottom + 8 : h * 0.12) - hr.top;
+    const top = (mast ? mast.getBoundingClientRect().bottom + 8 : h * 0.12) - hr.top;
     const floor = (hint ? hint.getBoundingClientRect().top : foot ? foot.getBoundingClientRect().top : h * 0.9) - hr.top - gap * 0.6;
     car.updateMatrixWorld(true);
     probe.aspect = w / h; probe.updateProjectionMatrix();

@@ -8,7 +8,7 @@
   --px: 0px; --py: 0px;
   --navy: #070b16; --glow: #2f6bff;
   position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: hidden;
-  background: radial-gradient(70% 60% at 62% 52%, #0d2250 0%, #0a1430 42%, var(--navy) 78%);
+  background: radial-gradient(78% 70% at 60% 46%, #10295e 0%, #0b1738 44%, var(--navy) 80%);
 }
 
 /* ---------- the world ---------- */
@@ -26,7 +26,7 @@
 .dx { --tx: 0; --ty: 0; }
 /* the fact stands in the scene's space, behind the car: as the camera swings it turns and slides the other way */
 .dx-ghost {
-  position: absolute; left: 37vw; top: clamp(112px, 15vh, 170px); width: 44vw; height: 46vh; transform-origin: 50% 50%;
+  position: absolute; left: 38vw; top: clamp(150px, 21vh, 240px); width: 44vw; height: 46vh; transform-origin: 50% 50%;
   transform: perspective(1100px) translate3d(calc(var(--tx) * -110px), calc(var(--ty) * -50px), 0) rotateY(calc(var(--tx) * -34deg)) rotateX(calc(var(--ty) * 20deg));
 }
 .dx-ghost p {
@@ -34,9 +34,12 @@
   opacity: 0; filter: blur(28px); transform: translateX(6vw);
   transition: opacity .5s ease, filter .8s var(--soft), transform 1.2s var(--soft);
 }
-.dx-ghost span { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(176, 200, 255, 0.62); }
-.dx-ghost b { display: block; font-size: min(21vw, 37vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; color: rgba(140, 175, 255, 0.085); }
-.dx-ghost .is-word b { font-size: min(11vw, 20vh); line-height: 0.9; }
+/* the figure is darker than the ground, like something stamped into it; its label is laid across it, thin and wide */
+.dx-ghost b { display: block; font-size: min(22vw, 39vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; color: rgba(2, 5, 13, 0.56); }
+.dx-ghost b sup { position: relative; top: 0.06em; margin-left: 0.1em; font-size: 0.22em; line-height: 1; letter-spacing: 0; vertical-align: top; }
+.dx-ghost span { position: absolute; left: 0.9em; top: 47%; font-size: clamp(15px, 1.5vw, 24px); font-weight: 300; line-height: 1; letter-spacing: 0.55em; text-transform: uppercase; white-space: nowrap; color: rgba(205, 216, 240, 0.34); }
+.dx-ghost .is-word b { font-size: min(11.5vw, 21vh); line-height: 0.9; }
+.dx-ghost .is-word span { top: 40%; }
 .dx[data-scene="0"] .dx-ghost p:nth-child(1),
 .dx[data-scene="1"] .dx-ghost p:nth-child(2),
 .dx[data-scene="2"] .dx-ghost p:nth-child(3) { opacity: 1; filter: blur(0); transform: none; }
@@ -60,7 +63,8 @@
 .dx-hud .c4 { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
 .dx-hud .r { position: absolute; display: flex; align-items: baseline; gap: 8px; margin: 0; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; }
 .dx-hud .r b { margin-right: 10px; font-weight: 700; letter-spacing: 0.06em; color: #fff; font-variant-numeric: tabular-nums; }
-.dx-hud .r1 { left: 30px; bottom: 100%; margin-bottom: -6px; }
+.dx-hud .r1 { right: 30px; bottom: 100%; margin-bottom: -6px; }
+.dx-hud .r1 b:last-child { margin-right: 0; }
 .dx-hud .r2 { right: 30px; top: 100%; margin-top: -6px; }
 .dx-hud .r2 b { margin-right: 0; }
 /* a heading tape under the car: it slides as the camera goes round */
@@ -201,7 +205,7 @@
 /* a low window: the column starts higher so its last line keeps clear of the footer */
 @media (min-width: 992px) and (max-height: 700px) {
   .dx-copy { top: 108px; }
-  .dx-ghost { top: 96px; left: 40vw; }
+  .dx-ghost { top: 120px; left: 40vw; }
   .dx-facts { margin-top: 14px; }
   .dx-go { margin-top: 12px; }
   .dx-back { margin-top: 2px; }
