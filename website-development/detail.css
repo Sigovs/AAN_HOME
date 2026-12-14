@@ -313,3 +313,8 @@ html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Arc
     to { clip-path: polygon(0 0%, 100% -55%, 100% 160%, 0 160%); }
   }
 }
+
+/* the "/ 06" of the kicker plate is functional text: never under 14px (Jarvis DNA-TYP-05) */
+.is-plate .dx-kicker-of { font-size: 14px; }
+/* a plate told to wrap may shrink its name cell (a flex item will not go under its text's width otherwise) */
+.dx-svc-open.is-wrap .dx-svc-name { flex: 1 1 auto; min-width: 0; }

@@ -1,0 +1,275 @@
+/* All Auto Network — service 05, AAN Web Site System. Technique: the dealer's lot seen from straight above, drawn as a
+   Swiss modular grid. Each bay is a cell, each car a record of the inventory. The camera moves over the lot:
+     scene 1  Inventory — close on one car, locked in a reticle, its bay and status on a tag;
+     scene 2  Control   — higher; the selection moves from car to car "at the click of a mouse" (a click selects any car);
+     scene 3  Workflow  — the lot turns square to the page and the cars put themselves in order.
+   Header, footer and tokens come from services.css; the text column, the counter and the page-to-page cut come from
+   website-development/detail.css. ws.js draws the lot and moves it.
+   Each version its own ground: v1 a Swiss plan on pale concrete, v2 night asphalt, v3 night blue. */
+
+.ws-body { background: var(--ws-ground) !important; }
+html:root { --ws-ground: #d9d8d3; --ws-paint: rgba(20, 20, 22, 0.62); --ws-paint-2: rgba(20, 20, 22, 0.4); --ws-tx: #141416; --ws-tx-2: rgba(20, 20, 22, 0.86); --ws-shade: rgba(20, 20, 22, 0.3); }
+html[data-v2]:root { --ws-ground: #131416; --ws-paint: rgba(238, 236, 230, 0.5); --ws-paint-2: rgba(238, 236, 230, 0.3); --ws-tx: #f2efe8; --ws-tx-2: rgba(242, 239, 232, 0.84); --ws-shade: rgba(0, 0, 0, 0.75); }
+html[data-v3]:root { --ws-ground: #0c1627; --ws-paint: rgba(160, 196, 255, 0.46); --ws-paint-2: rgba(160, 196, 255, 0.26); --ws-shade: rgba(0, 4, 14, 0.8); }
+
+.dx.ws {
+  --gold: #edb000;
+  /* the ground: concrete or asphalt, a fine grain */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") var(--ws-ground) !important;
+  color: var(--ws-tx);
+}
+html[data-v2] .dx.ws {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 46vw 52vh at 66% 50%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 72%),
+    var(--ws-ground) !important;
+}
+
+/* ---------- the text column and the header in the ground's own ink ---------- */
+.ws :is(h1, .dx-kicker, .dx-facts h2, .dx-go, .dx-num b, .dx-step, .foot-tel) { color: var(--ws-tx) !important; }
+.ws :is(.dx-facts p, .foot p, .foot p a, .dx-num span) { color: var(--ws-tx-2) !important; }
+.ws .dx-ring { border-color: var(--ws-paint-2); color: var(--ws-tx); }
+html[data-v2] .ws .dx-ring { color: var(--gold); }
+.ws .dx-num span { border-top-color: var(--ws-paint-2); }
+.ws .dx-track { background: var(--ws-paint-2); }
+@media (min-width: 992px) {
+  html:not([data-v2]) .ws-body .mast { --line: rgba(20, 20, 22, 0.36); color: #141416; }
+  html:not([data-v2]) .ws-body .mast .nav ul a, html:not([data-v2]) .ws-body .mast .plate--line { color: #141416; }
+  html:not([data-v2]) .ws-body .mast .nav ul a:hover, html:not([data-v2]) .ws-body .mast .nav ul a[aria-current="page"] { color: #8a6400; }
+  html:not([data-v2]) .ws-body .logo img { content: url(../fonts-new/logo-v1-ink.svg); }
+}
+html[data-v2] .ws-body header .logo img { content: url(../fonts-new/logo-v2-reverse.svg) !important; }
+@media (max-width: 991px) { .ws .dx-facts li { border-top-color: var(--ws-paint-2); } html:not([data-v2]) .ws .dx-facts h2 { color: #8a6400 !important; } }
+
+/* ---------- the lot ---------- */
+.ws-stage { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+/* v2 and v3: the asphalt (a generated test plate, no paint on it: the lines are drawn) */
+html[data-v2] .ws-stage { background: url(art/asphalt-2.jpg) 62% 50% / cover no-repeat; }
+html[data-v3] .ws-stage { background: linear-gradient(rgba(12, 22, 39, 0.72), rgba(12, 22, 39, 0.72)), url(art/asphalt-2.jpg) 62% 50% / cover no-repeat; }
+/* the lot fades out under the text column, so the copy reads on the bare ground */
+.ws-cam {
+  position: absolute; inset: 0;
+  transform: translate3d(calc(var(--px) * -0.6), calc(var(--py) * -0.6), 0);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0.55) 36%, #000 48%, #000 84%, rgba(0, 0, 0, 0.4) 98%);
+          mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0.55) 36%, #000 48%, #000 84%, rgba(0, 0, 0, 0.4) 98%);
+}
+html[data-v2] .ws-cam { -webkit-mask-image: none; mask-image: none; }      /* on asphalt the ground itself carries the column */
+html[data-v2] .ws-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10, 10, 12, 0.86) 0%, rgba(10, 10, 12, 0.7) 30%, rgba(10, 10, 12, 0) 50%); }
+.ws-lot { --k: 1; position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1); }
+.is-cut .ws-lot, .is-cut .ws-tag, .is-cut .ws-tick, .is-cut .ws-cell { transition: none !important; }
+
+/* the paint: worn lines and big numbers on the lot; in the table, hairlines and small figures */
+.ws-paint { position: absolute; left: 0; top: 0; overflow: visible; }
+.ws-paint .ln { stroke: var(--ws-paint); stroke-width: 7; fill: none; stroke-linecap: butt; transition: stroke-width 1.2s ease, stroke .8s ease; }
+.ws-paint text { fill: var(--ws-paint); font: 800 64px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.02em; transition: opacity .5s ease; }
+.is-table .ws-paint .ln { stroke-width: calc(var(--k) * 1px); stroke: var(--ws-paint-2); transition-delay: .9s; }
+.is-table .ws-paint text { opacity: 0; transition-delay: 0s; }
+
+/* the table (scene 3) is one row: the rest of the lot fades out */
+.ws-paint .ln.is-outside, .ws-car.is-outside { transition: opacity .9s ease, filter 1.2s ease, transform 1.2s cubic-bezier(.62, 0, .22, 1); }
+.is-table .ws-paint .ln.is-outside, .is-table .ws-car.is-outside, .is-table .ws-cell.is-outside { opacity: 0 !important; pointer-events: none; }
+
+/* a car that has not arrived yet (it drives in during scene 2), or one that has been sold and has left (scene 3) */
+.ws-car.is-away, .ws-tick.is-away, .ws-cell.is-away, .ws-car.is-gone, .ws-cell.is-gone { visibility: hidden; }
+
+/* tyre marks from the turn: faint, soft, gone in a couple of seconds */
+.ws-trails { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ws-skid { fill: none; stroke: #050506; stroke-linecap: butt; }
+html:not([data-v2]) .ws-skid-g { opacity: 0.5; }
+
+/* a car: a drawn stand-in, nose up, 120 × 260 lot units, its contact shadow under it */
+.ws-car { position: absolute; left: -60px; top: -130px; width: 120px; height: 260px; transform: var(--at) translate(0, 0) scale(1); transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s cubic-bezier(.62, 0, .22, 1); }
+.ws-car svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 12px var(--ws-shade)); }
+.ws-car .b { fill: var(--body); }
+/* a photograph: its car's body (about 70% of the picture's height) fills the 260-unit length */
+.ws-car.has-img img { position: absolute; left: 50%; top: 50%; width: 174px; height: 347px; margin: -173.5px 0 0 -87px; max-width: none; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)); }
+.ws-car .g { fill: #0d0f12; }
+.ws-car .k { fill: #121316; }
+.ws-car .s { fill: url(#ws-sheen); }
+html:not([data-v2]) .ws-car svg { filter: drop-shadow(0 5px 7px var(--ws-shade)); }
+/* scene 2: the neighbours step back; scene 3: the cars step back into the top of their cells, small, and only the
+   lead car keeps its colour */
+/* scene 1: the neighbours are out of focus and lower, like a shallow depth of field under the lead car */
+/* scene 1: the neighbours stay sharp and real; they only step back in light and contrast (about a third), so the
+   yellow car leads by itself, as in an aerial photograph */
+[data-scene="0"].is-settled .ws-car:not(.is-lead) { filter: brightness(0.68) contrast(0.9) saturate(0.88); }
+[data-scene="1"] .ws-car:not(.is-lead) { opacity: 0.8; }
+.is-table .ws-car { transform: var(--at) translate(0, -6px) scale(0.92); }      /* parked as they were: lively */
+.is-table .ws-car:not(.is-lead) { opacity: 0.85; filter: grayscale(0.7); }
+/* the picked car (scene 3): colour back, drawn to the middle of its bay, its bay lit; its status row brightens */
+.is-table .ws-car { transition-property: opacity, filter, transform, translate; transition-duration: .5s, .5s, 1.2s, .6s; transition-timing-function: ease, ease, cubic-bezier(.62, 0, .22, 1), cubic-bezier(.3, .8, .25, 1); }
+.is-table .ws-car.is-hot { opacity: 1; filter: none; translate: 0 44px; }
+.is-table.is-picking .ws-car:not(.is-hot) { opacity: 0.6; }
+.is-table.is-picking .ws-baylit { opacity: 1; transition: opacity .25s ease; }
+.is-table.is-picking .ws-cell:not(.is-hot) { opacity: 0.55; }
+
+/* the corners: four hairline-thin brackets close round the lead car, the board's size at every camera height */
+.ws-aim { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+/* ---------- the instruments: monochrome, hairline, like an avionics display. The only colour on the lot is the
+   lead car itself ---------- */
+.ws-aim > i { position: absolute; width: calc(var(--k) * 22px); height: calc(var(--k) * 22px); border: 0 solid var(--ws-tx); opacity: 0; transition: transform .38s cubic-bezier(.3, .9, .3, 1), opacity .2s ease; }
+.ws-aim > i:nth-child(1) { left: -84px; top: -150px; border-width: calc(var(--k) * 1.5px) 0 0 calc(var(--k) * 1.5px); transform: translate(-40px, -40px); }
+.ws-aim > i:nth-child(2) { left: 84px; top: -150px; margin-left: calc(var(--k) * -22px); border-width: calc(var(--k) * 1.5px) calc(var(--k) * 1.5px) 0 0; transform: translate(40px, -40px); }
+.ws-aim > i:nth-child(3) { left: -84px; top: 150px; margin-top: calc(var(--k) * -22px); border-width: 0 0 calc(var(--k) * 1.5px) calc(var(--k) * 1.5px); transform: translate(-40px, 40px); }
+.ws-aim > i:nth-child(4) { left: 84px; top: 150px; margin: calc(var(--k) * -22px) 0 0 calc(var(--k) * -22px); border-width: 0 calc(var(--k) * 1.5px) calc(var(--k) * 1.5px) 0; transform: translate(40px, 40px); }
+.is-aimed .ws-aim > i { opacity: 0.9; transform: none; }
+/* a ladder of ticks down one long side, as on a display's scale */
+.ws-scale { position: absolute; left: -84px; top: -100px; width: calc(var(--k) * 8px); margin-left: calc(var(--k) * -16px); height: 200px; background: repeating-linear-gradient(180deg, var(--ws-tx) 0 calc(var(--k) * 1px), transparent 0 25px); opacity: 0; transition: opacity .3s ease .25s; }
+.ws-wedge { display: none; }
+.is-aimed .ws-scale { opacity: 0.55; }
+.is-table .ws-scale { opacity: 0; transition-delay: 0s; }
+.is-table .ws-aim > i { opacity: 0; transition-delay: 0s; }
+/* the selected car, as on a spacecraft's display: a band of light scans its own silhouette nose to tail, then rests;
+   and a thin halo breathes round the body itself, following its shape, never a box */
+.ws-pulse { display: none; }
+.ws-scan { position: absolute; left: 50%; top: 50%; width: 174px; height: 347px; margin: -173.5px 0 0 -87px; pointer-events: none; opacity: 0;
+  background:
+    linear-gradient(180deg, transparent 49.55%, rgba(255, 255, 255, 0.95) 49.65%, rgba(255, 255, 255, 0.95) 49.9%, transparent 50%) 0 0 / 100% 300% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 5px) 0 0 / 100% 100%,
+    linear-gradient(180deg, transparent 45%, rgba(255, 255, 255, 0.18) 49.6%, transparent 49.7%) 0 0 / 100% 300% no-repeat;
+  -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; mix-blend-mode: screen; }
+.is-aimed .ws-scan { opacity: 0; animation: none; }      /* retired: the light now passes over the whole lot (.ws-sweep) */
+/* the light band over the whole lot was tried and dropped (Alex, 2026-12-14: reads as an imitation) */
+.is-table .ws-scan { opacity: 0; animation: none; }
+@keyframes ws-scan { 0% { background-position: 0 100%, 0 0, 0 100%; opacity: 1; } 45% { background-position: 0 0%, 0 0, 0 0%; opacity: 1; } 46%, 100% { background-position: 0 0%, 0 0, 0 0%; opacity: 0; } }
+.is-aimed .ws-car.is-lead img { animation: ws-halo 3.6s ease-in-out infinite; }
+/* scene 2: the lead car settles square in the middle of its bay, and the whole bay lights up as a selected cell —
+   instead of a glow round the car */
+.ws-baylit { position: absolute; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  background: linear-gradient(0deg, rgba(47, 155, 255, 0.3), rgba(47, 155, 255, 0.12));
+  box-shadow: inset 0 0 calc(var(--k) * 26px) rgba(80, 175, 255, 0.55), 0 0 calc(var(--k) * 22px) rgba(47, 155, 255, 0.35); }
+[data-scene="1"] .ws-baylit { opacity: 1; transition-delay: .9s; }
+[data-scene="1"] .ws-car.is-lead { transform: var(--at0) translate(0, 0) scale(1); }
+/* the pull: the bay's middle is 66 lot units nearer its mouth than where the car parks; the corners and its ID come along */
+.ws-car.is-lead, .ws-aim, .ws-tick.is-lead { transition-property: opacity, filter, transform, translate; }
+.ws-car.is-lead, .ws-aim { transition-duration: 1.2s, 1.2s, 1.2s, .9s; transition-timing-function: ease, ease, cubic-bezier(.62, 0, .22, 1), cubic-bezier(.55, 0, .15, 1); }
+.ws-tick.is-lead { transition-duration: .2s, .2s, 1.6s, .9s; transition-timing-function: ease, ease, cubic-bezier(.62, 0, .22, 1), cubic-bezier(.55, 0, .15, 1); }
+[data-scene="1"].is-pulled .ws-car.is-lead, [data-scene="1"].is-pulled .ws-aim, [data-scene="1"].is-pulled .ws-tick.is-lead { translate: 0 66px; }
+[data-scene="1"] .ws-glow { display: none; }
+[data-scene="1"] .ws-car.is-lead img { animation: none; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)); }
+html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shadow: inset 0 0 calc(var(--k) * 20px) rgba(47, 155, 255, 0.35); }
+/* scene 1 has no selection light at all: no blue underglow, no halo round the lead car */
+[data-scene="0"] .ws-glow { display: none; }
+[data-scene="0"] .ws-car.is-lead img { animation: none; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)); }
+.ws-glow { position: absolute; left: 50%; top: 50%; width: 174px; height: 347px; margin: -173.5px 0 0 -87px; filter: blur(16px); opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.ws-glow i { position: absolute; inset: 0; background: #2f9bff; transform: scale(1.12, 1.06); -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; }
+.is-aimed .ws-glow { opacity: 1; animation: ws-under 3.6s ease-in-out infinite; }
+.is-table .ws-glow { opacity: 0; animation: none; }
+@keyframes ws-under { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.is-table .ws-car.is-lead img { animation: none; }
+@keyframes ws-halo {
+  0%, 100% { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 6px rgba(40, 150, 255, 0.55)) drop-shadow(0 0 22px rgba(30, 120, 255, 0.35)); }
+  50% { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(70, 175, 255, 0.95)) drop-shadow(0 0 42px rgba(30, 130, 255, 0.75)); }
+}
+
+/* the tag: upright and at true size whatever the camera does; a dashed leader draws out, then a small label and a
+   filled status pill, like "TAXI / ACT" on the display */
+.ws-tag { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1); pointer-events: none; }
+.ws-lead { position: absolute; left: 0; bottom: 0; width: 80px; height: 80px; overflow: visible; }
+.ws-lead polyline { fill: none; stroke: var(--ws-tx); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; opacity: 0; transition: opacity .3s ease; }
+.ws-plate { position: absolute; left: 86px; top: -84px; display: grid; justify-items: start; gap: 7px; margin: 0; white-space: nowrap; opacity: 0; translate: 0 6px; transition: opacity .3s ease .25s, translate .4s cubic-bezier(.3, .8, .3, 1) .25s; }
+.ws-plate small { color: var(--ws-tx-2); font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; }
+.ws-plate small b { color: var(--ws-tx); font-weight: 400; }
+.ws-pill { padding: 6px 10px 5px; border-radius: 3px; background: var(--ws-tx); color: var(--ws-ground); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+/* the line starts at the car with a small open ring */
+.ws-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 1px solid var(--ws-tx); border-radius: 50%; opacity: 0; transition: opacity .2s ease; }
+.is-tagged .ws-dot, .is-tagged .ws-lead polyline { opacity: 0.9; }
+.is-tagged .ws-plate { opacity: 1; translate: 0 0; }
+.ws-tag.is-left .ws-lead { left: auto; right: 0; transform: scaleX(-1); }
+.ws-tag.is-left .ws-plate { left: auto; right: 86px; justify-items: end; }
+
+/* scene 2: over each car a small triangle with its ID lights up, one after another, from the lead car outwards */
+.ws-marks { position: absolute; left: 0; top: 0; }
+.ws-tick, .ws-cell { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1); pointer-events: none; }
+.ws-tick { display: grid; justify-items: center; gap: 6px; width: 0; translate: 0 -100%; }
+.ws-tick::before { content: ""; order: 2; width: 18px; height: 14px; background: var(--ws-tx); filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8)); clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: 0; translate: 0 -6px; transition: opacity .2s ease, translate .3s cubic-bezier(.3, .9, .3, 1); }
+.ws-tick b { order: 1; padding: 5px 7px 4px; border-radius: 3px; background: rgba(10, 10, 12, 0.82); color: #f2efe8; font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.12em; white-space: nowrap; opacity: 0; transition: opacity .2s ease .1s; }
+.ws-tick.is-on::before { opacity: 1; translate: 0 0; }
+.ws-tick.is-on b { opacity: 1; }
+.is-table .ws-tick { opacity: 0; }
+/* the lead car's ID: lit in the accent and pulsing, the one record the click picked */
+.ws-tick.is-lead b { background: var(--gold); color: #141416; }
+.ws-tick.is-lead::before { background: var(--gold); }
+.ws-tick.is-lead.is-on b { animation: ws-id 1.6s ease-out infinite; }
+@keyframes ws-id { 0% { box-shadow: 0 0 0 0 rgba(237, 176, 0, 0.75); } 70% { box-shadow: 0 0 0 10px rgba(237, 176, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(237, 176, 0, 0); } }
+
+/* scene 3: each bay a cell of the table, its number and status set flush left; the status as a pill: filled when
+   available, outlined when pending, struck when sold. The words carry the meaning, not a colour */
+.ws-cell { display: grid; gap: 7px; justify-items: start; margin: 0; color: var(--ws-tx); opacity: 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .25s ease; white-space: nowrap; }
+.ws-cell b { color: var(--ws-tx-2); font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; }
+/* the status as plain words in the table's one face: white when available, grey when pending, grey and struck when
+   sold. No pills: the only filled block is the hovered row's, and the plate's */
+.ws-cell span { padding: 4px 0 3px; font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ws-tx); transition: background-color .25s ease, color .25s ease, padding .25s ease; }
+.ws-cell .is-pending { color: var(--ws-tx-2); }
+.ws-cell .is-sold { color: var(--ws-tx-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ws-cell.is-hot span { padding: 4px 7px 3px; background: #fff; color: #000; text-decoration: none; }
+.is-table .ws-cell { opacity: 1; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .4s ease calc(1.5s + var(--i) * 40ms); }
+.ws-cell.is-lead b { color: var(--ws-tx); }
+.ws-cell.is-lead b::before { content: "\25B2  "; color: var(--gold); }
+.ws-head { position: absolute; left: 0; top: 0; display: flex; gap: 0; margin: 0; transform-origin: 0 0; color: var(--ws-tx-2); font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .25s ease; pointer-events: none; }
+.ws-head span:first-child { width: 7.4em; }
+.is-table .ws-head { opacity: 0; }      /* the plate over the table is its head now */
+/* the count: a dot-matrix figure over the table, labelled as sample data */
+/* the summary over the table: the same ticket as a car's card — one face, white hairline cells on black, Available
+   marked by inversion — so the two swap in the same slot like two states of one plate */
+.ws-sum { position: absolute; left: 0; top: 0; box-sizing: border-box; translate: 0 -100%;      /* square to the page, over the tilted lot */ margin: 0; border: 1px solid #fff; background: #000; color: #fff;
+  font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap;
+  opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.ws-sum b.ws-sum-n { display: none; }
+
+/* the card of a hovered car: the bay's own ticket. One face (Roboto Mono), white hairline cells on black, no radius,
+   no shadow, no colour; the status marked by inversion. It takes the summary's slot over the table, at its tilt, so
+   every car's data appears in the same place */
+.ws-card { position: absolute; left: 0; top: 0; z-index: 4; box-sizing: border-box; translate: 0 -100%;      /* square to the page, over the tilted lot */ border: 1px solid #fff; background: #000; color: #fff;
+  font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.ws-card.is-on { opacity: 1; }
+/* one structure for both plates: three equal columns, a small grey caption over a large value; the marked cell (by
+   inversion) always on the right; one full-width line below */
+.ws-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #fff; border-bottom: 1px solid #fff; }
+.ws-cells > span { display: grid; align-content: space-between; gap: 8px; box-sizing: border-box; height: 80px; padding: 10px 12px 11px; background: #000; overflow: hidden; }      /* one fixed height in both states: nothing jumps */
+.ws-cells em { color: rgba(255, 255, 255, 0.64); font-style: normal; }
+.ws-cells b { font: 500 28px/0.9 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+.ws-cells strong { font-weight: 500; line-height: 1.15; }
+.ws-cells .ws-st { background: #fff; color: #000; }
+.ws-cells .ws-st em { color: rgba(0, 0, 0, 0.6); }
+.ws-cells .ws-st.is-pending { background: #000; color: #fff; }
+.ws-cells .ws-st.is-pending em { color: rgba(255, 255, 255, 0.64); }
+.ws-cells .ws-st.is-sold { background: #000; color: rgba(255, 255, 255, 0.64); }
+.ws-cells .ws-st.is-sold strong { text-decoration: line-through; }
+.ws-vin { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center; box-sizing: border-box; height: 38px; padding: 0 12px; }
+.ws-vin em { color: rgba(255, 255, 255, 0.64); font-style: normal; }
+.ws-vin code { font: inherit; letter-spacing: 0.1em; }
+.is-table .ws-sum.is-hidden { opacity: 0; transition: opacity .35s ease 0s; }
+.is-table.is-live .ws-sum { transition: opacity .35s ease 0s; }      /* after its first entrance: the same soft swap as the card */
+.is-table .ws-sum { opacity: 1; transition-delay: 1.8s; }
+
+/* the hand on the mouse, scene 2: it goes to the lead car and clicks it */
+.ws-cursor { position: absolute; left: 0; top: 0; width: 28px; height: 28px; opacity: 0; pointer-events: none; transition: transform .8s cubic-bezier(.5, 0, .2, 1), opacity .3s ease; }
+.ws-cursor path { fill: #fff; stroke: #141416; stroke-width: 1.4; stroke-linejoin: round; }
+.ws-cursor.is-on { opacity: 1; }
+.ws-cursor.is-click { animation: ws-click .32s ease; }
+@keyframes ws-click { 50% { scale: 0.84; } }
+
+/* ---------- reduced motion: the camera cuts, every state is shown at rest ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ws-lot, .ws-tag, .ws-aim > i, .ws-car, .ws-cursor, .ws-tick, .ws-tick::before, .ws-tick::after, .ws-cell, .ws-lead polyline, .ws-tag p, .ws-paint .ln, .ws-paint text, .ws-sum, .ws-head, .ws-plate, .ws-dot, .ws-scale, .ws-wedge { transition: none !important; animation: none !important; }
+  .ws-cam { transform: none; }
+  .ws-scan, .ws-sweep { display: none; }
+  .ws-tick.is-lead.is-on b { animation: none; }
+  .ws-glow { animation: none !important; }
+  .ws-car.is-lead img { animation: none !important; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(60, 165, 255, 0.85)) drop-shadow(0 0 30px rgba(30, 125, 255, 0.55)); }
+}
+
+/* ---------- phone and tablet: one still of the lot above the copy ---------- */
+@media (max-width: 991px) {
+  .ws-stage { position: relative; inset: auto; height: min(92vw, 560px); }
+  .ws-cam { transform: none; -webkit-mask-image: none; mask-image: none; }
+  .ws-cursor { display: none; }
+  .ws-lead { width: 40px; height: 40px; }
+  .ws-plate { left: 44px; top: -60px; }
+  .ws-tag.is-left .ws-plate { right: 44px; }
+  .ws-sum, .ws-card { display: none; }
+  html[data-v2] .ws-stage::after { background: linear-gradient(rgba(10, 10, 12, 0) 70%, rgba(10, 10, 12, 0.7)); }
+  .ws .dx-board { padding-top: 0; }
+}

@@ -47,4 +47,7 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
 - **Clips**: actors are stacked-alpha H.264 joined in WebGL so Safari plays them transparent.
   Use `social-media-technology/tools/encode.sh`.
 - **SEO game (02)**: you steer only with the pointer on the arcade screen. Off the screen, the car drives itself.
+- **Page 05 (inventory lot)**: real car photos only, never drawn stand-ins; no white scan or light sweep over the lot
+  ("imitation"); no rounded "soap-box" selection frames. Step 03 keeps the whole two-row lot as the table. A one-row
+  version was tried live: it has its own charm but loses the mood; kept as an option, not now (Alex, 2026-12-14).
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

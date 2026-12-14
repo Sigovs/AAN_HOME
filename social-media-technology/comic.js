@@ -341,10 +341,11 @@
     if (!wide.matches) return;
     // the kicker plate too: past the same line it drops its count and closes its tracking; if that is not enough its
     // name takes two lines inside its cell
-    var edge = stage.getBoundingClientRect().left - 24;
-    if (plate && plate.getBoundingClientRect().right > edge) {
+    // measured without transforms: the plate starts at the board's edge, whatever the column's drift or intro is doing
+    var edge = stage.getBoundingClientRect().left - 32, from = document.querySelector('.dx-board').getBoundingClientRect().left;
+    if (plate && from + plate.offsetWidth > edge) {
       plate.classList.add('is-tight');
-      if (plate.getBoundingClientRect().right > edge) { plate.classList.add('is-wrap'); plate.style.maxWidth = Math.floor(edge - plate.getBoundingClientRect().left) + 'px'; }
+      if (from + plate.offsetWidth > edge) { plate.classList.add('is-wrap'); plate.style.maxWidth = Math.floor(edge - from) + 'px'; }
     }
     // measured without transforms (the column drifts and slides in): the board's edge and the lines' own widths
     var board = document.querySelector('.dx-board').getBoundingClientRect().left;

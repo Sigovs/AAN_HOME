@@ -151,9 +151,11 @@ html .dx.dm {
 }
 /* the car is a cut-out (tape2_transparent.png): it stands on that ground, at the right */
 html .dm-stage::before {
-  content: ""; position: absolute; left: 30vw; top: 50%; width: var(--cw); aspect-ratio: 1672 / 941; transform: translateY(-50%);
+  content: ""; position: absolute; left: 30vw; top: auto; bottom: 0; width: var(--cw); aspect-ratio: 1672 / 941;
   background: url(work/bg.webp) center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+  /* the picture's own bottom edge cuts the bumper: it sits on the page's bottom edge, a clean crop, no fade (Alex,
+     2026-12-14). Only the top melts into the dark */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%);
 }
 html .dm-p, html .dm-ab { display: none; }
 /* grain over everything, as on the other sheets */
@@ -164,7 +166,7 @@ html .dm-word { display: none; }
    scene more paper labels are slapped onto the bodywork (they come down from above the sheet, in steps, and stay).
    A click on the car sticks a cross of black tape where you clicked. */
 .dm-deck { display: none; }
-html .dm-deck { display: block; position: absolute; z-index: 3; left: 30vw; top: 50%; width: var(--cw); aspect-ratio: 1672 / 941; transform: translateY(-50%); pointer-events: none; }
+html .dm-deck { display: block; position: absolute; z-index: 3; left: 30vw; top: auto; bottom: 0; width: var(--cw); aspect-ratio: 1672 / 941; pointer-events: none; }
 .dm-st, .dm-tx, .dm-lamp, .dm-half, .dm-ad, .dm-list { position: absolute; left: var(--x); top: var(--y); }
 .dm-st {
   padding: 0.7em 1.1em 0.6em; color: #17161a; white-space: nowrap; isolation: isolate;
@@ -289,5 +291,5 @@ html .dm-rows p:last-child::after { top: auto; bottom: -1px; }
 /* v3: the car fills the frame at any window. It is as wide as it was on a wide screen (74vw), but never shorter than the
    window needs: on a narrower or taller window it grows and runs off the right-hand edge, its left side staying where
    it was, clear of the text. --u is one hundredth-and-a-bit of the car: everything stuck on it is sized in that unit. */
-html .dx.dm { --cw: max(74vw, 132vh); --u: calc(var(--cw) / 74); }
+html .dx.dm { --cw: min(max(74vw, 132vh), (100vh - 100px) * 1.777); --u: calc(var(--cw) / 74); }      /* the car always fits under the header */
 @media (max-width: 991px) { html .dx.dm { --cw: 150vw; } }
