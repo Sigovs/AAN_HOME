@@ -7,7 +7,7 @@
 #          Also writes <out>-0.webp and <out>-1.webp, the first and the last frame with real alpha, for the still states.
 #   plate  a full-frame picture inside a panel. Plain H.264 MP4 plus <out>-0.jpg and <out>-1.jpg.
 #
-#   tools/encode.sh actor <src> <out-base> [key-hex|none] [width] [similarity] [blend]
+#   tools/encode.sh actor <src> <out-base> [key-hex|none] [width] [similarity] [blend] [alpha-floor]
 #   tools/encode.sh plate <src> <out-base> [width]
 #
 # e.g.  tools/encode.sh actor "../MOOD!!!!/04 — SOCIAL MEDIA TECHNOLOGY/video/video.mp4" art/r2a 0x38F331 960
@@ -20,6 +20,9 @@ if [ "$kind" = actor ]; then
   key=${4:-0x00FF00}; w=${5:-960}; sim=${6:-0.16}; bl=${7:-0.06}
   if [ "$key" = none ]; then cut="format=rgba"
   else cut="chromakey=$key:$sim:$bl,despill=type=green:mix=0.6:expand=0.1,format=rgba"; fi
+  # optional 8th argument: keep only the solid parts. Light over green (a headlight beam, a glow) keys into a muddy
+  # half-transparent haze; "0.5" drops every pixel less than half opaque and keeps the drawing crisp
+  if [ -n "${8:-}" ]; then cut="$cut,colorlevels=aimin=$8:aimax=$(python -c "print(min(1,$8+0.3))")"; fi
   # colour premultiplied (black where transparent: no green fringe after compression), alpha as grey under it
   "$FF" -v error -y -i "$src" -filter_complex \
     "[0:v]$cut,scale=$w:-2:flags=lanczos,premultiply=inplace=1,format=rgba,split[c][a];[a]format=rgba,alphaextract,format=gray,format=rgb24[m];[c]format=rgb24[k];[k][m]vstack,format=yuv420p[v]" \

@@ -1,7 +1,7 @@
 /* All Auto Network — service 04, Social Media Technology. Technique: a living comic, modern American cinematic comic
    book. One page of three rows on drawing paper: a wide panel, two panels, a wide panel, one row per scene. Each row
    plays its clips once and holds the last frame; what breaks out of a panel is a clip with alpha laid over the frame.
-   art/v/ holds the generated clips; art/tmp/ holds stand-ins made from the old pictures, marked TEMP on the page.
+   art/v/ holds the generated clips (encoded with tools/encode.sh).
    Header, footer and tokens come from services.css; the text column, the counter and the page-to-page cut come from
    website-development/detail.css, so the text blocks are the same on every service. */
 
@@ -29,15 +29,65 @@
 @media (max-width: 991px) { .cm .dx-facts li { border-top-color: rgba(20, 20, 22, 0.28); } .cm .dx-facts h2 { color: var(--red) !important; } }
 
 /* ---------- the comic ---------- */
-.cm-stage { position: absolute; z-index: 1; left: 41vw; right: max(13vw, calc(50vw - 620px)); top: clamp(112px, 14vh, 150px); bottom: clamp(74px, 10vh, 108px); }
+.cm-stage { position: absolute; z-index: 1; left: 41vw; right: max(13vw, calc(50vw - 620px)); top: clamp(140px, 18vh, 196px); bottom: clamp(74px, 10vh, 108px); }
 
 /* a panel: a frame in ink. The plate inside is cut by the frame; the actor is the panel's sibling layer and is not, so it
    breaks out. Panels make no stacking context, so every actor lies over every frame, and the lead actor (2a) over all */
 .cm-p { position: absolute; cursor: pointer; }
 .cm-f { position: absolute; z-index: 1; inset: 0; overflow: hidden; border: 3px solid var(--ink); background: var(--ink); }
+/* an action panel with no plate: ink, and speed lines thrown from the point the action starts (--ox --oy), clear
+   around that point. Still: nothing here moves */
+.cm-f.is-speed { background: var(--ink); }
+.cm-f.is-speed::after { content: ""; position: absolute; z-index: 0; inset: -25%; background: repeating-conic-gradient(from 0deg at calc((var(--ox, 50%) + 25%) / 1.5) calc((var(--oy, 50%) + 25%) / 1.5), rgba(150, 172, 205, 0.2) 0 0.55deg, transparent 0.55deg 4.6deg); transform-origin: calc((var(--ox, 50%) + 25%) / 1.5) calc((var(--oy, 50%) + 25%) / 1.5); }
+.cm-f.is-speed::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle at var(--ox, 50%) var(--oy, 50%), var(--ink) 0 18%, rgba(20, 20, 22, 0) 58%); }
+/* the lines rush the moment their scene comes, before the clip has moved: jolts outward, as a manga panel shakes */
+@keyframes cm-rush { 0% { transform: scale(1) rotate(0deg); } 33% { transform: scale(1.07) rotate(1.1deg); } 66% { transform: scale(1.03) rotate(-0.8deg); } 100% { transform: scale(1) rotate(0deg); } }
+@media (prefers-reduced-motion: no-preference) { .cm-p.is-now .cm-f.is-speed::after { animation: cm-rush .42s steps(3, end) infinite; } }
+/* the panels of the current scene lift a little over the others, the rest settle (comic.js .is-now); a panel holding
+   the lead actor rides above its row so the break-out stays on top */
+.cm-p { z-index: 1; transform: translateY(var(--dy, 0)) rotate(var(--tilt, 0deg)) scale(var(--sc, 1)); transform-origin: var(--origin, 50% 50%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+/* each panel has its own rise (--up) and fall (--down) and its own moment (--dl): a row is not one block, its panels
+   settle at different heights, as sheets laid by hand. A row held by the next scene (.is-held, scene 03 holds row 02)
+   rises further (--held), and the new panel is dropped on top of the pile, larger and turned a little (--scale-up,
+   --tilt-up, from its --origin) */
+.cm-p { transition-delay: var(--dl, 0s); }
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .cm-p { --dy: var(--down, 1vh); }
+  .cm-p.is-now { --dy: var(--up, -2.6vh); --tilt: var(--tilt-up, 0deg); --sc: var(--scale-up, 1); }
+  .cm-p.is-held { --dy: var(--held, var(--up, -2.6vh)); }
+}
+.cm-p.is-now { z-index: 2; }
+/* a lifted panel rides over its neighbours: a border of the ground around it, so it reads as a sheet laid on a sheet */
+.cm-f { transition: box-shadow .5s ease; }
+.cm-p.is-now .cm-f { box-shadow: 0 0 0 6px var(--paper); }
+.cm-p.is-now:has(.is-lead) { z-index: 3; }
+/* the seam of a looping plate (data-seam): its first frame prints in over the last moments of the clip as a halftone
+   sweep, drawn by comic.js on this canvas (a 45-degree screen whose dots grow along a diagonal band) */
+.cm-seam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.cm-seam.is-on { visibility: visible; }
+/* an inset panel lies over its neighbours, turned a few degrees off the grid and ringed in paper so the two frames
+   read apart. It comes up with its row and,
+   its clip played, goes under them (is-under) */
+.cm-p.is-inset { --rot: -4deg; z-index: 4; visibility: hidden; opacity: 0; transform: translateY(calc(var(--dy, 0px) + 4vh)) rotate(calc(var(--rot) + 3deg)); transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .3s ease, visibility 0s linear .8s; }
+.cm-p.is-inset.is-shown { visibility: visible; opacity: 1; transform: translateY(var(--dy, 0px)) rotate(var(--rot)); transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.cm-p.is-inset.is-under { z-index: 1; --dy: 1.2vh; }
+/* out of its scene an inset lies under the panels of the scene that is on */
+.cm-p.is-inset:not(.is-now) { z-index: 1; }
+.cm-p.is-inset .cm-f { box-shadow: 0 0 0 7px var(--paper); }
+@media (prefers-reduced-motion: reduce) { .cm-p, .cm-p.is-inset, .cm-p.is-inset.is-shown { transition: none; } }
 .cm-plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--op, 50% 50%); }
 .cm-actor { position: absolute; z-index: 2; aspect-ratio: var(--ar, 16/9); clip-path: var(--clip, none); pointer-events: none; }
 .cm-actor.is-lead { z-index: 3; }
+/* an actor that comes and goes (data-enter, comic.js): its pictures move, its box and clip stay, so the frame keeps
+   cutting it as it rises from under the bottom edge and as it leaves down and to the right */
+.cm-actor[data-enter] > img, .cm-actor[data-enter] > canvas { transform: translate(var(--tx, 0), var(--ty, 0)); transition: transform .95s cubic-bezier(.16, .84, .3, 1); }
+.cm-actor[data-enter].is-below { --ty: 100%; }
+.cm-actor[data-enter].is-below > img, .cm-actor[data-enter].is-below > canvas { transition: none; }
+.cm-actor[data-enter].is-out { --tx: 28%; --ty: 104%; }
+.cm-actor[data-enter].is-out > img, .cm-actor[data-enter].is-out > canvas { transition: transform .75s cubic-bezier(.4, 0, .7, .5); }
+/* where the clip itself runs into its own edge (a light beam, dust) and that edge lies outside the frame, the edge
+   dissolves instead of drawing a straight cut: right and top */
+.cm-actor.is-fade { -webkit-mask-image: linear-gradient(to left, transparent, #000 4%), linear-gradient(to bottom, transparent, #000 6%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent, #000 4%), linear-gradient(to bottom, transparent, #000 6%); mask-composite: intersect; }
 .cm-actor img, .cm-actor canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .cm-actor canvas { visibility: hidden; }
 .cm-actor.is-live canvas { visibility: visible; }
@@ -57,13 +107,17 @@
 .cm-box { padding: 8px 13px 7px; background: #f6d21f; border: 3px solid var(--ink); color: var(--ink); font-size: clamp(14px, 1.1vw, 21px); font-weight: 800; letter-spacing: 0.02em; box-shadow: 4px 4px 0 var(--ink); }
 .cm-say { padding: 13px 20px 12px; background: #fff; border: 3px solid var(--ink); border-radius: 50% / 46%; color: var(--ink); font-size: clamp(14px, 1.15vw, 23px); font-weight: 900; }
 .cm-say::after { content: ""; position: absolute; left: 22%; top: 100%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: skewX(28deg) rotate(45deg); }
+.cm-say.is-wrap { max-width: 9.5em; white-space: normal; text-align: center; line-height: 1.05; border-radius: 50% / 42%; }
 .cm-sfx { color: #f6d21f; font-size: clamp(26px, 2.6vw, 52px); font-weight: 900; font-style: italic; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--ink); }
 .cm-sfx.is-big { font-size: clamp(34px, 3.7vw, 74px); }
 .cm-shout { display: flex; gap: 0.04em; color: var(--red); font-size: min(4.4vw, 8vh); font-weight: 900; font-style: italic; letter-spacing: -0.01em; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
 .cm-shout span { display: block; text-shadow: 5px 5px 0 var(--ink); transform: translateY(-0.5em) rotate(var(--r)) scale(1.7); opacity: 0; transition: transform .22s steps(3, end), opacity .06s steps(1, end); }
 .cm-shout span:nth-child(1) { --r: -8deg; margin-right: 0.18em; } .cm-shout span:nth-child(2) { --r: -4deg; transition-delay: .11s; } .cm-shout span:nth-child(3) { --r: -9deg; transition-delay: .22s; }
 .cm-shout.is-on span { transform: rotate(var(--r)); opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cm-w, .cm-shout span { transition: none !important; } }
+/* stacked in two lines to sit inside one panel: GET / VISIBLE */
+.cm-shout.is-stack { flex-wrap: wrap; font-size: min(3.6vw, 6.6vh); line-height: 0.92; }
+.cm-shout.is-stack span:nth-child(1) { flex-basis: 100%; margin-right: 0; }
+@media (prefers-reduced-motion: reduce) { .cm-w, .cm-shout span, .cm-actor > img, .cm-actor > canvas { transition: none !important; } .cm-actor[data-enter] { --tx: 0 !important; --ty: 0 !important; } }
 
 /* ---------- phone and tablet: the page under the text, rows at their last frame; a tap on a row plays it ---------- */
 @media (max-width: 991px) {
@@ -76,5 +130,40 @@
   .cm-p[data-temp]::after { right: 6px; top: 6px; }
   .cm .dx-board { padding-top: 0; }
 }
-/* on paper the mark is the primary one in every version (v2 would otherwise bring its reverse) */
-html[data-v2] .cm-body header .logo img { content: url(../fonts-new/logo-v2.svg) !important; }
+
+/* ---------- each version its own ground ----------
+   v1 paper (above): the printed comic on its sheet. v2 night ink, v3 deep night blue (the blue of the clips' own
+   night). On a night ground the gutters and the inset's border go dark with it; the column, the header and the mark
+   turn to paper */
+html[data-v2] { --night: #111113; }
+html[data-v3] { --night: #0c1627; }
+html[data-v2] .cm-body { background: var(--night) !important; }
+html[data-v2] .dx.cm {
+  --paper: var(--night);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E") var(--night) !important;
+  color: #f2efe8;
+}
+/* v2: under the comic the ink is lit a little, an uneven, soft glow of the night in the clips (a cool blue body, a
+   faint red where the neon is), never a shape the eye stops on */
+html[data-v2]:not([data-v3]) .dx.cm {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 40vw 38vh at 70% 42%, rgba(48, 64, 108, 0.62), rgba(48, 64, 108, 0) 74%),
+    radial-gradient(ellipse 28vw 40vh at 58% 68%, rgba(40, 50, 86, 0.5), rgba(40, 50, 86, 0) 72%),
+    radial-gradient(ellipse 22vw 26vh at 82% 76%, rgba(130, 28, 24, 0.24), rgba(130, 28, 24, 0) 72%),
+    radial-gradient(ellipse 24vw 20vh at 55% 20%, rgba(62, 56, 96, 0.32), rgba(62, 56, 96, 0) 72%),
+    var(--night) !important;
+}
+html[data-v2] .cm :is(h1, .dx-kicker, .dx-facts h2, .dx-go, .dx-num b, .dx-step, .foot-tel) { color: #f2efe8 !important; }
+html[data-v2] .cm :is(.dx-facts p, .foot p, .foot p a, .dx-num span) { color: rgba(242, 239, 232, 0.8) !important; }
+html[data-v2] .cm .dx-ring { border-color: rgba(242, 239, 232, 0.4); }
+html[data-v2] .cm .dx-num span { border-top-color: rgba(242, 239, 232, 0.4); }
+html[data-v2] .cm .dx-track { background: rgba(242, 239, 232, 0.24); }
+html[data-v2] .cm-f { border-color: #000; }
+@media (min-width: 992px) {
+  html[data-v2] .cm-body .mast { --line: rgba(242, 239, 232, 0.36); color: #f2efe8; }
+  html[data-v2] .cm-body .mast .nav ul a, html[data-v2] .cm-body .mast .plate--line { color: #f2efe8; }
+  html[data-v2] .cm-body .mast .nav ul a:hover, html[data-v2] .cm-body .mast .nav ul a[aria-current="page"] { color: #ef3b2c; }
+}
+html[data-v2] .cm-body header .logo img { content: url(../fonts-new/logo-v2-reverse.svg) !important; }
+@media (max-width: 991px) { html[data-v2] .cm .dx-facts li { border-top-color: rgba(242, 239, 232, 0.22); } }

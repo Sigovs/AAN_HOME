@@ -10,8 +10,11 @@
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro');</script>
 <link rel="stylesheet" href="../services/services.css?v=24">
-<link rel="stylesheet" href="../website-development/detail.css?v=26">
-<link rel="stylesheet" href="comic.css?v=10">
+<link rel="stylesheet" href="../website-development/detail.css?v=49">
+<!-- the comic's lettering (balloons, captions, sound words) is part of the drawing: the same condensed face in every version -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comic.css?v=34">
 <!-- v2: Big Shoulders Display + Archivo. Built by make_v2.py from index.html; do not edit by hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,37 +55,43 @@
        NOT cut by it, so it can break out. The row of the scene plays once and holds its last frame; rows passed hold
        theirs, rows ahead show their first. A click on a row plays it again. Words are drawn here and come on cue.
        data-src is the clip's base name (tools/encode.sh writes .mp4, -0 and -1 stills); data-at is its start, in
-       seconds from the row's start. art/tmp/ holds STAND-INS made from the old pictures, marked TEMP on the page. -->
+       seconds from the row's start. All clips are the generated ones, in art/v/. -->
   <div class="cm-stage" aria-hidden="true">
-    <div class="cm-p" data-row="0" style="left:0;top:0;width:100%;height:29%">
-      <div class="cm-f"><video class="cm-plate" data-src="art/v/r1a" data-at="0" muted playsinline preload="none" poster="art/v/r1a-0.jpg" style="--op:50% 22%;transform:scaleX(-1)"></video></div>
-      <div class="cm-actor" data-src="art/v/r1b" data-at="0" style="right:0;bottom:0;height:125%;--ar:540/960;--clip:inset(-50% 0 0 -50%)"></div>
+    <div class="cm-p" data-row="0" data-hold="0" style="left:0;top:0;width:100%;height:29%;--up:-0.4vh;--down:0.6vh">
+      <div class="cm-f"><video class="cm-plate" data-src="art/v/r1a" data-at="0" data-seam muted playsinline preload="none" poster="art/v/r1a-0.jpg" style="--op:50% 22%;transform:scaleX(-1)"></video><canvas class="cm-seam" data-img="art/v/r1a-0.jpg" data-op="0.5 0.22" style="transform:scaleX(-1)"></canvas></div>
+      <div class="cm-actor" data-src="art/v/r1b" data-at="0.8" data-enter="0" data-exit="6.3" style="right:0;bottom:0;height:125%;--ar:540/960;--clip:inset(-50% 0 0 -50%)"></div>
     </div>
-    <div class="cm-p" data-row="1" data-temp="2a" style="left:0;top:30.8%;width:57.4%;height:38.4%">
-      <div class="cm-f"></div>
-      <div class="cm-actor is-lead" data-src="art/tmp/r2a" data-at="0" style="left:-7%;top:-14%;width:114%;--ar:16/9"></div>
+    <div class="cm-p" data-row="1" style="left:0;top:30.8%;width:57.4%;height:38.4%;--up:-3.6vh;--held:-6.4vh;--down:1.5vh">
+      <div class="cm-f is-speed" style="--ox:21%;--oy:46%"></div>
+      <div class="cm-actor is-lead is-fade" data-src="art/v/r2a" data-at="0" style="left:0;bottom:0;width:125%;--ar:16/9;--clip:inset(-60% -60% 0 0)"></div>
     </div>
-    <div class="cm-p" data-row="1" data-temp="2b 2c" style="left:59%;top:30.8%;width:41%;height:38.4%">
-      <div class="cm-f"><video class="cm-plate" data-src="art/tmp/r2b" data-at="3.2" muted playsinline preload="none" poster="art/tmp/r2b-0.jpg"></video></div>
-      <div class="cm-actor" data-src="art/tmp/r2c" data-at="3.2" style="left:0;top:0;width:100%;--ar:4/5;--clip:inset(0 0 -40% 0)"></div>
+    <!-- the tall panel: the street (2b, 9:16) runs down through rows 2 and 3 and lights its billboards red -->
+    <div class="cm-p" data-row="1" style="left:59%;top:30.8%;width:41%;height:69.2%;--up:-1.2vh;--held:-3vh;--down:0.3vh;--dl:.14s">
+      <div class="cm-f"><video class="cm-plate" data-src="art/v/r2b" data-at="3.2" muted playsinline preload="none" poster="art/v/r2b-0.jpg"></video></div>
     </div>
-    <div class="cm-p" data-row="2" data-temp="3" style="left:0;top:71%;width:100%;height:29%">
-      <div class="cm-f"><video class="cm-plate" data-src="art/tmp/r3" data-at="0" muted playsinline preload="none" poster="art/tmp/r3-0.jpg"></video></div>
+    <div class="cm-p" data-row="2" data-hold="0" style="left:0;top:71%;width:57.4%;height:29%;--up:calc(-4.4vh - 8%);--tilt-up:1.2deg;--scale-up:1.14;--origin:0% 100%;--down:1.6vh;--dl:.08s">
+      <div class="cm-f"><video class="cm-plate" data-src="art/v/r3" data-at="0" data-seam muted playsinline preload="none" poster="art/v/r3-0.jpg?v=5" style="--op:50% 30%"></video><canvas class="cm-seam" data-img="art/v/r3-0.jpg?v=5" data-op="0.5 0.3"></canvas></div>
+    </div>
+    <!-- an inset laid over the others, as comics do: 2c (16:9), in scene 02 once the street has lit up. The car spins
+         its wheels in the smoke and is gone down the lit street. The inset comes with its clip and goes when the row
+         starts over; a border of the ground keeps it apart from what it covers -->
+    <div class="cm-p is-inset" data-row="1" style="left:51.5%;top:62%;width:47%;aspect-ratio:16/9;--held:-15vh">
+      <div class="cm-f"><video class="cm-plate" data-src="art/v/r2c" data-at="7" data-held-at="2" muted playsinline preload="none" poster="art/v/r2c-0.jpg"></video></div>
     </div>
     <p class="cm-w cm-box" data-row="0" data-at="0.2" style="left:1.5%;top:21%">The Mobile Revolution is upon us</p>
-    <p class="cm-w cm-sfx" data-row="0" data-at="0.9" style="left:66%;top:11%;--r:-12deg">Tap!</p>
-    <p class="cm-w cm-sfx is-big" data-row="1" data-at="0.7" style="left:-2%;top:26%;--r:-9deg">Bam!</p>
-    <p class="cm-w cm-say" data-row="1" data-at="4.2" style="left:63%;top:34%;--r:-3deg">Strengthen online brand.</p>
-    <p class="cm-w cm-shout" data-row="1" data-at="4.8" style="left:40%;top:56%"><span>Get</span><span>vis</span><span>ible</span></p>
-    <p class="cm-w cm-box" data-row="2" data-at="0.2" style="left:1.5%;top:73.5%">Track the effectiveness</p>
-    <p class="cm-w cm-sfx" data-row="2" data-at="1.6" style="left:46%;top:82%;--r:7deg">Pufff</p>
-    <p class="cm-w cm-say" data-row="2" data-at="2.2" style="left:68%;top:76%;--r:3deg">Get connected.</p>
+    <p class="cm-w cm-sfx" data-row="0" data-at="1.7" data-until="6.2" style="left:66%;top:11%;--r:-12deg">Tap!</p>
+    <p class="cm-w cm-sfx is-big" data-row="1" data-at="0.8" style="left:-3%;top:31%;--r:-9deg">Bam!</p>
+    <p class="cm-w cm-say is-wrap" data-row="1" data-at="5" style="left:61%;top:33.5%;--r:-3deg">Strengthen online brand.</p>
+    <p class="cm-w cm-shout is-stack" data-row="1" data-at="7.4" data-held-off style="left:65.5%;top:47%"><span>Get</span><span>vis</span><span>ible</span></p>
+    <p class="cm-w cm-box" data-row="2" data-at="0.2" style="left:1.5%;top:61.5%">Track the effectiveness</p>
+    <p class="cm-w cm-sfx" data-row="1" data-at="8.2" data-held-off style="left:53%;top:86%;--r:-8deg">Pufff</p>
+    <p class="cm-w cm-say" data-row="2" data-at="2.6" style="left:3%;top:90%;--r:-2deg">Get connected.</p>
   </div>
 
   <div class="wrap dx-board">
     <div class="dx-copy">
-      <p class="dx-kicker"><span class="dx-kicker-num">04</span> Social Media Technology</p>
-      <h1><span class="ln">Get connected</span> <span class="ln">Get visible</span></h1>
+      <p class="dx-kicker"><button class="dx-svc-open" type="button" aria-expanded="false" aria-controls="svc-menu" aria-haspopup="dialog"><span class="dx-svc-no"><span class="dx-kicker-num">04</span><span class="dx-kicker-of">/ 06</span></span><span class="dx-svc-name">Social Media Technology</span><i class="dx-svc-ring"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></i></button></p>
+      <h1><span class="ln">Connected</span> <span class="ln">Visible</span></h1>
       <ol class="dx-facts">
         <li class="is-on"><h2>Manage</h2><p>Use the power of our mobile applications to manage your inventory from any location.</p></li>
         <li><h2>Market</h2><p>Use the power of Social Media to increase sales and strengthen online brand.</p></li>
@@ -91,7 +100,6 @@
       <a class="dx-go" data-off aria-disabled="true"><span>View Portfolio</span>
         <i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i>
       </a>
-      <a class="dx-back" href="../services/index_v2.html"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg><span>All services</span></a>
     </div>
 
     <div class="dx-count">
@@ -113,7 +121,21 @@
   </footer>
 </main>
 
-<script src="comic.js?v=9" defer></script>
+<script src="comic.js?v=29" defer></script>
+<!-- the services strip: opened by the kicker (svc-menu.js) -->
+<div class="svc-menu" id="svc-menu" role="dialog" aria-modal="true" aria-label="Services" hidden>
+  <button class="svc-close" type="button"><span>Close</span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  <a class="svc-back" href="../services/index_v2.html"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg><span>All services</span></a>
+  <nav aria-label="Services"><ol>
+      <li style="--i:0"><a href="../website-development/index_v2.html"><small>01</small><span>Web Site <br>Development</span></a></li>
+      <li style="--i:1"><a href="../search-engine-optimization/index_v2.html"><small>02</small><span>Search Engine <br>Optimization</span></a></li>
+      <li style="--i:2"><a href="../digital-marketing/index_v2.html"><small>03</small><span>Digital <br>Marketing</span></a></li>
+      <li style="--i:3"><a aria-current="page"><small>04</small><span>Social Media <br>Technology</span></a></li>
+      <li style="--i:4"><a data-off aria-disabled="true"><small>05</small><span>AAN Web Site <br>System</span></a></li>
+      <li style="--i:5"><a data-off aria-disabled="true"><small>06</small><span>Responsive <br>Engineering</span></a></li>
+  </ol></nav>
+</div>
+<script src="../website-development/svc-menu.js?v=3" defer></script>
 <script src="../fx/version-switch.js?v=1" defer></script>
 </body>
 </html>
