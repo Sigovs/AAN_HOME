@@ -1,21 +1,168 @@
 /* All Auto Network — service 04. The scenes step exactly as on the other service pages (wheel, keys, swipe, arrows).
-   The comic is one sheet of three panels, assembled scene by scene (comic.css). A click on a panel goes to its scene. */
+   The comic is one page of three rows, one row per scene (comic.css, index.html).
+
+   A row plays once each time its scene is entered, forward or back, and holds its last frame. Rows passed hold their
+   last frame; rows ahead show their first. A click on a row plays it again. Inside a row every clip and every word starts at its own data-at, in seconds from the row start.
+
+   Clips. A plate is a plain <video> cut by its frame. An actor is a "stacked alpha" MP4 (colour above, alpha as grey
+   below, tools/encode.sh) joined in WebGL on a canvas, so the transparency plays in every browser, Safari included.
+   Where clips cannot play (reduced motion, no WebGL, no H.264, a failed load) the stills stand in: -0 for the first
+   frame, -1 for the last. With reduced motion every row shows its last frame and every word is on. */
 (function () {
   'use strict';
   var dx = document.querySelector('.dx');
   var stage = document.querySelector('.cm-stage');
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.cm-p'));
-  var facts = Array.prototype.slice.call(document.querySelectorAll('.dx-facts li'));
+  var panels = [].slice.call(document.querySelectorAll('.cm-p'));
+  var facts = [].slice.call(document.querySelectorAll('.dx-facts li'));
   var num = document.querySelector('.dx-num b');
-  var steps = Array.prototype.slice.call(document.querySelectorAll('.dx-step'));
+  var steps = [].slice.call(document.querySelectorAll('.dx-step'));
   var burger = document.querySelector('.burger');
   var nav = document.getElementById('nav');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 992px)');
   var scene = 0, last = facts.length - 1, lock = 0;
 
-  // the sheet is assembled as far as this scene; this scene's panel is the lit one
-  function enter(n) { panels.forEach(function (p) { var k = Number(p.getAttribute('data-s')); p.classList.toggle('is-open', k <= n); p.classList.toggle('is-now', k === n); }); }
+  /* ---------- can clips play here ---------- */
+  var probe = document.createElement('video');
+  var h264 = probe.canPlayType('video/mp4; codecs="avc1.640028"') !== '' || probe.canPlayType('video/mp4; codecs="avc1.4D401F"') !== '';
+  var webgl = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
+  var live = !calm.matches && h264;
+
+  /* ---------- an actor: stacked-alpha clip on a WebGL canvas ---------- */
+  var VS = 'attribute vec2 p;varying vec2 u;void main(){u=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
+  var FS = 'precision mediump float;uniform sampler2D t;varying vec2 u;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=clamp((texture2D(t,vec2(u.x,.5+u.y*.5)).r-.05)/.9,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}';
+  function glSetup(canvas) {
+    var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+    if (!gl) return null;
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.clearColor(0, 0, 0, 0);
+    return gl;
+  }
+
+  /* every clip, plate or actor, gets the same four verbs: prime (start loading), reset (first frame), end (last frame),
+     play (from the start) */
+  function Clip(el) {
+    var me = this, base = el.getAttribute('data-src');
+    me.el = el; me.at = Number(el.getAttribute('data-at') || 0);
+    me.actor = el.classList.contains('cm-actor');
+    me.want = 'reset'; me.ok = live && (!me.actor || webgl) && !el.hasAttribute('data-still'); me.primed = false;   // data-still: no clip yet, only its picture
+    if (me.actor) {
+      me.img = document.createElement('img'); me.img.alt = ''; me.img.src = base + '-0.webp'; el.appendChild(me.img);
+      me.still = function (k) { me.img.src = base + '-' + k + '.webp'; };
+    } else {
+      me.video = el;
+      me.still = function (k) { el.poster = base + '-' + k + '.jpg'; };
+    }
+    me.base = base;
+  }
+  Clip.prototype.prime = function () {
+    var me = this;
+    if (!me.ok || me.primed) return;
+    me.primed = true;
+    if (me.actor) {
+      var v = me.video = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
+      var c = me.canvas = document.createElement('canvas');
+      var box = document.createElement('div'); box.className = 'cm-src'; box.appendChild(v);
+      me.el.appendChild(c); me.el.appendChild(box);
+      me.gl = glSetup(c);
+      if (!me.gl) { me.fail(); return; }
+      v.addEventListener('loadedmetadata', function () { c.width = v.videoWidth; c.height = v.videoHeight / 2; v.style.width = v.videoWidth + 'px'; v.style.height = v.videoHeight + 'px'; });
+      v.addEventListener('loadeddata', function () { me.apply(); });
+      // WebKit hands an empty frame from a video that has neither played nor sought: until then the still stands
+      v.addEventListener('seeked', function () { me.fresh = true; me.draw(); });
+      v.addEventListener('play', function () { me.fresh = true; me.loop(); });
+    } else {
+      me.video.preload = 'auto';
+      me.video.addEventListener('loadedmetadata', function () { me.apply(); });
+    }
+    me.video.addEventListener('error', function () { me.fail(); });
+    me.video.src = me.base + '.mp4';
+  };
+  Clip.prototype.fail = function () { this.ok = false; this.el.classList.remove('is-live'); if (this.video && this.actor) this.video.removeAttribute('src'); this.show(); };
+  Clip.prototype.ready = function () { return this.ok && this.video && this.video.readyState >= 1 && isFinite(this.video.duration); };
+  Clip.prototype.draw = function () {
+    var gl = this.gl, v = this.video;
+    if (!gl || v.readyState < 2) return;
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (this.fresh) this.el.classList.add('is-live');
+  };
+  Clip.prototype.loop = function () {
+    var me = this, v = me.video;
+    function tick() { me.draw(); if (!v.paused && !v.ended) next(); }
+    function next() { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(tick); else requestAnimationFrame(tick); }
+    next();
+  };
+  // the stills, where no clip plays: the first frame before the row, the last after it
+  Clip.prototype.show = function () { this.still(this.want === 'reset' ? 0 : 1); };
+  // bring the loaded clip to the state the row asked for
+  Clip.prototype.apply = function () {
+    var me = this, v = me.video;
+    if (!me.ready()) { me.show(); return; }
+    if (me.want === 'play') {
+      if (v.currentTime > 0.01) v.currentTime = 0;
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { me.want = 'end'; me.apply(); });
+    } else {
+      v.pause();
+      var t = me.want === 'end' ? Math.max(0, v.duration - 0.05) : 0;
+      // a clip that has already played out stays where it stopped: no seek (a seek also needs a server that serves ranges)
+      if (me.want === 'end' && v.currentTime >= t - 0.01) me.draw();
+      else if (Math.abs(v.currentTime - t) > 0.01) v.currentTime = t; else me.draw();
+    }
+  };
+  Clip.prototype.set = function (want) {
+    this.want = want;
+    // on a phone nothing loads until a row is tapped: until then its stills stand
+    if (!this.ok || (!this.primed && want !== 'play' && !wide.matches)) { this.show(); return; }
+    this.prime();
+    if (!this.actor && want !== 'play') this.still(want === 'reset' ? 0 : 1);
+    this.apply();
+  };
+
+  /* ---------- rows ---------- */
+  var rows = [0, 1, 2].map(function (r) {
+    var sel = '[data-row="' + r + '"]';
+    return {
+      clips: [].slice.call(stage.querySelectorAll(sel + ' [data-src]')).map(function (el) { return new Clip(el); }),
+      words: [].slice.call(stage.querySelectorAll('.cm-w' + sel)),
+      timers: [], state: ''
+    };
+  });
+  function clear(row) { row.timers.forEach(clearTimeout); row.timers = []; }
+  function words(row, on) { row.words.forEach(function (w) { w.classList.toggle('is-on', on); }); }
+  function reset(row) { clear(row); row.state = 'reset'; words(row, false); row.clips.forEach(function (c) { c.set('reset'); }); }
+  function end(row) { clear(row); row.state = 'end'; words(row, true); row.clips.forEach(function (c) { c.set('end'); }); }
+  function play(row) {
+    if (!live) { end(row); return; }
+    reset(row); row.state = 'play';
+    row.clips.forEach(function (c) { row.timers.push(setTimeout(function () { c.set('play'); }, c.at * 1000)); });
+    row.words.forEach(function (w) { row.timers.push(setTimeout(function () { w.classList.add('is-on'); }, Number(w.getAttribute('data-at') || 0) * 1000)); });
+  }
+  function prime(r) { if (rows[r]) rows[r].clips.forEach(function (c) { c.prime(); }); }
+
+  // the page as far as scene n; `fresh` plays the row of n, otherwise it is shown finished
+  function lay(n, fresh) {
+    rows.forEach(function (row, r) {
+      if (r < n) { if (row.state !== 'end') end(row); }
+      else if (r > n) { if (!wide.matches || calm.matches) end(row); else if (row.state !== 'reset') reset(row); }
+      else if (fresh) play(row);
+      else if (row.state !== 'end' && row.state !== 'play') end(row);
+    });
+    if (wide.matches) { prime(n); prime(n + 1); }
+  }
+
+  /* ---------- scenes ---------- */
   function go(n) {
     n = Math.max(0, Math.min(last, n));
     if (n === scene) return;
@@ -24,7 +171,7 @@
     facts.forEach(function (li, i) { li.classList.toggle('is-on', i === n); });
     num.textContent = ('0' + (n + 1)).slice(-2);
     steps[0].disabled = n === 0; steps[1].disabled = n === last;
-    enter(n);
+    lay(n, true);   // every entry into a scene plays its row again, forward or back
   }
   function step(dir) {
     var now = Date.now();
@@ -47,37 +194,20 @@
   burger.addEventListener('click', function () { var open = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); });
   setTimeout(function () { document.documentElement.classList.remove('is-intro'); }, 3000);
 
-  // a click on a panel goes to its scene
-  panels.forEach(function (p) { p.addEventListener('click', function () { if (wide.matches) go(Number(p.getAttribute('data-s'))); }); });
-
-  // the pictures move a little against the pointer
-  var raf = 0, mx = 0, my = 0, cx = 0, cy = 0;
-  function drift() {
-    cx += (mx - cx) * 0.08; cy += (my - cy) * 0.08;
-    stage.style.setProperty('--mx', cx.toFixed(3)); stage.style.setProperty('--my', cy.toFixed(3));
-    raf = (Math.abs(mx - cx) > 0.002 || Math.abs(my - cy) > 0.002) ? requestAnimationFrame(drift) : 0;
-  }
-  window.addEventListener('pointermove', function (e) {
-    if (calm.matches || !wide.matches || e.pointerType === 'touch') return;
-    mx = (0.5 - e.clientX / window.innerWidth) * 2; my = (0.5 - e.clientY / window.innerHeight) * 2;
-    if (!raf) raf = requestAnimationFrame(drift);
+  // a click on a row: on a wide screen it goes to that row's scene and plays it; on its own scene, or on a phone, it
+  // plays the row again
+  panels.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var r = Number(p.getAttribute('data-row'));
+      if (wide.matches && r !== scene) go(r);
+      else play(rows[r]);
+    });
   });
 
-  /* the living panel. It plays where WebM with alpha plays (Chrome, Edge, Firefox); Safari shows VP9 without its alpha,
-     on black, so there, with reduced motion and on a phone, the still of the last frame stays instead */
-  var vid = stage.querySelector('.cm-video'), ua = navigator.userAgent;
-  var safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
-  var canVideo = vid && !safari && !calm.matches && wide.matches && vid.canPlayType('video/webm; codecs="vp9"') !== '';
-  if (canVideo) stage.classList.add('has-video');
-  var played = false;
-  function living(n) {
-    if (!canVideo) return;
-    if (n >= 1 && !played) { played = true; setTimeout(function () { vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { stage.classList.remove('has-video'); }); }, 500); }
-    if (n === 0) { played = false; vid.pause(); vid.currentTime = 0; }
-  }
-  var goPlain = go;
-  go = function (n) { goPlain(n); living(scene); };
+  // the first row plays once the header has settled; on a phone and with reduced motion the page stands finished
+  if (wide.matches && live) { rows.forEach(function (row, r) { if (r > 0) reset(row); }); prime(0); prime(1); setTimeout(function () { if (scene === 0 && rows[0].state !== 'play') play(rows[0]); }, 600); }
+  else rows.forEach(end);
 
-  enter(0);
   window.__detail = { go: go, state: function () { return scene; } };
+  window.__comic = { rows: rows, live: live, webgl: webgl, h264: h264 };
 })();

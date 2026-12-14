@@ -1,7 +1,7 @@
-/* All Auto Network — service 04, Social Media Technology. Technique: a living comic. A sheet of drawing paper; for each
-   scene a page of three inked panels with slanted gutters; a narration box, a speech balloon or a shout. The panels of a
-   page are wiped in one after another; the picture inside each panel moves a little against the pointer.
-   LOCAL DRAFT. The pictures are references standing in for generated panels (see index.html); do not publish.
+/* All Auto Network — service 04, Social Media Technology. Technique: a living comic, modern American cinematic comic
+   book. One page of three rows on drawing paper: a wide panel, two panels, a wide panel, one row per scene. Each row
+   plays its clips once and holds the last frame; what breaks out of a panel is a clip with alpha laid over the frame.
+   art/v/ holds the generated clips; art/tmp/ holds stand-ins made from the old pictures, marked TEMP on the page.
    Header, footer and tokens come from services.css; the text column, the counter and the page-to-page cut come from
    website-development/detail.css, so the text blocks are the same on every service. */
 
@@ -31,60 +31,49 @@
 /* ---------- the comic ---------- */
 .cm-stage { position: absolute; z-index: 1; left: 41vw; right: max(13vw, calc(50vw - 620px)); top: clamp(112px, 14vh, 150px); bottom: clamp(74px, 10vh, 108px); }
 
-/* a panel: a black shape with slanted edges; inside it, a hair smaller, the picture. Until its scene comes a panel lies
-   uncut: a faint shape, a little out of place. Then it drops home and its picture is wiped in along the slant. */
-.cm-p { position: absolute; margin: 0; clip-path: var(--sh); background: rgba(20, 20, 22, 0.1); transform: translate(var(--fx), var(--fy)) rotate(-2deg); cursor: pointer; transition: transform .34s steps(5, end) var(--dl, 0s), background-color .1s steps(1, end) var(--dl, 0s); }
-.cm-p span { position: absolute; inset: 5px; overflow: hidden; clip-path: var(--sh); }
-.cm-art { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path .45s cubic-bezier(.3, .8, .2, 1) calc(var(--dl, 0s) + .1s); }
-.cm-p.is-open { background: var(--ink); transform: none; }
-.cm-p.is-open .cm-art { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-/* a full picture fills its panel; a cut-out lies on a ground drawn here: white paper, speed lines from one point, dots */
-.cm-art { background: #fbfaf6; }
-.cm-art img { position: absolute; z-index: 1; max-width: none; transform: translate(calc(var(--mx, 0) * var(--k, 14) * 1px), calc(var(--my, 0) * var(--k, 14) * 0.7px)); }
-.cm-art.is-full img { left: -4%; top: -4%; width: 108%; height: 108%; object-fit: cover; }
-.cm-art.is-cut { background: radial-gradient(circle, rgba(20, 20, 22, 0.5) 1px, transparent 1.6px) 0 0 / 7px 7px, #fbfaf6; }
-.cm-art.is-cut::before { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at var(--ox, 50%) var(--oy, 50%), rgba(20, 20, 22, 0.18) 0 0.6deg, transparent 0.6deg 4deg), #fbfaf6; -webkit-mask-image: radial-gradient(circle at var(--ox, 50%) var(--oy, 50%), transparent 0 24%, #000 70%); mask-image: radial-gradient(circle at var(--ox, 50%) var(--oy, 50%), transparent 0 24%, #000 70%); }
-.cm-art.is-cut::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--fade, 135deg), #fbfaf6 0 50%, rgba(251, 250, 246, 0) 84%); }
-.cm-art.is-cut img { left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(5px 6px 0 rgba(20, 20, 22, 0.16)); --k: 22; }
-.cm-art.a { --ox: 30%; --oy: 40%; --fade: 200deg; } .cm-art.b { --ox: 28%; --oy: 60%; --fade: 20deg; } .cm-art.c { --ox: 20%; --oy: 70%; --fade: 320deg; }
+/* a panel: a frame in ink. The plate inside is cut by the frame; the actor is the panel's sibling layer and is not, so it
+   breaks out. Panels make no stacking context, so every actor lies over every frame, and the lead actor (2a) over all */
+.cm-p { position: absolute; cursor: pointer; }
+.cm-f { position: absolute; z-index: 1; inset: 0; overflow: hidden; border: 3px solid var(--ink); background: var(--ink); }
+.cm-plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--op, 50% 50%); }
+.cm-actor { position: absolute; z-index: 2; aspect-ratio: var(--ar, 16/9); clip-path: var(--clip, none); pointer-events: none; }
+.cm-actor.is-lead { z-index: 3; }
+.cm-actor img, .cm-actor canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.cm-actor canvas { visibility: hidden; }
+.cm-actor.is-live canvas { visibility: visible; }
+.cm-actor.is-live img { visibility: hidden; }
+/* the actor's video is only the source of the canvas. It is laid out at its own pixel size (WebKit hands WebGL the frame
+   at the size the element is drawn), inside a clipping box so it adds no scroll, and it is never seen */
+.cm-src { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.cm-src video { position: absolute; left: 0; top: 0; max-width: none; }
 
-/* the living panel. The video lies over panel 2, wider than it, so what moves can leave the frame */
-.cm-video { position: absolute; z-index: 2; left: -5%; top: 28.5%; width: 64%; height: auto; pointer-events: none; opacity: 0; transform: translate(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 15px)); filter: drop-shadow(5px 6px 0 rgba(20, 20, 22, 0.16)); transition: opacity .1s steps(1, end) .5s; }
-.cm-stage.has-video .cm-still { visibility: hidden; }
-.dx:not([data-scene="0"]) .cm-stage.has-video .cm-video { opacity: 1; }
-.cm-stage:not(.has-video) .cm-video { display: none; }
+/* stand-ins are marked as such until the real clips arrive */
+.cm-p[data-temp]::after { content: "TEMP " attr(data-temp); position: absolute; z-index: 5; right: 10px; top: 10px; padding: 5px 8px 4px; background: rgba(20, 20, 22, 0.78); color: #fff; font: 600 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.04em; pointer-events: none; }
 
-/* words. A narration box, a speech balloon, the shout, and sound words in yellow and red on a spiked burst. Each is
-   stamped on after its scene's panels have landed */
-.cm-box, .cm-say, .cm-shout, .cm-sfx { position: absolute; z-index: 3; margin: 0; font-family: 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; text-transform: uppercase; line-height: 1; white-space: nowrap; pointer-events: none; }
-.cm-box, .cm-say, .cm-sfx { transform: rotate(var(--r, -2deg)) scale(1.8); opacity: 0; transition: transform .2s steps(3, end) var(--d, .4s), opacity .06s steps(1, end) var(--d, .4s); }
-.dx[data-scene] .s0:not(.cm-shout), .dx:not([data-scene="0"]) .s1:not(.cm-shout), .dx[data-scene="2"] .s2:not(.cm-shout) { transform: rotate(var(--r, -2deg)); opacity: 1; }
+/* words: a caption box, a balloon, the shout, sound words. Drawn here, on cue (.is-on) from comic.js */
+.cm-w { position: absolute; z-index: 4; margin: 0; font-family: 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; text-transform: uppercase; line-height: 1; white-space: nowrap; pointer-events: none; }
+.cm-box, .cm-say, .cm-sfx { transform: rotate(var(--r, -2deg)) scale(1.8); opacity: 0; transition: transform .2s steps(3, end), opacity .06s steps(1, end); }
+.cm-w.is-on:not(.cm-shout) { transform: rotate(var(--r, -2deg)); opacity: 1; }
 .cm-box { padding: 8px 13px 7px; background: #f6d21f; border: 3px solid var(--ink); color: var(--ink); font-size: clamp(14px, 1.1vw, 21px); font-weight: 800; letter-spacing: 0.02em; box-shadow: 4px 4px 0 var(--ink); }
 .cm-say { padding: 13px 20px 12px; background: #fff; border: 3px solid var(--ink); border-radius: 50% / 46%; color: var(--ink); font-size: clamp(14px, 1.15vw, 23px); font-weight: 900; }
 .cm-say::after { content: ""; position: absolute; left: 22%; top: 100%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: skewX(28deg) rotate(45deg); }
-.cm-sfx { padding: 0.5em 0.7em 0.42em; color: #f6d21f; font-size: clamp(26px, 2.6vw, 52px); font-weight: 900; font-style: italic; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--ink); isolation: isolate; }
+.cm-sfx { color: #f6d21f; font-size: clamp(26px, 2.6vw, 52px); font-weight: 900; font-style: italic; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--red), 5px 5px 0 var(--ink); }
 .cm-sfx.is-big { font-size: clamp(34px, 3.7vw, 74px); }
-.cm-sfx::before, .cm-sfx::after { content: ""; position: absolute; z-index: -1; inset: -12% -6%; clip-path: polygon(50% 0, 60% 22%, 80% 6%, 78% 30%, 100% 28%, 86% 48%, 100% 66%, 80% 68%, 84% 94%, 64% 78%, 52% 100%, 42% 78%, 20% 96%, 24% 70%, 0 72%, 14% 50%, 0 30%, 22% 30%, 18% 6%, 40% 22%); }
-.cm-sfx::before { background: var(--ink); transform: scale(1.09); } .cm-sfx::after { background: var(--red); }
-/* the shout is cut into three pieces that drop in one after another, across the gutter of its row */
-.cm-shout { display: flex; gap: 0.04em; color: var(--red); font-size: min(5.6vw, 9.6vh); font-weight: 900; font-style: italic; letter-spacing: -0.01em; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+.cm-shout { display: flex; gap: 0.04em; color: var(--red); font-size: min(4.4vw, 8vh); font-weight: 900; font-style: italic; letter-spacing: -0.01em; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
 .cm-shout span { display: block; text-shadow: 5px 5px 0 var(--ink); transform: translateY(-0.5em) rotate(var(--r)) scale(1.7); opacity: 0; transition: transform .22s steps(3, end), opacity .06s steps(1, end); }
-.cm-shout span:nth-child(1) { --r: -8deg; margin-right: 0.18em; transition-delay: .55s; } .cm-shout span:nth-child(2) { --r: -4deg; transition-delay: .66s; } .cm-shout span:nth-child(3) { --r: -9deg; transition-delay: .77s; }
-.dx:not([data-scene="0"]) .cm-shout span { transform: rotate(var(--r)); opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cm-p, .cm-art, .cm-shout span, .cm-box, .cm-say, .cm-sfx { transition: none !important; } }
+.cm-shout span:nth-child(1) { --r: -8deg; margin-right: 0.18em; } .cm-shout span:nth-child(2) { --r: -4deg; transition-delay: .11s; } .cm-shout span:nth-child(3) { --r: -9deg; transition-delay: .22s; }
+.cm-shout.is-on span { transform: rotate(var(--r)); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cm-w, .cm-shout span { transition: none !important; } }
 
-/* ---------- phone and tablet: the whole sheet, assembled and still; the text under it ---------- */
+/* ---------- phone and tablet: the page under the text, rows at their last frame; a tap on a row plays it ---------- */
 @media (max-width: 991px) {
   .cm-stage { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin: 16px var(--side, 24px) 44px; height: 104vw; max-height: 720px; }
-  .cm-p { background: var(--ink); transform: none; }
-  .cm-art { clip-path: none; }
-  .cm-box, .cm-say, .cm-sfx { transform: rotate(var(--r, -2deg)); opacity: 1; font-size: 12px; }
+  .cm-box, .cm-say { font-size: 14px; }
   .cm-sfx, .cm-sfx.is-big { font-size: 22px; }
   .cm-say { display: none; }      /* no room for balloons on a phone: boxes and sound words stay */
   .cm-box { white-space: normal; max-width: 46%; }
-  .cm-shout span { transform: rotate(var(--r)); opacity: 1; }
-  .cm-video { display: none; }
-  .cm-stage.has-video .cm-still { visibility: visible; }
+  .cm-shout { font-size: 9vw; }
+  .cm-p[data-temp]::after { right: 6px; top: 6px; }
   .cm .dx-board { padding-top: 0; }
 }
 /* on paper the mark is the primary one in every version (v2 would otherwise bring its reverse) */

@@ -11,7 +11,7 @@
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro');</script>
 <link rel="stylesheet" href="../services/services.css?v=24">
 <link rel="stylesheet" href="../website-development/detail.css?v=26">
-<link rel="stylesheet" href="comic.css?v=9">
+<link rel="stylesheet" href="comic.css?v=10">
 <!-- v2: Big Shoulders Display + Archivo. Built by make_v2.py from index.html; do not edit by hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,29 +47,36 @@
 </header>
 
 <main id="service" class="dx cm" data-scene="0">
-  <!-- the comic: ONE sheet of six panels, three rows. Each scene drops its row of two onto the sheet; the rows not yet
-       reached lie there uncut. A click on a panel goes to its scene. The drawings are AI-generated, supplied by Alex;
-       the grounds behind the cut-outs, the boxes, balloons and sound words are drawn in CSS. -->
+  <!-- the comic: ONE page of three rows, one row per scene: a wide panel, two panels, a wide panel. A panel holds its
+       plate (a picture or a full-frame clip, cut by the frame); an actor (a clip with alpha) lies over the panel and is
+       NOT cut by it, so it can break out. The row of the scene plays once and holds its last frame; rows passed hold
+       theirs, rows ahead show their first. A click on a row plays it again. Words are drawn here and come on cue.
+       data-src is the clip's base name (tools/encode.sh writes .mp4, -0 and -1 stills); data-at is its start, in
+       seconds from the row's start. art/tmp/ holds STAND-INS made from the old pictures, marked TEMP on the page. -->
   <div class="cm-stage" aria-hidden="true">
-    <div class="cm-p" data-s="0" style="left:0%;top:0%;width:57%;height:35%;--sh:polygon(0 0,100% 0,93% 100%,0 91%);--fx:-3%;--fy:-4%;--dl:0s"><span><i class="cm-art is-full"><img src="art/hand2.webp" alt=""></i></span></div>
-    <div class="cm-p" data-s="0" style="left:54%;top:0%;width:46%;height:33%;--sh:polygon(8% 0,100% 0,100% 88%,0 100%);--fx:4%;--fy:-5%;--dl:0.16s"><span><i class="cm-art is-cut a"><img src="art/car.webp" alt=""></i></span></div>
-    <div class="cm-p" data-s="1" style="left:0%;top:32%;width:47%;height:36%;--sh:polygon(0 8%,100% 0,92% 100%,0 93%);--fx:-5%;--fy:2%;--dl:0s"><span><i class="cm-art is-cut b"><img class="cm-still" src="art/burst-end.webp" alt=""></i></span></div>
-    <div class="cm-p" data-s="1" style="left:43.5%;top:30%;width:56.5%;height:38%;--sh:polygon(9% 9%,100% 0,100% 92%,0 100%);--fx:5%;--fy:3%;--dl:0.16s"><span><i class="cm-art is-full"><img src="art/city.jpg" alt=""></i></span></div>
-    <div class="cm-p" data-s="2" style="left:0%;top:65.5%;width:53%;height:34.5%;--sh:polygon(0 9%,100% 0,91% 100%,0 100%);--fx:-4%;--fy:6%;--dl:0s"><span><i class="cm-art is-full"><img src="art/eye.jpg" alt=""></i></span></div>
-    <div class="cm-p" data-s="2" style="left:49.5%;top:66.5%;width:50.5%;height:33.5%;--sh:polygon(9% 6%,100% 0,100% 100%,0 100%);--fx:4%;--fy:7%;--dl:0.16s"><span><i class="cm-art is-cut c"><img src="art/chart.webp" alt=""></i></span></div>
-    <!-- the one living panel: the car bursts out of the phone. A video keyed from green (art/burst.webm, with alpha),
-         laid over panel 2 and not cut by it, so the car and the cards break out of their frame. It plays once when the
-         scene comes and holds its last frame. Where it cannot play, the still of that last frame stands in the panel. -->
-    <video class="cm-video" muted playsinline preload="auto" poster="art/burst-start.webp"><source src="art/burst.webm" type="video/webm; codecs=vp9"></video>
-    <p class="cm-box s0" style="left:2%;top:2.5%;--d:.45s">The Mobile Revolution is upon us</p>
-    <p class="cm-sfx s0" style="left:39%;top:17%;--r:-12deg;--d:.6s">Tap!</p>
-    <p class="cm-say s0" style="left:66%;top:23.5%;--r:3deg;--d:.75s">From any location.</p>
-    <p class="cm-sfx is-big s1" style="left:-3%;top:57%;--r:-9deg;--d:.45s">Bam!</p>
-    <p class="cm-shout s1" style="left:47%;top:55%"><span>Get</span><span>vis</span><span>ible</span></p>
-    <p class="cm-say s1" style="left:64%;top:32.5%;--r:-3deg;--d:.8s">Strengthen online brand.</p>
-    <p class="cm-box s2" style="left:2%;top:92%;--d:.45s">Track the effectiveness</p>
-    <p class="cm-sfx s2" style="left:52%;top:89%;--r:7deg;--d:.6s">Pufff</p>
-    <p class="cm-say s2" style="left:67%;top:68%;--r:3deg;--d:.75s">Get connected.</p>
+    <div class="cm-p" data-row="0" style="left:0;top:0;width:100%;height:29%">
+      <div class="cm-f"><video class="cm-plate" data-src="art/v/r1a" data-at="0" muted playsinline preload="none" poster="art/v/r1a-0.jpg" style="--op:50% 22%;transform:scaleX(-1)"></video></div>
+      <div class="cm-actor" data-src="art/v/r1b" data-at="0" style="right:0;bottom:0;height:125%;--ar:540/960;--clip:inset(-50% 0 0 -50%)"></div>
+    </div>
+    <div class="cm-p" data-row="1" data-temp="2a" style="left:0;top:30.8%;width:57.4%;height:38.4%">
+      <div class="cm-f"></div>
+      <div class="cm-actor is-lead" data-src="art/tmp/r2a" data-at="0" style="left:-7%;top:-14%;width:114%;--ar:16/9"></div>
+    </div>
+    <div class="cm-p" data-row="1" data-temp="2b 2c" style="left:59%;top:30.8%;width:41%;height:38.4%">
+      <div class="cm-f"><video class="cm-plate" data-src="art/tmp/r2b" data-at="3.2" muted playsinline preload="none" poster="art/tmp/r2b-0.jpg"></video></div>
+      <div class="cm-actor" data-src="art/tmp/r2c" data-at="3.2" style="left:0;top:0;width:100%;--ar:4/5;--clip:inset(0 0 -40% 0)"></div>
+    </div>
+    <div class="cm-p" data-row="2" data-temp="3" style="left:0;top:71%;width:100%;height:29%">
+      <div class="cm-f"><video class="cm-plate" data-src="art/tmp/r3" data-at="0" muted playsinline preload="none" poster="art/tmp/r3-0.jpg"></video></div>
+    </div>
+    <p class="cm-w cm-box" data-row="0" data-at="0.2" style="left:1.5%;top:21%">The Mobile Revolution is upon us</p>
+    <p class="cm-w cm-sfx" data-row="0" data-at="0.9" style="left:66%;top:11%;--r:-12deg">Tap!</p>
+    <p class="cm-w cm-sfx is-big" data-row="1" data-at="0.7" style="left:-2%;top:26%;--r:-9deg">Bam!</p>
+    <p class="cm-w cm-say" data-row="1" data-at="4.2" style="left:63%;top:34%;--r:-3deg">Strengthen online brand.</p>
+    <p class="cm-w cm-shout" data-row="1" data-at="4.8" style="left:40%;top:56%"><span>Get</span><span>vis</span><span>ible</span></p>
+    <p class="cm-w cm-box" data-row="2" data-at="0.2" style="left:1.5%;top:73.5%">Track the effectiveness</p>
+    <p class="cm-w cm-sfx" data-row="2" data-at="1.6" style="left:46%;top:82%;--r:7deg">Pufff</p>
+    <p class="cm-w cm-say" data-row="2" data-at="2.2" style="left:68%;top:76%;--r:3deg">Get connected.</p>
   </div>
 
   <div class="wrap dx-board">
@@ -106,7 +113,7 @@
   </footer>
 </main>
 
-<script src="comic.js?v=4" defer></script>
+<script src="comic.js?v=9" defer></script>
 <script src="../fx/version-switch.js?v=1" defer></script>
 </body>
 </html>
