@@ -325,9 +325,12 @@ function build() {
   new MutationObserver(function () { if (still()) { finishStill(); draw(); } else start(); }).observe(dx, { attributes: true, attributeFilter: ['data-scene'] });
   window.addEventListener('resize', function () { resize(); draw(); landscape(); });
   new MutationObserver(landscape).observe(dx, { attributes: true, attributeFilter: ['data-scene'] });
+  // you steer only with the pointer on the screen itself; off it, the car drives on its own
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch' || still()) return;
-    hand = true; moved = performance.now(); aim = Math.max(-3.3, Math.min(3.3, (e.clientX / window.innerWidth - 0.5) * 2 * 4.1));
+    const r = win.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { hand = false; return; }
+    hand = true; moved = performance.now(); aim = Math.max(-3.3, Math.min(3.3, ((e.clientX - r.left) / r.width - 0.5) * 2 * 4.1));
   });
   document.documentElement.addEventListener('pointerleave', function () { hand = false; });
   // the race again: a click on the screen itself
