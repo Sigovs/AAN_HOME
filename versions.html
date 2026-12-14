@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design versions · review | All Auto Network</title>
+<link rel="icon" type="image/png" sizes="32x32" href="wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="stylesheet" href="fonts-new/fonts.css?v=1">
+<style>
+  /* A review aid, not part of the site: every page in its three design versions side by side, as live previews.
+     Each preview is a still (one page at a time, so every 3D scene renders); 'Live' plays one page in place, a click opens it; mark the version you prefer per page (kept in this browser). The logo on
+     every page still switches version 1 → 2 → 3. */
+  :root { --ink: #0b0b0d; --paper: #f2efe8; --mute: rgba(242, 239, 232, 0.62); --line: rgba(242, 239, 232, 0.18); --gold: #edb000; --side: clamp(20px, 4vw, 56px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 400 15px/1.5 'Zalando Sans Expanded', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(100% - 2 * var(--side), 1680px); margin-inline: auto; }
+
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11, 11, 13, 0.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .bar { display: grid; grid-template-columns: 200px repeat(3, 1fr); gap: 16px; align-items: end; padding: 22px 0 16px; }
+  .bar h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .bar h1 span { display: block; margin-top: 6px; color: var(--mute); font-weight: 500; letter-spacing: 0.08em; }
+  .col h2 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .col h2 b { color: var(--gold); }
+  .col p { margin: 4px 0 0; color: var(--mute); font-size: 14px; line-height: 1.35; }
+
+  main { padding: 8px 0 40px; }
+  .row { display: grid; grid-template-columns: 200px repeat(3, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .name { display: grid; align-content: start; gap: 6px; padding-top: 2px; }
+  .name b { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .name small { color: var(--mute); font-size: 14px; }
+
+  .cell { display: grid; gap: 10px; }
+  .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); background: #151518; text-decoration: none; transition: border-color .2s ease; }
+  .shot:hover { border-color: var(--paper); }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.3)); pointer-events: none; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot iframe { z-index: 1; background: #000; }
+  .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tools a { font-size: 14px; color: var(--mute); text-decoration: none; letter-spacing: 0.06em; }
+  .tools a:hover { color: var(--paper); }
+  .tools { justify-content: flex-start; } .tools .pick { margin-left: auto; }
+  .live { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: none; color: var(--mute); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .live:hover { color: var(--paper); border-color: var(--paper); }
+  .live[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+  .pick { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--paper); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .pick:hover { border-color: var(--paper); }
+  .pick[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .row.has-pick .cell:not(.is-picked) .shot { opacity: 0.55; }
+  .cell.is-picked .shot { border-color: var(--gold); }
+
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .sum b { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sum ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--mute); font-size: 14px; }
+  .sum li strong { color: var(--paper); font-weight: 700; }
+  .sum button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--paper); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .sum button:hover { border-color: var(--paper); }
+  .open { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 18px; background: var(--gold); color: var(--ink); font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+  .open:hover { background: var(--paper); }
+
+  @media (max-width: 991px) {
+    .bar { grid-template-columns: 1fr; }
+    .bar .col { display: none; }
+    .row { grid-template-columns: 1fr; }
+    .cell::before { content: attr(data-v); font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>Design versions<span>All Auto Network · review</span></h1>
+    <div class="col"><h2><b>V1</b> Original type</h2><p>The site's own face, Zalando Sans Expanded.</p></div>
+    <div class="col"><h2><b>V2</b> Condensed type</h2><p>Big Shoulders Display + Archivo, wide header and footer.</p></div>
+    <div class="col"><h2><b>V3</b> Condensed, column</h2><p>As V2, header and footer in the page column, square plates.</p></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sum" aria-live="polite"><b>Your picks</b><ul id="picks"></ul><a class="open" id="open" href="index.html?mix=1">Open selected</a><button type="button" id="clear">Clear picks</button></div>
+  <div id="rows"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PAGES = [
+    ['index', 'Home', ''],
+    ['services/index', 'Services', 'Six services, one crew'],
+    ['website-development/index', '01 Web Site Development', 'Wireframe car on a radar floor'],
+    ['search-engine-optimization/index', '02 Search Engine Optimization', 'Pixel race on a CRT'],
+    ['digital-marketing/index', '03 Digital Marketing', 'Paper collage on a race car'],
+    ['social-media-technology/index', '04 Social Media Technology', 'Living comic'],
+    ['aan-website-system/index', '05 AAN Web Site System', 'The dealer lot as inventory'],
+    ['login/index', 'Login', '']
+  ];
+  var V = [['', 'V1'], ['_v2', 'V2'], ['_v3', 'V3']];
+  var KEY = 'aan-version-picks';
+  var picks = {};
+  try { picks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { picks = {}; }
+
+  var rows = document.getElementById('rows');
+  PAGES.forEach(function (pg) {
+    var row = document.createElement('section'); row.className = 'row'; row.setAttribute('aria-label', pg[1]); row.dataset.page = pg[0];
+    row.innerHTML = '<div class="name"><b>' + pg[1] + '</b>' + (pg[2] ? '<small>' + pg[2] + '</small>' : '') + '</div>';
+    V.forEach(function (v) {
+      var url = pg[0] + v[0] + '.html';
+      var cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.v = v[1];
+      var still = 'versions-shots/' + pg[0].replace('/index', '').replace('index', 'home') + (v[0] || '_v1') + '.jpg';
+      cell.innerHTML = '<a class="shot" href="' + url + '" aria-label="Open ' + pg[1] + ', ' + v[1] + '"><img src="' + still + '?v=1" alt="" loading="lazy" width="1440" height="900"></a>' +
+        '<div class="tools"><a href="' + url + '" target="_blank" rel="noopener">Open in a new tab</a><button class="live" type="button" aria-pressed="false">Live</button>' +
+        '<button class="pick" type="button" aria-pressed="false" data-v="' + v[1] + '">Pick ' + v[1] + '</button></div>';
+      cell.querySelector('.shot').dataset.src = url;
+      row.appendChild(cell);
+    });
+    rows.appendChild(row);
+  });
+
+  // the previews are stills, taken one page at a time (each page's 3D needs its own WebGL; a browser runs only so many
+  // at once, so two dozen live pages side by side lose theirs). 'Live' plays one page in its cell; one at a time
+  function fit() {
+    document.querySelectorAll('.shot').forEach(function (s) { s.style.setProperty('--s', (s.clientWidth / 1440).toFixed(4)); });
+  }
+  fit(); window.addEventListener('resize', fit);
+  var liveCell = null;
+  function stopLive() {
+    if (!liveCell) return;
+    var f = liveCell.querySelector('iframe'); if (f) f.remove();
+    liveCell.querySelector('.live').setAttribute('aria-pressed', 'false'); liveCell = null;
+  }
+  rows.addEventListener('click', function (e) {
+    var b = e.target.closest('.live'); if (!b) return;
+    var cell = b.closest('.cell'), was = liveCell === cell;
+    stopLive(); if (was) return;
+    var s = cell.querySelector('.shot'), f = document.createElement('iframe');
+    f.src = s.getAttribute('href'); f.title = s.getAttribute('aria-label'); f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    s.appendChild(f); b.setAttribute('aria-pressed', 'true'); liveCell = cell; fit();
+  });
+
+  // picks: one version per page, kept in this browser
+  function show() {
+    document.querySelectorAll('.row').forEach(function (row) {
+      var p = picks[row.dataset.page];
+      row.classList.toggle('has-pick', !!p);
+      row.querySelectorAll('.cell').forEach(function (c) {
+        var on = c.dataset.v === p; c.classList.toggle('is-picked', on);
+        c.querySelector('.pick').setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    var ul = document.getElementById('picks');
+    ul.innerHTML = PAGES.map(function (pg) { return '<li>' + pg[1] + ': <strong>' + (picks[pg[0]] || '—') + '</strong></li>'; }).join('');
+    try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
+    // 'Open selected': the site from Home, every page in the version picked for it (V1 where none is picked)
+    var suf = { V1: '', V2: '_v2', V3: '_v3' }[picks['index'] || 'V1'];
+    document.getElementById('open').href = 'index' + suf + '.html?mix=1';
+  }
+  rows.addEventListener('click', function (e) {
+    var b = e.target.closest('.pick'); if (!b) return;
+    var page = b.closest('.row').dataset.page;
+    picks[page] = picks[page] === b.dataset.v ? undefined : b.dataset.v;
+    if (!picks[page]) delete picks[page];
+    show();
+  });
+  document.getElementById('clear').addEventListener('click', function () { picks = {}; show(); });
+  show();
+})();
+</script>
+</body>
+</html>

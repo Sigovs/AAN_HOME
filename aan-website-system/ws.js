@@ -33,6 +33,9 @@
 
   /* ---------- the lot, in lot units: two rows of bays, every car nose up, each row's mouth on a lane below it ---------- */
   // the table shows one row of the lot only: row A, bays 03 to 09 (columns 2-8). Everything else fades out there
+  // the three design versions lay the table out differently: v2 tilted, nose left (approved); v1 straight, nose left;
+  // v3 wide, nose up, running under the text column
+  var VER = document.documentElement.hasAttribute('data-v3') ? 3 : document.documentElement.hasAttribute('data-v2') ? 2 : 1;
   var TK0 = 2, TK1 = 8;
   function inTable(r, k) { return true; }      // the one-row table was tried and dropped (2026-12-14): the whole lot is the table
   var BW = 170, BD = 440, LANE = 200, COLS = 10, ROWS = 2;
@@ -220,8 +223,18 @@
     if (n === 0) return { fx: hero.x, fy: hero.y, sx: f.c - f.w * 0.16, sy: h * 0.56, r: TILT, s: s0 };
     if (n === 1) return { fx: hero.x + BW * 1.4, fy: H / 2 - 60, sx: f.c, sy: h * 0.52, r: TILT + 4, s: s0 * 0.4 };
     // the table: the lot square to the page, its bays as rows, its two rows of bays as two columns
+    if (VER === 3) {
+      // nose up, the rows across the page, the lot reaching under the text column
+      var cnt3 = document.querySelector('.dx-count'), rr = cnt3 && cnt3.getBoundingClientRect().width ? cnt3.getBoundingClientRect().left - 40 : w - 140;
+      // the board stands on the kicker plate's top line; the lot starts under it and ends above the footer
+      var kt = document.querySelector('.dx-svc-open').getBoundingClientRect().top, top3 = kt + 96 + 44;
+      var ll = w * 0.2, s3 = Math.min((rr - ll) / W, (h - 86 - top3) / (2 * BD + LANE));
+      return { fx: W / 2, fy: (2 * BD + LANE) / 2, sx: rr - W * s3 / 2, sy: top3 + (2 * BD + LANE) / 2 * s3, r: 0, s: s3 };
+    }
     var s2 = Math.min(h * 0.62 / (COLS * BW), f.w * 0.92 / (2 * BD + LANE));
-    return { fx: BW * 5, fy: (2 * BD + LANE) / 2, sx: f.c, sy: h * 0.6, r: -90 + TT, s: s2 };
+    if (VER === 1) s2 *= 0.88;      // a little smaller: the ledger rail needs the room on its right
+    var sx2 = VER === 1 ? f.l + 10 + (2 * BD + LANE) * s2 / 2 : f.c;
+    return { fx: BW * 5, fy: (2 * BD + LANE) / 2, sx: sx2, sy: h * 0.6, r: -90 + (VER === 2 ? TT : 0), s: s2 };
   }
   function placeOne(car, k) {
     var m = mouth(car.r, car.k);
@@ -229,7 +242,8 @@
     var ra = Math.abs(Math.sin(k.r * Math.PI / 180)), rb = Math.abs(Math.cos(k.r * Math.PI / 180));
     var lift = (CAR_L * rb + CAR_W * ra) / 2 * k.s + 14;
     car.tick.style.transform = 'translate(' + car.p.x + 'px, ' + car.p.y + 'px) rotate(' + (-k.r) + 'deg) scale(' + (1 / k.s).toFixed(4) + ') translate(0px, ' + (-lift).toFixed(1) + 'px)';
-    car.cell.style.transform = 'translate(' + (m.x + 18 / k.s).toFixed(1) + 'px, ' + (top_(car.r) + 322) + 'px) rotate(90deg) scale(' + (1 / k.s).toFixed(4) + ')';
+    if (VER === 3) car.cell.style.transform = 'translate(' + (car.k * BW + 12 / k.s).toFixed(1) + 'px, ' + (top_(car.r) + 296) + 'px) scale(' + (1 / k.s).toFixed(4) + ')';
+    else car.cell.style.transform = 'translate(' + (m.x + 18 / k.s).toFixed(1) + 'px, ' + (top_(car.r) + 322) + 'px) rotate(90deg) scale(' + (1 / k.s).toFixed(4) + ')';
   }
   function frame(instant) {
     var k = shot(wide.matches ? scene : 0);
@@ -248,8 +262,19 @@
       var c1 = screen(W, 0), c2 = screen(W, H), c3 = screen(0, 0), c4 = screen(0, H);
       var tx = Math.min(c1.x, c2.x, c3.x, c4.x), s2t = cam.s; cam = keep;
       var kp = document.querySelector('.dx-svc-open').getBoundingClientRect();
-      sum.style.left = Math.round(tx) + 'px'; sum.style.top = Math.round(kp.top + 121) + 'px';
-      var tw = Math.round((2 * BD + LANE + 300) * s2t); sum.style.width = card.style.width = tw + 'px';      // as wide as the table: its head
+      var tw = Math.round((2 * BD + LANE + 300) * s2t);
+      var rx = Math.max(c1.x, c2.x, c3.x, c4.x), ty3 = Math.min(c1.y, c2.y, c3.y, c4.y);
+      if (VER === 3) {      // the departure board: top line level with the kicker plate, flush with the lot's right edge
+        tw = 660; sum.style.left = Math.round(rx - tw) + 'px'; sum.style.top = Math.round(kp.top + 96) + 'px';      // level with the kicker, on the lot's right edge
+      } else if (VER === 1) {      // the ledger rail: right of the lot (and its status words), top on the lot's top
+        var cnt1 = document.querySelector('.dx-count'), lim1 = cnt1 && cnt1.getBoundingClientRect().width ? cnt1.getBoundingClientRect().left - 24 : window.innerWidth - 24;
+        var lx = rx + 96;      // past the status words of the right-hand column
+        tw = 260; lx = Math.min(lx, lim1 - tw);      // never over the scene counter
+        sum.style.left = Math.round(lx) + 'px'; sum.style.top = Math.round(ty3 + sum.offsetHeight) + 'px';
+      } else {
+        sum.style.left = Math.round(tx) + 'px'; sum.style.top = Math.round(kp.top + 121) + 'px';
+      }
+      sum.style.width = card.style.width = tw + 'px';      // as wide as the table: its head
     }
     pin();
     if (instant) { void lot.offsetWidth; stage.classList.remove('is-cut'); }

@@ -276,7 +276,7 @@ html .dm-under { z-index: 1; }
      if it never does, they simply appear */
   html.is-intro .dm-rows:not(.is-go) { animation: dm-wait 2.7s steps(1, end) backwards; }
   @keyframes dm-wait { from { opacity: 0; } }
-  @keyframes dm-car-in { from { transform: translate(78vw, -50%); } 72% { transform: translate(-1.2vw, -50%); } to { transform: translate(0, -50%); } }
+  @keyframes dm-car-in { from { transform: translate(78vw, 0); } 72% { transform: translate(-1.2vw, 0); } to { transform: none; } }      /* the photo sits on the bottom edge now: no vertical centring offset */
   @keyframes dm-card-out { from { transform: translate(-50%, -50%) translateX(24vw) rotate(4deg); opacity: 0; } 2% { opacity: 1; } }
   @keyframes dm-slap-in { from { transform: translate(-50%, -50%) rotate(calc(var(--r) + 16deg)) scale(2); opacity: 0; } }
 }

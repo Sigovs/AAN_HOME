@@ -273,3 +273,37 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
   html[data-v2] .ws-stage::after { background: linear-gradient(rgba(10, 10, 12, 0) 70%, rgba(10, 10, 12, 0.7)); }
   .ws .dx-board { padding-top: 0; }
 }
+
+/* ---------- the plate, version 1: a ledger rail. A white column right of the straight lot; rows top to bottom, the
+   marked one (Available / Status) first, inverted ink with a yellow bar; the rest of the plate as before ---------- */
+html:not([data-v2]) .ws-sum, html:not([data-v2]) .ws-card { border-color: #111; background: #fbfaf7; color: #111; }
+html:not([data-v2]) .ws-cells { grid-template-columns: 1fr; background: #111; border-bottom-color: #111; }
+html:not([data-v2]) .ws-cells > span { height: 80px; padding: 14px 20px 14px; background: #fbfaf7; }
+html:not([data-v2]) .ws-cells em, html:not([data-v2]) .ws-vin em { color: #5d5b56; }
+html:not([data-v2]) .ws-cells b, html:not([data-v2]) .ws-cells strong { font: 600 24px/1 'Zalando Sans Expanded', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+html:not([data-v2]) .ws-cells strong { font-size: 16px; line-height: 1.15; }
+html:not([data-v2]) .ws-cells .ws-st { order: -1; position: relative; background: #111; color: #fbfaf7; }
+html:not([data-v2]) .ws-cells .ws-st::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
+html:not([data-v2]) .ws-cells .ws-st em { color: rgba(251, 250, 247, 0.7); }
+html:not([data-v2]) .ws-cells .ws-st.is-pending, html:not([data-v2]) .ws-cells .ws-st.is-sold { background: #111; color: #fbfaf7; }
+html:not([data-v2]) .ws-vin { grid-template-columns: 1fr; grid-template-rows: auto auto 48px; row-gap: 8px; height: auto; padding: 14px 20px 0; }
+html:not([data-v2]) .ws-vin code { font: 500 16px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.04em; }
+html:not([data-v2]) .ws-vin em:last-child { align-self: center; margin: 0 -20px; padding: 0 20px; border-top: 1px solid #111; line-height: 47px; }
+html:not([data-v2]) .ws-sum .ws-vin code { font: 600 24px/1 'Zalando Sans Expanded', system-ui, sans-serif; }
+
+/* ---------- the plate, version 3: a departure board. Separate black tiles in a row, the night ground showing
+   between them, no hairlines; the marked tile first, its value in yellow; 'Sample data' under the board ---------- */
+html[data-v3] .ws-sum, html[data-v3] .ws-card { display: flex; gap: 2px; border: 0; background: none; overflow: visible; }
+html[data-v3] .ws-cells, html[data-v3] .ws-sum-t { display: flex; gap: 2px; background: none; border: 0; }
+html[data-v3] .ws-cells > span, html[data-v3] .ws-vin { height: 96px; padding: 12px 16px; background: #000; }
+html[data-v3] .ws-cells > span { width: 132px; }
+html[data-v3] .ws-cells .ws-st { order: -1; width: 140px; background: #000; color: #fff; }
+html[data-v3] .ws-cells .ws-st em { color: rgba(255, 255, 255, 0.64); }
+html[data-v3] .ws-cells .ws-st b, html[data-v3] .ws-cells .ws-st strong { color: var(--gold); text-decoration: none; }
+html[data-v3] .ws-cells > span:first-child { width: 180px; }      /* the same tile widths in both states */
+html[data-v3] .ws-cell span { font: 600 16px/1 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.03em; }
+html[data-v3] .ws-cell.is-hot span { padding: 4px 4px 3px; }      /* the narrow bays of the nose-up lot: the version's condensed face */
+html[data-v3] .ws-cells b, html[data-v3] .ws-cells strong, html[data-v3] .ws-sum .ws-vin code { font: 600 24px/1 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+html[data-v3] .ws-vin { position: relative; display: grid; grid-template-columns: 1fr; align-content: space-between; width: 200px; }
+html[data-v3] .ws-card .ws-vin code { font: 500 16px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+html[data-v3] .ws-vin em:last-child { position: absolute; right: 0; top: calc(100% + 8px); white-space: nowrap; }
