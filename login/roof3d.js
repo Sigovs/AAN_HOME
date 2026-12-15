@@ -19,12 +19,7 @@ const Q = new URLSearchParams(location.search);
 // its own, so the free camera (?orbit=...) can look at it from anywhere. Never with reduced motion
 const LOOP = Q.get('loop') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LT0 = +(Q.get('lt') || 0) || 0;      // REVIEW: start the loop at this second (e.g. lt=20: the push)
-// The page plays the rendered loop (a video in the film) by default; the live 3D scene runs only when asked for
-// (?live=1, or a review parameter: ?loop, ?orbit, ?cam, ?descent). Then the video steps aside
-const LIVE = ['live', 'loop', 'orbit', 'cam', 'descent'].some(function (k) { return Q.has(k); });
-const VID = film && film.querySelector('.le-roofvid');
-if (VID && LIVE) VID.remove();
-if (film && (!VID || LIVE)) start();
+if (film) start();
 
 function start() {
   let renderer;

@@ -12,7 +12,7 @@
     { id: 'g', name: 'Veo', note: 'Porsche #5 waits in the box; sign in and it drives off (Veo 3.1)', page: 'g_v2.html' },
     { id: 'h', name: 'Seedance', note: 'Porsche #5 waits in the box; sign in and it drives off (Seedance 2.5)', page: 'h_v2.html' },
     { id: 'x', name: 'Grain', note: 'F (Kling) with CSS film grain over the video', page: 'x_v2.html' },
-    { id: 'y', name: 'Roof', note: 'rendered 32 s loop of the pit lane at night (Blender); ?live=1 for the live 3D scene', page: 'y_v2.html' }
+    { id: 'y', name: 'Roof', note: 'live 3D block model: the pit building from roof height, night, storm; the GT3 R leaves the box', page: 'y_v2.html' }
   ];
   var DEFAULT = 'a', KEY = 'aan-login-variant';
   var ids = VARIANTS.map(function (v) { return v.id; });
