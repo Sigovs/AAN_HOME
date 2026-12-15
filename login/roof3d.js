@@ -15,6 +15,10 @@ import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 const film = document.querySelector('.le-3d');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Q = new URLSearchParams(location.search);
+// REVIEW: ?loop=1 runs the approved 32 s cycle (out, a lap, back, pushed in by the crew, door down and up again) on
+// its own, so the free camera (?orbit=...) can look at it from anywhere. Never with reduced motion
+const LOOP = Q.get('loop') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LT0 = +(Q.get('lt') || 0) || 0;      // REVIEW: start the loop at this second (e.g. lt=20: the push)
 if (film) start();
 
 function start() {
@@ -399,7 +403,7 @@ function start() {
     const pts = path.map(function (q) { return new THREE.Vector3(q[0], 0, q[1]); });
     let len = 0; for (let i = 1; i < pts.length; i++) len += pts[i].distanceTo(pts[i - 1]);
     const sy = Object.assign({ speed: 1.4, stride: 1.3, arm: 0.45, sway: 1, slouch: 0.05, knee: 1, bounce: 1 }, style || {});
-    const c = { g: g, hips: hips, up: up, legs: legs, arms: arms, head: head, pts: pts, len: len, d: 0, v: 0, delay: delay, lean: lean || 0, ph: Math.random() * 6, yaw: 0, walk: 0, sy: sy };
+    const c = { g: g, hips: hips, up: up, legs: legs, arms: arms, head: head, pts: pts, len: len, d: 0, v: 0, delay: delay, lean: lean || 0, ph: Math.random() * 6, yaw: 0, walk: 0, sy: sy, push: 0 };
     g.position.copy(pts[0]);
     c.yaw = Math.atan2(pts[1].x - pts[0].x, pts[1].z - pts[0].z); g.rotation.y = c.yaw;
     crew.push(c);
@@ -421,18 +425,22 @@ function start() {
   function crewStep(dt, time) {
     if (crewT.out < 0 && st.door > 0.5) crewT.out = 0;
     if (crewT.out >= 0) crewT.out += dt;
-    crew.forEach(function (c) {
+    crew.forEach(function (c, ci) {
       const t = crewT.out - c.delay, sy = c.sy;
+      const LP = LOOP ? loopCrew(ci, loopC.t) : null;
       // speed: a step or two to get going, a slowing at the end, never a constant glide
       const left = c.len - c.d, target = t > 0 && left > 0.01 ? sy.speed * Math.min(1, left / 0.7 + 0.15) : 0;
+      if (LP) { const dd = LP.p.distanceTo(c.g.position); c.v = dd < 3 && dt > 0 ? dd / dt : 0; c.d += dd < 3 ? dd : 0; c.push += ((LP.push ? 1 : 0) - c.push) * Math.min(1, dt * 4); }
+      else {
       c.v += (target - c.v) * Math.min(1, dt * 3.2);
       if (t > 0) c.d = Math.min(c.len, c.d + c.v * dt);
       if (REDUCED) { c.d = c.len; c.v = 0; }
+      }
       const moving = c.v > 0.08;
-      const at = crewAt(c, c.d);
+      const at = LP ? { p: LP.p, dir: LP.face } : crewAt(c, c.d);
       // where to look: along the walk; then at the car; when it leaves, after it
       let want;
-      if (moving) want = Math.atan2(at.dir.x, at.dir.z);
+      if (moving || (LP && LP.push)) want = Math.atan2(at.dir.x, at.dir.z);
       else { const cp = car.visible ? car.position : new THREE.Vector3(-60, 0, 19.2); want = Math.atan2(cp.x - at.p.x, cp.z - at.p.z); }
       let dy = want - c.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
       c.yaw += dy * Math.min(1, dt * (moving ? 5 : 1.8));
@@ -450,7 +458,7 @@ function start() {
       // the arms swing against the legs, elbows bent more on the forward swing
       c.arms.forEach(function (A, i) {
         const q = ph + (i === 0 ? Math.PI : 0), sw = Math.sin(q);
-        A.sh.rotation.x = sw * sy.arm * w + (1 - w) * 0.05;
+        A.sh.rotation.x = (sw * sy.arm * w + (1 - w) * 0.05) * (1 - c.push) - 1.15 * c.push;      // pushing: arms out to the nose
         A.el.rotation.x = -(0.2 + Math.max(0, sw) * 0.45 * w) * (0.6 + sy.arm);
       });
       // the pelvis turns and sways, the chest turns the other way, the body bobs twice a stride
@@ -458,7 +466,7 @@ function start() {
       c.hips.rotation.z = Math.cos(ph) * 0.045 * w * sy.sway + (1 - w) * Math.sin(time * 0.4 + c.ph) * 0.03;
       c.hips.position.x = Math.cos(ph) * 0.025 * w * sy.sway;
       c.up.rotation.y = -c.hips.rotation.y * 0.85;
-      c.up.rotation.x = c.lean * (1 - w) + (0.05 + sy.slouch) * w + br * 0.012 * (1 - w);
+      c.up.rotation.x = c.lean * (1 - w) + (0.05 + sy.slouch) * w + br * 0.012 * (1 - w) + 0.32 * c.push;
       c.hips.position.y = 0.9 - (1 - Math.cos(ph * 2)) * 0.018 * w * sy.bounce + br * 0.004 * (1 - w);
       c.head.rotation.x = -c.up.rotation.x * 0.6;
       c.head.rotation.y = (1 - w) * Math.sin(time * 0.31 + c.ph) * 0.18;      // standing, the head moves a little
@@ -1006,10 +1014,10 @@ function start() {
   // (3) water under the wheels: spray thrown up behind the rear tyres, and the wet track the tyres leave: not burnt
   // rubber, only a slightly darker, duller band where the tread pressed the water out. It does not fade: it stays
   // on the asphalt until the next run (Alex, 2026-12-15)
-  const TR = 2400, trU = { uTime: { value: 0 } };
+  const TR = 2400, trU = { uTime: { value: 0 }, uLife: { value: LOOP ? 7.0 : 0.0 } };
   const tracks = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: trU, polygonOffset: true, polygonOffsetFactor: -2,
-    vertexShader: 'attribute float aBorn; uniform float uTime; varying float vA; varying vec2 vUv; void main(){ vUv = uv; float age = uTime - aBorn; vA = aBorn < 0.0 ? 0.0 : smoothstep(0.0, 0.4, age); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+    vertexShader: 'attribute float aBorn; uniform float uTime, uLife; varying float vA; varying vec2 vUv; void main(){ vUv = uv; float age = uTime - aBorn; vA = aBorn < 0.0 ? 0.0 : smoothstep(0.0, 0.4, age); if (uLife > 0.0) vA *= 1.0 - smoothstep(uLife * 0.6, uLife, age); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
     fragmentShader: 'varying float vA; varying vec2 vUv; void main(){ float e = smoothstep(0.5, 0.18, abs(vUv.x - 0.5)) * smoothstep(0.5, 0.0, abs(vUv.y - 0.5)); gl_FragColor = vec4(0.03, 0.03, 0.035, vA * 0.2 * e); }'
   }), TR);
   const born = new Float32Array(TR).fill(-1);
@@ -1020,7 +1028,7 @@ function start() {
   const trM = new THREE.Matrix4(), trQ = new THREE.Quaternion(), trS = new THREE.Vector3(0.28, 1, 0.62), trP = new THREE.Vector3(), yAx = new THREE.Vector3(0, 1, 0);
   function track(x, z, yaw, now) {
     trP.set(x, 0.012, z); trQ.setFromAxisAngle(yAx, yaw); trM.compose(trP, trQ, trS);
-    if (trI >= TR) return;      // the pool is never recycled: old marks near the box must not vanish
+    if (trI >= TR) { if (!LOOP) return; trI = 0; }      // the login: never recycled, old marks near the box stay; the loop: the faded ones are reused
     tracks.setMatrixAt(trI, trM); born[trI] = now; trI++;
     tracks.instanceMatrix.needsUpdate = true; tracks.geometry.attributes.aBorn.needsUpdate = true;
   }
@@ -1506,6 +1514,12 @@ function start() {
     dripU.uBox.value = st.door;
 
     // (3) the safety car
+    if (LOOP) {      // two passes a loop, each the other way: the main straight towards the camera, then the pit lane away from it
+      const lt = ((time + LT0) % 32 + 32) % 32; let d = -1; scS.wait = 1e9;
+      if (lt < 20) { scS.r = 1; scS.v = 24; const dd = (lt - 0.7) * 24 - 20; if (dd >= 0 && dd <= ROUTE[1].len) d = dd; }
+      else { scS.r = 0; scS.v = 20; const dd = (lt - 20.5) * 20; if (dd >= 0 && dd <= ROUTE[0].len) d = dd; }
+      scS.d = d >= 0 ? d - scS.v * dt : -1;
+    }
     if (scS.d < 0) { scS.wait -= dt; sc.visible = false; scPool.visible = scAmbP.visible = false; if (scS.wait <= 0) scS.d = 0; }
     else {
       scS.d += scS.v * dt;
@@ -1548,7 +1562,7 @@ function start() {
   // goes at once. Only with ?descent=1 for now (Alex decides: login on first visit of the day, or the home page);
   // never with reduced motion or on a phone
   const DESC_LEN = 6.0;
-  const desc = { on: !REDUCED && innerWidth >= 992 && Q.get('descent') === '1' && !(CAM.length >= 3), t: 0, flashed: false };
+  const desc = { on: !REDUCED && !LOOP && innerWidth >= 992 && Q.get('descent') === '1' && !(CAM.length >= 3), t: 0, flashed: false };
   const dTop = new THREE.Vector3(DEF.t.x + 30, 150, DEF.t.z + 60), dTopLook = new THREE.Vector3(DEF.t.x + 10, 0, DEF.t.z + 10);
   const dv = new THREE.Vector3(), dl = new THREE.Vector3();
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -1562,8 +1576,94 @@ function start() {
     camera.position.copy(dv); camera.lookAt(dl);
   }
 
+
+  // ---------- REVIEW: the 32 s loop (?loop=1), the same choreography as the Blender animatic ----------
+  // 0-2 s the door rolls up; 2.2-4 the crew walk out; 4-11 the car blips, bites, goes out and away up the lane; 13-20
+  // it comes back in from the pit entry onto the apron past the box; 20.6-26.6 the crew push it back in, tail first;
+  // 26.6-27.6 they walk in; 27.6-29.6 the door comes down; closed until 32, then again. Paths in the scene's x, z
+  const LV = function (x, z) { return new THREE.Vector3(x, 0, z); };
+  const LA = new THREE.CurvePath(); LA.add(new THREE.LineCurve3(LV(0, -2.6), LV(0, 5))); LA.add(new THREE.QuadraticBezierCurve3(LV(0, 5), LV(0, 19.2), LV(-14, 19.2))); LA.add(new THREE.LineCurve3(LV(-14, 19.2), LV(-170, 19.2)));
+  const LBp = new THREE.CurvePath(); LBp.add(new THREE.LineCurve3(LV(75, 19.2), LV(12, 19.2))); LBp.add(new THREE.CubicBezierCurve3(LV(12, 19.2), LV(3, 19.2), LV(2.5, 7), LV(-6.5, 7)));
+  const LCp = new THREE.CurvePath(); LCp.add(new THREE.CubicBezierCurve3(LV(-6.5, 7), LV(-1, 7), LV(0, 4.5), LV(0, -2.6)));
+  const LLA = LA.getLength(), LLB = LBp.getLength(), LLC = LCp.getLength();
+  const easeIO = function (u) { u = Math.min(1, Math.max(0, u)); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+  const sm = function (u) { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+  const OUT = new THREE.Vector3(0, 0, 1);
+  function onPath(cp, len, s) { const u = Math.min(1, Math.max(0, s / len)); return { p: cp.getPointAt(u), h: cp.getTangentAt(u).setY(0).normalize() }; }
+  function loopCar(t) {
+    if (t < 4.0) return { p: LV(0, -2.6), h: OUT.clone(), phase: 'park' };
+    if (t < 11.0) { const r = onPath(LA, LLA, 0.5 * 4.5 * Math.pow(t - 4.0, 2)); r.phase = 'out'; return r; }
+    if (t < 13.0) return { p: LV(0, -60), h: OUT.clone(), phase: 'gone' };
+    if (t < 20.0) { const u = (t - 13.0) / 7.0, r = onPath(LBp, LLB, LLB * (1 - Math.pow(1 - u, 1.6))); r.phase = 'in'; return r; }
+    if (t < 20.6) { const r = onPath(LBp, LLB, LLB); r.phase = 'stop'; return r; }
+    if (t < 26.6) { const r = onPath(LCp, LLC, LLC * easeIO((t - 20.6) / 6.0)); r.h.negate(); r.phase = 'push'; return r; }
+    return { p: LV(0, -2.6), h: OUT.clone(), phase: 'park' };
+  }
+  function loopDoor(t) {
+    if (t < 2.0) return easeIO(t / 2.0);
+    if (t < 27.6) return 1;
+    if (t < 29.6) return 1 - easeIO((t - 27.6) / 2.0);
+    return 0;
+  }
+  // the loop waits with the door up, the crew out and the car ready, until a click anywhere (or Login) sends it out;
+  // after the lap, the push-in and the door, it waits again. A drag (turning the free camera) is not a click
+  const HOLD = 3.4, loopC = { t: (((LT0 % 32) + 32) % 32), go: (((LT0 % 32) + 32) % 32) > 3.4 };
+  function loopTick(dt) {
+    let n = loopC.t + dt;
+    if (!loopC.go && loopC.t <= HOLD && n > HOLD) n = HOLD;
+    if (n >= 32) { n -= 32; loopC.go = false; }
+    loopC.t = n;
+  }
+  function loopGo() { if (loopC.t <= HOLD + 0.01) loopC.go = true; }
+  if (LOOP) {
+    let dx0 = 0, dy0 = 0;
+    addEventListener('pointerdown', function (e) { dx0 = e.clientX; dy0 = e.clientY; }, { passive: true });
+    addEventListener('click', function (e) {
+      if (Math.hypot(e.clientX - dx0, e.clientY - dy0) > 6) return;
+      const el = e.target; if (el && el.closest && el.closest('input, a, label, .le-eye, .lv-bar, .le-rev-tools, .le-orbit-hud, .le-card, header')) return;
+      loopGo();
+    });
+  }
+  const loopS = { prevP: new THREE.Vector3(), v: 0, phase: 'park', prevT: -1 };
+  function loopCarStep(dt, time) {
+    const t = loopC.t, c = loopCar(t), crossed = function (x) { return loopS.prevT >= 0 && loopS.prevT < x && t >= x; };
+    car.visible = c.phase !== 'gone';
+    let v = 0;
+    if (car.visible) {
+      const d = c.p.clone().sub(loopS.prevP), dl = d.length();
+      if (dl < 5 && dt > 0) v = (d.dot(c.h) >= 0 ? 1 : -1) * dl / dt;
+      car.position.copy(c.p); car.rotation.y = Math.atan2(c.h.x, c.h.z);
+    }
+    loopS.prevP.copy(c.p);
+    const a = dt > 0 ? Math.max(-15, Math.min(15, (v - loopS.v) / dt)) : 0; loopS.v = v; st.v = v; loopS.phase = c.phase;
+    // lamps: the snap at 3.9 s, on while it drives; off when parked or pushed by hand
+    if (c.phase === 'out' || c.phase === 'in' || c.phase === 'stop' || (c.phase === 'park' && t > 3.9 && t < 4.0)) {
+      const k = t - 3.9; lamp.head = t < 4.05 ? (k < 0.06 ? k / 0.06 : k < 0.09 ? 0.55 : Math.min(1, 0.55 + (k - 0.09) / 0.06 * 0.45)) : 1; lamp.tail = 1;
+    } else if (c.phase === 'gone') { lamp.head = lamp.tail = 0; }
+    else { lamp.head = 0; lamp.tail = 0.35; }
+    if (crossed(3.5)) { puff(0, 8); spr.rv += 0.55; spr.yv += 0.25; }                 // the blip
+    if (crossed(4.0)) { puff(1, 6); spr.rv -= 0.4; spr.yaw = 0.025; }                 // the bite
+    if (t > 4 && t < 6 && Math.random() < dt * 14) puff(0, 1);
+    loopS.prevT = t;
+    return a;
+  }
+  const L_IN = [LV(1.84, -3.8), LV(-1.84, -3.8)], L_STAND = [LV(3.05, 2.35), LV(-2.65, 2.6)], L_FRONT = [LV(0.75, 2.55), LV(-0.75, 2.55)];
+  const yAxL = new THREE.Vector3(0, 1, 0);
+  function loopCrew(i, t) {
+    const walk = function (a, b, t0, t1) { const d = b.clone().sub(a); return { p: a.clone().lerp(b, sm((t - t0) / (t1 - t0))), face: d.lengthSq() > 1e-6 ? d.normalize() : OUT.clone(), push: false }; };
+    const nose = function (tt) { const c = loopCar(tt); return { p: c.p.clone().add(L_FRONT[i].clone().applyAxisAngle(yAxL, Math.atan2(c.h.x, c.h.z))), h: c.h }; };
+    if (t < 2.2) return { p: L_IN[i].clone(), face: OUT.clone(), push: false };
+    if (t < 4.0) return walk(L_IN[i], L_STAND[i], 2.2, 4.0);
+    if (t < 18.8) return { p: L_STAND[i].clone(), face: OUT.clone(), push: false };
+    if (t < 20.6) { const n0 = nose(20.6), r = walk(L_STAND[i], n0.p, 18.8, 20.6); if (t > 20.3) r.face = n0.h.clone().negate(); return r; }
+    if (t < 26.6) { const n = nose(t); return { p: n.p, face: n.h.clone().negate(), push: true }; }
+    if (t < 27.6) return walk(nose(26.6).p, L_IN[i], 26.6, 27.6);
+    return { p: L_IN[i].clone(), face: OUT.clone(), push: false };
+  }
+
   // ---------- the story ----------
   document.addEventListener('le:go', function () {
+    if (LOOP) { loopGo(); return; }
     if (!ready) return;
     if (REDUCED) { lamp.head = 1; frame(performance.now()); return; }
     if (desc.on && desc.t < DESC_LEN) { desc.t = DESC_LEN; st.door = 1; fl.t = -1; fl.next = performance.now(); }      // a cut to the frame; nothing waits on the film
@@ -1578,6 +1678,7 @@ function start() {
     if (!T0) { T0 = now; fl.next = now + 1500 + Math.random() * 1500; }
     const dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
     const time = (now - T0) / 1000;
+    if (LOOP) loopTick(dt);
     skyU.uTime.value = time;
     rainU.uTime.value = time;
     U.uTime.value = time;
@@ -1588,7 +1689,8 @@ function start() {
     poleBeam.uniforms.uFlash.value = U.uFlash.value;
 
     // the door rolls up on arrival
-    if (!REDUCED && time > (desc.on ? 3.8 : 0.7) && st.door < 1) {
+    if (LOOP) st.door = loopDoor(loopC.t);
+    else if (!REDUCED && time > (desc.on ? 3.8 : 0.7) && st.door < 1) {
       st.doorT += dt; const k = Math.min(st.doorT / 2.1, 1);
       st.door = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       if (k > 0.98) st.door = 1;
@@ -1603,7 +1705,8 @@ function start() {
 
     // the car
     let acc = 0;
-    if (st.mode === 'go') {
+    if (LOOP) acc = loopCarStep(dt, time);
+    else if (st.mode === 'go') {
       st.t += dt; const t = st.t;
       lamp.head = t < 0.15 ? (t < 0.06 ? t / 0.06 : t < 0.09 ? 0.55 : Math.min(1, 0.55 + (t - 0.09) / 0.06 * 0.45)) : 1;
       lamp.tail = Math.min(1, 0.35 + t * 2);
@@ -1618,7 +1721,7 @@ function start() {
       }
       place(st.s);
     } else if (st.mode === 'gone') { lamp.head = lamp.tail = 0; car.visible = false; }
-    if (st.mode !== 'gone') car.visible = true;
+    if (st.mode !== 'gone' && !LOOP) car.visible = true;
     // the springs: the body squats under acceleration, leans in the turn, and rocks after a kick
     let dy = car.rotation.y - st.prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); st.prevYaw = car.rotation.y;
     const lat = dt > 0 ? st.v * dy / dt : 0;
@@ -1649,14 +1752,14 @@ function start() {
       });
     }
     // water: tracks every 0.32 m on the wet ground, spray from the rear tyres in proportion to speed
-    if (st.mode === 'go' && st.v > 0.3 && car.position.z > 0.2) {
-      trackRun += st.v * dt;
+    if ((st.mode === 'go' || (LOOP && car.visible)) && Math.abs(st.v) > 0.3 && car.position.z > 0.2) {
+      trackRun += Math.abs(st.v) * dt;
       if (trackRun > 0.32 && wheelSet.length) {
         trackRun = 0;
         const wp = new THREE.Vector3();
         wheelSet.forEach(function (w) { w.hub.getWorldPosition(wp); track(wp.x, wp.z, car.rotation.y + (w.front ? steer : 0), time); });
       }
-      sprAcc += dt * Math.min(60, st.v * 3.5);
+      sprAcc += dt * Math.min(60, Math.max(0, LOOP && loopS.phase === 'push' ? 0 : st.v) * 3.5);
       while (sprAcc > 1) {
         sprAcc -= 1;
         const P = spray[sprI++ % spray.length], side = Math.random() < 0.5 ? -1 : 1;
