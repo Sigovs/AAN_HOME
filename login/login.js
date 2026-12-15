@@ -15,11 +15,14 @@
   var busy = false;
   var DEMO_REFUSE = /[?&]demo=wrong/.test(location.search);      // mockup only: shows the refused state
   function car() { return window.__car3d || null; }
+  // the page's states, for any variant that stages them (lg:empty, lg:pending, lg:ok, lg:refused, lg:back, lg:edit)
+  function emit(name) { document.dispatchEvent(new CustomEvent('lg:' + name)); }
 
   [user, pw].forEach(function (f) {
     f.addEventListener('input', function () {
       if (f.classList.contains('is-bad')) { f.classList.remove('is-bad'); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
       if (!msg.classList.contains('is-ok')) msg.textContent = '';
+      emit('edit');
     });
   });
 
@@ -48,11 +51,13 @@
       msg.textContent = miss.length === 2 ? 'Enter your user name and password.' : miss[0] === user ? 'Enter your user name.' : 'Enter your password.';
       miss[0].focus();
       if (car()) car().pulse();
+      emit('empty');
       return;
     }
     busy = true;
     go.setAttribute('aria-busy', 'true');
     word.textContent = 'Signing in';
+    emit('pending');
     // ---- the dealer system plugs in here: send the form; then call signedIn() or refused(its message) ----
     setTimeout(DEMO_REFUSE ? function () { refused('[The system\u2019s own error message appears here.]'); } : signedIn, 1100);
   });
@@ -60,12 +65,14 @@
   // a good login: the car drives off, and the system opens
   function signedIn() {
     if (car()) car().leave();
+    emit('ok');
     // ---- real build: go to the system here (location.href = ...) once the car has gone ----
     setTimeout(function () {
       msg.classList.add('is-ok');
       msg.textContent = 'Mockup: sign-in is not connected yet.';
       rest();
       if (car()) car().back();
+      emit('back');
     }, 2000);
   }
   // refused: the system's message takes the reserved line, the password is ready to retype
@@ -76,6 +83,7 @@
     rest();
     pw.focus(); try { pw.select(); } catch (e) {}
     if (car()) car().pulse();
+    emit('refused');
   }
   function rest() { go.removeAttribute('aria-busy'); word.textContent = 'Login'; busy = false; }
 

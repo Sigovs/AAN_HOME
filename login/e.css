@@ -1,0 +1,203 @@
+/* All Auto Network — Dealer Login, V2 variant E: THE BOX OPENS.
+   A page of the service-page family (05, 01, 04): the AAN column on the left, a world of its own behind it.
+   Left: the plate (Dealer Login), the headline in two cuts, the gold rule and "Sign in", the two fields, the ring
+   button. Behind: film of the pit lane at night (media/). On arrival bay 12 opens and car #5 rolls out and parks;
+   on a good login its headlights come on and stay. Layout values come from detail.css (.dx-copy, .dx-go, .dx-ring)
+   and v2-fonts.css (headline, kicker), so the column sits where it sits on the service pages. */
+
+.le-body { background: #07080b; }
+.dx.le { background: #07080b; }
+.le .dx-copy { top: clamp(112px, 15vh, 176px); width: min(100%, 400px); transform: none; }
+
+/* ---------- the film ---------- */
+/* the frame starts 14% in from the left, so the parked car stands clear of the column; the left edge and the
+   header and footer bands go down into the ground */
+.le-film { position: absolute; top: 0; bottom: 0; left: 14vw; right: 0; overflow: hidden; pointer-events: none; }
+.le-film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.le-v { opacity: 0; }
+.le-v.is-on { opacity: 1; }
+.le-still { opacity: 0; }
+.le-film::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, #07080b 0%, rgba(7, 8, 11, 0.78) 14%, rgba(7, 8, 11, 0.18) 38%, rgba(7, 8, 11, 0) 60%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.62) 0%, rgba(7, 8, 11, 0) 18%, rgba(7, 8, 11, 0) 76%, rgba(7, 8, 11, 0.9) 100%);
+}
+/* reduced motion, or film that cannot play: the still, the car parked (and, after a good login, lit) */
+@media (prefers-reduced-motion: reduce) {
+  .le-v { display: none; }
+  .le-still { opacity: 1; }
+}
+.le.no-film .le-v { display: none; }
+.le.no-film .le-still { opacity: 1; }
+
+/* ---------- the plate: the service pages' kicker, gold, with the user mark in its box ---------- */
+.le-plate { --k-acc: var(--gold); --k-on: #141416; cursor: default; }
+.le-plate .dx-svc-no { padding: 0 13px; }
+.le-plate .dx-svc-name { padding: 0 18px 0 16px; }
+
+/* ---------- the sign-in, set like a service page's fact: gold rule, heading, then the fields ---------- */
+.le-form { position: relative; margin-top: clamp(18px, 3.2vh, 32px); padding-top: 18px; }
+.le-form::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 3px; background: var(--gold); }
+.le-h2 { margin: 0 0 clamp(12px, 2vh, 20px); font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: clamp(24px, 2vw, 32px); font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; text-transform: uppercase; color: #fff; }
+.le-row + .le-row { margin-top: 14px; }
+.le-row label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 20px; color: rgba(255, 255, 255, 0.78); }
+.le-row input {
+  display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px;
+  border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.4); border-radius: 0;
+  background: rgba(7, 8, 11, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font: inherit; font-size: 16px; letter-spacing: 0.01em;
+  transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+.le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.75); }
+.le-row input:focus { outline: none; border-bottom-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); background: rgba(7, 8, 11, 0.7); }
+.le-row input.is-bad { border-bottom-color: #ff9d8f; box-shadow: inset 0 -2px 0 #ff9d8f; }
+.le-row input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #101217 inset; caret-color: #fff; }
+.le-pw { position: relative; }
+.le-pw input { padding-right: 52px; }
+.le-eye { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.72); cursor: pointer; transition: color .3s ease; }
+.le-eye:hover { color: var(--gold); }
+.le-eye:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.le-eye .e-off { display: none; }
+.le-eye[aria-pressed="true"] .e-off { display: inline; }
+
+.le-msg { min-height: 24px; margin: 8px 0 4px; font-size: 14px; line-height: 20px; color: #ffb4a8; }
+.le-msg.is-ok { color: rgba(255, 255, 255, 0.86); }
+
+/* the ring button: the service pages' "View portfolio", here as the submit */
+.le-act { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.le-go { margin: 0; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
+.le-go:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.le-go[aria-busy="true"] { cursor: progress; }
+.le-go[aria-busy="true"] .dx-ring::before { animation: le-spin .9s linear infinite; }
+@keyframes le-spin { to { transform: rotate(360deg); } }
+.le-forgot { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.82); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.36); text-underline-offset: 4px; transition: color .3s ease, text-decoration-color .3s ease; }
+.le-forgot:hover { color: #fff; text-decoration-color: var(--gold); }
+
+.le-help { margin-top: clamp(10px, 2vh, 22px); font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.74); }
+.le-help b { font-weight: 700; color: #fff; }
+.le-help a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 3px; transition: color .3s ease; }
+.le-help a:hover { color: var(--gold); }
+
+/* ---------- entrance: the column arrives as the door starts to rise ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro .le-copy > * { animation: le-in .8s cubic-bezier(.16, .84, .3, 1) backwards; }
+  .is-intro .le-copy > :nth-child(2) { animation-delay: .08s; }
+  .is-intro .le-copy > :nth-child(3) { animation-delay: .16s; }
+  .is-intro .le-copy > :nth-child(4) { animation-delay: .24s; }
+}
+@keyframes le-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .le-go[aria-busy="true"] .dx-ring::before { animation: none; } }
+
+/* ---------- phone and tablet: the film on top as a band, the column under it (to be composed with the mobile pass) ---------- */
+@media (max-width: 991px) {
+  .le-film { position: relative; left: 0; height: 56vw; }
+  .le .dx-copy { position: relative; top: auto; width: 100%; max-width: 480px; margin: 24px auto 0; }
+}
+
+/* the header Login plate: white while this is the page it opens */
+.le-body .plate--blue[aria-current="page"] { background: #fff; color: var(--blue); }
+
+/* F/G/H (drive-away test): the film runs edge to edge, so the car is seen whole until it leaves the frame;
+   only a light shade on the form's side, the form keeps its own blurred fill */
+.le-film[data-first] { left: 0; }
+.le-film[data-first]::after {
+  background:
+    linear-gradient(90deg, rgba(7, 8, 11, 0.66) 0%, rgba(7, 8, 11, 0.4) 26%, rgba(7, 8, 11, 0) 46%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.45) 0%, rgba(7, 8, 11, 0) 16%, rgba(7, 8, 11, 0) 86%, rgba(7, 8, 11, 0.5) 100%);
+}
+
+/* X: film grain over the video only (the form stays clean). SVG noise tile, nudged a few times a second so it lives
+   like film; reduced motion: still grain. */
+.le-grain {
+  position: absolute; inset: -60px; width: auto; height: auto; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay; opacity: .55;
+  animation: le-grain .9s steps(1) infinite;
+}
+.le-film[data-first]::after { z-index: 2; }
+@keyframes le-grain {
+  0% { transform: translate(0, 0); } 12% { transform: translate(-37px, 21px); } 25% { transform: translate(18px, -44px); }
+  37% { transform: translate(-12px, 53px); } 50% { transform: translate(41px, 9px); } 62% { transform: translate(-48px, -17px); }
+  75% { transform: translate(26px, 38px); } 87% { transform: translate(-5px, -29px); }
+}
+@media (prefers-reduced-motion: reduce) { .le-grain { animation: none; } }
+
+/* X: a little darker over the video, under the grain */
+html[data-lv="x"] .le-film[data-first]::after {
+  background:
+    linear-gradient(rgba(7, 8, 11, 0.22), rgba(7, 8, 11, 0.22)),
+    linear-gradient(90deg, rgba(7, 8, 11, 0.66) 0%, rgba(7, 8, 11, 0.4) 26%, rgba(7, 8, 11, 0) 46%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.45) 0%, rgba(7, 8, 11, 0) 16%, rgba(7, 8, 11, 0) 86%, rgba(7, 8, 11, 0.5) 100%);
+}
+/* X: the dust canvas (particles.js), over the grain and the shade, under the form */
+.le-film > .le-dust { inset: 0; z-index: 3; mix-blend-mode: screen; }
+
+/* the login title comes in softly: no fall-and-land from the service pages, no slide; a slow fade only */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro .le h1 .ln { animation: none !important; }
+  .is-intro .le .le-copy > h1 { animation: le-fade 1.1s .1s ease-out backwards !important; }
+}
+@keyframes le-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* X: the announcement as a side card — the home page's black plate (black 60%, the scene blurred through it, the gold
+   rule on its top edge). Right of the car, its top on the headline's top. Optional picture first, then a title,
+   date/status lines (gold on the status only) and a note. Any notice: the words change, the card does not. */
+.le-card { position: absolute; z-index: 4; top: clamp(112px, 15vh, 176px); right: clamp(40px, 6vw, 112px);
+  width: clamp(340px, 27vw, 400px); padding: 26px 28px 24px; background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.le-card[hidden] { display: none; }
+.le-card::before { content: ""; position: absolute; left: 28px; top: 0; width: 56px; height: 4px; background: var(--gold); }
+.le-card-pic { display: block; max-width: none; width: calc(100% + 56px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -26px -28px 22px; }
+.le-card h2 { margin: 0 0 14px; font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: 28px; font-weight: 800;
+  line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.le-card dl { margin: 0 0 16px; }
+.le-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.le-card dl > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.le-card dt { color: rgba(255, 255, 255, 0.88); white-space: nowrap; }
+.le-card dd { margin: 0; white-space: nowrap; color: var(--gold); }
+.le-card p { margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.74); }
+@media (prefers-reduced-motion: no-preference) { .le-card { animation: le-fade 1s .5s ease-out backwards; } }
+@media (max-width: 991px) {
+  .le-card { position: relative; top: auto; right: auto; width: auto; margin: 24px 24px 32px; animation: none; }
+}
+/* outage: the rule and the statuses go red, nothing else changes */
+.le-card.is-outage::before { background: #ff5a4d; }
+.le-card.is-outage dd { color: #ff8a80; }
+/* REVIEW ONLY: the sample switch over the card */
+.le-msg-switch { position: absolute; z-index: 4; top: 88px; right: clamp(40px, 6vw, 112px); display: flex; align-items: center; gap: 2px;
+  font: 500 14px/1 'Archivo', system-ui, sans-serif; color: rgba(255, 255, 255, 0.55); }
+.le-msg-switch span { margin-right: 8px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.le-msg-switch a { display: grid; place-items: center; width: 32px; height: 36px; color: rgba(255, 255, 255, 0.6); text-decoration: none; }
+.le-msg-switch a:hover { color: #fff; }
+.le-msg-switch a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
+@media (max-width: 991px) { .le-msg-switch { position: static; justify-content: flex-end; margin: 0 24px; } }
+.le-card p + p { margin-top: 8px; }
+
+/* V2 variant Y: the live block model (roof3d.js) is the film; the photo stays underneath only if WebGL fails */
+.le-3d > .le-gl { z-index: 0; }
+.le-3d.no-3d > .le-gl { display: none; }
+html[data-lv="y"] .le-film[data-first] .le-grain { opacity: .4; }
+
+/* REVIEW: the card's on/off, sitting in the variant bar in the bar's own quiet style */
+.le-notice-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 14px; padding: 0 10px;
+  border: 0; background: none; color: rgba(255, 255, 255, 0.6); font: inherit; letter-spacing: inherit; cursor: pointer; transition: color .2s ease; }
+.le-notice-toggle:hover { color: #fff; }
+.le-notice-toggle:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
+.le-notice-toggle i { position: relative; width: 22px; height: 12px; border: 1px solid currentColor; border-radius: 6px; }
+.le-notice-toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .2s ease; }
+.le-notice-toggle[aria-pressed="true"] i::after { transform: translateX(10px); background: var(--gold, #edb000); }
+
+/* REVIEW: the free camera on Y — a small read-out above the variant bar */
+.le-orbit-hud { position: fixed; z-index: 1000; right: 224px; bottom: 64px; max-width: 560px; padding: 12px 14px; background: rgba(7, 8, 11, 0.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 400 14px/1.45 Archivo, system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); }
+.le-orbit-hud[hidden] { display: none; }
+.le-orbit-hud p { margin: 0; }
+.le-orbit-help { color: rgba(255, 255, 255, 0.6); font-size: 13px; margin-top: 4px !important; }
+.le-orbit-hud button { min-height: 36px; margin-top: 8px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.3); background: none; color: #fff; font: inherit; cursor: pointer; }
+.le-orbit-hud button:hover { border-color: var(--gold, #edb000); }
+html.is-orbit .le-film { pointer-events: none; }
+html.is-orbit body { cursor: grab; }
+html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }

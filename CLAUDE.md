@@ -50,4 +50,41 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
 - **Page 05 (inventory lot)**: real car photos only, never drawn stand-ins; no white scan or light sweep over the lot
   ("imitation"); no rounded "soap-box" selection frames. Step 03 keeps the whole two-row lot as the table. A one-row
   version was tried live: it has its own charm but loses the mood; kept as an option, not now (Alex, 2026-12-14).
+- **Login (2026-12-14)**: A (radar grid, wireframe 3D car, glitch type) "from 1990". C (form plate on the left,
+  home garage photo on the right, F1 start-light gantry on the plate): idea 5/10, execution and result 2/10, removed. Split-screen form box + gadget = rejected.
+  When a page fails, Alex wants a NEW page built from its own idea, not the old one remade from its parts
+  ("ne peredelyvat' chto bylo, a sdelat' novyj"). D (the sentence) was the first built that way.
+  D (giant type sentence "Welcome back, [name]", fields in the lines, ink ground, no image): 1/10, "weak", deleted.
+  A quiet typographic page is not the level; the login must stand with the service pages.
+  E (service-page layout, generated film of the home garage: the box opens, the car rolls out): idea 8/10, motion and
+  video quality weak; E and B (pit lane) removed. Drive-away test of Porsche #5 on three models (F Kling, G Veo,
+  H Seedance). What Alex likes in Kling (nothing else in that clip): at the start the car twitches and rocks a little as it pulls off, which makes the
+  motion feel real. Keep that weight and suspension life in any final clip; a car that glides is fake.
+  Kling also keeps the detail when the front wheel steers: tread face, rim, a light grey smear on the front tyre like chewing gum
+  (rubber pick-up on the slick, or a generation artifact that reads as real). Alex likes that
+  close-up detail; the final clip must hold it.
+  Kling, third: as the car passes, its red tail lights glow on the asphalt behind it, a soft red reflection on the
+  lane. Alex loves it; the final clip keeps the light the car throws on the ground (red behind, white ahead).
+  What Alex likes in Veo: the moment the headlights come on and their saturation. Measured: they snap on in about
+  0.15 s at 0.5 s into the clip, bright and full but held in the lamps; Seedance floods the frame white at once,
+  Kling's barely read. The final clip: a crisp switch-on, rich light, no wash over the frame.
+  NEVER (Alex, hard ban): Veo reshapes the car as the lights come on: a new lit bar appears in the bumper intake under
+  the headlights and the intakes change shape. The car's body never changes in a clip; light comes only from lamps the
+  car already has. Check the nose frame by frame before and after every switch-on.
+  What Alex likes in Seedance: particles drifting in the headlight beams (dust, moths, damp night air) that make the
+  light a volume in the air. The final clip keeps that, as long as the beam stays held and does not wash the frame.
+  Idea (Alex): it is night, so smoke when the car revs and pulls away. Taken as: a short puff of exhaust vapour from
+  the tailpipes on the throttle blip, lit red by the tail lights, drifting and thinning in the empty lane after the
+  car has gone; a touch of rubber smoke only at the first bite. Not a burnout: the car stays visible.
+  Announcement slot (live: an Elementor text widget holding one baked image, e.g. Holiday Hours): must stay, the
+  baked red image is not wanted. Pit board (motorsport prop on a pole holding the notice) built on X: REJECTED as a
+  repeat of C, a racing gadget dressing a box. No motorsport props as containers for UI (no gantry, no pit board, no
+  flag). Messages vary (any holiday, news, outage), so no per-holiday art either.
+  Second try, the notice as plain type in the left column between WELCOME BACK and SIGN IN (gold rule, date|status
+  rows, folded note): 1/10, "srazu net". Text dropped into the form column is not the answer either.
+  Repetition rule (planned for the worst case, since how often dealers see the login is unknown): the film never costs
+  the dealer time. Box opens only on the first visit of the day, later visits start on the waiting loop; the
+  drive-away is 1-1.5 s and runs while the system loads; the form never waits on the film. OPEN FACT: session length.
+  What Alex likes most is the car driving OUT of the garage (it was in E, the Ferrari clip; none of F/G/H has it,
+  they start with the car already on the lane). The final story keeps the exit from the box.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
