@@ -61,7 +61,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
-    // TEST (F/G/H): Login is only the film's trigger, no fields needed; remove once the clip is chosen
+    // the live scene (V2 login): until the dealer system is wired, Login only sends the car out; no fields needed
     if (AWAY || SCENE) { [user, pw].forEach(function (f) { bad(f, false); }); msg.textContent = ''; if (SCENE) document.dispatchEvent(new Event('le:go')); else lights(); return; }
     var miss = [user, pw].filter(function (f) { return !f.value.trim(); });
     [user, pw].forEach(function (f) { bad(f, miss.indexOf(f) > -1); });

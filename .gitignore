@@ -3,3 +3,17 @@ concepts/
 # Licensed font packs from the original site mirror; the page no longer uses them
 _ext/pro.fontawesome.com/
 _ext/use.typekit.net/
+# Dealer Login: review material kept locally, not published (film tests F/G/H/X, their clips, the variant bar,
+# source images, handoff notes). Their last published state is in the history of login-v2-wip (commit c255c19).
+login/f_v2.html
+login/g_v2.html
+login/h_v2.html
+login/x_v2.html
+login/media/test/
+login/media/pit-*
+login/media/README.txt
+login/particles.js
+login/variants.js
+login/HANDOFF-login-v2.md
+login/HISTORY-login-v2.md
+LOGIN PAGE/

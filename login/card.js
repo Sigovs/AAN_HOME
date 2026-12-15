@@ -6,9 +6,9 @@
      plain paragraphs                  -> the note
      CSS class "outage" on the widget  -> the red card
    An empty widget (WordPress leaves <p>&nbsp;</p>) hides the card.
-   REVIEW ONLY: the card shows sample 1, the live Holiday Hours notice word for word (?msg=2..6 still loads the
-   layout samples, which are not AAN's words; the visible switch for them was removed). "Notice" in the variant bar
-   turns the card on and off. */
+   Until the widget is wired, the card shows sample 1, the live Holiday Hours notice word for word.
+   REVIEW ONLY, with ?review=1: ?msg=2..6 loads the layout samples (not AAN's words) and a "Notice" switch turns the
+   card on and off. */
 (function () {
   'use strict';
   var card = document.querySelector('.le-card');
@@ -36,18 +36,19 @@
       '<p>The dealer system will be unavailable during this window. Websites stay online.</p>' }
   ];
 
-  var n = +((location.search.match(/[?&]msg=(\d)/) || [])[1] || 1);
+  var REVIEW = /[?&]review=1/.test(location.search);
+  var n = REVIEW ? +((location.search.match(/[?&]msg=(\d)/) || [])[1] || 1) : 1;
   if (SAMPLES[n - 1]) { card.innerHTML = SAMPLES[n - 1].html; card.classList.toggle('outage', !!SAMPLES[n - 1].cls); }
 
   build();
 
   // REVIEW: a quiet on/off for the card, in the variant bar at the foot of the page (remembered in this browser)
   var KEY = 'aan-login-notice', off = false;
-  try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
+  try { off = REVIEW && localStorage.getItem(KEY) === 'off'; } catch (e) {}
   var empty = card.hidden;
   function apply() { card.hidden = empty || off; }
   apply();
-  document.addEventListener('DOMContentLoaded', function () {
+  if (REVIEW) document.addEventListener('DOMContentLoaded', function () {
     var bar = document.querySelector('.lv-bar');
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'le-notice-toggle';

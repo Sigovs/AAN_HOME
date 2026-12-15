@@ -1217,7 +1217,7 @@ function start() {
   addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   // ---------- REVIEW: a free camera, to find the angle ----------
-  // "Camera" in the variant bar (or ?orbit=...) turns it on. Drag: turn round the point the camera looks at.
+  // "Camera" (shown with ?review=1) or an ?orbit=... link turns it on. Drag: turn round the point the camera looks at.
   // Wheel: closer / further. Right-drag or Shift-drag: up and down (vertical), sideways (horizontal).
   // Arrow keys up/down: higher / lower. Alt + wheel: the lens. The address bar always holds the current angle.
   const D2R = Math.PI / 180;
@@ -1275,8 +1275,12 @@ function start() {
     tools.appendChild(camBtn); document.body.appendChild(tools); camBtn.style.marginRight = '4px';
     if (orb.on) setOrbit(true);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(addButton); });
-  else setTimeout(addButton);
+  // the Camera button is a review tool: shown only with ?review=1 (an ?orbit= link turns the free camera on as before)
+  const REVIEW = Q.get('review') === '1' || orb.on;
+  if (REVIEW) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(addButton); });
+    else setTimeout(addButton);
+  }
   hud.addEventListener('click', function (e) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.o === 'copy') { const u = location.origin + orbUrl(); if (navigator.clipboard) navigator.clipboard.writeText(u); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1400); }

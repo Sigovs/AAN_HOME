@@ -29,8 +29,12 @@ for page in PAGES:
     html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|search-engine-optimization/|digital-marketing/|social-media-technology/|aan-website-system/)?)index\.html"', r'href="\1index_v2.html"', html)
     html = html.replace('<html', '<html data-v2="' + ('home' if page == 'index.html' else 'inner') + '"', 1)
     out = page.replace('index.html', 'index_v2.html')
-    io.open(out, 'w', encoding='utf-8', newline='').write(html)
-    print('wrote', out)
+    if page == 'login/index.html':
+        # the V2 login is a page of its own (the live 3D roof scene), built by hand: keep it
+        print('kept', out, '(hand-built)')
+    else:
+        io.open(out, 'w', encoding='utf-8', newline='').write(html)
+        print('wrote', out)
     # V3: the same pages again, plus fonts-new/v3-home.css. Home: the services as two glass cards on the right.
     # All pages: header and footer in the page column, square plates. Links between the pages go to the v3 copies.
     v3 = html.replace('<html data-v2=', '<html data-v3 data-v2=', 1).replace('index_v2.html', 'index_v3.html')
