@@ -163,6 +163,53 @@ function start() {
   }
   const leak = glow(0xffd9a0, 5.4, 0.5, 0, 0.05, 0.05, W, 0.9);      // light under the closed door
 
+  // ---------- props on the apron (Alex, 2026-12-14): tyre stacks and a tool cart, kept clear of the car's way out ----------
+  // racing slicks lying flat: a lathe of the tyre's section (tread, rounded shoulders, the bead hole)
+  const tyreGeo = new THREE.LatheGeometry([
+    [0.2, 0], [0.31, 0], [0.335, 0.025], [0.345, 0.15], [0.335, 0.275], [0.31, 0.3], [0.2, 0.3], [0.2, 0]
+  ].map(function (q) { return new THREE.Vector2(q[0], q[1]); }), 36);
+  const slick = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.55, metalness: 0.05 });
+  const wrap = new THREE.MeshStandardMaterial({ color: 0x1d3f8f, roughness: 0.7 });       // a tyre warmer, AAN blue
+  function stack(x, z, n, warm) {
+    for (let i = 0; i < n; i++) {
+      const t = new THREE.Mesh(tyreGeo, warm && i === n - 1 ? wrap : slick);
+      t.position.set(x + (Math.random() - 0.5) * 0.06, i * 0.3, z + (Math.random() - 0.5) * 0.06);
+      t.rotation.y = Math.random() * Math.PI;
+      t.castShadow = t.receiveShadow = true; W.add(t);
+    }
+  }
+  stack(-3.75, 0.85, 4, false);
+  stack(-4.4, 1.55, 3, true);
+  stack(-3.6, 1.75, 2, false);
+  const lean = new THREE.Mesh(tyreGeo, slick);       // one leaning on the stack
+  lean.position.set(-3.05, 0.34, 1.3); lean.rotation.set(Math.PI / 2 - 0.32, 0, 0.5);
+  lean.castShadow = lean.receiveShadow = true; W.add(lean);
+
+  // a rolling tool cart: red chest, drawer lines, a tray on top, handle, four casters; a little askew
+  const cart = new THREE.Group(); W.add(cart);
+  const red = new THREE.MeshStandardMaterial({ color: 0xa31818, roughness: 0.38, metalness: 0.35 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: 0.6, metalness: 0.4 });
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xc9ccd2, roughness: 0.2, metalness: 1 });
+  box(0.86, 0.86, 0.5, red, 0, 0.55, 0, cart);
+  for (let i = 0; i < 5; i++) box(0.82, 0.012, 0.01, dark, 0, 0.3 + i * 0.16, 0.256, cart).castShadow = false;
+  for (let i = 0; i < 5; i++) box(0.36, 0.02, 0.025, chrome, 0, 0.36 + i * 0.16, 0.265, cart).castShadow = false;
+  box(0.9, 0.05, 0.54, dark, 0, 1.005, 0, cart);
+  box(0.9, 0.07, 0.03, red, 0, 1.06, 0.255, cart); box(0.9, 0.07, 0.03, red, 0, 1.06, -0.255, cart);
+  box(0.03, 0.07, 0.54, red, 0.435, 1.06, 0, cart); box(0.03, 0.07, 0.54, red, -0.435, 1.06, 0, cart);
+  box(0.03, 0.03, 0.46, chrome, 0.52, 0.9, 0, cart);
+  box(0.09, 0.03, 0.03, chrome, 0.475, 0.9, 0.2, cart); box(0.09, 0.03, 0.03, chrome, 0.475, 0.9, -0.2, cart);
+  [[-0.36, -0.2], [0.36, -0.2], [-0.36, 0.2], [0.36, 0.2]].forEach(function (c) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 14), dark);
+    w.rotation.x = Math.PI / 2; w.position.set(c[0], 0.06, c[1]); w.castShadow = true; cart.add(w);
+    box(0.04, 0.06, 0.04, chrome, c[0], 0.12, c[1], cart);
+  });
+  // a few things lying in the tray: a wrench case, a torque wrench, a spray can
+  box(0.34, 0.06, 0.2, dark, -0.18, 1.06, -0.05, cart);
+  box(0.42, 0.025, 0.04, chrome, 0.16, 1.045, 0.1, cart).rotation.y = 0.4;
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 12), new THREE.MeshStandardMaterial({ color: 0xedb000, roughness: 0.4, metalness: 0.5 }));
+  can.position.set(0.25, 1.13, -0.12); can.castShadow = true; cart.add(can);
+  cart.position.set(3.75, 0, 1.4); cart.rotation.y = -0.38;
+
   // the far side: pit wall and fence, trees
   box(x1 - x0 + 120, 1.0, 0.6, M.barrier, (x0 + x1) / 2 - 40, 0.5, 25.3);
   for (let px = x0 - 100; px <= x1 + 20; px += 3) box(0.06, 2.6, 0.06, M.steel, px, 2.3, 25.3).castShadow = false;
