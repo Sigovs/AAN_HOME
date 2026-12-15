@@ -178,6 +178,9 @@ html[data-lv="x"] .le-film[data-first]::after {
 
 /* V2 variant Y: the live block model (roof3d.js) is the film; the photo stays underneath only if WebGL fails */
 .le-3d > .le-gl { z-index: 0; }
+/* Y: the rendered loop fills the film; the open box (right of centre) stays in frame on every crop */
+.le-roofvid { object-position: 58% 50%; }
+.le-film > .le-roofvid + .le-still { object-position: 58% 50%; }
 .le-3d.no-3d > .le-gl { display: none; }
 html[data-lv="y"] .le-film[data-first] .le-grain { opacity: .4; }
 

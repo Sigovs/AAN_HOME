@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
-<link rel="stylesheet" href="e.css?v=27">
-<script src="variants.js?v=18"></script>
+<link rel="stylesheet" href="e.css?v=28">
+<script src="variants.js?v=19"></script>
 <script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.min.js" } }</script>
 </head>
 <body class="dx-body le-body">
@@ -56,7 +56,14 @@
 <main id="service" class="dx lg le">
   <!-- the world: film, back to front — the door opening, the headlights, the idle loop; the still for reduced motion -->
   <div class="le-film le-3d" aria-hidden="true" data-first>
-    <img class="le-still" src="../wp-content/themes/hello-elementor/assets/images/home-bg.jpg" alt="" width="1920" height="1080">
+    <!-- the rendered 32 s loop (Blender, 3d/y-roof): the pit lane at night in the rain; the box opens, #5 goes out, comes
+         back, the crew push it in, the door comes down. Seamless; no sound. Reduced motion or no video: the still.
+         Deployed: animatic V7 (temporary, 960x540) until the production render replaces these files. -->
+    <video class="le-v is-on le-roofvid" data-clip="roof" autoplay muted loop playsinline preload="auto" poster="media/roof/y-roof-poster.jpg" disablepictureinpicture>
+      <source src="media/roof/y-roof-loop.webm" type="video/webm">
+      <source src="media/roof/y-roof-loop.mp4" type="video/mp4">
+    </video>
+    <img class="le-still" src="media/roof/y-roof-poster.jpg" alt="" width="960" height="540">
     <i class="le-grain"></i>
   </div>
   <div class="wrap dx-board">
@@ -99,7 +106,18 @@
 </main>
 
 <script src="e.js?v=4" defer></script>
-<script type="module" src="roof3d.js?v=15"></script>
+<script>
+  (function () {      // the loop: muted autoplay; if it cannot play, the still stays (no controls, no pause button)
+    var v = document.querySelector('.le-roofvid'); if (!v) return;
+    var main = document.querySelector('.le');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    v.muted = true;
+    var fail = function () { main.classList.add('no-film'); };
+    var last = v.querySelector('source:last-of-type'); if (last) last.addEventListener('error', fail);
+    var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the poster shows */ });
+  })();
+</script>
+<script type="module" src="roof3d.js?v=16"></script>
 <script src="card.js?v=5" defer></script>
 <script src="../fx/version-switch.js?v=2" defer></script>
 </body>
