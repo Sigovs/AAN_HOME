@@ -87,4 +87,7 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   drive-away is 1-1.5 s and runs while the system loads; the form never waits on the film. OPEN FACT: session length.
   What Alex likes most is the car driving OUT of the garage (it was in E, the Ferrari clip; none of F/G/H has it,
   they start with the car already on the lane). The final story keeps the exit from the box.
+  Y Roof (2026-12-14): a live Three.js block model instead of generated film: boxes and pit lane as rough boxes after
+  home-bg.jpg, GT3 R model in grey clay, night, wet ground with mirror reflections, fine rain, lightning all the time and
+  every strike different, free camera ("Camera" in the bar) to pick the angle. Alex: "ahujenno!!!!". Built without fal.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
