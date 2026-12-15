@@ -86,4 +86,16 @@
     });
     card.innerHTML = ''; card.appendChild(out);
   }
+
+  // Y Roof centres its sign-in column (Alex, 2026-12-15), so the card follows it: its top stays on the headline's
+  // top at every height. offsetTop, not the box, so the headline's entrance animation does not move the card
+  if (document.documentElement.getAttribute('data-lv-page') === 'y') {
+    var sync = function () {
+      var copy = document.querySelector('.le-copy'), h1 = copy && copy.querySelector('h1'), op = card.offsetParent;
+      if (innerWidth < 992 || !h1 || !op) { card.style.top = ''; return; }
+      card.style.top = Math.round(copy.getBoundingClientRect().top + h1.offsetTop - op.getBoundingClientRect().top) + 'px';
+    };
+    sync(); addEventListener('resize', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  }
 })();

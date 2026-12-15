@@ -201,3 +201,12 @@ html[data-lv="y"] .le-film[data-first] .le-grain { opacity: .4; }
 html.is-orbit .le-film { pointer-events: none; }
 html.is-orbit body { cursor: grab; }
 html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }
+
+/* Y Roof (Alex, 2026-12-15: "etu chastj opustil bi po centru vertikaljnomu"): the sign-in column stands in the
+   vertical middle of the stage between the header and the footer; "safe" keeps its top in view when the screen is
+   too short to centre it */
+@media (min-width: 992px) {
+  /* the stage runs under the header (94 px, 72 px below 1200), so the column starts under it */
+  html[data-lv-page="y"] .le .dx-copy { top: 94px; bottom: 0; padding-bottom: 24px; display: flex; flex-direction: column; justify-content: safe center; }      /* the padding: a touch above the measured middle, where the eye puts the centre */
+}
+@media (min-width: 992px) and (max-width: 1199px) { html[data-lv-page="y"] .le .dx-copy { top: 72px; } }

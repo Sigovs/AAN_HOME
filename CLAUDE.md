@@ -90,4 +90,19 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Y Roof (2026-12-14): a live Three.js block model instead of generated film: boxes and pit lane as rough boxes after
   home-bg.jpg, GT3 R model in grey clay, night, wet ground with mirror reflections, fine rain, lightning all the time and
   every strike different, free camera ("Camera" in the bar) to pick the angle. Alex: "ahujenno!!!!". Built without fal.
+  Y Roof (2026-12-15): default frame = Alex's pick (36 m up, 24° down, 37 mm, 88 m off the box); the sign-in column
+  sits in the vertical centre and the notice card's top follows the headline's top. No sound on this page ("bez zvuka").
+  The service car alternates roads AND directions (pit lane away from camera, main straight towards it) and throws
+  spray in puddles. Full cycle: the car comes back and the MECHANICS PUSH IT BACK INTO THE BOX ("dazhe luchshe"),
+  the door closes behind them, ~3 s later it opens again.
+  Blender route (2026-12-15, files in 3d/y-roof/, Alex watches through the bridge in his open Blender): animatic v2
+  approved. The 32 s choreography stays. Wide shot at start and end = ?orbit=0,1,4,46.41,45.37,88,36 (63.6 m, 45°,
+  37 mm, 88 m). UPDATE (Alex, later the same day): NO crane-in, no close-up. ONE view for the whole loop (~60 m up,
+  42 deg down, 37 mm, 88 m) with only a small breath; small details stay soft at that distance, realism goes into the
+  far view. Seamless loop: every moving thing (camera breath, blinks, rain, mist, ripples, tracks) must close its loop. Keep it low-key night, never brighten the whole
+  environment: "this is still a background for the Login page". Rain too heavy and streaky in the close-up: reduce.
+  THE PUDDLES ARE A SIGNATURE ("luzhi prjam 1000000%", "i sirije pjatna"): fresh mirror puddles with crisp ragged
+  edges, damp rings drying round them, lighter grainy dry patches between, raindrop rings in the water. Every version
+  (browser or Blender) keeps this exact character; port it, never simplify it.
+  Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
