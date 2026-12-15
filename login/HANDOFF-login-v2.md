@@ -101,3 +101,28 @@ Full list in the project `CLAUDE.md`, the "Login" line of the feedback log. Shor
 - **fal:** nothing is sent until Alex says so.
 - **Not checked yet:** 390 mobile, reduced motion on Y, the F/H Login trigger.
 - **Never commit:** see the project `CLAUDE.md`. Add files by name. Do not push to `main` without Alex.
+
+## Agreed direction (later the same day): block model first, then dress it
+
+Alex loved this plan: "etooooo ochen nravitsja". He also now has an idea to do the same on the home page (index).
+
+1. **Alex fills the block model with the details he wants**, in words or as a sketch over a screenshot: tyre stacks,
+   tool carts, cones, hoses, mechanics as silhouettes, light in the neighbouring boxes. Claude places them as rough
+   shapes, at the right place, size and light.
+2. **Record video plus passes from the same camera** (free):
+   - beauty;
+   - depth;
+   - edges;
+   - a "what is what" map (building, asphalt, car, sky, tyres, each in its own colour);
+   - car mask;
+   - light pass.
+3. **AI dresses only the environment**, in the style of home-bg.jpg. Motion, camera and geometry stay ours.
+   Paid, via fal, only when Alex says so: start with one 5 s test.
+4. **The car with the #5 livery is rendered by us** from the 3D model and composited. Number and logos are never
+   given to AI. Ground reflection, shadow, red glow and headlight light are our own layers.
+
+**Blockers:**
+- **The livery.** We only have `LOGIN PAGE/porsche_no_lights.png`, a single 3/4 front-left view: white body, blue
+  roof and lower band, green #5 plate, AAN on the door. **Alex is looking for the original livery file.**
+- **No UVs.** `gt3r.glb` has no UV unwrap (POSITION only). A proper livery needs an unwrap in Blender. A rough
+  browser preview can be done by projection.
