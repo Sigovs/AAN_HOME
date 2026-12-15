@@ -133,6 +133,65 @@ function start() {
     box(2.6, 0.08, 0.22, M.lamp, lx, H1 - 0.04, 1.0).castShadow = false;
     lamps.push(glow(0xfff0d0, 3.6, 0.9, lx, H1 - 0.15, 1.05, W, 0.55));
   }
+  // ---------- the building in more detail (after the photo: home-bg.jpg) ----------
+  const plateTex = {};
+  function numTex(n) {
+    if (plateTex[n]) return plateTex[n];
+    return (plateTex[n] = canvasTex(128, 128, function (g, w) {
+      g.fillStyle = '#efefe9'; g.fillRect(0, 0, w, w); g.strokeStyle = '#2a2a2a'; g.lineWidth = 4; g.strokeRect(6, 6, w - 12, w - 12);
+      g.fillStyle = '#151515'; g.font = 'bold 74px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), w / 2, w / 2 + 4);
+    }));
+  }
+  const railM = new THREE.MeshStandardMaterial({ color: 0x8d9095, roughness: 0.4, metalness: 0.8 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.9 });
+  const pipe = new THREE.MeshStandardMaterial({ color: 0x9a978f, roughness: 0.6, metalness: 0.4 });
+  const grate = canvasTex(128, 32, function (g, w, h) {
+    g.fillStyle = '#1b1c1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#55575b';
+    for (let x = 2; x < w; x += 6) g.fillRect(x, 3, 3, h - 6);
+  });
+  const grateM = new THREE.MeshStandardMaterial({ map: grate, roughness: 0.5, metalness: 0.6 });
+  const stripeM = new THREE.MeshStandardMaterial({ map: hazard, roughness: 0.6 });
+  for (let k = KMIN; k <= KMAX; k++) {
+    const bx = k * BAY, num = 12 - k;
+    // door guide rails, a rubber seal along the bottom, a handle
+    box(0.12, DOOR_H, 0.14, railM, bx - DOOR_W / 2 + 0.06, DOOR_H / 2, -0.22);
+    box(0.12, DOOR_H, 0.14, railM, bx + DOOR_W / 2 - 0.06, DOOR_H / 2, -0.22);
+    // the drum housing over the door
+    box(DOOR_W, 0.42, 0.2, railM, bx, DOOR_H - 0.21, -0.12);
+    // a drain grate in front of every door
+    const gr = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.36).rotateX(-Math.PI / 2), grateM);
+    gr.position.set(bx + 1.4, 0.006, 2.2); gr.receiveShadow = true; W.add(gr);
+    // the box number on the pillar (as in the photo: white plate, black figure)
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshStandardMaterial({ map: numTex(num), roughness: 0.6 }));
+    pl.position.set(bx + BAY / 2, 3.4, 0.012); W.add(pl);
+    // a conduit down the pillar, a small alarm box at the top
+    box(0.06, H1 - 0.4, 0.06, pipe, bx + BAY / 2 + 0.36, (H1 - 0.4) / 2, 0.05).castShadow = false;
+    box(0.2, 0.26, 0.1, pipe, bx + BAY / 2 + 0.36, H1 - 0.75, 0.08);
+    // a U-shaped steel bollard guarding the pillar's corner
+    const bo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 20, Math.PI), railM);
+    bo.position.set(bx + BAY / 2 - 0.2, 0.62, 0.55); bo.rotation.y = Math.PI / 2; bo.castShadow = true; W.add(bo);
+    [-0.28, 0.28].forEach(function (dz) { box(0.07, 0.62, 0.07, railM, bx + BAY / 2 - 0.2, 0.31, 0.55 + dz); });
+    // stripes on the lower part of every other pillar
+    if (k % 2 === 0 && k !== OPEN && k !== OPEN + 1) {
+      const st = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1.2), stripeM); st.position.set(bx + BAY / 2, 0.75, 0.011); W.add(st);
+    }
+    // the canopy's underside: a rib between every box, and the lamp housings
+    box(0.3, 0.35, 15.2, M.under, bx + BAY / 2, H1 - 0.15, -6.0);
+    box(2.8, 0.12, 0.34, railM, bx, H1 + 0.03, 1.0);
+  }
+  // the canopy's front edge: a fascia band
+  box(x1 - x0, 0.6, 0.12, M.concrete, (x0 + x1) / 2, H1 + 0.2, 1.62);
+  // inside the open box: a painted bay line, a tool board on the back wall
+  const ylw = new THREE.MeshBasicMaterial({ color: 0xc9a000 });
+  [-1.35, 1.35].forEach(function (lx) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 9).rotateX(-Math.PI / 2), ylw); l.position.set(lx, 0.007, -6.5); W.add(l); });
+  const board = canvasTex(256, 128, function (g, w, h) {
+    g.fillStyle = '#7d7a73'; g.fillRect(0, 0, w, h); g.fillStyle = '#5c5a55';
+    for (let y = 6; y < h; y += 10) for (let x = 6; x < w; x += 10) g.fillRect(x, y, 2, 2);
+    g.fillStyle = '#2a2b2e';
+    for (let i = 0; i < 14; i++) { const x = 12 + i * 17, hh = 30 + Math.random() * 50; g.fillRect(x, 18, 5 + Math.random() * 4, hh); }
+  });
+  const bd = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshStandardMaterial({ map: board, roughness: 0.8 }));
+  bd.position.set(0, 2.1, -12 + 0.16); W.add(bd);
   // upper floor: glazed, set back, a railing on the canopy edge and T-shaped light poles on the roof
   box(x1 - x0, 3.1, 11, M.under, (x0 + x1) / 2, H1 + 0.45 + 1.55, -8.2);
   box(x1 - x0 - 1, 1.5, 0.1, M.glass, (x0 + x1) / 2, H1 + 0.45 + 1.7, -2.66);
@@ -210,6 +269,141 @@ function start() {
   can.position.set(0.25, 1.13, -0.12); can.castShadow = true; cart.add(can);
   cart.position.set(3.75, 0, 1.4); cart.rotation.y = -0.38;
 
+  // ---------- more life in the box (Alex: "I want everything now") ----------
+  const steel2 = new THREE.MeshStandardMaterial({ color: 0x4a4d53, roughness: 0.45, metalness: 0.7 });
+  const yellow = new THREE.MeshStandardMaterial({ color: 0xe2a400, roughness: 0.45 });
+  // a low trolley jack in front of the car's nose, handle up
+  const jack = new THREE.Group(); W.add(jack);
+  box(0.36, 0.12, 0.95, red, 0, 0.11, 0, jack);
+  box(0.24, 0.05, 0.22, steel2, 0, 0.2, 0.46, jack);
+  const jh = box(0.035, 0.035, 1.25, chrome, 0, 0.62, -0.92, jack); jh.rotation.x = -0.78;
+  [[-0.17, -0.38], [0.17, -0.38], [-0.13, 0.36], [0.13, 0.36]].forEach(function (c) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 12), dark); w.rotation.z = Math.PI / 2;
+    w.position.set(c[0], 0.05, c[1]); jack.add(w);
+  });
+  jack.position.set(1.85, 0, -0.6); jack.rotation.y = 0.5;
+  // an air hose from a reel on the wall, coiled loose on the floor
+  box(0.5, 0.5, 0.18, red, DOOR_W / 2 - 0.08, 1.6, -3.2, inner).rotation.y = -Math.PI / 2;
+  const hosePts = [];
+  for (let i = 0; i <= 60; i++) {
+    const a = i / 60, ang = a * Math.PI * 3.2;
+    const rr = 0.55 + a * 0.25;
+    hosePts.push(new THREE.Vector3(1.9 + Math.cos(ang) * rr, 0.03, -3.0 + Math.sin(ang) * rr * 0.8));
+  }
+  hosePts.unshift(new THREE.Vector3(DOOR_W / 2 - 0.2, 1.4, -3.2), new THREE.Vector3(DOOR_W / 2 - 0.35, 0.4, -3.15));
+  const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hosePts), 220, 0.022, 8), yellow);
+  hose.castShadow = true; W.add(hose);
+  // a timing screen on a stand by the wall: light, no figures
+  const scr = canvasTex(256, 160, function (g, w, h) {
+    g.fillStyle = '#06101f'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9; i++) { g.fillStyle = i === 2 ? 'rgba(237,176,0,.9)' : 'rgba(120,170,255,.55)'; g.fillRect(14, 14 + i * 15, 40 + Math.random() * 170, 6); }
+  });
+  box(0.06, 1.3, 0.06, steel2, -(DOOR_W / 2 - 0.55), 0.65, -4.6, inner);
+  box(0.5, 0.04, 0.5, steel2, -(DOOR_W / 2 - 0.55), 0.02, -4.6, inner);
+  const mon = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.56, 0.05), [dark, dark, dark, dark, new THREE.MeshBasicMaterial({ map: scr, color: 0x9fb6ff }), dark]);
+  mon.position.set(-(DOOR_W / 2 - 0.55), 1.5, -4.6); mon.rotation.y = Math.PI / 2 - 0.5; inner.add(mon);
+  const monL = new THREE.PointLight(0x7fa6ff, 3, 4, 2); monL.position.set(-(DOOR_W / 2 - 0.9), 1.5, -4.3); W.add(monL);
+  // a fire extinguisher on the pillar, as in the photo
+  const ext = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.55, 14), new THREE.MeshStandardMaterial({ color: 0xc01414, roughness: 0.35, metalness: 0.2 }));
+  ext.position.set(BAY / 2 + 0.05, 1.05, 0.12); ext.castShadow = true; W.add(ext);
+  box(0.36, 0.48, 0.02, new THREE.MeshStandardMaterial({ color: 0xd8d8d0, roughness: 0.7 }), BAY / 2 + 0.05, 1.85, 0.005);
+  // cones on the lane edge, a few knocked out of line
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0xff5a12, roughness: 0.55 });
+  const band = new THREE.MeshStandardMaterial({ color: 0xe9ecef, roughness: 0.4 });
+  [-9, -15, -21, -27.5, -34, -41].forEach(function (x, i) {
+    const c = new THREE.Group(); W.add(c);
+    const body = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.7, 16), coneMat); body.position.y = 0.38; c.add(body);
+    const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.1, 16), band); b2.position.y = 0.45; c.add(b2);
+    box(0.4, 0.04, 0.4, coneMat, 0, 0.02, 0, c);
+    c.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
+    c.position.set(x + (i % 2) * 0.4, 0, 14.6 + (i === 3 ? 0.5 : 0)); c.rotation.y = i * 0.7;
+    if (i === 4) { c.rotation.set(0, 0.3, Math.PI / 2); c.position.y = 0.17; }
+  });
+  // the next box to the left is half open: warm light under the door, a car under a cover inside
+  const NB = -1, nx = NB * BAY;
+  box(DOOR_W + 0.2, H1, 0.3, M.inside, nx, H1 / 2, -ID);
+  box(0.3, H1, ID, M.inside, nx - (DOOR_W / 2 + 0.25), H1 / 2, -ID / 2);
+  box(0.3, H1, ID, M.inside, nx + (DOOR_W / 2 + 0.25), H1 / 2, -ID / 2);
+  box(DOOR_W + 0.8, 0.2, ID, M.inside, nx, H1 - 0.6, -ID / 2);
+  const coverM = new THREE.MeshStandardMaterial({ color: 0x5a5e66, roughness: 0.95 });
+  const cover = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), coverM);
+  cover.scale.set(1.0, 0.62, 2.3); cover.position.set(nx + 0.2, 0.32, -4.6); cover.castShadow = cover.receiveShadow = true; W.add(cover);
+  const nbL = new THREE.PointLight(0xffd6a0, 22, 12, 1.6); nbL.position.set(nx, 3.6, -3.5); W.add(nbL);
+  // two mechanics in AAN blue (rough figures, dressed later with everything else). Their story: they wait inside the
+  // closed box; when the door is up they walk out to their places, one to the cart, one to the tyres, and turn to
+  // the car; when it leaves, they turn and watch it go.
+  const suit = new THREE.MeshStandardMaterial({ color: 0x1b3a86, roughness: 0.75 });
+  const skin = new THREE.MeshStandardMaterial({ color: 0x8a6a55, roughness: 0.7 });
+  const crew = [];
+  function person(path, delay, lean) {
+    const g = new THREE.Group(), up = new THREE.Group(); g.add(up);
+    const legs = [-0.11, 0.11].map(function (lx) {
+      const hip = new THREE.Group(); hip.position.set(lx, 0.86, 0); g.add(hip);
+      const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.68, 4, 10), suit); l.position.y = -0.42; hip.add(l);
+      const boot = box(0.12, 0.08, 0.24, dark, 0, -0.82, 0.04, hip); boot.castShadow = true;
+      return hip;
+    });
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.42, 4, 12), suit); torso.position.y = 1.18; up.add(torso);
+    const arms = [-1, 1].map(function (sd) {
+      const sh = new THREE.Group(); sh.position.set(sd * 0.25, 1.4, 0); up.add(sh);
+      const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.56, 4, 8), suit); a.position.y = -0.3; sh.add(a);
+      sh.rotation.z = sd * 0.1; return sh;
+    });
+    const head = new THREE.Group(); head.position.y = 1.62; up.add(head);
+    head.add(new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), skin));
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), dark); cap.position.y = 0.03; head.add(cap);
+    box(0.16, 0.02, 0.1, dark, 0, 0.04, 0.1, head);
+    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    W.add(g);
+    const pts = path.map(function (q) { return new THREE.Vector3(q[0], 0, q[1]); });
+    let len = 0; for (let i = 1; i < pts.length; i++) len += pts[i].distanceTo(pts[i - 1]);
+    const c = { g: g, up: up, legs: legs, arms: arms, head: head, pts: pts, len: len, d: 0, delay: delay, lean: lean || 0, ph: Math.random() * 6, yaw: 0, walk: 0 };
+    g.position.copy(pts[0]);
+    c.yaw = Math.atan2(pts[1].x - pts[0].x, pts[1].z - pts[0].z); g.rotation.y = c.yaw;
+    crew.push(c);
+    return c;
+  }
+  // from beside the car, out through the door, to their places
+  person([[1.75, -5.2], [2.0, -1.2], [2.25, 0.8], [3.05, 2.35]], 0, 0.05);
+  person([[-1.8, -4.4], [-2.0, -1.0], [-2.2, 0.9], [-2.65, 2.6]], 0.45, 0.1);
+  function crewAt(c, d) {        // a point along the walk
+    let rest = d;
+    for (let i = 1; i < c.pts.length; i++) {
+      const seg = c.pts[i].distanceTo(c.pts[i - 1]);
+      if (rest <= seg) return { p: c.pts[i - 1].clone().lerp(c.pts[i], rest / seg), dir: c.pts[i].clone().sub(c.pts[i - 1]) };
+      rest -= seg;
+    }
+    const n = c.pts.length; return { p: c.pts[n - 1].clone(), dir: c.pts[n - 1].clone().sub(c.pts[n - 2]) };
+  }
+  const crewT = { out: REDUCED ? 99 : -1 };
+  function crewStep(dt, time) {
+    if (crewT.out < 0 && st.door > 0.5) crewT.out = 0;
+    if (crewT.out >= 0) crewT.out += dt;
+    crew.forEach(function (c) {
+      const t = crewT.out - c.delay;
+      let moving = false;
+      if (t > 0 && c.d < c.len) { c.d = Math.min(c.len, c.d + dt * 1.75); moving = c.d < c.len; }
+      if (REDUCED) c.d = c.len;
+      const at = crewAt(c, c.d);
+      c.g.position.copy(at.p);
+      // where to look: along the walk; then at the car; when it leaves, after it
+      let want;
+      if (moving) want = Math.atan2(at.dir.x, at.dir.z);
+      else { const cp = car.visible ? car.position : new THREE.Vector3(-60, 0, 19.2); want = Math.atan2(cp.x - at.p.x, cp.z - at.p.z); }
+      let dy = want - c.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      c.yaw += dy * Math.min(1, dt * (moving ? 6 : 2.2));
+      c.g.rotation.y = c.yaw;
+      // the walk: legs and arms swing, the body bobs; standing: only breathing
+      c.walk += dt * (moving ? 1 : -1) * 4; c.walk = Math.min(1, Math.max(0, c.walk));
+      const ph = c.d * 4.6, sw = Math.sin(ph) * 0.5 * c.walk;
+      c.legs[0].rotation.x = sw; c.legs[1].rotation.x = -sw;
+      c.arms[0].rotation.x = -sw * 0.8; c.arms[1].rotation.x = sw * 0.8;
+      const br = Math.sin(time * 1.3 + c.ph);
+      c.up.rotation.x = c.lean * (1 - c.walk) + 0.06 * c.walk + br * 0.012 * (1 - c.walk);
+      c.g.position.y = Math.abs(Math.cos(ph)) * 0.035 * c.walk + br * 0.004 * (1 - c.walk);
+    });
+  }
+
   // the far side: pit wall and fence, trees
   box(x1 - x0 + 120, 1.0, 0.6, M.barrier, (x0 + x1) / 2 - 40, 0.5, 25.3);
   for (let px = x0 - 100; px <= x1 + 20; px += 3) box(0.06, 2.6, 0.06, M.steel, px, 2.3, 25.3).castShadow = false;
@@ -242,14 +436,14 @@ function start() {
   // ---------- the ground: apron, lane, verge; wet, with puddles; reflection from the mirror pass ----------
   const size = new THREE.Vector2();
   const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-  const U = { tRefl: { value: rt.texture }, uRes: { value: new THREE.Vector2(1, 1) } };
+  const U = { tRefl: { value: rt.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uFlash: { value: 0 } };
   const groundMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
   groundMat.onBeforeCompile = function (sh) {
-    sh.uniforms.tRefl = U.tRefl; sh.uniforms.uRes = U.uRes;
+    sh.uniforms.tRefl = U.tRefl; sh.uniforms.uRes = U.uRes; sh.uniforms.uTime = U.uTime; sh.uniforms.uFlash = U.uFlash;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', [
-      '#include <common>', 'varying vec3 vW; uniform sampler2D tRefl; uniform vec2 uRes; float gWet; float gRef;',
+      '#include <common>', 'varying vec3 vW; uniform sampler2D tRefl; uniform vec2 uRes; uniform float uTime, uFlash; float gWet; float gRef; float gPud;',
       'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
       'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
       '  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }',
@@ -267,6 +461,7 @@ function start() {
         'vec3 c = z < 0.0 ? inside : z < 14.0 ? apron : z < 24.6 ? lane : verge;',
         'float ln = (step(14.1, z) - step(14.32, z)) + (step(23.9, z) - step(24.08, z));',
         'c = mix(c, vec3(0.75), ln * (0.75 + 0.25 * grit));',
+        'gPud = (z > 0.0 && z < 24.6) ? pud : 0.0;',
         'gWet = z < 0.0 ? 0.05 : z < 14.0 ? 0.2 + pud * 0.8 : z < 24.6 ? 0.55 + pud * 0.45 : 0.08;',
         'gRef = z < 0.0 ? 0.25 : z < 14.0 ? 0.35 + pud * 0.65 : z < 24.6 ? 0.7 + pud * 0.3 : 0.1;',
         'c *= mix(1.0, 0.62, gWet * (1.0 - ln));',
@@ -276,14 +471,23 @@ function start() {
       .replace('#include <opaque_fragment>', [
         '{ vec2 suv = gl_FragCoord.xy / uRes;',
         '  float rip = (vn(vW.xz * 3.0) - 0.5) * 0.004;',
+        '  float ring = 0.0;',                                  // raindrops landing: small rings that spread and fade
+        '  if (vW.z > 0.0 && vW.z < 24.6 && !(vW.x > -60.0 && false)) { for (int k = 0; k < 2; k++) {',
+        '    vec2 g = vW.xz * (1.6 + float(k) * 0.9) + float(k) * 7.3; vec2 id = floor(g); vec2 fp = fract(g) - 0.5;',
+        '    float hh = h21(id + float(k) * 3.1); float t = fract(uTime * (0.7 + hh * 0.6) + hh);',
+        '    vec2 off = vec2(h21(id + 1.7), h21(id + 4.2)) - 0.5; float d = length(fp - off * 0.5);',
+        '    ring += smoothstep(0.05, 0.0, abs(d - t * 0.45)) * (1.0 - t) * step(0.35, hh); } }',
+        '  ring *= gWet * gWet;',
+        '  rip += ring * 0.012;',
         '  float spread = (1.0 - gWet) * 0.012 + 0.0025; float bias = mix(1.2, 4.5, 1.0 - gWet);',
         '  vec3 r = vec3(0.0); float wsum = 0.0;',
         '  for (int i = -4; i <= 4; i++){ float fi = float(i) + (h21(gl_FragCoord.xy + float(i)) - 0.5); float w = 1.0 - abs(fi) / 5.5;',
         '    r += texture(tRefl, suv + vec2(rip, fi * spread), bias).rgb * w; wsum += w; }',
 '  r /= wsum;',
         '  vec3 V = normalize(cameraPosition - vW);',
-        '  float fres = 0.06 + 0.94 * pow(1.0 - clamp(V.y, 0.0, 1.0), 4.0);',
-        '  outgoingLight += r * fres * gRef * 0.9; }',
+        '  float fres = max(0.06 + 0.94 * pow(1.0 - clamp(V.y, 0.0, 1.0), 4.0), gPud * 0.45);',
+        '  outgoingLight += r * fres * gRef * 0.9 + vec3(0.5, 0.55, 0.65) * ring * 0.04;',
+        '  outgoingLight += vec3(0.55, 0.62, 0.95) * uFlash * gPud * (0.35 + ring * 3.0) * (0.6 + 0.4 * vn(vW.xz * 0.7)); }',
         '#include <opaque_fragment>'
       ].join('\n'));
   };
@@ -690,6 +894,8 @@ function start() {
     const time = (now - T0) / 1000;
     skyU.uTime.value = time;
     rainU.uTime.value = time;
+    U.uTime.value = time;
+    crewStep(dt, time);
 
     // the door rolls up on arrival
     if (!REDUCED && time > 0.7 && st.door < 1) {
@@ -699,6 +905,7 @@ function start() {
     }
     const doorY = st.door * (DOOR_H + 0.2);
     doors[OPEN].position.y = DOOR_H / 2 + doorY;
+    doors[-1].position.y = DOOR_H / 2 + 1.35;
     leak.material.opacity = 0.9 * (1 - Math.min(st.door * 6, 1));
     spill.intensity = 140 * Math.pow(st.door, 1.3);
     boxFill.intensity = 10 * Math.min(st.door * 2 + 0.15, 1);
@@ -762,6 +969,7 @@ function start() {
       }
       skyU.uFlash.value = f;
       rainU.uFlash.value = f;
+      U.uFlash.value = f;
       if (window.__roof) window.__roof.flash = f;
       if (bolt) { bolt.visible = f > 0.02 && strike.kind !== 'sheet'; boltMat.opacity = Math.min(1, f * 1.4); boltHalo.opacity = f * 0.35; }
       hemi.intensity = 0.5 + f * 0.55;
