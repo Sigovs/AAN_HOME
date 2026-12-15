@@ -126,3 +126,10 @@ Alex loved this plan: "etooooo ochen nravitsja". He also now has an idea to do t
   roof and lower band, green #5 plate, AAN on the door. **Alex is looking for the original livery file.**
 - **No UVs.** `gt3r.glb` has no UV unwrap (POSITION only). A proper livery needs an unwrap in Blender. A rough
   browser preview can be done by projection.
+
+**The home page (Alex's idea):** the same world in the same "clothes", from another angle and with another
+movement: one film, two shots.
+- So the clothes match from every angle, they live in the 3D scene as textures and materials (Blender), not as AI
+  drawn over each video.
+- AI at the end is only a light pass, the same on every shot.
+- For the home page: a second camera and its own animation. Nothing is rebuilt.
