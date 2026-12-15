@@ -473,7 +473,7 @@ function start() {
         '  float rip = (vn(vW.xz * 3.0) - 0.5) * 0.004;',
         '  float ring = 0.0;',                                  // raindrops landing: small rings that spread and fade
         '  if (vW.z > 0.0 && vW.z < 24.6 && !(vW.x > -60.0 && false)) { for (int k = 0; k < 2; k++) {',
-        '    vec2 g = vW.xz * (1.6 + float(k) * 0.9) + float(k) * 7.3; vec2 id = floor(g); vec2 fp = fract(g) - 0.5;',
+        '    vec2 g = vW.xz * (2.6 + float(k) * 1.3) + float(k) * 7.3; vec2 id = floor(g); vec2 fp = fract(g) - 0.5;',
         '    float hh = h21(id + float(k) * 3.1); float t = fract(uTime * (0.7 + hh * 0.6) + hh);',
         '    vec2 off = vec2(h21(id + 1.7), h21(id + 4.2)) - 0.5; float d = length(fp - off * 0.5);',
         '    ring += smoothstep(0.05, 0.0, abs(d - t * 0.45)) * (1.0 - t) * step(0.35, hh); } }',
@@ -487,7 +487,7 @@ function start() {
         '  vec3 V = normalize(cameraPosition - vW);',
         '  float fres = max(0.06 + 0.94 * pow(1.0 - clamp(V.y, 0.0, 1.0), 4.0), gPud * 0.45);',
         '  outgoingLight += r * fres * gRef * 0.9 + vec3(0.5, 0.55, 0.65) * ring * 0.04;',
-        '  outgoingLight += vec3(0.55, 0.62, 0.95) * uFlash * gPud * (0.35 + ring * 3.0) * (0.6 + 0.4 * vn(vW.xz * 0.7)); }',
+        '  outgoingLight += vec3(0.55, 0.62, 0.95) * uFlash * gPud * (0.4 + ring * 0.9) * (0.6 + 0.4 * vn(vW.xz * 0.7)); }',
         '#include <opaque_fragment>'
       ].join('\n'));
   };
