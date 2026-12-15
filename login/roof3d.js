@@ -1837,11 +1837,12 @@ function start() {
       // round the box, a little closer and further, the aim wandering; the wind buffets it in a gust, a close
       // thunderclap shakes it. All of it off with reduced motion
       const m = REDUCED ? 0 : 1;
-      const az = DEF.az + sx * 0.02 + m * (Math.sin(time * 0.23) * 0.022 + Math.sin(time * 0.131 + 1.7) * 0.012);
-      const el = DEF.el - sy * 0.012 + m * Math.sin(time * 0.17 + 0.6) * 0.011;
-      const rr = DEF.r * (1 + m * Math.sin(time * 0.11 + 2.1) * 0.04);
+      // (Alex, 2026-12-15: "umenjshe dihanije") about a third of the first float
+      const az = DEF.az + sx * 0.02 + m * (Math.sin(time * 0.23) * 0.007 + Math.sin(time * 0.131 + 1.7) * 0.004);
+      const el = DEF.el - sy * 0.012 + m * Math.sin(time * 0.17 + 0.6) * 0.0035;
+      const rr = DEF.r * (1 + m * Math.sin(time * 0.11 + 2.1) * 0.012);
       camera.position.set(DEF.t.x + rr * Math.cos(el) * Math.sin(az), DEF.t.y + rr * Math.sin(el), DEF.t.z + rr * Math.cos(el) * Math.cos(az));
-      aim.set(DEF.t.x + m * Math.sin(time * 0.19) * 0.9, DEF.t.y, DEF.t.z + m * Math.sin(time * 0.15 + 1) * 0.7);
+      aim.set(DEF.t.x + m * Math.sin(time * 0.19) * 0.3, DEF.t.y, DEF.t.z + m * Math.sin(time * 0.15 + 1) * 0.25);
       camera.lookAt(aim);
       shake(time);
     }

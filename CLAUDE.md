@@ -104,5 +104,8 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   THE PUDDLES ARE A SIGNATURE ("luzhi prjam 1000000%", "i sirije pjatna"): fresh mirror puddles with crisp ragged
   edges, damp rings drying round them, lighter grainy dry patches between, raindrop rings in the water. Every version
   (browser or Blender) keeps this exact character; port it, never simplify it.
+  NEVER put a Blender render on the website without Alex's explicit visual approval (2026-12-15: the V7 animatic
+  was integrated as a "fallback" and had to be reverted at once). Animatics are internal previews. The live browser
+  scene is the quality baseline; a render replaces it only when it matches or beats it AND Alex approves.
   Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
