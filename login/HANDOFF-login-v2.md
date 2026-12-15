@@ -133,3 +133,42 @@ movement: one film, two shots.
   drawn over each video.
 - AI at the end is only a light pass, the same on every shot.
 - For the home page: a second camera and its own animation. Nothing is rebuilt.
+
+## Evening, 2026-12-14: what was added to Y Roof
+
+**Props at the open box:**
+- tyre stacks (one tyre in a blue warmer, one leaning against the stack);
+- a red tool cart;
+- a jack;
+- a hose on a reel;
+- a timing screen;
+- a fire extinguisher;
+- cones on the lane.
+
+**The box next door** is half open: warm light inside, a car under a cover.
+
+**The building in more detail, after the photo:**
+- door rails and drum housing;
+- box numbers on the pillars (the AD once warned these echo page 05; Alex has not objected);
+- conduit pipes and alarm boxes;
+- U-shaped bollards and stripes;
+- drain grates;
+- canopy ribs and a fascia band;
+- a bay line and a tool board inside the box.
+
+**Mechanics with a story (Alex: "they need a story"):**
+- they wait inside the closed box;
+- when the door is up they walk out (legs swing, the body bobs) to the cart and to the tyres;
+- they turn to the car; when it leaves, they follow it with their eyes.
+
+**Puddles:**
+- rain rings on the water;
+- lightning shows in the puddles from any camera angle (Alex loves the storm in the puddle).
+
+**Known issue:** with the camera close, the headlight beams flash the floor white.
+
+**The livery:**
+- Alex is looking for the flat livery layout (a wrap template or 4-view) on Dropbox.
+- Search words: livery, wrap template, 4-view, print file, proof, GT3 R / 991. Files: .ai / .eps / .pdf / .psd.
+- A flat 4-view can be projected onto the model view by view even without a UV unwrap.
+- `porsche_no_lights.png` looks like a 3D render, so a 3D source may exist with whoever made it.
