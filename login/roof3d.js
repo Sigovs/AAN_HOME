@@ -330,6 +330,32 @@ function start() {
     const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = -9; bolt.add(mesh);
   }
 
+  // ---------- fine rain (Alex, 2026-12-14): thin, quick, faint streaks over the whole scene, fading with distance ----------
+  const RAIN = 7000, rp = new Float32Array(RAIN * 2 * 3), rs = new Float32Array(RAIN * 2), re = new Float32Array(RAIN * 2);
+  for (let i = 0; i < RAIN; i++) {
+    const x = -70 + Math.random() * 120, y = Math.random() * 30, z = -6 + Math.random() * 48, sd = Math.random();
+    for (let e = 0; e < 2; e++) { const j = i * 2 + e; rp[j * 3] = x; rp[j * 3 + 1] = y; rp[j * 3 + 2] = z; rs[j] = sd; re[j] = e; }
+  }
+  const rGeo = new THREE.BufferGeometry();
+  rGeo.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+  rGeo.setAttribute('aSeed', new THREE.BufferAttribute(rs, 1));
+  rGeo.setAttribute('aEnd', new THREE.BufferAttribute(re, 1));
+  const rainU = { uTime: { value: 0 }, uFlash: { value: 0 } };
+  const rain = new THREE.LineSegments(rGeo, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: rainU,
+    vertexShader: [
+      'attribute float aSeed, aEnd; uniform float uTime; varying float vA;',
+      'void main(){ vec3 p = position; float sp = 11.0 + aSeed * 5.0;',
+      '  float y = mod(p.y - uTime * sp, 30.0);',
+      '  p.x += (30.0 - y) * 0.12 + sin(aSeed * 40.0 + uTime * 0.7) * 0.3; p.y = y;',          // a little wind
+      '  p += vec3(0.12, -1.0, 0.0) * aEnd * (0.32 + aSeed * 0.25);',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;',
+      '  float d = -mv.z; vA = smoothstep(2.0, 8.0, d) * smoothstep(90.0, 25.0, d) * (0.45 + aSeed * 0.55) * (1.0 - aEnd * 0.6); }'
+    ].join('\n'),
+    fragmentShader: 'uniform float uFlash; varying float vA; void main(){ gl_FragColor = vec4(vec3(0.62, 0.68, 0.8) * vA * (0.16 + uFlash * 0.5), 1.0); }'
+  }));
+  rain.frustumCulled = false; rain.visible = !REDUCED; scene.add(rain);
+
   // ---------- the car ----------
   const car = new THREE.Group(); W.add(car);           // position and heading on the ground
   const body = new THREE.Group(); car.add(body);        // pitch, roll and bounce on the springs
@@ -616,6 +642,7 @@ function start() {
     const dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
     const time = (now - T0) / 1000;
     skyU.uTime.value = time;
+    rainU.uTime.value = time;
 
     // the door rolls up on arrival
     if (!REDUCED && time > 0.7 && st.door < 1) {
@@ -687,6 +714,7 @@ function start() {
         fl.next = now + (Math.random() < 0.18 ? 1000 + Math.random() * 700 : 2200 + Math.random() * 4500);
       }
       skyU.uFlash.value = f;
+      rainU.uFlash.value = f;
       if (window.__roof) window.__roof.flash = f;
       if (bolt) { bolt.visible = f > 0.02 && strike.kind !== 'sheet'; boltMat.opacity = Math.min(1, f * 1.4); boltHalo.opacity = f * 0.35; }
       hemi.intensity = 0.5 + f * 0.55;
@@ -704,9 +732,10 @@ function start() {
     }
 
     // the wet ground: draw the world upside down into the reflection, then the frame
+    const rainOn = rain.visible; rain.visible = false;
     shade.visible = false; W.scale.y = -1; W.updateMatrixWorld(true); ground.visible = false;
     renderer.setRenderTarget(rt); renderer.render(scene, camera);
-    W.scale.y = 1; W.updateMatrixWorld(true); ground.visible = true; shade.visible = true;
+    W.scale.y = 1; W.updateMatrixWorld(true); ground.visible = true; shade.visible = true; rain.visible = rainOn;
     renderer.setRenderTarget(null); renderer.render(scene, camera);
   }
   if (document.visibilityState) document.addEventListener('visibilitychange', function () { last = 0; });
