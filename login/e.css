@@ -96,7 +96,6 @@
 }
 
 /* the header Login plate: white while this is the page it opens */
-.le-body .plate--blue[aria-current="page"] { background: #fff; color: var(--blue); }
 
 /* F/G/H (drive-away test): the film runs edge to edge, so the car is seen whole until it leaves the frame;
    only a light shade on the form's side, the form keeps its own blurred fill */
@@ -215,20 +214,26 @@ html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }
 .le-rev-tools { position: fixed; right: 62px; bottom: 64px; z-index: 1000; display: flex; align-items: center; gap: 4px; font-size: 14px; }
 .le-rev-tools .le-notice-toggle { margin-right: 0; }
 
-/* ONE FRAME for the whole login (Alex, 2026-12-15: "pravilnye otstupy kak na normalnom website"): the header, the
-   sign-in column, the card, the Notice switch and the footer share the content grid of the service pages (.wrap:
-   full width minus --side on narrow screens, capped at 1210 px, 1390 px above 1440). Before, the header and footer
-   ran edge to edge (--edge) while the column sat in the grid, so their edges never met on a wide screen. */
+/* The sign-in column keeps the service pages' content grid (.wrap). --frame / --frame-gap stay for the review read-outs.
+   (2026-12-15 the header and footer were pulled into this grid too; 2026-12-16 Alex wants them as on every other page.) */
 .le-body { --frame: min(100% - 2 * var(--side), 1210px); --frame-gap: max(var(--side), (100% - var(--frame)) / 2); }   /* 100%, not 100vw: a scrollbar must not shift the frame */
 @media (min-width: 1441px) { .le-body { --frame: min(100% - 2 * var(--side), 1390px); } }
-html[data-v2="inner"]:not([data-v3]) .le-body .mast-row,
-html[data-v2="inner"]:not([data-v3]) .le-body .foot-row { width: var(--frame); margin-inline: auto; }
-@media (min-width: 992px) { .le-card { right: var(--frame-gap); } }
-.le-rev-tools { right: calc(var(--frame-gap) - 10px); }   /* the switch's own 10 px padding: its knob lands on the frame edge */
+/* The header and the footer are the site's own, exactly as on Home and the service pages (Alex, 2026-12-16: "header i
+   footer odinakovyj vezde kak na indexe"): edge to edge minus --edge, logo and buttons inset 14 px. The card and the
+   Notice switch line up with the Login button's right edge. */
+@media (min-width: 992px) { .le-card { right: calc(var(--edge) + 14px); } }
+.le-rev-tools { right: calc(var(--edge) + 4px); }   /* the switch's own 10 px padding: its knob lands on the Login edge */
 @media (max-width: 991px) {
   /* phone: the switch sits in the flow at the very end, not fixed over the form */
   .le-rev-tools { position: static; justify-content: flex-end; padding: 0 var(--side) 16px; }
   .le-card dl > div { flex-wrap: wrap; column-gap: 16px; row-gap: 2px; }
 }
-/* the logo and the header buttons sit exactly on the frame edges (services.css insets them 14 px) */
-@media (min-width: 992px) { .le-body .mast .logo { margin-left: 0; } .le-body .mast .tools { margin-right: 0; } }
+
+
+/* the login versions, quiet, beside Notice (lv-switch.js) */
+.le-versions { order: -1; display: flex; align-items: center; margin-right: 18px; font: 400 14px/1 Archivo, system-ui, sans-serif; }
+.le-versions a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; color: rgba(255, 255, 255, 0.5); text-decoration: none; }
+.le-versions a + a::before { content: "/"; margin: 0 18px 0 -9px; color: rgba(255, 255, 255, 0.22); }
+.le-versions a:hover { color: #fff; }
+.le-versions a[aria-current="page"] { color: rgba(255, 255, 255, 0.92); }
+.le-versions a:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -6px; }
