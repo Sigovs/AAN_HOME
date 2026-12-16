@@ -7,7 +7,7 @@
      CSS class "outage" on the widget  -> the red card
    An empty widget (WordPress leaves <p>&nbsp;</p>) hides the card.
    Until the widget is wired, the card shows sample 1, the live Holiday Hours notice word for word.
-   A quiet "Notice" switch at the foot turns the card on and off (remembered in this browser).
+   The card is a pop-up with a cross; the quiet "Notice" switch at the foot opens and closes it.
    REVIEW ONLY, with ?review=1: ?msg=2..6 loads the layout samples (not AAN's words). */
 (function () {
   'use strict';
@@ -42,23 +42,52 @@
 
   build();
 
-  // REVIEW: a quiet on/off for the card, in the variant bar at the foot of the page (remembered in this browser)
-  var KEY = 'aan-login-notice', off = false;
-  try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
-  var empty = card.hidden;
-  function apply() { card.hidden = empty || off; if (!card.hidden && window.__cardSync) window.__cardSync(); }
-  apply();
-  if (!empty) document.addEventListener('DOMContentLoaded', function () {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'le-notice-toggle';
-    b.innerHTML = 'Notice <i aria-hidden="true"></i>';
-    function mark() { b.setAttribute('aria-pressed', String(!off)); b.title = off ? 'Show the announcement' : 'Hide the announcement'; }
+  // THE POP-UP (Alex, 2026-12-16: "sdelaj eto kak pop up, s vikljuchatelem"). The card pops up a moment after the page
+  // opens, never modal: the form stays free and never waits on it. The cross (or Escape) puts it away, and this browser
+  // remembers that for THIS notice only: a new notice (other words) pops up again. "Notice" in the tray at the foot is
+  // the switch: it opens and closes the card at any time.
+  var empty = card.hidden, KEY = 'aan-login-notice-seen';
+  var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sig = (function (t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return String(h); })(card.textContent.replace(/\s+/g, ' ').trim());
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === sig; } catch (e) {}
+  card.hidden = true;
+  if (!empty) {
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'le-card-x'; x.setAttribute('aria-label', 'Close the announcement');
+    x.innerHTML = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    card.insertBefore(x, card.firstChild);
+    x.addEventListener('click', function () { close(true); });
+  }
+  var sw = null, timer = 0;
+  function isOpen() { return !card.hidden && !card.classList.contains('is-closing'); }
+  function mark() { if (sw) { sw.setAttribute('aria-pressed', String(isOpen())); sw.title = isOpen() ? 'Hide the announcement' : 'Show the announcement'; } }
+  function open() {
+    if (empty) return;
+    clearTimeout(timer); card.classList.remove('is-closing'); card.hidden = false;
+    if (window.__cardSync) window.__cardSync();     // the card's top follows the headline, measurable only once shown
+    try { localStorage.removeItem(KEY); } catch (e) {}
     mark();
-    b.addEventListener('click', function () { off = !off; try { localStorage.setItem(KEY, off ? 'off' : 'on'); } catch (e) {} mark(); apply(); });
+  }
+  function close(remember) {
+    if (!isOpen()) return;
+    if (remember) { try { localStorage.setItem(KEY, sig); } catch (e) {} }
+    if (REDUCED) { card.hidden = true; mark(); return; }
+    card.classList.add('is-closing'); mark();
+    timer = setTimeout(function () { card.hidden = true; card.classList.remove('is-closing'); }, 320);
+  }
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(true); });
+  if (!empty) document.addEventListener('DOMContentLoaded', function () {
+    sw = document.createElement('button');
+    sw.type = 'button'; sw.className = 'le-notice-toggle';
+    sw.innerHTML = 'Notice <i aria-hidden="true"></i>';
+    sw.addEventListener('click', function () { if (isOpen()) close(true); else open(); });
     // shares the small fixed tray at the foot with the scene's review tools (roof3d.js adds Camera to it with ?review=1)
     var tools = document.querySelector('.le-rev-tools');
-    if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; card.parentNode.insertBefore(tools, card.nextSibling); }   // right after the card: on a phone it sits under the notice
-    tools.insertBefore(b, tools.firstChild);
+    if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; card.parentNode.insertBefore(tools, card.nextSibling); }
+    tools.insertBefore(sw, tools.firstChild);
+    mark();
+    if (!seen) timer = setTimeout(open, REDUCED ? 0 : 1200);     // it pops up once the headline has landed
   });
 
   function build() {

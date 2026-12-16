@@ -143,7 +143,7 @@ html[data-lv="x"] .le-film[data-first]::after {
 /* X: the announcement as a side card — the home page's black plate (black 60%, the scene blurred through it, the gold
    rule on its top edge). Right of the car, its top on the headline's top. Optional picture first, then a title,
    date/status lines (gold on the status only) and a note. Any notice: the words change, the card does not. */
-.le-card { position: absolute; z-index: 4; top: clamp(112px, 15vh, 176px); right: clamp(40px, 6vw, 112px);
+.le-card { position: absolute; z-index: 6; top: clamp(112px, 15vh, 176px); right: clamp(40px, 6vw, 112px);
   width: clamp(340px, 27vw, 400px); padding: 26px 28px 24px; background: rgba(0, 0, 0, 0.6);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .le-card[hidden] { display: none; }
@@ -237,3 +237,25 @@ html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }
 .le-versions a:hover { color: #fff; }
 .le-versions a[aria-current="page"] { color: rgba(255, 255, 255, 0.92); }
 .le-versions a:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -6px; }
+
+/* THE POP-UP (2026-12-16): it rises in, it sinks out; the cross sits on the card's top right corner, over the picture */
+.le-card-x { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border: 0; background: rgba(0, 0, 0, 0.6); color: rgba(255, 255, 255, 0.86); cursor: pointer; transition: color .2s ease, background-color .2s ease; }
+.le-card-x:hover { color: #fff; background: rgba(0, 0, 0, 0.85); }
+.le-card-x:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+.le-card h2:first-of-type { padding-right: 32px; }
+@keyframes le-pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes le-unpop { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .le-card { animation: le-pop .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .le-card.is-closing { animation: le-unpop .3s ease-in forwards; }
+}
+/* below 992 px it floats over the page as a sheet at the foot of the screen */
+@media (max-width: 991px) {
+  .le-card { position: fixed; z-index: 1001; top: auto !important; right: 16px; bottom: 16px; left: 16px; width: auto; margin: 0;
+    max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+  .le-card-pic { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 600px) and (max-width: 991px) { .le-card { left: auto; width: 400px; } }
+@media (max-width: 599px) { .le-card { padding: 22px 20px 20px; } .le-card::before { left: 20px; } .le-card-pic { width: calc(100% + 40px); margin: -22px -20px 20px; } }
