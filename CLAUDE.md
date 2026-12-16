@@ -107,5 +107,16 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   NEVER put a Blender render on the website without Alex's explicit visual approval (2026-12-15: the V7 animatic
   was integrated as a "fallback" and had to be reverted at once). Animatics are internal previews. The live browser
   scene is the quality baseline; a render replaces it only when it matches or beats it AND Alex approves.
+  AI dressing of the block-out loop (2026-12-15): Kling O3 video-to-video, 4 x 10 s segments with key frame A: 1/10
+  ("takaja pojebenj"). Kling takes the reference image as the FIRST FRAME, not as a style. Segments that start
+  differently from it come back undressed, and the one that took it copied its content and broke the story. The
+  segments do not match each other. Never spend on a whole loop before one segment has proved the method in the wide
+  frame.
+  AI money is spent (2026-12-15): no paid generation until Alex brings it up. K Cockpit (2026-12-16, login/k_v2.html):
+  the real AAN driver photo from the live site (aan-web-system-bg.jpg) behind the glass at night, all motion in a
+  WebGL shader over it: rain beads, runners wiping the mist, passing headlights, and the engine starting by itself in
+  a loop (crank, jolt, idle shiver, cut). Alex: "ideja vrode srabotala". Rules from him: the car never drives off (the
+  photo is a standing car), nothing ever gets brighter, no reflections on the helmet, drops in proportion to the photo.
+  Next: Alex may supply a new driver and an empty cabin as separate layers (back / driver / front) for body motion.
   Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

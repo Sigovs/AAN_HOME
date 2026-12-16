@@ -7,8 +7,8 @@
      CSS class "outage" on the widget  -> the red card
    An empty widget (WordPress leaves <p>&nbsp;</p>) hides the card.
    Until the widget is wired, the card shows sample 1, the live Holiday Hours notice word for word.
-   REVIEW ONLY, with ?review=1: ?msg=2..6 loads the layout samples (not AAN's words) and a "Notice" switch turns the
-   card on and off. */
+   A quiet "Notice" switch at the foot turns the card on and off (remembered in this browser).
+   REVIEW ONLY, with ?review=1: ?msg=2..6 loads the layout samples (not AAN's words). */
 (function () {
   'use strict';
   var card = document.querySelector('.le-card');
@@ -44,19 +44,21 @@
 
   // REVIEW: a quiet on/off for the card, in the variant bar at the foot of the page (remembered in this browser)
   var KEY = 'aan-login-notice', off = false;
-  try { off = REVIEW && localStorage.getItem(KEY) === 'off'; } catch (e) {}
+  try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
   var empty = card.hidden;
-  function apply() { card.hidden = empty || off; }
+  function apply() { card.hidden = empty || off; if (!card.hidden && window.__cardSync) window.__cardSync(); }
   apply();
-  if (REVIEW) document.addEventListener('DOMContentLoaded', function () {
-    var bar = document.querySelector('.lv-bar');
+  if (!empty) document.addEventListener('DOMContentLoaded', function () {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'le-notice-toggle';
     b.innerHTML = 'Notice <i aria-hidden="true"></i>';
     function mark() { b.setAttribute('aria-pressed', String(!off)); b.title = off ? 'Show the announcement' : 'Hide the announcement'; }
     mark();
     b.addEventListener('click', function () { off = !off; try { localStorage.setItem(KEY, off ? 'off' : 'on'); } catch (e) {} mark(); apply(); });
-    if (bar) bar.insertBefore(b, bar.firstChild); else document.body.appendChild(b);
+    // shares the small fixed tray at the foot with the scene's review tools (roof3d.js adds Camera to it with ?review=1)
+    var tools = document.querySelector('.le-rev-tools');
+    if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; card.parentNode.insertBefore(tools, card.nextSibling); }   // right after the card: on a phone it sits under the notice
+    tools.insertBefore(b, tools.firstChild);
   });
 
   function build() {
@@ -91,7 +93,8 @@
   // Y Roof centres its sign-in column (Alex, 2026-12-15), so the card follows it: its top stays on the headline's
   // top at every height. offsetTop, not the box, so the headline's entrance animation does not move the card
   if (document.documentElement.getAttribute('data-lv-page') === 'y') {
-    var sync = function () {
+    // also re-run whenever the card is switched on: a card hidden at load has no offsetParent, so it kept the CSS top
+    var sync = window.__cardSync = function () {
       var copy = document.querySelector('.le-copy'), h1 = copy && copy.querySelector('h1'), op = card.offsetParent;
       if (innerWidth < 992 || !h1 || !op) { card.style.top = ''; return; }
       card.style.top = Math.round(copy.getBoundingClientRect().top + h1.offsetTop - op.getBoundingClientRect().top) + 'px';
