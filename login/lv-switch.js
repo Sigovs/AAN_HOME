@@ -8,7 +8,7 @@
   var here = location.pathname.slice(location.pathname.lastIndexOf('/') + 1) || 'index.html';
   var m = here.match(/^(.*?)(_v[23])?\.html$/) || [];
   var base = m[1] || 'index', suf = m[2] || '';
-  var LIST = [['index', 'Radar'], ['roof', 'Roof'], ['k', 'Cockpit'], ['k2', 'Cockpit 2']];
+  var LIST = [['radar', 'Radar'], ['roof', 'Roof'], ['k', 'Cockpit'], ['k2', 'Cockpit 2']];
   function build() {
     var tools = document.querySelector('.le-rev-tools');
     if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; var foot = document.querySelector('.foot'); if (foot) foot.parentNode.insertBefore(tools, foot); else document.body.appendChild(tools); }   // before the footer: on a phone the tray sits in the flow

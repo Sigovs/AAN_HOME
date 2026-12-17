@@ -36,6 +36,9 @@
   html.is-mast-scrolled .mast::before { opacity: 0; }
   html[data-v2] .mast .logo { display: block; flex: none; width: 152px; overflow: hidden; transition: width .4s cubic-bezier(.6, 0, .2, 1); }
   html[data-v2] .mast .logo img { flex: none; max-width: none; }
+  /* THE MARK ON THE DARK (Alex, 2026-12-17: "na temnom belyj boks, serye AA i nashu sinjuju original'nuju N"): a white plate,
+     the AA in grey (darker than the mark's own #D3D3D3, which vanishes on white), the original blue N, the name in white */
+  html[data-v2][lang] body.dx-body header.mast a.logo img { content: url(../fonts-new/logo-v2-white.svg); }
   html[data-v2].is-mast-scrolled .mast .logo { width: 55px; }      /* the box is 68.85 of the mark's 190 units: 55 of 152 px */
   html.is-mast-scrolled .mast-tel, html.is-mast-scrolled .burger { background: rgba(7, 8, 11, 0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   @media (prefers-reduced-motion: reduce) { html[data-v2] .mast .logo, .mast::before { transition: none; } }

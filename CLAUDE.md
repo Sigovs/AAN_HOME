@@ -125,4 +125,7 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   inside the scene (film fixed full screen, form at the foot in thumb reach), the notice folded as a strip under the
   header that opens as a bottom sheet, never a sheet over the form on arrival. The phone header and footer live in
   fx/mobile-chrome.css and WILL go to every page later; build them page-independent.
+- **THE LOGIN IS COCKPIT 2 (the racer), decided** (Alex, 2026-12-17: "my zhe reshili chto eto ostavljaem, gonshchika").
+  login/index*.html are redirects to k2*.html (make_v2.py writes them); Radar lives on as radar*.html. Never let a
+  change (e.g. switching off the design list) leave the Login button on another design.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
