@@ -297,7 +297,7 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
   .le-versions a { padding: 0 6px; }
   .le-versions a:first-child { padding-left: 0; }
   .le-versions a + a::before { margin: 0 10px 0 -6px; }
-  .le-notice-toggle { margin-right: 0; }
+  .le-notice-toggle { margin-right: 0; padding-left: 0; }   /* its label on the column's left edge */
 }
 /* a short phone (landscape, or a small screen): the column simply starts under the header and the page scrolls */
 @media (max-width: 991px) and (max-height: 640px) { .le .dx-board { justify-content: flex-start; padding-top: calc(64px + 24px); } }

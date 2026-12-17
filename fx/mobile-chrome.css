@@ -6,6 +6,8 @@
    the phone number, which is what a dealer on a phone wants from it. The desktop is untouched. */
 
 @media (max-width: 991px) {
+  /* one left edge for the header, the page's column and the footer: the page's own side margin */
+  :root:root:root .mast-row, :root:root:root .foot-row { width: calc(100% - 2 * var(--side, 24px)); }   /* over the v2 rule that runs them at --edge */
   /* ---------- the header ---------- */
   .mast { position: absolute; inset: 0 0 auto 0; z-index: 40; background: none; border: 0; }
   .mast::before { content: ""; position: absolute; inset: 0 0 -36px 0; pointer-events: none;
@@ -77,11 +79,15 @@
   /* ---------- the footer ---------- */
   .foot { position: relative; z-index: 5; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); background: none; border-top: 0; }   /* no plate (Alex, 2026-12-17: "uberi plashku s footera"): it lies on the page's own dark */
   .foot-row { flex-direction: column; align-items: stretch; gap: 0; }
-  .foot-tel { order: -1; display: flex; align-items: center; gap: 12px; min-height: 72px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font: 800 26px/1 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; letter-spacing: 0.02em; color: #fff; }
-  .foot-tel .ico { width: 20px; height: 20px; color: var(--gold, #edb000); opacity: 1; }
-  .foot-tel::after { content: "Call"; margin-left: auto; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-  .foot p { padding-top: 14px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.56); text-wrap: balance; }
+  /* the big phone row is gone (Alex, 2026-12-17: "krupnyj telefon v footere ne delat', on i tak est' naverhu"): the call
+     button sits in the header on every scroll position */
+  .foot-tel { display: none; }
+  .foot p { padding-top: 20px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.56); text-wrap: balance; }
   .foot p a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.72); }
+  /* two lines on purpose (Alex: "v odnu stroku?"; one line needs 10.9 px, under the 14 px floor; senior UX read, 2026-12-17):
+     the legal statement, then the links on a row of their own (markup: .foot-legal and .foot-sep) */
+  .foot p { text-wrap: wrap; }
+  .foot .foot-legal { display: block; }
+  .foot .foot-sep { display: none; }
 }
 @media (min-width: 992px) { .mast-tel { display: none; } }
