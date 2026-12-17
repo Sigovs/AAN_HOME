@@ -24,6 +24,10 @@
   .burger { gap: 10px; min-width: 0; padding: 0 14px 0 16px; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
   .burger::after { content: ""; width: 16px; height: 9px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: transform .3s ease, height .3s ease; }
   .burger[aria-expanded="true"]::after { height: 0; border-bottom-width: 0; transform: rotate(-29deg); }
+  /* the word stays for screen readers only (Alex, 2026-12-17: "slovo MENU pereveshivaet logo"): the button is the mark
+     alone, a 44 px square like the call button beside it, so the logo leads the row */
+  .burger { width: 44px; padding: 0; gap: 0; font-size: 0; letter-spacing: 0; color: #fff; }
+  .burger::after { flex: none; }
   .mast-tel:focus-visible, .burger:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
   .mast-tel:active, .burger:active { background: rgba(255, 255, 255, 0.08); }
 

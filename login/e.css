@@ -436,11 +436,11 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
 @media (min-width: 992px) {
   .le-body .mast .plate--blue[aria-current="page"], .le-body .mast .plate--blue[aria-current="page"]:hover {
     /* revised (Alex, 2026-12-17: "kak byla, tol'ko transparent bol'she"): the plate as everywhere, its blue let through */
-    background: rgba(0, 73, 148, 0.45); color: #fff; box-shadow: none; cursor: default; }
+    background: rgba(0, 73, 148, 0.14); color: rgba(255, 255, 255, 0.5); box-shadow: none; cursor: default; }   /* more transparent still, the word and its icon too (Alex) */
 }
 /* THE LOGIN'S MARK, a trial (Alex, 2026-12-17: "poprobuem na login page takoe logo, desk i mobile"): the original colour
    mark, navy plate, grey AA, blue N, blue name (fonts-new/logo-v2.svg), over the reverse and the phone's white plate */
-html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(../fonts-new/logo-v2.svg); }
+html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(../fonts-new/logo-v2-name-white.svg); }   /* the name in white (Alex, 2026-12-17: "slova all auto network belymi") */
 /* THE SHEET IN THE HEADER'S MARGINS (Alex, 2026-12-17, red lines down from the logo and the menu: "notice box na mobile
    polja kak u header"): the open notice stands inside the page's side margin, lifted off the foot by the same amount */
 @media (max-width: 599px) {
