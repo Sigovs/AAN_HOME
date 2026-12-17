@@ -1,0 +1,84 @@
+/* All Auto Network — Dealer Login: the announcement card (card.js) for the Radar pages, which do not load e.css.
+   The same rules as e.css (Roof, Cockpit, Cockpit 2), copied so every login version has the Notice pop-up and its
+   switch in the tray (Alex, 2026-12-16: "notice tozhe"). Keep the two in step. */
+/* X: the announcement as a side card — the home page's black plate (black 60%, the scene blurred through it, the gold
+   rule on its top edge). Right of the car, its top on the headline's top. Optional picture first, then a title,
+   date/status lines (gold on the status only) and a note. Any notice: the words change, the card does not. */
+.le-card { position: absolute; z-index: 6; top: clamp(112px, 15vh, 176px); right: clamp(40px, 6vw, 112px);
+  width: clamp(340px, 27vw, 400px); padding: 26px 28px 24px; background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.le-card[hidden] { display: none; }
+.le-card::before { content: ""; position: absolute; left: 28px; top: 0; width: 56px; height: 4px; background: var(--gold); }
+.le-card-pic { display: block; max-width: none; width: calc(100% + 56px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -26px -28px 22px; }
+.le-card h2 { margin: 0 0 14px; font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: 28px; font-weight: 800;
+  line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.le-card dl { margin: 0 0 16px; }
+.le-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.le-card dl > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.le-card dt { color: rgba(255, 255, 255, 0.88); white-space: nowrap; }
+.le-card dd { margin: 0; white-space: nowrap; color: var(--gold); }
+.le-card p { margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.74); }
+@media (prefers-reduced-motion: no-preference) { .le-card { animation: le-fade 1s .5s ease-out backwards; } }
+@media (max-width: 991px) {
+  .le-card { position: relative; top: auto; right: auto; width: auto; margin: 24px 24px 32px; animation: none; }
+}
+/* outage: the rule and the statuses go red, nothing else changes */
+.le-card.is-outage::before { background: #ff5a4d; }
+.le-card.is-outage dd { color: #ff8a80; }
+/* REVIEW ONLY: the sample switch over the card */
+.le-msg-switch { position: absolute; z-index: 4; top: 88px; right: clamp(40px, 6vw, 112px); display: flex; align-items: center; gap: 2px;
+  font: 500 14px/1 'Archivo', system-ui, sans-serif; color: rgba(255, 255, 255, 0.55); }
+.le-msg-switch span { margin-right: 8px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.le-msg-switch a { display: grid; place-items: center; width: 32px; height: 36px; color: rgba(255, 255, 255, 0.6); text-decoration: none; }
+.le-msg-switch a:hover { color: #fff; }
+.le-msg-switch a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
+@media (max-width: 991px) { .le-msg-switch { position: static; justify-content: flex-end; margin: 0 24px; } }
+.le-card p + p { margin-top: 8px; }
+
+
+/* REVIEW: the card's on/off, sitting in the variant bar in the bar's own quiet style */
+.le-notice-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 14px; padding: 0 10px;
+  border: 0; background: none; color: rgba(255, 255, 255, 0.6); font: inherit; letter-spacing: inherit; cursor: pointer; transition: color .2s ease; }
+.le-notice-toggle:hover { color: #fff; }
+.le-notice-toggle:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
+.le-notice-toggle i { position: relative; width: 22px; height: 12px; border: 1px solid currentColor; border-radius: 6px; }
+.le-notice-toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .2s ease; }
+.le-notice-toggle[aria-pressed="true"] i::after { transform: translateX(10px); background: var(--gold, #edb000); }
+
+/* THE POP-UP (2026-12-16): it rises in, it sinks out; the cross sits on the card's top right corner, over the picture */
+.le-card-x { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border: 0; background: rgba(0, 0, 0, 0.6); color: rgba(255, 255, 255, 0.86); cursor: pointer; transition: color .2s ease, background-color .2s ease; }
+.le-card-x:hover { color: #fff; background: rgba(0, 0, 0, 0.85); }
+.le-card-x:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+.le-card h2:first-of-type { padding-right: 32px; }
+@keyframes le-pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes le-unpop { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .le-card { animation: le-pop .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .le-card.is-closing { animation: le-unpop .3s ease-in forwards; }
+}
+/* below 992 px it floats over the page as a sheet at the foot of the screen */
+@media (max-width: 991px) {
+  .le-card { position: fixed; z-index: 1001; top: auto !important; right: 16px; bottom: 16px; left: 16px; width: auto; margin: 0;
+    max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+  .le-card-pic { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 600px) and (max-width: 991px) { .le-card { left: auto; width: 400px; } }
+
+/* RADAR: the sign-in card owns the right of the page, so the notice pops up beside it, to its left, over the car;
+   it is a pop-up with a cross and never covers a field */
+@media (min-width: 992px) {
+  .lg .le-card { right: calc((100vw - min(100vw - 2 * var(--side, 24px), 1210px)) / 2 + var(--lg-w, 400px) + 32px); }
+}
+@media (min-width: 1441px) {
+  .lg .le-card { right: calc((100vw - min(100vw - 2 * var(--side, 24px), 1390px)) / 2 + var(--lg-w, 400px) + 32px); }
+}
+.le-rev-tools .le-notice-toggle { margin-right: 0; }
+
+/* the tray at the foot sits where it sits on Roof and both Cockpits: its right edge on the Login plate's edge
+   (v2/v3: --edge from v2-fonts.css; v1: the page column's own margin, as in e.css) */
+html:not([data-v2]), html[data-v3][data-v2] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1210px)) / 2); }
+@media (min-width: 1441px) { html:not([data-v2]), html[data-v3][data-v2] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1390px)) / 2); } }
+@media (min-width: 992px) { .le-rev-tools { right: calc(var(--edge) + 4px); } }

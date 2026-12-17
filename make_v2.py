@@ -6,7 +6,7 @@ index_v2.html beside each. A v2 page is its original plus the two font links and
 with the links between the four pages pointed at the v2 copies. Nothing else differs, so after changing an
 original page, run this again and its v2 copy follows. All v2 type rules live in fonts-new/v2-fonts.css.
 """
-import io, re
+import io, re, sys
 
 PAGES = ['index.html', 'services/index.html', 'website-development/index.html', 'login/index.html',
          'search-engine-optimization/index.html', 'digital-marketing/index.html',
@@ -15,6 +15,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">\n')
 VERSION = '53'
+# optional: build only the pages named on the command line, e.g.  python make_v2.py login/index.html
+if sys.argv[1:]:
+    PAGES = [p for p in PAGES if p in sys.argv[1:]]
 
 for page in PAGES:
     html = io.open(page, encoding='utf-8').read()
@@ -29,12 +32,8 @@ for page in PAGES:
     html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|search-engine-optimization/|digital-marketing/|social-media-technology/|aan-website-system/)?)index\.html"', r'href="\1index_v2.html"', html)
     html = html.replace('<html', '<html data-v2="' + ('home' if page == 'index.html' else 'inner') + '"', 1)
     out = page.replace('index.html', 'index_v2.html')
-    if page == 'login/index.html':
-        # the V2 login is a page of its own (the live 3D roof scene), built by hand: keep it
-        print('kept', out, '(hand-built)')
-    else:
-        io.open(out, 'w', encoding='utf-8', newline='').write(html)
-        print('wrote', out)
+    io.open(out, 'w', encoding='utf-8', newline='').write(html)
+    print('wrote', out)
     # V3: the same pages again, plus fonts-new/v3-home.css. Home: the services as two glass cards on the right.
     # All pages: header and footer in the page column, square plates. Links between the pages go to the v3 copies.
     v3 = html.replace('<html data-v2=', '<html data-v3 data-v2=', 1).replace('index_v2.html', 'index_v3.html')
@@ -42,3 +41,25 @@ for page in PAGES:
     out3 = page.replace('index.html', 'index_v3.html')
     io.open(out3, 'w', encoding='utf-8', newline='').write(v3)
     print('wrote', out3)
+
+# THE LOGIN DESIGNS (Alex, 2026-12-16: "u nas prosto 3 versii"). The login has several designs (Radar, Roof, Cockpit,
+# Cockpit 2), and each exists in the site's three versions, so the logo only changes the version and the tray at the
+# foot only changes the design. Radar is login/index.html (built above). The others are hand-built as v2 pages
+# (login/<name>_v2.html); their v1 and v3 copies are derived here the other way round: v1 drops the v2 fonts and
+# points its links at the v1 pages, v3 adds fonts-new/v3-home.css and points them at the v3 pages.
+LOGIN_HAND = ['roof', 'k', 'k2']
+if not sys.argv[1:] or 'login/index.html' in sys.argv[1:]:
+    for name in LOGIN_HAND:
+        src = 'login/' + name + '_v2.html'
+        html = io.open(src, encoding='utf-8').read()
+        note = '<!-- built by make_v2.py from ' + name + '_v2.html; do not edit by hand -->\n'
+        v1 = html.replace(' data-v2="inner"', '', 1)
+        v1 = re.sub(r'<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>\n', '', v1)
+        v1 = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^>]*>\n', '', v1)
+        v1 = re.sub(r'<link rel="stylesheet" href="\.\./fonts-new/v2-fonts\.css[^>]*>\n', '', v1)
+        v1 = v1.replace('index_v2.html', 'index.html').replace('</head>', note + '</head>', 1)
+        io.open('login/' + name + '.html', 'w', encoding='utf-8', newline='').write(v1)
+        v3 = html.replace('<html data-v2=', '<html data-v3 data-v2=', 1).replace('index_v2.html', 'index_v3.html')
+        v3 = v3.replace('</head>', note + '<link rel="stylesheet" href="../fonts-new/v3-home.css?v=' + VERSION + '">\n</head>', 1)
+        io.open('login/' + name + '_v3.html', 'w', encoding='utf-8', newline='').write(v3)
+        print('wrote login/' + name + '.html, login/' + name + '_v3.html')

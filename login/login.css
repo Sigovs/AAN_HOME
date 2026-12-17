@@ -7,7 +7,8 @@
      size for every side as it turns (detail3d.js, fitTurntable): atmosphere, never a rival;
    - Technical Support stands above the footer on the right, as the two contacts; the footer is the site's own. */
 
-.plate--blue[aria-current="page"] { background: #fff; color: var(--blue); }
+/* v2: LOGIN stays blue, as on Roof, Cockpit and every other v2 page (one header for the whole v2 site) */
+html:not([data-v2]) .plate--blue[aria-current="page"], html[data-v3] .plate--blue[aria-current="page"] { background: #fff; color: var(--blue); }
 
 .lg {
   --lg-w: clamp(400px, 28vw, 440px);       /* the card: about 28% of a laptop screen, 23% of a 1920 */
@@ -180,3 +181,13 @@
   .lg .lg-card h1 { font-size: 38px; }
   .lg-help .lg-pill { flex: 1 1 auto; justify-content: center; padding: 0 14px; }
 }
+
+/* the login versions, quiet, at the foot right (lv-switch.js); the same look as on Roof and Cockpit (e.css) */
+.le-rev-tools { position: fixed; right: 76px; bottom: 64px; z-index: 1000; display: flex; align-items: center; gap: 4px; font-size: 14px; }
+@media (max-width: 991px) { .le-rev-tools { position: static; justify-content: flex-end; padding: 0 20px 16px; } }
+.le-versions { order: -1; display: flex; align-items: center; margin-right: 18px; font: 400 14px/1 Archivo, system-ui, sans-serif; }
+.le-versions a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; color: rgba(255, 255, 255, 0.5); text-decoration: none; }
+.le-versions a + a::before { content: "/"; margin: 0 18px 0 -9px; color: rgba(255, 255, 255, 0.22); }
+.le-versions a:hover { color: #fff; }
+.le-versions a[aria-current="page"] { color: rgba(255, 255, 255, 0.92); }
+.le-versions a:focus-visible { outline: 2px solid #edb000; outline-offset: -6px; }

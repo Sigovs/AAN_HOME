@@ -259,3 +259,8 @@ html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }
 }
 @media (min-width: 600px) and (max-width: 991px) { .le-card { left: auto; width: 400px; } }
 @media (max-width: 599px) { .le-card { padding: 22px 20px 20px; } .le-card::before { left: 20px; } .le-card-pic { width: calc(100% + 40px); margin: -22px -20px 20px; } }
+
+/* v1 copies of the hand-built designs (roof.html, k.html, k2.html; make_v2.py): v1 has no --edge (v2-fonts.css sets
+   it), so it is the v1 page column's own margin here, and the card and the tray line up with the Login plate */
+html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1210px)) / 2); }
+@media (min-width: 1441px) { html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1390px)) / 2); } }
