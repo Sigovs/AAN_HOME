@@ -92,8 +92,11 @@
   // the phone menu, and the end of the entrance
   var burger = document.querySelector('.burger'), nav = document.getElementById('nav');
   if (burger && nav) {
-    burger.addEventListener('click', function () { var open = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); });
-    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
+    // the phone menu is a full screen (fx/mobile-chrome.css): the button says what it does, a link or Escape shuts it
+    var setMenu = function (open) { nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); burger.textContent = open ? 'Close' : 'Menu'; };
+    burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a[href]')) setMenu(false); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
   }
   setTimeout(function () { document.documentElement.classList.remove('is-intro'); }, 1400);
 })();

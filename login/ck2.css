@@ -12,7 +12,7 @@
 .ck2-pillar { filter: blur(0); transform-origin: 70% 50%; }
 .ck2.is-focus .ck2-back { filter: blur(1.2px); }
 .ck2.is-focus .ck2-driver { filter: blur(0); }
-.ck2.is-focus .ck2-pillar { filter: blur(9px); }
+.ck2.is-focus .ck2-pillar { filter: blur(4px); }   /* was 9 px: the print on the pillar reads (Alex, 2026-12-16) */
 .ck2.is-focus .ck2-driver { transition-delay: .12s; }
 
 /* the shade on the form's side: a little deeper than K, the pillar runs under the column */
@@ -28,7 +28,7 @@ html[data-lv="k2"] .le-film[data-first] .le-grain { opacity: .32; }
   .ck2-l { transition: none; }
   .ck2 .ck2-back { filter: blur(1.2px); }
   .ck2 .ck2-driver { filter: none; }
-  .ck2 .ck2-pillar { filter: blur(9px); }
+  .ck2 .ck2-pillar { filter: blur(4px); }
   .ck2 > .ck2-rig { transform: none; }   /* nothing moves, so no over-scan: the photo at cover size, as the zoom-out */
 }
 

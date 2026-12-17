@@ -1,0 +1,74 @@
+/* All Auto Network — the phone and tablet header and footer (below 992 px). SHARED: built on the login first
+   (Alex, 2026-12-16: "super mobiljnuju versiju ... etot zhe header i footer pojdet i na drugije stranici"), on the
+   site's own header/footer markup (.mast, .burger, .nav, .tools, .foot), so any page that loads this file after its
+   own CSS gets them. The header floats over the page's first picture with its own scrim; the menu opens as a full
+   screen in the display face, with the desktop's slanted separator as the mark of each line; the footer leads with
+   the phone number, which is what a dealer on a phone wants from it. The desktop is untouched. */
+
+@media (max-width: 991px) {
+  /* ---------- the header ---------- */
+  .mast { position: absolute; inset: 0 0 auto 0; z-index: 40; background: none; border: 0; }
+  .mast::before { content: ""; position: absolute; inset: 0 0 -36px 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0.82) 0%, rgba(7, 8, 11, 0.5) 55%, rgba(7, 8, 11, 0) 100%); }
+  .mast-row { position: relative; z-index: 2; min-height: 64px; margin-top: 0; padding-top: env(safe-area-inset-top, 0px);
+    justify-content: flex-start; gap: 8px; }
+  .mast .logo { margin: 0 auto 0 0; }
+  /* the logo and the two buttons stay over the open menu (the menu is the row's own child, fixed under them) */
+  .mast .logo, .mast-tel, .burger { position: relative; z-index: 2; }
+  .mast-tel, .burger { display: inline-flex; align-items: center; justify-content: center; height: 44px; border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(7, 8, 11, 0.35); color: #fff; -webkit-tap-highlight-color: transparent; transition: border-color .25s ease, background-color .25s ease; }
+  .mast-tel { width: 44px; }
+  .mast-tel .ico { width: 18px; height: 18px; }
+  .burger { gap: 10px; min-width: 0; padding: 0 14px 0 16px; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .burger::after { content: ""; width: 16px; height: 9px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: transform .3s ease, height .3s ease; }
+  .burger[aria-expanded="true"]::after { height: 0; border-bottom-width: 0; transform: rotate(-29deg); }
+  .mast-tel:focus-visible, .burger:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
+  .mast-tel:active, .burger:active { background: rgba(255, 255, 255, 0.08); }
+
+  /* ---------- the menu: a full screen of its own ---------- */
+  .nav { display: flex; position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: stretch; margin: 0;
+    padding: calc(64px + env(safe-area-inset-top, 0px) + 28px) var(--side, 24px) calc(24px + env(safe-area-inset-bottom, 0px));
+    background: #07080b; border: 0; overflow-y: auto; overscroll-behavior: contain;
+    visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .42s cubic-bezier(.7, 0, .2, 1), visibility 0s linear .42s; }
+  .nav.is-open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path .46s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+  .nav ul { flex-direction: column; align-items: stretch; width: 100%; max-width: 560px; }
+  .nav li { position: relative; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .nav li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .nav li::before { display: block; content: ""; position: absolute; left: 4px; top: 50%; right: auto; width: 0; height: 26px; margin-top: -13px;
+    border: 0; border-left: 1.5px solid rgba(255, 255, 255, 0.28); transform: rotate(29deg); }
+  .nav li:last-child::before { display: block; }
+  /* :root lifts these over the v2 type rules (fonts-new/v2-fonts.css sets the desktop's 15 px nav links) */
+  :root .mast .nav ul a { display: flex; align-items: center; min-height: 64px; padding: 0 0 0 30px;
+    font: 800 clamp(34px, 9.6vw, 46px)/1 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; letter-spacing: 0.01em; text-transform: uppercase; color: #fff; }
+  :root .mast .nav ul a[data-off] { color: rgba(255, 255, 255, 0.34); }
+  :root .mast .nav ul a[aria-current="page"] { color: var(--gold, #edb000); }
+  .nav li:has(a[aria-current="page"])::before { border-left-color: var(--gold, #edb000); }
+  .nav ul a:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+  .nav .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 560px; margin: auto 0 0; padding-top: 32px; }
+  .nav .tools .plate { justify-content: center; width: auto; height: 52px; }
+  .nav .tools .plate[href^="tel:"] { gap: 10px; font-weight: 600; }
+  .nav .tools .plate[href^="tel:"]::after { content: "(847) 782-0300"; font-size: 15px; letter-spacing: 0.02em; }
+  /* the lines come in one after another as the screen opens; nothing slides */
+  @media (prefers-reduced-motion: no-preference) {
+    .nav li, .nav .tools { opacity: 0; transition: opacity .2s ease; }
+    .nav.is-open li, .nav.is-open .tools { opacity: 1; transition: opacity .38s ease; }
+    .nav.is-open li:nth-child(1) { transition-delay: .14s; } .nav.is-open li:nth-child(2) { transition-delay: .19s; }
+    .nav.is-open li:nth-child(3) { transition-delay: .24s; } .nav.is-open li:nth-child(4) { transition-delay: .29s; }
+    .nav.is-open li:nth-child(5) { transition-delay: .34s; } .nav.is-open .tools { transition-delay: .4s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nav, .nav.is-open { transition: none; } }
+  html:has(.nav.is-open) { overflow: hidden; }
+  html:has(.nav.is-open) .mast { position: fixed; }      /* opened from a scrolled page, Close is still at the top */
+  html:has(.nav.is-open) .mast::before { opacity: 0; }
+
+  /* ---------- the footer ---------- */
+  .foot { position: relative; z-index: 5; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); background: #07080b; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .foot-row { flex-direction: column; align-items: stretch; gap: 0; }
+  .foot-tel { order: -1; display: flex; align-items: center; gap: 12px; min-height: 72px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font: 800 26px/1 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; letter-spacing: 0.02em; color: #fff; }
+  .foot-tel .ico { width: 20px; height: 20px; color: var(--gold, #edb000); opacity: 1; }
+  .foot-tel::after { content: "Call"; margin-left: auto; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .foot p { padding-top: 14px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.56); text-wrap: pretty; }
+  .foot p a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.72); }
+}
+@media (min-width: 992px) { .mast-tel { display: none; } }

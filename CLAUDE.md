@@ -121,4 +121,8 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   EVERY login design keeps the sign-in column in the vertical centre with the notice card's top on the headline's
   top (Alex had to repeat it for both Cockpits, 2026-12-16). A new design inherits it from day one.
   Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
+- **Mobile (2026-12-16)**: the old phone layout "voobshe ne goditsja". Login first ("poka toljko login page"): one screen
+  inside the scene (film fixed full screen, form at the foot in thumb reach), the notice folded as a strip under the
+  header that opens as a bottom sheet, never a sheet over the form on arrival. The phone header and footer live in
+  fx/mobile-chrome.css and WILL go to every page later; build them page-independent.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

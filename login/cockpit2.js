@@ -32,6 +32,9 @@
   var LIFT = (function (m) { return m ? parseFloat(m[1]) : 1; })(location.search.match(/[?&]lift=([\d.]+)/));
   // REVIEW: ?soft=0 keeps the upper right sharp (softAt() in the shader), ?soft=14 blurs it more; default 7 px at 1920
   var SOFT = (function (m) { return m ? parseFloat(m[1]) : 7; })(location.search.match(/[?&]soft=([\d.]+)/));
+  // the AAN pillar's blur once the focus has pulled to the driver: 9 px before; Alex, 2026-12-16: "less blur na stojku
+  // s nadpis'ju", so the print on it reads. REVIEW: ?pil=9 (before)
+  var PIL_BLUR = (function (m) { return m ? parseFloat(m[1]) : 4; })(location.search.match(/[?&]pil=([\d.]+)/));
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
@@ -106,7 +109,7 @@
     'uniform vec3 uU,uV;uniform vec2 uT,uRigO;uniform float uF;',        // the rig: basis, translate, origin, perspective
     'uniform vec2 uOffB,uOffD,uOffP;uniform float uScD,uScP;',           // the layers
     'uniform vec3 uBlur;uniform float uSoft;float gXB=0.;',                                                // css px of blur: back, driver, pillar
-    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain,uLift;',
+    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain,uLift,uPort;',
     'uniform sampler2D uDrvC,uDrvD;uniform float uBlink,uPose;',
     'out vec4 o;',
     'float h(float n){return fract(sin(n*91.345)*47453.5453);}',
@@ -139,9 +142,10 @@
     '  vec2 ox=max(-ub,ub-1.)*uImg*uCov;float eo=1.-smoothstep(0.,28.,max(ox.x,ox.y));',   // past the photo's edge (a lean at full zoom-out): into the dark, never a smear
     '  return vec4(c*eo,m*eo);}',
     'vec3 grade(vec2 s){',                                                // the night, as ck2.css draws it
-    '  float d0=length((s-vec2(.62,.42))/vec2(1.10,.95));',
+    '  vec2 k0=mix(vec2(.62,.42),vec2(.52,.24),uPort),k1=mix(vec2(.62,.36),vec2(.52,.2),uPort);',   // portrait: the light on the helmet, high
+    '  float d0=length((s-k0)/vec2(1.10,.95));',
     '  vec3 lo=d0<.55?mix(vec3(60.,68.,100.),vec3(30.,35.,56.),d0/.55):mix(vec3(30.,35.,56.),vec3(10.,12.,20.),clamp((d0-.55)/.45,0.,1.));',
-    '  float d1=length((s-vec2(.62,.36))/vec2(.34,.46));',
+    '  float d1=length((s-k1)/mix(vec2(.34,.46),vec2(.62,.3),uPort));',
     '  vec3 hc=d1<.45?mix(vec3(150.,158.,190.),vec3(92.,100.,136.),d1/.45):vec3(92.,100.,136.);float ha=d1<.45?1.:clamp(1.-(d1-.45)/.55,0.,1.);',
     '  return mix(lo,hc,ha)/255.;}',
     'float lift(vec2 s){',                                               // LIFT (Alex, 2026-12-16: "chastjami vysvetlit' nemnogo"): the dusk eases off
@@ -167,8 +171,11 @@
     '    vec2 d=f-c;d.y*=1.08;float l=length(d)/r;float m=(1.-smoothstep(.82,1.,l))*a;',
     '    if(m>o.z)o=vec3(d/r*m,m);}',
     '  return o;}',
+    // THE SLANT (Alex, 2026-12-16, drawn over the helmet: "kapli stekali nemnogo pod naklonom, kak-to tak"): the glass
+    // leans, so a runner sets off down and to the left across the top, bends, and falls straight down the lower part
+    'float lean(float y){float yc=clamp(y,-.3,.62);return -.42*(yc-yc*yc/1.24);}',
     'void runner(vec2 g,float t,float seed,inout vec3 acc){',
-    '  float W=1./11.;vec2 a=g;a.x+=seed*.37;a.x-=a.y*.14;',                // the tracks lean a little
+    '  float W=1./11.;vec2 a=g;a.x+=seed*.37;a.x-=lean(g.y);',
     '  float col=floor(a.x/W);vec3 n=h3(col*13.71+seed*91.);',
     '  if(n.x<.45)return;',
     '  float cx=(col+.5+(n.y-.5)*.5)*W;',
@@ -246,7 +253,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     ['uBack', 'uDrv', 'uPil', 'uBox', 'uDpr', 'uCov', 'uImg', 'uU', 'uV', 'uT', 'uRigO', 'uF', 'uOffB', 'uOffD', 'uOffP', 'uScD', 'uScP',
-      'uBlur', 'uSoft', 'uTime', 'uG', 'uScr', 'uLift', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      'uBlur', 'uSoft', 'uPort', 'uTime', 'uG', 'uScr', 'uLift', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     imgs.concat(LIVE ? poses : [driver, driver]).forEach(function (im, i) {
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -338,6 +345,10 @@
     var od = [lx * P * 1.0 + seat.x - bx, ly * P * 0.6 + seat.y - by + breath], sd = 1 + Math.abs(lean.x) * 0.009;
     var op = [lx * P * 2.8, ly * P * 1.5], sp = 1.12;
     var ay = lean.x * 1.3, ax = -lean.y * 0.9, az = rockR + lean.x * 0.25, rs = ZOOM;
+    // THE PHONE (portrait): the photo fills the height, a touch over-scanned (a zoom-out would open dark bands above and
+    // below), the helmet is brought to the middle and lifted into the upper half, above the form; no lift patches there
+    var PORT = box.w < box.h * 0.9;
+    if (PORT) { rs = 1.04; bx += (0.5 - 0.6) * box.h / 941 * 1672 * 0.6; by -= box.h * 0.1; }
 
     if (gl) {
       // the rig's basis: rotateY(ay) rotateX(ax) rotate(az) scale(rs), as CSS composes them
@@ -353,10 +364,11 @@
       gl.uniform2f(U.uT, bx, by); gl.uniform2f(U.uRigO, box.w * 0.6, box.h * 0.55);
       gl.uniform2f(U.uOffB, ob[0], ob[1]); gl.uniform2f(U.uOffD, od[0], od[1]); gl.uniform2f(U.uOffP, op[0], op[1]);
       gl.uniform1f(U.uScD, sd); gl.uniform1f(U.uScP, sp);
+      gl.uniform1f(U.uLift, PORT ? 0 : LIFT); gl.uniform1f(U.uPort, PORT ? 1 : 0);
       // the focus pull: pillar sharp -> driver sharp, 1.1 s (driver 0.12 s later), as in ck2.css
       var fp = focusAt < 0 ? 0 : ease((now - focusAt) / 1100), fd = focusAt < 0 ? 0 : ease((now - focusAt - 120) / 1100);
       var bw = k * 1.0;
-      gl.uniform3f(U.uBlur, (5 + (1.2 - 5) * fp) * bw, (7 * (1 - fd)) * bw, (9 * fp) * bw);
+      gl.uniform3f(U.uBlur, (5 + (1.2 - 5) * fp) * bw, (7 * (1 - fd)) * bw, (PIL_BLUR * fp) * bw);
       gl.uniform1f(U.uSoft, SOFT * bw);
       var lp = lamp(focusAt < 0 ? -1 : (now - focusAt) / 1000 - 1.8);
       gl.uniform1f(U.uLampP, lp[0]); gl.uniform1f(U.uLampA, lp[1]);

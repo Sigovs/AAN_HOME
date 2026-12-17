@@ -11,7 +11,7 @@
   var LIST = [['index', 'Radar'], ['roof', 'Roof'], ['k', 'Cockpit'], ['k2', 'Cockpit 2']];
   function build() {
     var tools = document.querySelector('.le-rev-tools');
-    if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; document.body.appendChild(tools); }
+    if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; var foot = document.querySelector('.foot'); if (foot) foot.parentNode.insertBefore(tools, foot); else document.body.appendChild(tools); }   // before the footer: on a phone the tray sits in the flow
     var nav = document.createElement('nav');
     nav.className = 'le-versions'; nav.setAttribute('aria-label', 'Login designs');
     LIST.forEach(function (v) {
