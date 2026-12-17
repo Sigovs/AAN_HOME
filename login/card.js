@@ -119,9 +119,9 @@
     card.innerHTML = ''; card.appendChild(out);
   }
 
-  // Y Roof centres its sign-in column (Alex, 2026-12-15), so the card follows it: its top stays on the headline's
+  // Y Roof and both Cockpits centre their sign-in column (Alex, 2026-12-15/16), so the card follows it: its top stays on the headline's
   // top at every height. offsetTop, not the box, so the headline's entrance animation does not move the card
-  if (document.documentElement.getAttribute('data-lv-page') === 'y') {
+  if (/^(y|k|k2)$/.test(document.documentElement.getAttribute('data-lv-page') || '')) {
     // also re-run whenever the card is switched on: a card hidden at load has no offsetParent, so it kept the CSS top
     var sync = window.__cardSync = function () {
       var copy = document.querySelector('.le-copy'), h1 = copy && copy.querySelector('h1'), op = card.offsetParent;

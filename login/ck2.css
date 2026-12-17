@@ -29,7 +29,7 @@ html[data-lv="k2"] .le-film[data-first] .le-grain { opacity: .32; }
   .ck2 .ck2-back { filter: blur(1.2px); }
   .ck2 .ck2-driver { filter: none; }
   .ck2 .ck2-pillar { filter: blur(9px); }
-  .ck2 > .ck2-rig { transform: scale(1.04); }
+  .ck2 > .ck2-rig { transform: none; }   /* nothing moves, so no over-scan: the photo at cover size, as the zoom-out */
 }
 
 /* EVENING (Alex, 2026-12-16: "vechernee oshushchenie"): a grade laid over the three layers, never over the form.

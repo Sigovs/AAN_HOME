@@ -118,5 +118,7 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   a loop (crank, jolt, idle shiver, cut). Alex: "ideja vrode srabotala". Rules from him: the car never drives off (the
   photo is a standing car), nothing ever gets brighter, no reflections on the helmet, drops in proportion to the photo.
   Next: Alex may supply a new driver and an empty cabin as separate layers (back / driver / front) for body motion.
+  EVERY login design keeps the sign-in column in the vertical centre with the notice card's top on the headline's
+  top (Alex had to repeat it for both Cockpits, 2026-12-16). A new design inherits it from day one.
   Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

@@ -26,6 +26,13 @@
   if (drv) driver.src = 'media/ck2-driver-' + drv + '.webp';
   // REVIEW: ?screen=0 turns the old screen off (grade, lamps and motion stay)
   var SCREEN = !/[?&]screen=0/.test(location.search);
+  // ZOOM (Alex, 2026-12-16: "nemnogo zoom out"): the rig used to sit at 1.09 to hide every edge; now 0.9: the photo a little
+  // smaller than the screen, its edges sink into the dark perimeter (and the shade on the form side). REVIEW: ?zoom=1.09 (before), ?zoom=0.8
+  // REVIEW: ?lift=0 brings back the even dusk on the lower left (lift() in the shader), ?lift=1.6 lifts it more
+  var LIFT = (function (m) { return m ? parseFloat(m[1]) : 1; })(location.search.match(/[?&]lift=([\d.]+)/));
+  // REVIEW: ?soft=0 keeps the upper right sharp (softAt() in the shader), ?soft=14 blurs it more; default 7 px at 1920
+  var SOFT = (function (m) { return m ? parseFloat(m[1]) : 7; })(location.search.match(/[?&]soft=([\d.]+)/));
+  var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
   // of the closed-eyes frame is mixed in, so the regenerated grain elsewhere never shimmers), and while the password
@@ -98,8 +105,8 @@
     'uniform vec2 uBox;uniform float uDpr,uCov;uniform vec2 uImg;',
     'uniform vec3 uU,uV;uniform vec2 uT,uRigO;uniform float uF;',        // the rig: basis, translate, origin, perspective
     'uniform vec2 uOffB,uOffD,uOffP;uniform float uScD,uScP;',           // the layers
-    'uniform vec3 uBlur;',                                                // css px of blur: back, driver, pillar
-    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain;',
+    'uniform vec3 uBlur;uniform float uSoft;float gXB=0.;',                                                // css px of blur: back, driver, pillar
+    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain,uLift;',
     'uniform sampler2D uDrvC,uDrvD;uniform float uBlink,uPose;',
     'out vec4 o;',
     'float h(float n){return fract(sin(n*91.345)*47453.5453);}',
@@ -109,24 +116,39 @@
     '  if(px<.35)return textureLod(t,uv,0.);',
     '  float l=lodOf(px);vec2 d=vec2(px*.55)/(uImg*uCov);',
     '  return (textureLod(t,uv+vec2(d.x,d.y),l-1.)+textureLod(t,uv+vec2(-d.x,d.y),l-1.)+textureLod(t,uv+vec2(d.x,-d.y),l-1.)+textureLod(t,uv+vec2(-d.x,-d.y),l-1.))*.25;}',
+    // SOFT (Alex, 2026-12-16, drawn on a screenshot: "etu chast' nemnogo zablurit', imenno tak po krivoj"): the upper
+    // right, beyond a curve from the top edge over the helmet's crown down to the right edge at about 62 %, goes out
+    // of focus; the blur grows from the curve into the corner, so there is no edge to see
+    'const vec2 KV[9]=vec2[9](vec2(.47,-.08),vec2(.53,.03),vec2(.58,.15),vec2(.64,.26),vec2(.69,.36),vec2(.77,.49),vec2(.86,.57),vec2(.98,.62),vec2(1.1,.64));',
+    'float softAt(vec2 s){',
+    '  float x=clamp(s.x,KV[0].x,KV[8].x),yb=-1.;',
+    '  for(int i=0;i<8;i++){if(x>=KV[i].x&&x<=KV[i+1].x){yb=mix(KV[i].y,KV[i+1].y,(x-KV[i].x)/(KV[i+1].x-KV[i].x));}}',
+    '  if(s.x<KV[0].x)yb=-1.;',
+    '  return smoothstep(-.015,.16,yb-s.y)*smoothstep(1.1,1.35,uBox.x/uBox.y);}',   // desktop frames only: the phone shows a band
     'vec4 scene(vec2 Q){',                                               // rgb, and how much light from outside can reach it                                               // Q: css px in the film box, y down
     '  vec3 E=vec3(0.,0.,uF);vec3 S=vec3(Q-uRigO,0.);vec3 n=cross(uU,uV);',
     '  vec3 Tt=vec3(uT,0.);float tt=dot(Tt-E,n)/dot(S-E,n);vec3 X=E+tt*(S-E)-Tt;',
     '  float s2=dot(uU,uU);vec2 p=vec2(dot(X,uU),dot(X,uV))/s2+uRigO;', // back to the rig's own plane
-    '  vec4 b=tap(uBack,cover(p-uOffB),uBlur.x);',
-    '  vec2 qd=(p-uOffD-uBox*.5)/uScD+uBox*.5;vec2 ud=cover(qd);float bd=uBlur.y+sin(uPose*3.1416)*6.;vec4 d=uPose<.001?tap(uDrv,ud,bd):(uPose>.999?tap(uDrvD,ud,bd):mix(tap(uDrv,ud,bd),tap(uDrvD,ud,bd),uPose));',
+    '  vec2 ub=cover(p-uOffB);vec4 b=tap(uBack,ub,uBlur.x+gXB);',
+    '  vec2 qd=(p-uOffD-uBox*.5)/uScD+uBox*.5;vec2 ud=cover(qd);float bd=uBlur.y+gXB+sin(uPose*3.1416)*6.;vec4 d=uPose<.001?tap(uDrv,ud,bd):(uPose>.999?tap(uDrvD,ud,bd):mix(tap(uDrv,ud,bd),tap(uDrvD,ud,bd),uPose));',
     '  if(uBlink>.001&&uPose<.999){vec2 e=(ud*uImg-vec2(945.,338.))/vec2(118.,44.);float mk=1.-smoothstep(.55,1.,length(e));',   // the eyes, in photo px
     '    if(mk>0.)d=mix(d,tap(uDrvC,ud,bd),mk*uBlink*(1.-uPose));}',
-    '  vec2 po=uBox*vec2(.7,.5);vec2 qp=(p-uOffP-po)/uScP+po;vec4 pl=tap(uPil,cover(qp),uBlur.z);',
+    '  vec2 po=uBox*vec2(.7,.5);vec2 qp=(p-uOffP-po)/uScP+po;vec4 pl=tap(uPil,cover(qp),uBlur.z+gXB);',
     '  vec3 c=b.rgb;c=c*(1.-d.a)+d.rgb;c=c*(1.-pl.a)+pl.rgb;',
     '  float m=mix(mix(.3,1.,d.a),.04,pl.a);',                           // the driver takes it, the far cage a little, the pillar is in its own shadow
-    '  return vec4(c,m);}',
+    '  vec2 ox=max(-ub,ub-1.)*uImg*uCov;float eo=1.-smoothstep(0.,28.,max(ox.x,ox.y));',   // past the photo's edge (a lean at full zoom-out): into the dark, never a smear
+    '  return vec4(c*eo,m*eo);}',
     'vec3 grade(vec2 s){',                                                // the night, as ck2.css draws it
     '  float d0=length((s-vec2(.62,.42))/vec2(1.10,.95));',
     '  vec3 lo=d0<.55?mix(vec3(60.,68.,100.),vec3(30.,35.,56.),d0/.55):mix(vec3(30.,35.,56.),vec3(10.,12.,20.),clamp((d0-.55)/.45,0.,1.));',
     '  float d1=length((s-vec2(.62,.36))/vec2(.34,.46));',
     '  vec3 hc=d1<.45?mix(vec3(150.,158.,190.),vec3(92.,100.,136.),d1/.45):vec3(92.,100.,136.);float ha=d1<.45?1.:clamp(1.-(d1-.45)/.55,0.,1.);',
     '  return mix(lo,hc,ha)/255.;}',
+    'float lift(vec2 s){',                                               // LIFT (Alex, 2026-12-16: "chastjami vysvetlit' nemnogo"): the dusk eases off
+    '  float a=exp(-pow(length((s-vec2(.30,.86))/vec2(.21,.11)),2.));',   // in soft patches on the lower left, never beyond the photo: the arm and glove
+    '  float b=exp(-pow(length((s-vec2(.48,.79))/vec2(.09,.12)),2.));',   // under the form, the hand at the wheel,
+    '  float d=exp(-pow(length((s-vec2(.12,.60))/vec2(.08,.17)),2.))*.55;', // a little of the cage behind the column
+    '  return clamp(max(max(a,b),d)*uLift,0.,1.);}',
     'float dsl(float b){return b<=.25?((16.*b-12.)*b+4.)*b:sqrt(b);}',
     'vec3 soft(vec3 b,vec3 c){return mix(b-(1.-2.*c)*b*(1.-b),b+(2.*c-1.)*(vec3(dsl(b.r),dsl(b.g),dsl(b.b))-b),step(.5,c));}',
     // RAIN ON THE GLASS (Alex, 2026-12-16: the drizzle in the air read false, "nichego ne techet po steklu"). We look
@@ -183,13 +205,14 @@
     '  vec3 gw=vec3(0.);if(uRain>.5){gw=glass(Q/uBox.y,uTime);Q-=gw.xy*gw.z*.026*uBox.y;}',   // through a drop: the lens image
     '  float sp=(uScr>.5?(2.4+uG*9.):0.);',                               // the colour guns out of register, css px
     '  vec3 c;',
+    '  gXB=softAt(s)*uSoft;',
     '  vec4 g4=scene(Q);',
     '  if(sp>0.){c=vec3(scene(Q+vec2(sp,0.)).r,g4.g,scene(Q-vec2(sp,0.)).b);}else{c=g4.rgb;}',
-    '  vec3 orig=c;c*=grade(s);',
+    '  vec3 orig=c;float lf=lift(s);c*=mix(grade(s),vec3(.62,.66,.78),lf*.55);',
     '  if(uRain>.5){float nl=length(gw.xy);vec2 nn=gw.xy/max(nl,1e-4);',
     '    c*=1.-smoothstep(.7,1.,nl)*gw.z*.6;',                              // the dark rim of a drop
     '    c+=vec3(.55,.62,.75)*pow(max(dot(nn,normalize(vec2(-.5,-.85))),0.),12.)*smoothstep(.45,.85,nl)*gw.z*.16;}',   // a small cold glint on its shoulder
-    '  float ev=min(min(s.x,1.-s.x)*uBox.x/uBox.y,min(s.y,1.-s.y));c*=mix(.28,1.,smoothstep(0.,.3,ev));',   // the perimeter sinks into the dark (Alex, 2026-12-16)
+    '  float ev=min(min(s.x,1.-s.x)*uBox.x/uBox.y,min(s.y,1.-s.y));c*=mix(mix(.28,1.,smoothstep(0.,.3,ev)),1.,lf*.5);',   // the perimeter sinks into the dark (Alex, 2026-12-16)
     // (the passing light from outside was tried twice, as a flat band and as window light with frame shadows; Alex,
     // 2026-12-16: both off, "ubiraj". No light moves over the scene now)
     '  if(uScr>.5){',
@@ -223,7 +246,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     ['uBack', 'uDrv', 'uPil', 'uBox', 'uDpr', 'uCov', 'uImg', 'uU', 'uV', 'uT', 'uRigO', 'uF', 'uOffB', 'uOffD', 'uOffP', 'uScD', 'uScP',
-      'uBlur', 'uTime', 'uG', 'uScr', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      'uBlur', 'uSoft', 'uTime', 'uG', 'uScr', 'uLift', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     imgs.concat(LIVE ? poses : [driver, driver]).forEach(function (im, i) {
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -239,6 +262,7 @@
     gl.uniform2f(U.uImg, back.naturalWidth || 1672, back.naturalHeight || 941);
     gl.uniform1f(U.uF, 1500);
     gl.uniform1f(U.uScr, SCREEN ? 1 : 0);
+    gl.uniform1f(U.uLift, LIFT);
     gl.uniform1f(U.uRain, /[?&]rain=0/.test(location.search) ? 0 : 1);     // REVIEW: ?rain=0 dries the glass
     stage.insertBefore(cv, stage.querySelector('.le-grain'));
     stage.classList.add('has-gl');
@@ -313,7 +337,7 @@
     var ob = [lx * P * 0.38, ly * P * 0.26];
     var od = [lx * P * 1.0 + seat.x - bx, ly * P * 0.6 + seat.y - by + breath], sd = 1 + Math.abs(lean.x) * 0.009;
     var op = [lx * P * 2.8, ly * P * 1.5], sp = 1.12;
-    var ay = lean.x * 1.3, ax = -lean.y * 0.9, az = rockR + lean.x * 0.25, rs = 1.09;
+    var ay = lean.x * 1.3, ax = -lean.y * 0.9, az = rockR + lean.x * 0.25, rs = ZOOM;
 
     if (gl) {
       // the rig's basis: rotateY(ay) rotateX(ax) rotate(az) scale(rs), as CSS composes them
@@ -333,6 +357,7 @@
       var fp = focusAt < 0 ? 0 : ease((now - focusAt) / 1100), fd = focusAt < 0 ? 0 : ease((now - focusAt - 120) / 1100);
       var bw = k * 1.0;
       gl.uniform3f(U.uBlur, (5 + (1.2 - 5) * fp) * bw, (7 * (1 - fd)) * bw, (9 * fp) * bw);
+      gl.uniform1f(U.uSoft, SOFT * bw);
       var lp = lamp(focusAt < 0 ? -1 : (now - focusAt) / 1000 - 1.8);
       gl.uniform1f(U.uLampP, lp[0]); gl.uniform1f(U.uLampA, lp[1]);
       gl.uniform1f(U.uTime, t); gl.uniform1f(U.uG, Math.min(1, glitch));
