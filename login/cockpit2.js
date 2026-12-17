@@ -40,9 +40,12 @@
   // at the full height a phone sees only a quarter of the photo's width, the helmet alone), the slice his box drew,
   // net, face, allautonetwork.com, McFar; its foot sinks into e.css's darkening. ?mzoom=1.03: the full height.
   // REVIEW: ?mzoom=0.45 (the zoomed-out concept D that came before), ?mx= the slice's centre
-  var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.78;
+  // CHOSEN (Alex, 2026-12-17, from three concepts: cabin / driver right / portrait): "0.36", the whole cockpit, the
+  // AAN Racing Team pillar on the left, the driver on the right; and "nemnogo svetlee na mob" (MLIGHT below)
+  var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.36;
+  var MLIGHT = parseFloat((location.search.match(/[?&]mlight=([\d.]+)/) || [])[1]); if (isNaN(MLIGHT)) MLIGHT = 0.35;   // REVIEW: ?mlight=0 (as dark as the desktop)
   var MTOP = parseFloat((location.search.match(/[?&]mtop=([\d.]+)/) || [])[1]) || 0;
-  var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.47;
+  var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.33;
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
@@ -117,7 +120,7 @@
     'uniform vec3 uU,uV;uniform vec2 uT,uRigO;uniform float uF;',        // the rig: basis, translate, origin, perspective
     'uniform vec2 uOffB,uOffD,uOffP;uniform float uScD,uScP;',           // the layers
     'uniform vec3 uBlur;uniform float uSoft;float gXB=0.;',                                                // css px of blur: back, driver, pillar
-    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain,uLift,uPort;',
+    'uniform float uTime,uG,uScr,uLampP,uLampA,uRain,uLift,uPort,uMLight;',
     'uniform sampler2D uDrvC,uDrvD;uniform float uBlink,uPose;',
     'out vec4 o;',
     'float h(float n){return fract(sin(n*91.345)*47453.5453);}',
@@ -223,11 +226,11 @@
     '  gXB=softAt(s)*uSoft;',
     '  vec4 g4=scene(Q);',
     '  if(sp>0.){c=vec3(scene(Q+vec2(sp,0.)).r,g4.g,scene(Q-vec2(sp,0.)).b);}else{c=g4.rgb;}',
-    '  vec3 orig=c;float lf=lift(s);c*=mix(grade(s),vec3(.62,.66,.78),lf*.55);',
+    '  vec3 orig=c;float lf=lift(s);c*=mix(mix(grade(s),vec3(.62,.66,.78),lf*.55),vec3(1.),uPort*uMLight);',   // phone: the dusk eased, never past the photo
     '  if(uRain>.5){float nl=length(gw.xy);vec2 nn=gw.xy/max(nl,1e-4);',
     '    c*=1.-smoothstep(.7,1.,nl)*gw.z*.6;',                              // the dark rim of a drop
     '    c+=vec3(.55,.62,.75)*pow(max(dot(nn,normalize(vec2(-.5,-.85))),0.),12.)*smoothstep(.45,.85,nl)*gw.z*.16;}',   // a small cold glint on its shoulder
-    '  float ev=min(min(s.x,1.-s.x)*uBox.x/uBox.y,min(s.y,1.-s.y));c*=mix(mix(.28,1.,smoothstep(0.,.3,ev)),1.,lf*.5);',   // the perimeter sinks into the dark (Alex, 2026-12-16)
+    '  float ev=min(min(s.x,1.-s.x)*uBox.x/uBox.y,min(s.y,1.-s.y));c*=mix(mix(.28,1.,smoothstep(0.,.3,ev)),1.,max(lf*.5,uPort*uMLight));',   // the perimeter sinks into the dark (Alex, 2026-12-16)
     // (the passing light from outside was tried twice, as a flat band and as window light with frame shadows; Alex,
     // 2026-12-16: both off, "ubiraj". No light moves over the scene now)
     '  if(uScr>.5){',
@@ -261,7 +264,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     ['uBack', 'uDrv', 'uPil', 'uBox', 'uDpr', 'uCov', 'uImg', 'uU', 'uV', 'uT', 'uRigO', 'uF', 'uOffB', 'uOffD', 'uOffP', 'uScD', 'uScP',
-      'uBlur', 'uSoft', 'uPort', 'uTime', 'uG', 'uScr', 'uLift', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      'uBlur', 'uSoft', 'uPort', 'uMLight', 'uTime', 'uG', 'uScr', 'uLift', 'uLampP', 'uLampA', 'uRain', 'uDrvC', 'uDrvD', 'uBlink', 'uPose'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     imgs.concat(LIVE ? poses : [driver, driver]).forEach(function (im, i) {
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -382,7 +385,7 @@
       gl.uniform2f(U.uT, bx, by); gl.uniform2f(U.uRigO, box.w * 0.6, box.h * 0.55);
       gl.uniform2f(U.uOffB, ob[0], ob[1]); gl.uniform2f(U.uOffD, od[0], od[1]); gl.uniform2f(U.uOffP, op[0], op[1]);
       gl.uniform1f(U.uScD, sd); gl.uniform1f(U.uScP, sp);
-      gl.uniform1f(U.uLift, PORT ? 0 : LIFT); gl.uniform1f(U.uPort, PORT ? 1 : 0);
+      gl.uniform1f(U.uLift, PORT ? 0 : LIFT); gl.uniform1f(U.uPort, PORT ? 1 : 0); gl.uniform1f(U.uMLight, MLIGHT);
       // the focus pull: pillar sharp -> driver sharp, 1.1 s (driver 0.12 s later), as in ck2.css
       var fp = focusAt < 0 ? 0 : ease((now - focusAt) / 1100), fd = focusAt < 0 ? 0 : ease((now - focusAt - 120) / 1100);
       var bw = k * 1.0;
