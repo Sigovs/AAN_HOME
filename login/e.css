@@ -44,15 +44,17 @@
 .le-row label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 20px; color: rgba(255, 255, 255, 0.78); }
 .le-row input {
   display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px;
-  border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.4); border-radius: 0;
-  background: rgba(7, 8, 11, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.5); border-radius: 0;
+  /* FROSTED (Alex, 2026-12-16: "polja vidnymi, ne temnee plashki a svetlee, nemnogo zablurenyj background"): a light
+     glass over the scene, not a dark plate; what is behind it goes soft */
+  background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
   color: #fff; font: inherit; font-size: 16px; letter-spacing: 0.01em;
   transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
 }
-.le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.75); }
-.le-row input:focus { outline: none; border-bottom-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); background: rgba(7, 8, 11, 0.7); }
+.le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.13); }
+.le-row input:focus { outline: none; border-bottom-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); background: rgba(255, 255, 255, 0.15); }
 .le-row input.is-bad { border-bottom-color: #ff9d8f; box-shadow: inset 0 -2px 0 #ff9d8f; }
-.le-row input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #101217 inset; caret-color: #fff; }
+.le-row input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #2a2c33 inset; caret-color: #fff; }
 .le-pw { position: relative; }
 .le-pw input { padding-right: 52px; }
 .le-eye { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.72); cursor: pointer; transition: color .3s ease; }

@@ -35,6 +35,7 @@
   // the AAN pillar's blur once the focus has pulled to the driver: 9 px before; Alex, 2026-12-16: "less blur na stojku
   // s nadpis'ju", so the print on it reads. REVIEW: ?pil=9 (before)
   var PIL_BLUR = (function (m) { return m ? parseFloat(m[1]) : 4; })(location.search.match(/[?&]pil=([\d.]+)/));
+  var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.45;
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
@@ -348,7 +349,16 @@
     // THE PHONE (portrait): the photo fills the height, a touch over-scanned (a zoom-out would open dark bands above and
     // below), the helmet is brought to the middle and lifted into the upper half, above the form; no lift patches there
     var PORT = box.w < box.h * 0.9;
-    if (PORT) { rs = 1.04; bx += (0.5 - 0.6) * box.h / 941 * 1672 * 0.6; by -= box.h * 0.1; }
+    // Alex, 2026-12-16 (on his phone): "nado bolee zoomed out na mobile". So the photo is no longer stretched to the
+    // screen's height: it stands at MZOOM of that, from just under the header, the helmet near the middle, and its
+    // edges sink into the dark (the lower edge into the shade behind the form). REVIEW: ?mzoom=1.04 (the first phone pass); 0.45 chosen by Alex from four concepts
+    if (PORT) {
+      rs = MZOOM;
+      var cov = box.h / 941, pw = 1672 * cov * rs, ph = box.h * rs;                 // the photo on screen, css px
+      var pcx = box.w * 0.6 + (box.w * 0.5 - box.w * 0.6) * rs, pcy = box.h * 0.55 + (box.h * 0.5 - box.h * 0.55) * rs;   // its centre after the rig's scale
+      bx += box.w * 0.5 - (pcx + (0.585 - 0.5) * pw);                                  // the helmet (x 0.585 of the photo) to the middle
+      by += Math.min(box.h * 0.07, 56) - (pcy - ph / 2);                               // the photo's top just under the header
+    }
 
     if (gl) {
       // the rig's basis: rotateY(ay) rotateX(ax) rotate(az) scale(rs), as CSS composes them
