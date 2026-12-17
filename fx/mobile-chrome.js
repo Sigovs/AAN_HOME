@@ -4,7 +4,12 @@
 (function () {
   'use strict';
   var root = document.documentElement, on = false, raf = 0;
-  function check() { raf = 0; var s = (window.scrollY || root.scrollTop) > 8; if (s !== on) { on = s; root.classList.toggle('is-mast-scrolled', s); } }
+  // RULE (Alex, 2026-12-17: "all auto network v logo ubiraetsja tol'ko esli ekran imeet scroll"): the name folds away
+  // only on a page that is taller than the screen and has really been scrolled; a one-screen page (the login) never
+  // folds it, not even on iOS's rubber-band bounce
+  function scrollable() { return root.scrollHeight - innerHeight > 8; }
+  function check() { raf = 0; var s = scrollable() && (window.scrollY || root.scrollTop) > 8; if (s !== on) { on = s; root.classList.toggle('is-mast-scrolled', s); } }
+  addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(check); });
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   check();
 

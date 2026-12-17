@@ -20,6 +20,9 @@
   var rig = stage.querySelector('.ck2-rig');
   var back = stage.querySelector('.ck2-back'), driver = stage.querySelector('.ck2-driver'), pillar = stage.querySelector('.ck2-pillar');
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // K2X (k2x_v2.html, html[data-xp]): the expert review's fixes, as a variant. Reduced motion draws ONE still frame of
+  // the WebGL scene with the same framing as the moving page, instead of the DOM layers' centred crop
+  var XP = document.documentElement.hasAttribute('data-xp'), STILL = REDUCED && XP, stillDrawn = 0;
   var imgs = [back, driver, pillar];
   // REVIEW: ?drv=day / ?drv=night bring back the earlier drivers for comparison (default: Alex's driver 3, 2026-12-16)
   var drv = (location.search.match(/[?&]drv=(day|night)/) || [])[1];
@@ -59,7 +62,7 @@
   var poses = LIVE ? (/[?&]look=1/.test(location.search) ? ['closed', 'down'] : ['closed', 'closed']).map(function (n) { var i = new Image(); i.src = 'media/ck2-driver-3-' + n + '.webp?v=1'; return i; }) : [];
   var focusAt = -1;
   var loaded = Promise.all(imgs.concat(poses).map(function (i) { return i.decode ? i.decode().catch(function () {}) : Promise.resolve(); }));
-  if (REDUCED) { loaded.then(function () { stage.classList.add('is-focus'); }); return; }
+  if (REDUCED && !XP) { loaded.then(function () { stage.classList.add('is-focus'); }); return; }
 
   // ---------- inputs ----------
   var target = { x: 0, y: 0 }, lean = { x: 0, y: 0 }, lastMove = -1e9;
@@ -328,6 +331,7 @@
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     var t = (now - t0) / 1000;
+    if (STILL) { dt = 0; t = 0; glitch = 0; rev = 0; nextBurst = Infinity; lastMove = now; target.x = target.y = 0; lean.x = lean.y = 0; if (focusAt >= 0) focusAt = now - 5000; }
     var w = innerWidth, k = w / 1920;          // amplitudes are set for a 1920 screen
 
     // pointer lean, eased. With no pointer for 2.5 s (or on a touch screen) the camera drifts on its own, slowly
@@ -378,7 +382,11 @@
       var cov = box.h / 941, pw = 1672 * cov * rs, ph = box.h * rs;                 // the photo on screen, css px
       var pcx = box.w * 0.6 + (box.w * 0.5 - box.w * 0.6) * rs, pcy = box.h * 0.55 + (box.h * 0.5 - box.h * 0.55) * rs;   // its centre after the rig's scale
       bx += box.w * 0.5 - (pcx + (MX - 0.5) * pw);                                     // the frame's centre (x of the photo) to the middle
-      if (rs >= 1) by += box.h * 0.5 - pcy;                                            // full height: centred, the over-scan shared
+      if (rs >= 1) {                                                                   // full height: centred, the over-scan shared
+        var top1 = box.h * 0.5 - ph / 2;
+        if (XP && FIELD_TOP > 0) top1 = Math.min(top1, FIELD_TOP - 10 - 0.465 * ph);   // K2X: the chin's clamp on this path too (iPhone SE)
+        by += top1 - (pcy - ph / 2);
+      }
       else {
         // Alex, 2026-12-17 ("podnimi do sih por", a crop of the helmet's chin over the User Name field): the photo rises
         // just enough that the chin's "allautonetwork" (its foot at 0.465 of the photo's height) stays 10 px above the
@@ -414,17 +422,19 @@
       gl.uniform1f(U.uTime, t); gl.uniform1f(U.uG, Math.min(1, glitch));
       poseMix += ((LIVE ? pose : 0) - poseMix) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(poseMix - pose) < 0.002) poseMix = pose;
       var bk = LIVE && poseMix < 0.5 ? (HOLD ? 1 : blinkAmt(now)) : 0; bk = bk * bk * (3 - 2 * bk);
-      gl.uniform1f(U.uBlink, bk); var pm = Math.max(0, Math.min(1, (poseMix - 0.3) / 0.4)); pm = pm * pm * (3 - 2 * pm);
+      gl.uniform1f(U.uBlink, STILL ? 0 : bk); var pm = Math.max(0, Math.min(1, (poseMix - 0.3) / 0.4)); pm = pm * pm * (3 - 2 * pm);
       gl.uniform1f(U.uPose, pm);   // the double lives ~0.2 s
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (STILL) stillDrawn++;
     } else {
       back.style.transform = 'translate3d(' + ob[0].toFixed(2) + 'px,' + ob[1].toFixed(2) + 'px,0)';
       driver.style.transform = 'translate3d(' + od[0].toFixed(2) + 'px,' + od[1].toFixed(2) + 'px,0) scale(' + sd.toFixed(4) + ')';
       pillar.style.transform = 'translate3d(' + op[0].toFixed(2) + 'px,' + op[1].toFixed(2) + 'px,0) scale(' + sp + ')';
       rig.style.transform = 'perspective(1500px) translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0) rotateY(' + ay.toFixed(3) + 'deg) rotateX(' + ax.toFixed(3) + 'deg) rotate(' + az.toFixed(3) + 'deg) scale(' + rs + ')';
     }
-    requestAnimationFrame(frame);
+    if (!STILL || stillDrawn < 3) requestAnimationFrame(frame);      // the still frame stops once it is drawn
   }
+  if (STILL) addEventListener('resize', function () { if (stillDrawn >= 3) { stillDrawn = 0; requestAnimationFrame(frame); } });
 
   // the focus pull starts once the three layers are decoded, so it is never seen half-loaded
   loaded.then(function () {

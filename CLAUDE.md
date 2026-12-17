@@ -128,4 +128,6 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
 - **THE LOGIN IS COCKPIT 2 (the racer), decided** (Alex, 2026-12-17: "my zhe reshili chto eto ostavljaem, gonshchika").
   login/index*.html are redirects to k2*.html (make_v2.py writes them); Radar lives on as radar*.html. Never let a
   change (e.g. switching off the design list) leave the Login button on another design.
+- **RULE, phone header** (Alex, 2026-12-17, "PRAVILO"): the name "ALL AUTO NETWORK" folds away behind the AAN box
+  only on a page that scrolls (taller than the screen and really scrolled). A one-screen page keeps the full logo.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

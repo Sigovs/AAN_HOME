@@ -62,7 +62,15 @@
     e.preventDefault();
     if (busy) return;
     // the live scene (V2 login): until the dealer system is wired, Login only sends the car out; no fields needed
-    if (AWAY || SCENE) { [user, pw].forEach(function (f) { bad(f, false); }); msg.textContent = ''; if (SCENE) document.dispatchEvent(new Event('le:go')); else lights(); return; }
+    // K2X (html[data-xp]): an empty Login says what is missing, as a real sign-in will; filled in, the engine answers
+    var XP = document.documentElement.hasAttribute('data-xp');
+    if (AWAY || (SCENE && !XP)) { [user, pw].forEach(function (f) { bad(f, false); }); msg.textContent = ''; if (SCENE) document.dispatchEvent(new Event('le:go')); else lights(); return; }
+    if (SCENE && XP) {
+      var gap = [user, pw].filter(function (f) { return !f.value.trim(); });
+      [user, pw].forEach(function (f) { bad(f, gap.indexOf(f) > -1); }); msg.classList.remove('is-ok');
+      if (gap.length) { msg.textContent = gap.length === 2 ? 'Enter your user name and password.' : gap[0] === user ? 'Enter your user name.' : 'Enter your password.'; gap[0].focus(); return; }
+      document.dispatchEvent(new Event('le:go')); msg.classList.add('is-ok'); msg.textContent = 'Mockup: sign-in is not connected yet.'; return;
+    }
     var miss = [user, pw].filter(function (f) { return !f.value.trim(); });
     [user, pw].forEach(function (f) { bad(f, miss.indexOf(f) > -1); });
     msg.classList.remove('is-ok');

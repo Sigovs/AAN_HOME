@@ -64,14 +64,18 @@
   // with its own title, so it never covers the form. Tapping the strip opens the card as a sheet from the bottom; the
   // sheet's cross folds it back to the strip; the strip's cross puts the notice away (remembered, as the desktop cross).
   var PHONE = matchMedia('(max-width: 991px)'), root = document.documentElement, bar = null, scrim = null;
+  // K2X (html[data-xp]): the open sheet is a true modal (the page behind it inert); on a short phone the strip never
+  // shows: the Notice switch in the footer carries a lit dot instead, and tapping it opens the sheet
+  var XP = root.hasAttribute('data-xp'), SHORT = matchMedia('(max-width: 991px) and (max-height: 640px)');
+  function behind(on) { if (!XP) return; ['.mast', '.dx-board', '.foot', '.le-rev-tools', '.le-note'].forEach(function (q) { var e = document.querySelector(q); if (e) { if (on) e.setAttribute('inert', ''); else e.removeAttribute('inert'); } }); }
   function sheetOn() { return root.classList.contains('is-note-sheet'); }
   function unfold() {
-    root.classList.remove('is-note-going'); root.classList.add('is-note-sheet');
+    root.classList.remove('is-note-going'); root.classList.add('is-note-sheet'); behind(true);
     var cx = card.querySelector('.le-card-x'); if (cx) cx.focus({ preventScroll: true });
   }
   function fold(instant) {
     if (!sheetOn()) return;
-    var done = function () { root.classList.remove('is-note-sheet', 'is-note-going'); var o = bar && bar.querySelector('.le-note-open'); if (o && !bar.hidden) o.focus({ preventScroll: true }); };
+    var done = function () { root.classList.remove('is-note-sheet', 'is-note-going'); behind(false); var o = bar && bar.querySelector('.le-note-open'); if (o && !bar.hidden && !(XP && SHORT.matches)) o.focus({ preventScroll: true }); else if (XP && sw) sw.focus({ preventScroll: true }); };
     if (instant || REDUCED) { done(); return; }
     root.classList.add('is-note-going'); setTimeout(done, 260);
   }
@@ -86,7 +90,7 @@
     scrim = document.createElement('div'); scrim.className = 'le-note-scrim'; scrim.addEventListener('click', function () { fold(); });
     var host = document.querySelector('main') || document.body;
     host.insertBefore(bar, host.firstChild); document.body.appendChild(scrim);
-    card.setAttribute('role', 'dialog');
+    card.setAttribute('role', 'dialog'); if (XP) card.setAttribute('aria-modal', 'true');
     PHONE.addEventListener('change', function () { fold(true); });
   }
   var sw = null, timer = 0;
@@ -108,12 +112,17 @@
     card.classList.add('is-closing'); mark();
     timer = setTimeout(function () { card.hidden = true; card.classList.remove('is-closing'); }, 320);
   }
+  // K2X: Tab stays inside the open sheet (its cross is its only control)
+  addEventListener('keydown', function (e) { if (XP && e.key === 'Tab' && sheetOn()) { e.preventDefault(); var cx = card.querySelector('.le-card-x'); if (cx) cx.focus(); } });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (PHONE.matches && sheetOn()) fold(); else close(true); } });
   if (!empty) document.addEventListener('DOMContentLoaded', function () {
     sw = document.createElement('button');
     sw.type = 'button'; sw.className = 'le-notice-toggle';
     sw.innerHTML = 'Notice <i aria-hidden="true"></i>';
-    sw.addEventListener('click', function () { if (isOpen()) close(true); else open(); });
+    sw.addEventListener('click', function () {
+      if (XP && SHORT.matches) { if (!isOpen()) open(); unfold(); return; }      // K2X, short phone: the switch opens the sheet
+      if (isOpen()) close(true); else open();
+    });
     // shares the small fixed tray at the foot with the scene's review tools (roof3d.js adds Camera to it with ?review=1)
     var tools = document.querySelector('.le-rev-tools');
     if (!tools) { tools = document.createElement('div'); tools.className = 'le-rev-tools'; card.parentNode.insertBefore(tools, card.nextSibling); }

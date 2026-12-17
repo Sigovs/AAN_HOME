@@ -473,3 +473,35 @@ html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(.
   .le-card { border-radius: 8px; overflow: hidden; }
   .le-card-x { border-top-right-radius: 7px; }
 }
+
+/* ============================ K2X: the expert review's fixes (k2x_v2.html only, html[data-xp]) ============================ */
+/* 7 the frosted fields stop picking up the helmet's yellow: the colour under the glass muted, a neutral underlay */
+html[data-xp] .le .le-row input { background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), rgba(24, 26, 32, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(0.35); backdrop-filter: blur(16px) saturate(0.35); }
+html[data-xp] .le .le-row input:hover { background: linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13)), rgba(24, 26, 32, 0.35); }
+html[data-xp] .le .le-row input:focus { background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)), rgba(24, 26, 32, 0.35); }
+@media (max-width: 991px) {
+  /* 5 the empty message slot takes no room until there is a message: that height goes back to air */
+  html[data-xp] .le-msg:empty { display: none; }
+  /* 6 the strip 44 px high, as wide as the column (9) */
+  html[data-xp] .le-note:not([hidden]) { min-height: 44px; max-width: 480px; }
+  html[data-xp] .le-note-open, html[data-xp] .le-note-x { min-height: 44px; }
+  html[data-xp] .le-note-open b { font-size: 18px; }
+  /* 8 the menu's close: a true x, two strokes */
+  html[data-xp] .burger[aria-expanded="true"]::after, html[data-xp] .burger[aria-expanded="true"]::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 0; margin: 0 0 0 -9px; border: 0; border-top: 1.5px solid currentColor; }
+  html[data-xp] .burger[aria-expanded="true"]::after { transform: rotate(45deg); }
+  html[data-xp] .burger[aria-expanded="true"]::before { transform: rotate(-45deg); }
+  /* 3 a long sheet shows that it goes on: a fade over its foot while there is more below */
+  html[data-xp] .le-card::after { content: ""; display: block; position: sticky; bottom: -22px; height: 32px; margin: -10px -20px -22px;
+    background: linear-gradient(rgba(11, 12, 16, 0), #0b0c10 85%); pointer-events: none; }
+}
+/* 6 a short phone: no strip over the photo; the footer's Notice switch carries a lit dot while a notice is unread */
+@media (max-width: 991px) and (max-height: 640px) {
+  html[data-xp] .le-note { display: none !important; }
+  html[data-xp] .le-notice-toggle[aria-pressed="true"]::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%;
+    background: var(--gold, #edb000); box-shadow: 0 0 10px rgba(237, 176, 0, 0.8); }
+  html[data-xp] .le .dx-board { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 20px) !important; }
+  /* 3 the sheet's picture lower on a short screen */
+  html[data-xp] .le-card-pic { aspect-ratio: 3 / 1; }
+}
