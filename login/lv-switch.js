@@ -23,5 +23,8 @@
     nav.style.order = '-1';           // always first, Notice after it: card.js and this script may run in either order
     tools.insertBefore(nav, tools.firstChild);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  // OFF FOR NOW (Alex, 2026-12-17: "uberi poka, comment out variacii krome notice"): the list is not built; Notice
+  // (card.js) stays in the tray. To bring the list back, uncomment the next line.
+  // if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  void build;
 })();

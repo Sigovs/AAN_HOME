@@ -42,10 +42,12 @@
   // REVIEW: ?mzoom=0.45 (the zoomed-out concept D that came before), ?mx= the slice's centre
   // CHOSEN (Alex, 2026-12-17, from three concepts: cabin / driver right / portrait): "0.36", the whole cockpit, the
   // AAN Racing Team pillar on the left, the driver on the right; and "nemnogo svetlee na mob" (MLIGHT below)
+  var MZOOM_SET = /[?&]mzoom=/.test(location.search);
+  var MSPAN = parseFloat((location.search.match(/[?&]mspan=([\d.]+)/) || [])[1]) || 0.348;   // Alex's iPhone frame in Figma (2026-12-17): the net's yellow tag to the helmet's "allautonetw". REVIEW: ?mspan= the share of the photo's width on screen
   var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.36;
   var MLIGHT = parseFloat((location.search.match(/[?&]mlight=([\d.]+)/) || [])[1]); if (isNaN(MLIGHT)) MLIGHT = 0.35;   // REVIEW: ?mlight=0 (as dark as the desktop)
   var MTOP = parseFloat((location.search.match(/[?&]mtop=([\d.]+)/) || [])[1]) || 0;
-  var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.33;
+  var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.406;
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
@@ -363,7 +365,10 @@
     // screen's height: it stands at MZOOM of that, from just under the header, the helmet near the middle, and its
     // edges sink into the dark (the lower edge into the shade behind the form). REVIEW: ?mzoom=1.04 (the first phone pass); 0.45 chosen by Alex from four concepts
     if (PORT) {
-      rs = MZOOM;
+      // the frame is set by WIDTH (Alex, 2026-12-17, a screenshot of the frame he wants: "chto-to ne to s razmerami photo,
+      // ja hochu na telefone tak"): every phone shows the same slice of the photo across its width, MSPAN of the photo
+      // centred on MX (the pillar's lettering on the left, the helmet's allautonetwork on the right), from the top down
+      rs = MZOOM_SET ? MZOOM : box.w / (MSPAN * 1672 * box.h / 941);
       var cov = box.h / 941, pw = 1672 * cov * rs, ph = box.h * rs;                 // the photo on screen, css px
       var pcx = box.w * 0.6 + (box.w * 0.5 - box.w * 0.6) * rs, pcy = box.h * 0.55 + (box.h * 0.5 - box.h * 0.55) * rs;   // its centre after the rig's scale
       bx += box.w * 0.5 - (pcx + (MX - 0.5) * pw);                                     // the frame's centre (x of the photo) to the middle
