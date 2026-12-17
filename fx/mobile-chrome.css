@@ -38,12 +38,14 @@
   .mast { position: fixed; }
   .mast::before { transition: opacity .3s ease; }
   html.is-mast-scrolled .mast::before { opacity: 0; }
-  html[data-v2] .mast .logo { display: block; flex: none; width: 152px; overflow: hidden; transition: width .4s cubic-bezier(.6, 0, .2, 1); }
+  html[data-v2] .mast .logo { display: block; flex: none; width: 168px; overflow: hidden; transition: width .4s cubic-bezier(.6, 0, .2, 1); }
   html[data-v2] .mast .logo img { flex: none; max-width: none; }
   /* THE MARK ON THE DARK (Alex, 2026-12-17: "na temnom belyj boks, serye AA i nashu sinjuju original'nuju N"): a white plate,
      the AA in grey (darker than the mark's own #D3D3D3, which vanishes on white), the original blue N, the name in white */
   html[data-v2][lang] body.dx-body header.mast a.logo img { content: url(../fonts-new/logo-v2-white.svg); }
-  html[data-v2].is-mast-scrolled .mast .logo { width: 55px; }      /* the box is 68.85 of the mark's 190 units: 55 of 152 px */
+  html[data-v2].is-mast-scrolled .mast .logo { width: 61px; }      /* the box is 68.85 of the mark's 190 units: 61 of 168 px */
+  /* the mark a touch larger on the phone (Alex, 2026-12-17: "logo chut'-chut' krupnee na mobile"): 168 x 32 instead of 152 x 29 */
+  html[data-v2][lang] header .logo img { width: 168px !important; height: 32px !important; }
   html.is-mast-scrolled .mast-tel, html.is-mast-scrolled .burger { background: rgba(7, 8, 11, 0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   @media (prefers-reduced-motion: reduce) { html[data-v2] .mast .logo, .mast::before { transition: none; } }
 
@@ -123,3 +125,12 @@
   .mc-home .nav { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 28px) !important; }
   :root .mc-home .nav ul a { font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif !important; }
 }
+
+/* THE FOOTER QUIETER, EVERY PAGE, DESKTOP AND PHONE (Alex, 2026-12-17: "tekst footera eshche pritushim ... po vsem, i
+   desk i mobile, all pages"): the legal line at 47 %, its links and the phone at 58 %, held at the 4.5:1 floor for
+   14 px text on the dark. This file is loaded by every page, so the rule lives here. */
+:root .foot p, :root .foot p a { color: rgba(255, 255, 255, 0.47); }
+:root .foot p a, :root .foot .foot-tel { color: rgba(255, 255, 255, 0.58); }
+:root .foot p a:hover, :root .foot .foot-tel:hover { color: var(--gold, #edb000); }
+body.home footer:not(.foot) .footer-main p, body.home footer:not(.foot) .footer-main p span { color: rgba(255, 255, 255, 0.47) !important; }
+body.home footer:not(.foot) .footer-main a { color: rgba(255, 255, 255, 0.58) !important; }

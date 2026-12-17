@@ -157,6 +157,9 @@ html[data-v2]:not([data-v3]) .dx.cm {
 }
 html[data-v2] .cm :is(h1, .dx-kicker, .dx-facts h2, .dx-go, .dx-num b, .dx-step, .foot-tel) { color: #f2efe8 !important; }
 html[data-v2] .cm :is(.dx-facts p, .foot p, .foot p a, .dx-num span) { color: rgba(242, 239, 232, 0.8) !important; }
+/* the footer as quiet as on every other page (Alex, 2026-12-17: "tekst footera pritushim, po vsem"), in the page's cream */
+html[data-v2] .cm footer.foot p, html[data-v2] .cm footer.foot p .foot-legal { color: rgba(242, 239, 232, 0.47) !important; }
+html[data-v2] .cm .foot p a { color: rgba(242, 239, 232, 0.58) !important; }
 html[data-v2] .cm .dx-ring { border-color: rgba(242, 239, 232, 0.4); }
 html[data-v2] .cm .dx-num span { border-top-color: rgba(242, 239, 232, 0.4); }
 html[data-v2] .cm .dx-track { background: rgba(242, 239, 232, 0.24); }
