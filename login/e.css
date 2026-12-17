@@ -422,3 +422,11 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
   .le .foot p { padding-top: 0; }
   .le-rev-tools { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
 }
+/* air under the help row (Alex, 2026-12-17: "podnjat' nemnogo vyshe, dat' chut'-chut' vozduha snizu"): it grows with
+   the screen's height and stays 10 px where a short phone has no room to give */
+@media (max-width: 991px) and (min-height: 641px) {
+  .le .dx-board { padding-bottom: clamp(10px, calc((100svh - 640px) * 1.2), 40px); }
+}
+/* the desktop help line in two lines (Alex, 2026-12-17: "na deske perenesi na vtoruju stroku"): the question, then
+   "Call (847) 782-0300 or message support." under it */
+@media (min-width: 992px) { .le-help-long { display: block; } }
