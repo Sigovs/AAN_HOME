@@ -238,3 +238,6 @@ html[data-v2] .sx-body .logo img { content: url(../fonts-new/logo-v2-reverse.svg
 @media (min-width: 992px) {
   html:not([data-v2]) .sx-body .mast .nav ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 }
+/* the phone header floats over the page now (fx/mobile-chrome.css): the arcade screen starts under it, so its readout
+   ("P01 / ORGANIC POSITION") is never covered */
+@media (max-width: 991px) { main.dx.sx { padding-top: 64px; } }

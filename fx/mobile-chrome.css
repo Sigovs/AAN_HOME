@@ -94,3 +94,28 @@
   .foot .foot-sep { display: none; }
 }
 @media (min-width: 992px) { .mast-tel { display: none; } }
+
+/* THE HOME PAGE (its own theme header and footer, Bootstrap): below 992 px they step aside and the shared header and
+   footer stand in their place (markup in index.html, class mc-home). The theme has none of the inner pages' base styles,
+   so the few the header and footer lean on are given here, for .mc-home only. The desktop never shows these. */
+.mc-home { display: none; }
+@media (max-width: 991px) {
+  body.home header.fixed-top, body.home footer:not(.foot) { display: none !important; }
+  header.mc-home { display: block; font-family: 'Archivo', system-ui, sans-serif; }
+  footer.mc-home { display: block; margin-top: 24px; font-family: 'Archivo', system-ui, sans-serif; }
+  .mc-home .wrap { margin-left: auto; margin-right: auto; }
+  .mc-home .mast-row, .mc-home .foot-row { display: flex; }
+  .mc-home .mast-row { align-items: center; }
+  .mc-home .logo { display: block; line-height: 0; }
+  html:not([data-v2]) .mc-home .logo img { width: auto; height: 36px; }
+  .mc-home .nav ul { margin: 0; padding: 0; list-style: none; }
+  .mc-home .nav a { text-decoration: none; }
+  .mc-home .plate { display: inline-flex; align-items: center; justify-content: center; height: 44px; color: #fff; text-decoration: none; }
+  .mc-home .plate--line { border: 1px solid rgba(255, 255, 255, 0.36); }
+  .mc-home .plate--blue { gap: 10px; padding: 0 24px; background: #004994; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mc-home .foot p { margin: 0; }
+  .mc-home .foot p a { text-decoration: none; }
+  /* the theme sets nav { padding-top: 0 !important } and one font on every link with !important */
+  .mc-home .nav { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 28px) !important; }
+  :root .mc-home .nav ul a { font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif !important; }
+}

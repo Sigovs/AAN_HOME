@@ -7,4 +7,19 @@
   function check() { raf = 0; var s = (window.scrollY || root.scrollTop) > 8; if (s !== on) { on = s; root.classList.toggle('is-mast-scrolled', s); } }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   check();
+
+  // THE MENU on every page (Alex, 2026-12-17: "mobil'nyj header i footer teper' na vseh pages"). The page's own script
+  // toggles .nav.is-open and aria-expanded (services.js, login e.js...); this only keeps the button saying what it does
+  // and shuts the menu when a link in it is followed. A page with no script of its own marks the button data-mc-own,
+  // and this toggles it too.
+  var burger = document.querySelector('.burger'), nav = document.getElementById('nav');
+  if (burger && nav) {
+    var label = function () { burger.textContent = burger.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Menu'; };
+    var set = function (open) { nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    if (burger.hasAttribute('data-mc-own')) burger.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+    new MutationObserver(label).observe(burger, { attributes: true, attributeFilter: ['aria-expanded'] });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a[href]') && nav.classList.contains('is-open')) set(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); burger.focus(); } });
+    label();
+  }
 })();
