@@ -7,6 +7,10 @@ Static HTML, CSS and JS: no build step, no framework, no npm packages.
 **The page makes no third-party requests.** Fonts are served from this folder, with no Google Fonts or CDN calls.
 That means the page needs nothing from a cookie-consent banner.
 
+> **Temporary: the navigation goes to the current live site.** Logo, menu (Home, Portfolio, Services, About, Contact),
+> header Login and footer links all point to the existing pages on **https://www.allautonetwork.com/** for now, because
+> the new site is still being designed. Keep them that way at launch; they will be switched to the new pages later.
+
 ## Run it
 
 Serve this folder with any static server and open `/login/`:
