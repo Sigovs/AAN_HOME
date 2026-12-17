@@ -301,6 +301,12 @@
     gl.uniform1f(U.uCov, Math.max(box.w / (back.naturalWidth || 1672), box.h / (back.naturalHeight || 941)));
   }
   window.addEventListener('resize', size);
+  // where the first field stands on the screen (page top, so scrolling does not move the photo); read after layout
+  var FIELD_TOP = 0;
+  function fieldTop() { var f = document.getElementById('user'); FIELD_TOP = f ? f.getBoundingClientRect().top + (window.scrollY || 0) : 0; }
+  window.addEventListener('resize', fieldTop); window.addEventListener('load', fieldTop);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fieldTop);
+  setTimeout(fieldTop, 0);
 
   // the lamps, as the CSS keyframes in ck2.css: 13 s, two passes (long, short), 1.8 s after the focus pull
   function lamp(tt) {
@@ -373,7 +379,14 @@
       var pcx = box.w * 0.6 + (box.w * 0.5 - box.w * 0.6) * rs, pcy = box.h * 0.55 + (box.h * 0.5 - box.h * 0.55) * rs;   // its centre after the rig's scale
       bx += box.w * 0.5 - (pcx + (MX - 0.5) * pw);                                     // the frame's centre (x of the photo) to the middle
       if (rs >= 1) by += box.h * 0.5 - pcy;                                            // full height: centred, the over-scan shared
-      else by += MTOP * box.h - (pcy - ph / 2);                                        // smaller: the photo's top at MTOP of the screen
+      else {
+        // Alex, 2026-12-17 ("podnimi do sih por", a crop of the helmet's chin over the User Name field): the photo rises
+        // just enough that the chin's "allautonetwork" (its foot at 0.465 of the photo's height) stays 10 px above the
+        // first field; it never moves down
+        var top = MTOP * box.h;
+        if (FIELD_TOP > 0) top = Math.min(top, FIELD_TOP - 10 - 0.465 * ph);
+        by += top - (pcy - ph / 2);
+      }
     }
 
     if (gl) {
