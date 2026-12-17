@@ -75,13 +75,13 @@
   html:has(.nav.is-open) .mast::before { opacity: 0; }
 
   /* ---------- the footer ---------- */
-  .foot { position: relative; z-index: 5; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); background: #07080b; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .foot { position: relative; z-index: 5; padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px)); background: none; border-top: 0; }   /* no plate (Alex, 2026-12-17: "uberi plashku s footera"): it lies on the page's own dark */
   .foot-row { flex-direction: column; align-items: stretch; gap: 0; }
   .foot-tel { order: -1; display: flex; align-items: center; gap: 12px; min-height: 72px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     font: 800 26px/1 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; letter-spacing: 0.02em; color: #fff; }
   .foot-tel .ico { width: 20px; height: 20px; color: var(--gold, #edb000); opacity: 1; }
   .foot-tel::after { content: "Call"; margin-left: auto; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-  .foot p { padding-top: 14px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.56); text-wrap: pretty; }
+  .foot p { padding-top: 14px; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.56); text-wrap: balance; }
   .foot p a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.72); }
 }
 @media (min-width: 992px) { .mast-tel { display: none; } }

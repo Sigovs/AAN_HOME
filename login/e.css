@@ -285,13 +285,14 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
   html[data-lv] .le .le-film[data-first]::after {
     /* the darkening to the foot (Alex: "s zatemneniem k nizu"): the picture clear at the top, deepening steadily
        under the slogan and the form */
-    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0) 26%, rgba(7, 8, 11, 0.42) 42%, rgba(7, 8, 11, 0.72) 58%, rgba(7, 8, 11, 0.86) 76%, rgba(7, 8, 11, 0.94) 100%); }
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0) 34%, rgba(7, 8, 11, 0.3) 48%, rgba(7, 8, 11, 0.6) 62%, rgba(7, 8, 11, 0.82) 80%, rgba(7, 8, 11, 0.92) 100%); }   /* lighter (Alex, 2026-12-17) */
+  html[data-lv] .le .le-film[data-first] .le-grain { opacity: .18; }
   .le .dx-board { position: relative; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh;
     padding: calc(64px + 72px) 0 clamp(20px, 4svh, 36px); }
   .le .dx-copy, html[data-lv-page] .le .dx-copy { position: relative; top: auto; bottom: auto; width: 100%; max-width: 480px; margin: 0; padding: 0; transform: none; display: block; }
   .le .le-copy h1 { margin: 0 0 clamp(18px, 3.4svh, 30px); }
   .le .le-h2 { margin-top: 0; }
-  .le-rev-tools { position: relative; inset: auto; z-index: 5; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 4px var(--side, 24px) 8px; background: #07080b; }
+  .le-rev-tools { position: relative; inset: auto; z-index: 5; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 4px var(--side, 24px) 8px; background: none; }
   .le-versions { margin-right: 0; flex-wrap: wrap; }
   .le-versions a { padding: 0 6px; }
   .le-versions a:first-child { padding-left: 0; }
@@ -358,4 +359,17 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
   .le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.13); }
   .le-row input:focus { background: rgba(255, 255, 255, 0.15); }
   .le-row input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #2a2c33 inset; }
+}
+
+/* THE HELP LINE, SHORT ON THE PHONE (Alex, 2026-12-17: "Having Trouble Logging In? call or message (small icons)"): the
+   question, then two small buttons, the same number and the same address; the desktop keeps the full sentence */
+.le-help-short { display: none; }
+@media (max-width: 991px) {
+  .le-help { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .le-help-long { display: none; }
+  .le-help-short { display: inline-flex; gap: 8px; }
+  .le-help .le-help-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: border-color .25s ease, color .25s ease; }
+  .le-help .le-help-ico:active { border-color: var(--gold, #edb000); color: var(--gold, #edb000); }
+  .le-help .le-help-ico:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
 }

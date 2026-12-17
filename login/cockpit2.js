@@ -45,7 +45,7 @@
   var MZOOM_SET = /[?&]mzoom=/.test(location.search);
   var MSPAN = parseFloat((location.search.match(/[?&]mspan=([\d.]+)/) || [])[1]) || 0.348;   // Alex's iPhone frame in Figma (2026-12-17): the net's yellow tag to the helmet's "allautonetw". REVIEW: ?mspan= the share of the photo's width on screen
   var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.36;
-  var MLIGHT = parseFloat((location.search.match(/[?&]mlight=([\d.]+)/) || [])[1]); if (isNaN(MLIGHT)) MLIGHT = 0.35;   // REVIEW: ?mlight=0 (as dark as the desktop)
+  var MLIGHT = parseFloat((location.search.match(/[?&]mlight=([\d.]+)/) || [])[1]); if (isNaN(MLIGHT)) MLIGHT = 0.6;   // Alex, 2026-12-17: "svetlee nado, poubav' chto u nas tam nalozheno"   // REVIEW: ?mlight=0 (as dark as the desktop)
   var MTOP = parseFloat((location.search.match(/[?&]mtop=([\d.]+)/) || [])[1]) || 0;
   var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.406;
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
@@ -236,11 +236,11 @@
     // (the passing light from outside was tried twice, as a flat band and as window light with frame shadows; Alex,
     // 2026-12-16: both off, "ubiraj". No light moves over the scene now)
     '  if(uScr>.5){',
-    '    float ln=fract(f.y/4.);c*=.72+.28*smoothstep(0.,.35,ln)*smoothstep(1.,.65,ln);',   // a deep line screen
-    '    float tri=mod(floor(f.x),3.);c*=mix(vec3(1.),vec3(tri==0.?1.:.72,tri==1.?1.:.72,tri==2.?1.:.72),.35);',   // the shadow mask of the tube
+    '    float ln=fract(f.y/4.);c*=mix(.72+.28*smoothstep(0.,.35,ln)*smoothstep(1.,.65,ln),1.,uPort*uMLight*.6);',   // a deep line screen (shallower on the phone)
+    '    float tri=mod(floor(f.x),3.);c*=mix(vec3(1.),vec3(tri==0.?1.:.72,tri==1.?1.:.72,tri==2.?1.:.72),.35*(1.-uPort*uMLight*.6));',   // the shadow mask of the tube
     '    c*=.965+.035*h(floor(uTime*30.));',                               // a faint flicker (darker only)
     '    float bar=fract(uTime*.07);c*=1.-.14*exp(-pow((s.y-(bar*1.4-.2))/.08,2.));',   // the hum bar rolling down
-    '    c*=1.-.55*r2*r2*4.;',                                            // the corners of the tube
+    '    c*=1.-.55*r2*r2*4.*(1.-uPort*uMLight*.7);',                                            // the corners of the tube
     '  }',
     '  o=vec4(c,1.);}'
   ].join('\n');
