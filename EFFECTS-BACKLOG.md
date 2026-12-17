@@ -24,7 +24,7 @@ Each line below is our own reading of the name: what it most likely is.
 1. **3D fly-through:** the camera flies through a 3D scene as you scroll.
 2. **Mask zoom:** zooming through a shape or type mask into the next section.
 3. **Drag to rotate:** the visitor rotates an object by dragging. *The website-development car already does this.*
-4. **Card zoom:** a card expands into a full view, keeping its position.
+4. **Card zoom:** a card expands into a full view, keeping its position. *Used: Portfolio project panel (2026-12-17).*
 5. **Light streaks:** fast light trails, as in long-exposure car photos.
 6. **Glass:** refractive glass panels over content.
 7. **3D type:** extruded or rotating 3D lettering.
@@ -44,7 +44,7 @@ Each line below is our own reading of the name: what it most likely is.
 10. **Liquid glass:** a glassy, refractive menu or bar over content ("your menu is glass").
 
 ## 5 website animations AI won't make unless you ask (Ryan Naghibzadeh / Higgsfield)
-1. **Thread to polo:** a line that stitches or draws itself into an object.
+1. **Thread to polo:** a line that stitches or draws itself into an object. *Used (as a line that draws itself): the Portfolio panel's steps.*
 2. **Layer build:** a scene built up layer by layer as you scroll.
 3. **Harvest scroll:** objects gathered or collected along the scroll.
 4. **Journey scroll:** scroll moves you through places, one scene to the next.

@@ -3,26 +3,16 @@
 # The kicker plate, the two-weight headline, the gold "Choose yours!" plate, the lanes with slashes under one rule (as the
 # services index), the scene counter, the facts (gold rule, heading, paragraph), the ring button. Run: python _build_c2.py
 import io, json
+from _pd_part import PD_CSS, PD_JS, pd_html
 
 P = json.load(open('projects.json', encoding='utf-8'))
-FER = [
-    ('ferrari-las-vegas', 'Ferrari of Las Vegas', 'Las Vegas',
-     'Visit the authorized Dealer Ferrari of Las Vegas for a wide choice of used and new Ferrari for sale.',
-     'https://www.allautonetwork.com/portfolio/ferrari-las-vegas/'),
-    ('ferrari-of-greenwich', 'Ferrari of Greenwich', 'Greenwich, CT',
-     'As the Official Ferrari Dealer of Greenwich, CT, we proudly offer an unparalleled selection of the most exclusive new and pre-owned Ferrari models.',
-     'https://www.allautonetwork.com/portfolio/ferrari-of-greenwich/'),
-    ('cauley-ferrari', 'Cauley Ferrari of Detroit', 'Detroit',
-     'Visit the authorized Dealer Cauley Ferrari of Detroit for a wide choice of used and new Ferrari for sale.',
-     'https://www.allautonetwork.com/portfolio/cauley-ferrari/'),
-    ('ferrari-of-central-new-jersey', 'Ferrari Central New Jersey', 'New Jersey',
-     'Ferrari of Central New Jersey is the first and only authorized Ferrari franchise in New Jersey.',
-     'https://www.allautonetwork.com/portfolio/ferrari-of-central-new-jersey/'),
-]
+OWN = json.load(open('own.json', encoding='utf-8'))          # FEATURED (Alex, 2026-12-17): AAN's strongest work as full case studies (_build_own.py)
+DET = json.load(open('details.json', encoding='utf-8'))      # every live project's page: words, screens, sampled palette (_build_details.py)
+FER = [(o['slug'], o['name'], o.get('place') or o.get('cat', ''), o['text'][0], '?p=' + o['slug']) for o in OWN]
 FS = {f[0] for f in FER}
-ARCH = [p for p in P if p['slug'] not in FS and 'ferrari' not in p['cats']]
+ARCH = [p for p in P if p['slug'] not in FS]      # the four live Ferrari dealers now stand in All Projects
 CATS = ['exotic', 'classic', 'luxury', 'portals', 'specialty']
-LABEL = {'exotic': 'Exotic', 'classic': 'Classic', 'luxury': 'Luxury', 'portals': 'Portals', 'specialty': 'Specialty'}
+LABEL = {'exotic': 'Exotic', 'classic': 'Classic', 'luxury': 'Luxury', 'portals': 'Portals', 'specialty': 'Specialty', 'ferrari': 'Ferrari'}
 count = {c: sum(1 for p in ARCH if c in p['cats']) for c in CATS}
 
 hdr = io.open('_chrome_header.html', encoding='utf-8').read()
@@ -31,16 +21,29 @@ CHEV = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" 
 DOWN = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>'
 UP = DOWN.replace('6 9 12 15 18 9', '6 15 12 9 18 15')
 
-lanes = ['<button class="pl-lane is-on" type="button" aria-pressed="true" data-f="all"><span class="pl-name">All</span><span class="pl-keys">%d projects</span></button>' % (len(ARCH) + 4)]
+lanes = ['<button class="pl-lane is-on is-hot" type="button" aria-pressed="true" data-f="all"><span class="pl-name">All</span><span class="pl-keys">%d projects</span></button>' % (len(ARCH) + len(FER))]
 for c in CATS:
     lanes.append('<button class="pl-lane" type="button" aria-pressed="false" data-f="%s"><span class="pl-name">%s</span><span class="pl-keys">%d projects</span></button>' % (c, LABEL[c], count[c]))
 LANES = '<nav class="pl-lanes" aria-label="Choose a category">' + ''.join(lanes) + '</nav>'
 
 fer_html = ''
 for i, f in enumerate(FER):
-    fer_html += ('<article class="pf2-fer-item"><a class="pf2-fig" href="%s"><figure><img alt="%s website" src="media/featured/%s.webp" width="1440" height="900"></figure></a>'
+    fer_html += ('<article class="pf2-fer-item"><a class="pf2-fig" href="%s" data-slug="%s"><figure><img alt="%s website" src="media/featured/%s.webp" width="1440" height="900"></figure></a>'
                  '<div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">%02d</span><span class="pf2-pname">%s</span></p><h3>%s</h3><p>%s</p>'
-                 '<a class="dx-go" href="%s"><span>View Project</span><i class="dx-ring">%s</i></a></div></article>') % (f[4], f[1], f[0], i + 1, f[2], f[1], f[3], f[4], CHEV)
+                 '<a class="dx-go" href="%s" data-slug="%s"><span>View Project</span><i class="dx-ring">%s</i></a></div></article>') % (f[4], f[0], f[1], f[0], i + 1, f[2], f[1], f[3], f[4], f[0], CHEV)
+
+# the project panel's data: one entry per project, in the page's order (own, the Ferrari four, then the archive)
+PD = {}
+for o in OWN:
+    e = {'name': o['name'], 'own': 1, 'text': o['text'], 'specs': o['specs'], 'pal': o['pal'], 'cats': ['featured'], 'cat': 'Featured',   # the category itself stands in the facts table
+          'palsrc': o.get('palsrc', 'tokens')}
+    if o.get('pairs'): e['pairs'] = o['pairs']
+    else: e['shots'] = o['shots']
+    PD[o['slug']] = e
+for p in P:
+    if p['slug'] in FS: continue
+    d = DET.get(p['slug'], {})
+    PD[p['slug']] = {'name': p['name'], 'client': d.get('title') or p['name'], 'text': d.get('text', []), 'shots': d.get('shots', []), 'pal': d.get('pal', []), 'year': d.get('year'), 'cats': p['cats']}
 
 CSS = r'''
 /* ground: the services' ink with a low blue light from the right (no colour another page owns) */
@@ -72,15 +75,18 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
 .pf2-lead span { display: inline-block; margin-left: -.3em; padding: .04em .3em .03em; background: #000; color: var(--gold, #edb000); text-transform: uppercase; white-space: nowrap; }
 /* the lanes: the services index's row under one rule, a slash between each; here they choose the category */
 .pl-lanes { display: flex; align-items: stretch; border-top: 1px solid rgba(255,255,255,.16); --pad: clamp(12px, 2.2vh, 22px); --gut: clamp(22px, 2vw, 40px); }
-.pl-lane { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; padding: var(--pad) 0 clamp(14px, 2.6vh, 26px) var(--gut); border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.pl-lane { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.16,.84,.3,1); min-height: 44px; padding: var(--pad) 0 clamp(14px, 2.6vh, 26px) var(--gut); border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
 .pl-lane:first-child { padding-left: 0; }
-.pl-lane::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--gold, #edb000); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.pl-lane + .pl-lane::before { content: ""; position: absolute; left: 0; top: var(--pad); width: 1px; height: 32px; background: rgba(255,255,255,.26); transform: skewX(-29deg); }
-.pl-lane.is-on::after { transform: scaleX(1); }
+.pl-lane::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold, #edb000), rgba(237,176,0,0)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.pl-lane + .pl-lane::before { content: ""; position: absolute; left: 0; top: var(--pad); width: 1px; height: 32px; background: rgba(255,255,255,.26); transform: skewX(-29deg); transition: transform .62s cubic-bezier(.34,1.28,.44,1); }
+/* as on the services index: the lane under the pointer opens (wider, slashes part, the gold line runs in); off the row it is the chosen one again */
+.pl-lane.is-hot { flex-grow: 1.6; }
+.pl-lane.is-hot + .pl-lane::before { transform: translateX(10px) skewX(-29deg); }
+.pl-lane.is-hot::before { transform: translateX(-10px) skewX(-29deg); }
+.pl-lane.is-hot::after { transform: scaleX(1); }
 .pl-name { display: block; font: 800 clamp(19px, 1.55vw, 26px)/1.04 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; opacity: .62; transition: opacity .3s ease, color .3s ease; }
 .pl-keys { display: block; margin-top: 6px; font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
-.pl-lane:hover .pl-name { opacity: 1; }
-.pl-lane.is-on .pl-name { opacity: 1; color: var(--gold, #edb000); }
+.pl-lane.is-hot .pl-name { opacity: 1; color: var(--gold, #edb000); }
 .pl-lane:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
 /* the scene counter, as the service pages' */
 .pf2-count { position: fixed; z-index: 7; right: clamp(20px, 4vw, 64px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -151,6 +157,8 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
   .pf2-copy { padding-bottom: 20px; }
   .pf2 h1 { font-size: clamp(44px, 13vw, 84px); }
   .pf2-count { display: none; }
+  .pf2-kick .no i { display: none; }      /* "106 / projects | Our Portfolio" broke into two lines at 390: fewer words, never smaller type */
+  .pf2-kick .nm { white-space: nowrap; }
   .pl-lanes { overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--side, 24px)); padding-right: var(--side, 24px); }
   .pl-lane { flex: 0 0 auto; padding-right: 4px; }
   .pl-name { font-size: 20px; } .pl-keys { font-size: 14px; }
@@ -159,7 +167,7 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
   .pf2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
   .pf2-grid .nm { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .pf2-card .in, .pf2-card img, .dx-ring, .dx-ring::before, .pl-lane::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pf2-card .in, .pf2-card img, .dx-ring, .dx-ring::before, .pl-lane::after, .pl-lane, .pl-lane::before { transition: none; } }
 '''
 
 BODY = '''
@@ -177,7 +185,7 @@ BODY = '''
 <div class="pf2-count" aria-hidden="true"><button type="button" data-dir="-1" tabindex="-1">%s</button><p class="n"><b id="pf2-n">01</b><span>03</span></p><i class="tr"><i id="pf2-tr"></i></i><button type="button" data-dir="1" tabindex="-1">%s</button></div>
 <div class="pf2-fly" id="pf2-fly" aria-hidden="true"></div>
 <section class="wrap pf2-sec" id="pf2-fer" aria-labelledby="pf2-fer-h">
-  <div class="pf2-sec-head"><h2 id="pf2-fer-h"><span>Our Ferrari</span> Collection</h2></div>
+  <div class="pf2-sec-head"><h2 id="pf2-fer-h"><span>Featured</span> Projects</h2></div>
   <div class="pf2-fer" id="pf2-fer-list">%s</div>
 </section>
 <section class="wrap pf2-sec" id="pf2-all" aria-labelledby="pf2-all-h">
@@ -186,7 +194,7 @@ BODY = '''
   <div class="pf2-grid" id="pf2-grid"></div>
   <p class="pf2-empty" id="pf2-empty">No projects in this category yet.</p>
 </section>
-''' % (len(ARCH) + 4, DOWN, LANES, UP, DOWN, fer_html, LANES.replace('aria-label="Choose a category"', 'aria-label="Filter all projects"'))
+''' % (len(ARCH) + len(FER), DOWN, LANES, UP, DOWN, fer_html, LANES.replace('aria-label="Choose a category"', 'aria-label="Filter all projects"'))
 
 JS = r'''
 (function(){
@@ -195,29 +203,29 @@ JS = r'''
   function rnd(s){ return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   var R = rnd(11), items = [];
   var ferA = document.querySelectorAll('#pf2-fer-list .pf2-fer-item');
-  FER.forEach(function(f, i){ items.push({ a: ferA[i], fig: ferA[i].querySelector('figure'), fer: true, cats: ['ferrari'], img: f.img, name: f.name, href: f.href, k: i }); });
+  FER.forEach(function(f, i){ items.push({ a: ferA[i], fig: ferA[i].querySelector('figure'), fer: true, cats: ['ferrari'], img: f.img, name: f.name, href: f.href, slug: f.slug, k: i }); });
   ARCH.forEach(function(p){
-    var a = document.createElement('a'); a.href = p.href; a.dataset.cats = p.cats.join(' ');
+    var a = document.createElement('a'); a.href = p.href; a.dataset.slug = p.slug; a.dataset.cats = p.cats.join(' ');
     var ks = p.cats.filter(function(c){ return LABEL[c]; }).map(function(c){ return LABEL[c]; }).join(' / ') || 'Dealer website';
     a.innerHTML = '<figure><img loading="lazy" alt="' + p.name + ' website" src="' + p.img + '" width="800" height="500"></figure><span class="nm">' + p.name + '</span><span class="ks">' + ks + '</span><span class="cv">' + CHEV + '</span>';
-    grid.appendChild(a); items.push({ a: a, fig: a.querySelector('figure'), cats: p.cats, img: p.img, name: p.name, href: p.href });
+    grid.appendChild(a); items.push({ a: a, fig: a.querySelector('figure'), cats: p.cats, img: p.img, name: p.name, href: p.href, slug: p.slug });
   });
   // the heap: a copy of every screen over the first screen, the Ferrari four on top and larger, with their plates
-  var FPOS = [[.56,.2,-6],[.79,.3,4],[.58,.56,3],[.82,.66,-5]];
+  var FPOS = [[.52,.27,-6],[.74,.23,4],[.93,.34,-3],[.6,.54,3],[.82,.6,-5],[.66,.76,2]];
   items.forEach(function(it){
-    var c = document.createElement('a'); c.className = 'pf2-card' + (it.fer ? ' is-fer' : ''); c.href = it.href; c.tabIndex = -1;
-    c.innerHTML = '<div class="in"><img alt="" src="' + it.img + '"' + (it.fer ? '' : ' loading="lazy"') + '><span class="pf2-tag">' + (it.fer ? '<span class="no">0' + (it.k + 1) + '</span>' : '') + '<span class="nm">' + it.name + '</span></span></div>';
+    var c = document.createElement('a'); it.top = it.fer && it.k < FPOS.length; c.className = 'pf2-card' + (it.top ? ' is-fer' : ''); c.href = it.href; c.dataset.slug = it.slug; c.tabIndex = -1;
+    c.innerHTML = '<div class="in"><img alt="" src="' + it.img + '"' + (it.top ? '' : ' loading="lazy"') + '><span class="pf2-tag">' + (it.top ? '<span class="no">0' + (it.k + 1) + '</span>' : '') + '<span class="nm">' + it.name + '</span></span></div>';
     fly.appendChild(c); it.c = c;
-    if (it.fer) { var f = FPOS[it.k]; it.fx = f[0]; it.fy = f[1]; it.r = f[2]; it.s = 1; } else { it.fx = R(); it.fy = R(); it.r = (R() - .5) * 32; it.s = .75 + R() * .55; }
+    if (it.top) { var f = FPOS[it.k]; it.fx = f[0]; it.fy = f[1]; it.r = f[2]; it.s = 1; } else { it.fx = R(); it.fy = R(); it.r = (R() - .5) * 32; it.s = .75 + R() * .55; }
     c.style.setProperty('--r', it.r);
   });
   var travel = 600;
   function lay(){
     var W = stage.offsetWidth, H = stage.offsetHeight, phone = W < 992, base = phone ? W * .42 : Math.max(190, W * .14), sy = scrollY, top0 = fly.getBoundingClientRect().top + sy;
     items.forEach(function(it){
-      var w0 = it.fer ? (phone ? W * .56 : W * .24) : base * it.s;
-      var x0 = it.fer ? (phone ? (.1 + (it.fx - .56) * 1.25) * W : it.fx * W - w0 / 2) : (it.fx * 1.2 - .1) * W - w0 / 2;
-      var y0 = it.fer ? (phone ? (.12 + (it.fy - .2) * .6) * H : it.fy * H - w0 * .31) : (it.fy * 1.05 - .1) * H - w0 * .31;
+      var w0 = it.top ? (phone ? W * .5 : W * .2) : base * it.s;
+      var x0 = it.top ? (phone ? (.1 + (it.fx - .56) * 1.25) * W : it.fx * W - w0 / 2) : (it.fx * 1.2 - .1) * W - w0 / 2;
+      var y0 = it.top ? (phone ? (.12 + (it.fy - .2) * .6) * H : it.fy * H - w0 * .31) : (it.fy * 1.05 - .1) * H - w0 * .31;
       it.x0 = x0; it.y0 = y0 - top0; it.w0 = w0;
       var shown = !it.a.hidden, r = it.fig.getBoundingClientRect(); it.on = shown;
       if (shown) { it.x1 = r.left; it.y1 = r.top + sy - top0; it.w1 = r.width; }
@@ -246,10 +254,21 @@ JS = r'''
   document.querySelectorAll('.pf2-count button').forEach(function(b){ b.addEventListener('click', function(){
     var n = +document.getElementById('pf2-n').textContent - 1 + (+b.dataset.dir), t = [0, document.getElementById('pf2-fer'), document.getElementById('pf2-all')][Math.max(0, Math.min(2, n))];
     scrollTo({ top: t ? t.getBoundingClientRect().top + scrollY - 90 : 0, behavior: RM ? 'auto' : 'smooth' }); }); });
+  // as on the services index: pointing at a lane opens it; leaving the row gives it back to the chosen one
+  function hot(row, lane){ lane = lane || row.querySelector('.pl-lane.is-on'); row.querySelectorAll('.pl-lane').forEach(function(x){ x.classList.toggle('is-hot', x === lane); }); }
+  document.querySelectorAll('.pl-lanes').forEach(function(row){
+    row.querySelectorAll('.pl-lane').forEach(function(l){
+      l.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') hot(row, l); });
+      l.addEventListener('focus', function(){ hot(row, l); });
+    });
+    row.addEventListener('pointerleave', function(){ hot(row); });
+    row.addEventListener('focusout', function(e){ if (!row.contains(e.relatedTarget)) hot(row); });
+  });
   // the lanes choose the category, in both rows; the heap lands into the chosen set
   document.addEventListener('click', function(e){
     var b = e.target.closest('.pl-lane'); if (!b) return; var f = b.dataset.f;
     document.querySelectorAll('.pl-lane').forEach(function(x){ var on = x.dataset.f === f; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('.pl-lanes').forEach(function(row){ if (!row.contains(b)) hot(row); });
     var n = 0; items.forEach(function(it){ if (!it.fer) { it.a.hidden = !(f === 'all' || it.cats.indexOf(f) > -1); if (!it.a.hidden) n++; } });
     document.getElementById('pf2-empty').style.display = n ? 'none' : 'block';
     lay(); if (b.closest('.pf2-board')) scrollTo({ top: document.getElementById('pf2-all').getBoundingClientRect().top + scrollY - 90, behavior: RM ? 'auto' : 'smooth' });
@@ -269,22 +288,23 @@ HEAD = '''<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=25">
+<link rel="stylesheet" href="../services/services.css?v=26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
 <link rel="stylesheet" href="../fx/mobile-chrome.css?v=20">
-<style>''' + CSS + '''</style>
+<style>''' + CSS + PD_CSS + '''</style>
 </head>
 <body class="pf-body">
 '''
-out = (HEAD + hdr + '\n<main class="pf2" id="service">\n' + BODY + '\n' + ftr + '\n</main>\n'
-       + '<script>var FER = ' + json.dumps([{'name': f[1], 'href': f[4], 'img': 'media/featured/%s.webp' % f[0]} for f in FER])
-       + ', ARCH = ' + json.dumps([{'name': p['name'], 'cats': p['cats'], 'href': p['href'], 'img': p['img']} for p in ARCH])
-       + ', LABEL = ' + json.dumps(LABEL) + ', CHEV = ' + json.dumps(CHEV) + ';</script>\n<script>' + JS + '</script>\n'
+out = (HEAD + hdr + '\n<main class="pf2" id="service">\n' + BODY + '\n' + ftr + '\n</main>\n' + pd_html(CHEV)
+       + '<script>var FER = ' + json.dumps([{'slug': f[0], 'name': f[1], 'href': f[4], 'img': 'media/featured/%s.webp' % f[0]} for f in FER])
+       + ', ARCH = ' + json.dumps([{'slug': p['slug'], 'name': p['name'], 'cats': p['cats'], 'href': p['href'], 'img': p['img']} for p in ARCH])
+       + ', PD = ' + json.dumps(PD, ensure_ascii=False, separators=(',', ':')) + ', PDO = ' + json.dumps(list(PD.keys()))
+       + ', LABEL = ' + json.dumps(LABEL) + ', CHEV = ' + json.dumps(CHEV) + ';</script>\n<script>' + JS + '</script>\n<script>' + PD_JS + '</script>\n'
        + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n<script src="pf-switch.js?v=3" defer></script>\n</body>\n</html>\n')
 io.open('concept-c2.html', 'w', encoding='utf-8', newline='').write(out)
 for n in ('index.html', 'index_v2.html', 'index_v3.html'):      # the portfolio's own address IS Pile 2 (a redirect would drop the page transition)
     io.open(n, 'w', encoding='utf-8', newline='').write(out)
-print('wrote concept-c2.html', len(ARCH) + 4, 'projects')
+print('wrote concept-c2.html', len(ARCH) + len(FER), 'projects')

@@ -284,6 +284,6 @@ a[data-off] { cursor: default; }
    lanes 1 px, as the menu's. Desktop; the phone list keeps its own rows. */
 @media (min-width: 992px) {
   .list { border-top-color: rgba(255, 255, 255, 0.16); }
-  .lane::after { top: -1px; height: 1px; }
+  .lane::after { top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(237, 176, 0, 0)); }
   .lane + .lane::before { width: 1px; background: rgba(255, 255, 255, 0.26); }
 }

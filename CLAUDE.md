@@ -143,4 +143,10 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
 - **Login hand-off (2026-12-17)**: the login went to the backend devs as handoff/login-2026-12-17/ (+ zip). Its links
   are TEMPORARY to the current live www.allautonetwork.com pages until the new site launches; field `username` (the live
   system's). Rebuild and republish the package if the login changes before launch; never link it to GitHub Pages.
+- **Portfolio project panel (2026-12-17)**: a project opens ON the page, never a new page: 70 / 30, screens left ("Web Design /
+  Desktop & Mobile", Behance), the case right (giant name, facts table with hairlines, steps on a gold line, palette plates).
+  Card zoom in, the line draws itself. Alex: "me like it so far, budem dorabatyvat'". No circle nodes on lines. Facts only from
+  the live project pages / AAN's own hand-offs; palettes sampled from the screens or from the project's tokens. AAN's own newest
+  work (Ferrari of Puerto Rico, Ferrari Genuine Store) lives in C:\____WORK\FERRARI PROJECTS and leads the Ferrari Collection.
+  Run kill-ai-slop (design_dna: node external/kill-ai-slop/scripts/scan.mjs <folder>) on new page work.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
