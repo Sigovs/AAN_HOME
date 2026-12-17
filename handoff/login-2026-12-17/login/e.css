@@ -1,0 +1,510 @@
+/* All Auto Network — Dealer Login, V2 variant E: THE BOX OPENS.
+   A page of the service-page family (05, 01, 04): the AAN column on the left, a world of its own behind it.
+   Left: the plate (Dealer Login), the headline in two cuts, the gold rule and "Sign in", the two fields, the ring
+   button. Behind: film of the pit lane at night (media/). On arrival bay 12 opens and car #5 rolls out and parks;
+   on a good login its headlights come on and stay. Layout values come from detail.css (.dx-copy, .dx-go, .dx-ring)
+   and v2-fonts.css (headline, kicker), so the column sits where it sits on the service pages. */
+
+.le-body { background: #07080b; }
+.dx.le { background: #07080b; }
+.le .dx-copy { top: clamp(112px, 15vh, 176px); width: min(100%, 400px); transform: none; }
+
+/* ---------- the film ---------- */
+/* the frame starts 14% in from the left, so the parked car stands clear of the column; the left edge and the
+   header and footer bands go down into the ground */
+.le-film { position: absolute; top: 0; bottom: 0; left: 14vw; right: 0; overflow: hidden; pointer-events: none; }
+.le-film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.le-v { opacity: 0; }
+.le-v.is-on { opacity: 1; }
+.le-still { opacity: 0; }
+.le-film::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, #07080b 0%, rgba(7, 8, 11, 0.78) 14%, rgba(7, 8, 11, 0.18) 38%, rgba(7, 8, 11, 0) 60%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.62) 0%, rgba(7, 8, 11, 0) 18%, rgba(7, 8, 11, 0) 76%, rgba(7, 8, 11, 0.9) 100%);
+}
+/* reduced motion, or film that cannot play: the still, the car parked (and, after a good login, lit) */
+@media (prefers-reduced-motion: reduce) {
+  .le-v { display: none; }
+  .le-still { opacity: 1; }
+}
+.le.no-film .le-v { display: none; }
+.le.no-film .le-still { opacity: 1; }
+
+/* ---------- the plate: the service pages' kicker, gold, with the user mark in its box ---------- */
+.le-plate { --k-acc: var(--gold); --k-on: #141416; cursor: default; }
+.le-plate .dx-svc-no { padding: 0 13px; }
+.le-plate .dx-svc-name { padding: 0 18px 0 16px; }
+
+/* ---------- the sign-in, set like a service page's fact: gold rule, heading, then the fields ---------- */
+.le-form { position: relative; margin-top: clamp(18px, 3.2vh, 32px); padding-top: 0; }
+/* the gold rule above "Sign in" removed (Alex, 2026-12-15) */
+.le-h2 { margin: 0 0 clamp(12px, 2vh, 20px); font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: clamp(24px, 2vw, 32px); font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; text-transform: uppercase; color: #fff; }
+.le-row + .le-row { margin-top: 14px; }
+.le-row label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 20px; color: rgba(255, 255, 255, 0.78); }
+.le-row input {
+  display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px;
+  border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.4); border-radius: 0;
+  background: rgba(7, 8, 11, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font: inherit; font-size: 16px; letter-spacing: 0.01em;
+  transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+.le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.75); }
+.le-row input:focus { outline: none; border-bottom-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); background: rgba(7, 8, 11, 0.7); }
+.le-row input.is-bad { border-bottom-color: #ff9d8f; box-shadow: inset 0 -2px 0 #ff9d8f; }
+.le-row input:-webkit-autofill { -webkit-text-fill-color: #fff; -webkit-box-shadow: 0 0 0 40px #101217 inset; caret-color: #fff; }
+.le-pw { position: relative; }
+.le-pw input { padding-right: 52px; }
+.le-eye { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.72); cursor: pointer; transition: color .3s ease; }
+.le-eye:hover { color: var(--gold); }
+.le-eye:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.le-eye .e-off { display: none; }
+.le-eye[aria-pressed="true"] .e-off { display: inline; }
+
+.le-msg { min-height: 24px; margin: 8px 0 4px; font-size: 14px; line-height: 20px; color: #ffb4a8; }
+.le-msg.is-ok { color: rgba(255, 255, 255, 0.86); }
+
+/* the ring button: the service pages' "View portfolio", here as the submit */
+.le-act { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.le-go { margin: 0; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
+.le-go:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.le-go[aria-busy="true"] { cursor: progress; }
+.le-go[aria-busy="true"] .dx-ring::before { animation: le-spin .9s linear infinite; }
+@keyframes le-spin { to { transform: rotate(360deg); } }
+.le-forgot { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.82); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.36); text-underline-offset: 4px; transition: color .3s ease, text-decoration-color .3s ease; }
+.le-forgot:hover { color: #fff; text-decoration-color: var(--gold); }
+
+.le-help { margin-top: clamp(10px, 2vh, 22px); font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.74); }
+.le-help b { font-weight: 700; color: #fff; }
+.le-help a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 3px; transition: color .3s ease; }
+.le-help a:hover { color: var(--gold); }
+
+/* ---------- entrance: the column arrives as the door starts to rise ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro .le-copy > * { animation: le-in .8s cubic-bezier(.16, .84, .3, 1) backwards; }
+  .is-intro .le-copy > :nth-child(2) { animation-delay: .08s; }
+  .is-intro .le-copy > :nth-child(3) { animation-delay: .16s; }
+  .is-intro .le-copy > :nth-child(4) { animation-delay: .24s; }
+}
+@keyframes le-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .le-go[aria-busy="true"] .dx-ring::before { animation: none; } }
+
+/* ---------- phone and tablet: the film on top as a band, the column under it (to be composed with the mobile pass) ---------- */
+@media (max-width: 991px) {
+  .le-film { position: relative; left: 0; height: 56vw; }
+  .le .dx-copy { position: relative; top: auto; width: 100%; max-width: 480px; margin: 24px auto 0; }
+}
+
+/* the header Login plate: white while this is the page it opens */
+
+/* F/G/H (drive-away test): the film runs edge to edge, so the car is seen whole until it leaves the frame;
+   only a light shade on the form's side, the form keeps its own blurred fill */
+.le-film[data-first] { left: 0; }
+.le-film[data-first]::after {
+  background:
+    linear-gradient(90deg, rgba(7, 8, 11, 0.66) 0%, rgba(7, 8, 11, 0.4) 26%, rgba(7, 8, 11, 0) 46%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.45) 0%, rgba(7, 8, 11, 0) 16%, rgba(7, 8, 11, 0) 86%, rgba(7, 8, 11, 0.5) 100%);
+}
+
+/* X: film grain over the video only (the form stays clean). SVG noise tile, nudged a few times a second so it lives
+   like film; reduced motion: still grain. */
+.le-grain {
+  position: absolute; inset: -60px; width: auto; height: auto; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay; opacity: .55;
+  animation: le-grain .9s steps(1) infinite;
+}
+.le-film[data-first]::after { z-index: 2; }
+@keyframes le-grain {
+  0% { transform: translate(0, 0); } 12% { transform: translate(-37px, 21px); } 25% { transform: translate(18px, -44px); }
+  37% { transform: translate(-12px, 53px); } 50% { transform: translate(41px, 9px); } 62% { transform: translate(-48px, -17px); }
+  75% { transform: translate(26px, 38px); } 87% { transform: translate(-5px, -29px); }
+}
+@media (prefers-reduced-motion: reduce) { .le-grain { animation: none; } }
+
+/* X: a little darker over the video, under the grain */
+html[data-lv="x"] .le-film[data-first]::after {
+  background:
+    linear-gradient(rgba(7, 8, 11, 0.22), rgba(7, 8, 11, 0.22)),
+    linear-gradient(90deg, rgba(7, 8, 11, 0.66) 0%, rgba(7, 8, 11, 0.4) 26%, rgba(7, 8, 11, 0) 46%),
+    linear-gradient(180deg, rgba(7, 8, 11, 0.45) 0%, rgba(7, 8, 11, 0) 16%, rgba(7, 8, 11, 0) 86%, rgba(7, 8, 11, 0.5) 100%);
+}
+/* X: the dust canvas (particles.js), over the grain and the shade, under the form */
+.le-film > .le-dust { inset: 0; z-index: 3; mix-blend-mode: screen; }
+
+/* the login title comes in softly: no fall-and-land from the service pages, no slide; a slow fade only */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro .le h1 .ln { animation: none !important; }
+  .is-intro .le .le-copy > h1 { animation: le-fade 1.1s .1s ease-out backwards !important; }
+}
+@keyframes le-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* X: the announcement as a side card — the home page's black plate (black 60%, the scene blurred through it, the gold
+   rule on its top edge). Right of the car, its top on the headline's top. Optional picture first, then a title,
+   date/status lines (gold on the status only) and a note. Any notice: the words change, the card does not. */
+.le-card { position: absolute; z-index: 6; top: clamp(112px, 15vh, 176px); right: clamp(40px, 6vw, 112px);
+  width: clamp(340px, 27vw, 400px); padding: 26px 28px 24px; background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.le-card[hidden] { display: none; }
+.le-card::before { content: ""; position: absolute; left: 28px; top: 0; width: 56px; height: 4px; background: var(--gold); }
+.le-card-pic { display: block; max-width: none; width: calc(100% + 56px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -26px -28px 22px; }
+.le-card h2 { margin: 0 0 14px; font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: 28px; font-weight: 800;
+  line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.le-card dl { margin: 0 0 16px; }
+.le-card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.le-card dl > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.le-card dt { color: rgba(255, 255, 255, 0.88); white-space: nowrap; }
+.le-card dd { margin: 0; white-space: nowrap; color: var(--gold); }
+.le-card p { margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.74); }
+@media (prefers-reduced-motion: no-preference) { .le-card { animation: le-fade 1s .5s ease-out backwards; } }
+@media (max-width: 991px) {
+  .le-card { position: relative; top: auto; right: auto; width: auto; margin: 24px 24px 32px; animation: none; }
+}
+/* outage: the rule and the statuses go red, nothing else changes */
+.le-card.is-outage::before { background: #ff5a4d; }
+.le-card.is-outage dd { color: #ff8a80; }
+/* REVIEW ONLY: the sample switch over the card */
+.le-msg-switch { position: absolute; z-index: 4; top: 88px; right: clamp(40px, 6vw, 112px); display: flex; align-items: center; gap: 2px;
+  font: 500 14px/1 'Archivo', system-ui, sans-serif; color: rgba(255, 255, 255, 0.55); }
+.le-msg-switch span { margin-right: 8px; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.le-msg-switch a { display: grid; place-items: center; width: 32px; height: 36px; color: rgba(255, 255, 255, 0.6); text-decoration: none; }
+.le-msg-switch a:hover { color: #fff; }
+.le-msg-switch a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
+@media (max-width: 991px) { .le-msg-switch { position: static; justify-content: flex-end; margin: 0 24px; } }
+.le-card p + p { margin-top: 8px; }
+
+/* V2 variant Y: the live block model (roof3d.js) is the film; the photo stays underneath only if WebGL fails */
+.le-3d > .le-gl { z-index: 0; }
+.le-3d.no-3d > .le-gl { display: none; }
+html[data-lv="y"] .le-film[data-first] .le-grain { opacity: .4; }
+
+/* REVIEW: the card's on/off, sitting in the variant bar in the bar's own quiet style */
+.le-notice-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 14px; padding: 0 10px;
+  border: 0; background: none; color: rgba(255, 255, 255, 0.6); font: inherit; letter-spacing: inherit; cursor: pointer; transition: color .2s ease; }
+.le-notice-toggle:hover { color: #fff; }
+.le-notice-toggle:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
+.le-notice-toggle i { position: relative; width: 22px; height: 12px; border: 1px solid currentColor; border-radius: 6px; }
+.le-notice-toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .2s ease; }
+.le-notice-toggle[aria-pressed="true"] i::after { transform: translateX(10px); background: var(--gold, #edb000); }
+
+/* REVIEW: the free camera on Y — a small read-out above the variant bar */
+.le-orbit-hud { position: fixed; z-index: 1000; right: var(--frame-gap, 24px); bottom: 116px; max-width: 560px; padding: 12px 14px; background: rgba(7, 8, 11, 0.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 400 14px/1.45 Archivo, system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); }
+.le-orbit-hud[hidden] { display: none; }
+.le-orbit-hud p { margin: 0; }
+.le-orbit-help { color: rgba(255, 255, 255, 0.6); font-size: 13px; margin-top: 4px !important; }
+.le-orbit-hud button { min-height: 36px; margin-top: 8px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.3); background: none; color: #fff; font: inherit; cursor: pointer; }
+.le-orbit-hud button:hover { border-color: var(--gold, #edb000); }
+html.is-orbit .le-film { pointer-events: none; }
+html.is-orbit body { cursor: grab; }
+html.is-orbit.is-dragging body { cursor: grabbing; user-select: none; }
+
+/* Y Roof (Alex, 2026-12-15: "etu chastj opustil bi po centru vertikaljnomu"), and both Cockpits too (2026-12-16:
+   "mi razve eto ne opuskali po vertikali po centru"): the sign-in column stands in the
+   vertical middle of the stage between the header and the footer; "safe" keeps its top in view when the screen is
+   too short to centre it */
+@media (min-width: 992px) {
+  /* the stage runs under the header (94 px, 72 px below 1200), so the column starts under it */
+  html[data-lv-page="y"] .le .dx-copy, html[data-lv-page="k"] .le .dx-copy, html[data-lv-page="k2"] .le .dx-copy { top: 94px; bottom: 0; padding-bottom: 24px; display: flex; flex-direction: column; justify-content: safe center; }      /* the padding: a touch above the measured middle, where the eye puts the centre */
+}
+@media (min-width: 992px) and (max-width: 1199px) { html[data-lv-page="y"] .le .dx-copy, html[data-lv-page="k"] .le .dx-copy, html[data-lv-page="k2"] .le .dx-copy { top: 72px; } }
+
+/* the small fixed tray at the foot: Notice on/off (always), Camera (review only) */
+.le-rev-tools { position: fixed; right: 62px; bottom: 64px; z-index: 1000; display: flex; align-items: center; gap: 4px; font-size: 14px; }
+.le-rev-tools .le-notice-toggle { margin-right: 0; }
+
+/* The sign-in column keeps the service pages' content grid (.wrap). --frame / --frame-gap stay for the review read-outs.
+   (2026-12-15 the header and footer were pulled into this grid too; 2026-12-16 Alex wants them as on every other page.) */
+.le-body { --frame: min(100% - 2 * var(--side), 1210px); --frame-gap: max(var(--side), (100% - var(--frame)) / 2); }   /* 100%, not 100vw: a scrollbar must not shift the frame */
+@media (min-width: 1441px) { .le-body { --frame: min(100% - 2 * var(--side), 1390px); } }
+/* The header and the footer are the site's own, exactly as on Home and the service pages (Alex, 2026-12-16: "header i
+   footer odinakovyj vezde kak na indexe"): edge to edge minus --edge, logo and buttons inset 14 px. The card and the
+   Notice switch line up with the Login button's right edge. */
+@media (min-width: 992px) { .le-card { right: calc(var(--edge) + 14px); } }
+.le-rev-tools { right: calc(var(--edge) + 4px); }   /* the switch's own 10 px padding: its knob lands on the Login edge */
+@media (max-width: 991px) {
+  /* phone: the switch sits in the flow at the very end, not fixed over the form */
+  .le-rev-tools { position: static; justify-content: flex-end; padding: 0 var(--side) 16px; }
+  .le-card dl > div { flex-wrap: wrap; column-gap: 16px; row-gap: 2px; }
+}
+
+
+/* the login versions, quiet, beside Notice (lv-switch.js) */
+.le-versions { order: -1; display: flex; align-items: center; margin-right: 18px; font: 400 14px/1 Archivo, system-ui, sans-serif; }
+.le-versions a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; color: rgba(255, 255, 255, 0.5); text-decoration: none; }
+.le-versions a + a::before { content: "/"; margin: 0 18px 0 -9px; color: rgba(255, 255, 255, 0.22); }
+.le-versions a:hover { color: #fff; }
+.le-versions a[aria-current="page"] { color: rgba(255, 255, 255, 0.92); }
+.le-versions a:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -6px; }
+
+/* THE POP-UP (2026-12-16): it rises in, it sinks out; the cross sits on the card's top right corner, over the picture */
+.le-card-x { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border: 0; background: rgba(0, 0, 0, 0.6); color: rgba(255, 255, 255, 0.86); cursor: pointer; transition: color .2s ease, background-color .2s ease; }
+.le-card-x:hover { color: #fff; background: rgba(0, 0, 0, 0.85); }
+.le-card-x:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+.le-card h2:first-of-type { padding-right: 32px; }
+@keyframes le-pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes le-unpop { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .le-card { animation: le-pop .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .le-card.is-closing { animation: le-unpop .3s ease-in forwards; }
+}
+/* below 992 px it floats over the page as a sheet at the foot of the screen */
+@media (max-width: 991px) {
+  .le-card { position: fixed; z-index: 1001; top: auto !important; right: 16px; bottom: 16px; left: 16px; width: auto; margin: 0;
+    max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+  .le-card-pic { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 600px) and (max-width: 991px) { .le-card { left: auto; width: 400px; } }
+@media (max-width: 599px) { .le-card { padding: 22px 20px 20px; } .le-card::before { left: 20px; } .le-card-pic { width: calc(100% + 40px); margin: -22px -20px 20px; } }
+
+/* v1 copies of the hand-built designs (roof.html, k.html, k2.html; make_v2.py): v1 has no --edge (v2-fonts.css sets
+   it), so it is the v1 page column's own margin here, and the card and the tray line up with the Login plate */
+html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1210px)) / 2); }
+@media (min-width: 1441px) { html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(--side, 24px), 1390px)) / 2); } }
+
+/* THE HEADLINE (Alex, 2026-12-16: "ne welcome back a ... One Team. One System."): AAN's own slogan, "One" light and the
+   noun heavy on each line, as Radar sets it. No plate above it: "Custom Automotive Websites" sells instead of saying
+   where the dealer is, and "AAN Web Site System" was "po diletantski" (Alex); "Sign in" under it says the rest */
+.le .le-copy h1 i { font-style: normal; font-weight: 300; }
+.le .le-copy h1 b { font-weight: 900; }
+
+/* =====================================================================================================
+   THE PHONE (Alex, 2026-12-16: "super mobiljnuju versiju, to chto sejchas voobshe ne goditsja"; login first).
+   One screen inside the scene: the film fills the whole glass and stays put, the header floats over it
+   (fx/mobile-chrome.css), the slogan and the form stand at the foot of the first screen, in the thumb's reach,
+   and the footer waits below. The notice never blocks the door: it arrives folded, as a strip under the header,
+   and opens as a sheet from the bottom only when tapped.
+   ===================================================================================================== */
+@media (max-width: 991px) {
+  .le-body { min-height: 100svh; background: #07080b; }
+  .le .le-film, .le .le-film[data-first] { position: fixed; inset: 0; left: 0; width: auto; height: auto; z-index: 0; }
+  html[data-lv] .le .le-film[data-first]::after {
+    /* the darkening to the foot (Alex: "s zatemneniem k nizu"): the picture clear at the top, deepening steadily
+       under the slogan and the form */
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0) 34%, rgba(7, 8, 11, 0.3) 48%, rgba(7, 8, 11, 0.6) 62%, rgba(7, 8, 11, 0.82) 80%, rgba(7, 8, 11, 0.92) 100%); }   /* lighter (Alex, 2026-12-17) */
+  html[data-lv] .le .le-film[data-first] .le-grain { opacity: .18; }
+  .le .dx-board { position: relative; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh;
+    padding: calc(64px + 72px) 0 clamp(20px, 4svh, 36px); }
+  .le .dx-copy, html[data-lv-page] .le .dx-copy { position: relative; top: auto; bottom: auto; width: 100%; max-width: 480px; margin: 0; padding: 0; transform: none; display: block; }
+  .le .le-copy h1 { margin: 0 0 clamp(18px, 3.4svh, 30px); }
+  .le .le-h2 { margin-top: 0; }
+  .le-rev-tools { position: relative; inset: auto; z-index: 5; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 4px var(--side, 24px) 8px; background: none; }
+  .le-versions { margin-right: 0; flex-wrap: wrap; }
+  .le-versions a { padding: 0 6px; }
+  .le-versions a:first-child { padding-left: 0; }
+  .le-versions a + a::before { margin: 0 10px 0 -6px; }
+  .le-notice-toggle { margin-right: 0; padding-left: 0; }   /* its label on the column's left edge */
+}
+/* a short phone (landscape, or a small screen): the column simply starts under the header and the page scrolls */
+@media (max-width: 991px) and (max-height: 640px) { .le .dx-board { justify-content: flex-start; padding-top: calc(64px + 24px); } }
+
+/* THE NOTICE ON THE PHONE: the strip (card.js builds it from the card's own title) and the sheet */
+.le-note { display: none; }
+@media (max-width: 991px) {
+  .le-note:not([hidden]) { display: flex; position: absolute; z-index: 30; top: calc(64px + env(safe-area-inset-top, 0px) + 8px); left: var(--side, 24px); right: var(--side, 24px);
+    max-width: 560px; min-height: 52px; background: rgba(7, 8, 11, 0.8); border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .le-note::before { content: ""; position: absolute; left: 0; top: -1px; width: 40px; height: 3px; background: var(--gold, #edb000); }
+  .le-note.is-outage::before { background: #ff5a4d; }
+  .le-note-open { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 52px; padding: 0 8px 0 16px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .le-note-open b { overflow: hidden; font: 800 20px/1 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+  .le-note-open span { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1 'Archivo', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold, #edb000); }
+  .le-note-x { flex: none; display: grid; place-items: center; width: 48px; min-height: 52px; padding: 0; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.12); background: none; color: rgba(255, 255, 255, 0.72); cursor: pointer; }
+  .le-note-open:focus-visible, .le-note-x:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+  @media (prefers-reduced-motion: no-preference) { .le-note:not([hidden]) { animation: le-note-in .5s cubic-bezier(.2, .7, .2, 1) backwards; } }
+
+  /* the card is the sheet: shown only once the strip is tapped */
+  html:not(.is-note-sheet) .le-card { display: none; }
+  .le-card { position: fixed; z-index: 1001; top: auto !important; right: 0; bottom: 0; left: 0; width: auto; max-width: none; margin: 0;
+    max-height: 84svh; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    background: #0b0c10; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .le-note-scrim { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.6); display: none; }
+  html.is-note-sheet .le-note-scrim { display: block; }
+  html.is-note-sheet { overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.is-note-sheet .le-card { animation: le-sheet .42s cubic-bezier(.2, .7, .2, 1) backwards; }
+    html.is-note-sheet .le-note-scrim { animation: le-fade .3s ease-out backwards; }
+    html.is-note-sheet.is-note-going .le-card { animation: le-sheet-out .26s ease-in forwards; }
+    html.is-note-sheet.is-note-going .le-note-scrim { animation: le-fade-out .26s ease-in forwards; }
+  }
+}
+@media (min-width: 600px) and (max-width: 991px) { .le-card { left: auto; right: var(--side, 24px); bottom: var(--side, 24px); width: 440px; border: 1px solid rgba(255, 255, 255, 0.16); } }
+@keyframes le-note-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes le-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes le-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes le-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* NO SCROLLBAR (Alex, 2026-12-16: "uberi scroll bar, esli nel'zja, sdelaj nezametnym"): the page, the notice sheet
+   and the phone menu still scroll by touch, wheel and keys; only the bar is not drawn */
+@media (max-width: 991px) {      /* phone only: "my sejchas delaem tol'ko mobile" (Alex) */
+  html:has(.le-body), .le-body .le-card, .le-body .nav { scrollbar-width: none; -ms-overflow-style: none; }
+  html:has(.le-body)::-webkit-scrollbar, .le-body .le-card::-webkit-scrollbar, .le-body .nav::-webkit-scrollbar { width: 0; height: 0; display: none; }
+}
+
+/* Alex, 2026-12-16 (on the phone): "Holiday Hours ... eti poloski zheltye ne nravjatsja": no gold bar on the notice strip
+   or the sheet; an outage keeps its red bar, which carries the status */
+@media (max-width: 991px) {
+  .le-note::before, .le-card::before { display: none; }
+  .le-note.is-outage::before, .le-card.is-outage::before { display: block; }
+}
+
+/* FROSTED FIELDS on the phone only (Alex, 2026-12-16: "polja vidnymi, ne temnee plashki a svetlee, nemnogo zablurenyj
+   background"; "my sejchas delaem tol'ko mobile", so the desktop keeps its dark plates): a light glass over the scene */
+@media (max-width: 991px) {
+  .le-row input { border-bottom-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+  .le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.13); }
+  .le-row input:focus { background: rgba(255, 255, 255, 0.15); }
+  .le-row input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #2a2c33 inset; }
+}
+
+/* THE HELP LINE, SHORT ON THE PHONE (Alex, 2026-12-17: "Having Trouble Logging In? call or message (small icons)"): the
+   question, then two small buttons, the same number and the same address; the desktop keeps the full sentence */
+.le-help-short { display: none; }
+@media (max-width: 991px) {
+  .le-help { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .le-help-long { display: none; }
+  .le-help-short { display: inline-flex; gap: 8px; }
+  .le-help .le-help-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: border-color .25s ease, color .25s ease; }
+  .le-help .le-help-ico:active { border-color: var(--gold, #edb000); color: var(--gold, #edb000); }
+  .le-help .le-help-ico:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
+}
+
+/* ONE SCREEN (Alex, 2026-12-17, on his iPhone: "sdelat' voobshche bez prokrutki", "Sign in ubrat'", "vse plotnee na sluchaj
+   malen'kogo ekrana"): the page is the screen. The column, Notice and the footer stack into the visible height
+   (svh: with the browser's bars showing); the headline sizes by the screen's height too, so a short phone keeps it all
+   in view. A phone too short even then simply scrolls. "Sign in" stays for screen readers only. */
+@media (max-width: 991px) {
+  main.le { display: flex; flex-direction: column; min-height: 100svh; }
+  .le .dx-board { flex: 1 0 auto; min-height: 0; padding: calc(64px + env(safe-area-inset-top, 0px) + 60px) 0 10px; }
+  .le .le-h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :root .le .le-copy h1 { font-size: clamp(34px, min(13vw, 6.4svh), 84px); margin-bottom: clamp(12px, 2.2svh, 24px); }
+  .le .le-form { margin-top: 0; }
+  .le .le-row + .le-row { margin-top: clamp(8px, 1.4svh, 14px); }
+  .le .le-row label { margin-bottom: 4px; }
+  .le .le-row input { height: 46px; }
+  .le .le-help { margin-top: clamp(4px, 1svh, 12px); }
+  .le-rev-tools { padding-top: 0; padding-bottom: 0; }
+  .foot p { padding-top: 0; }
+  .foot { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* NOTICE IN THE FOOTER (Alex: "notice v stroku Having trouble ili v footer, sprosi u UX/UI direktora"; the director's read,
+   2026-12-17: the footer, on the "Privacy Policy | Sitemap" row, right-aligned: the help row stays one action, a rare
+   page-level control belongs at the foot, in the thumb's reach). The tray leaves the flow and sits on that row. */
+@media (max-width: 991px) {
+  main.le { position: relative; }
+  .le-rev-tools { position: absolute; z-index: 6; right: var(--side, 24px); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: auto; top: auto;
+    width: auto; min-height: 44px; padding: 0; }
+  .le-notice-toggle { min-height: 44px; padding: 0 0 0 12px; color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+  /* the column starts under the notice strip while the strip is there, higher once it is put away */
+  .le .dx-board { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 72px); }
+  html:not(:has(.le-note:not([hidden]))) .le .dx-board { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 20px); }
+  .foot p { margin: 0; }
+}
+/* a short phone (iPhone SE with the bars showing): tighter still, never below the 44 px targets */
+@media (max-width: 991px) and (max-height: 640px) {
+  :root .le .le-copy h1 { margin-bottom: 6px; }
+  .le .dx-board { padding-bottom: 2px; }
+  .le .le-row input { height: 44px; }
+  .le .le-row + .le-row { margin-top: 6px; }
+  .le .le-act .dx-ring { width: 48px; height: 48px; }
+  .le .le-help { margin-top: 2px; }
+}
+/* the footer's own rules (fx/mobile-chrome.css) load after this file: .le lifts these over them; Notice sits exactly on
+   the links' row */
+@media (max-width: 991px) {
+  .le .foot { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .le .foot p { padding-top: 0; }
+  .le-rev-tools { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
+/* air under the help row (Alex, 2026-12-17: "podnjat' nemnogo vyshe, dat' chut'-chut' vozduha snizu"): it grows with
+   the screen's height and stays 10 px where a short phone has no room to give */
+@media (max-width: 991px) and (min-height: 641px) {
+  .le .dx-board { padding-bottom: clamp(10px, calc((100svh - 640px) * 1.2), 40px); }
+}
+/* the desktop help line in two lines (Alex, 2026-12-17: "na deske perenesi na vtoruju stroku"): the question, then
+   "Call (847) 782-0300 or message support." under it */
+@media (min-width: 992px) { .le-help-long { display: block; } }
+/* THE HEADER LOGIN ON ITS OWN PAGE (Alex, 2026-12-17: "na deske na samoj page login knopka login dolzhna vygljadet' kak
+   already pressed"): the plate sits pressed in, a deeper blue with a shadow inside its top edge, the label a touch
+   dimmer, and it no longer answers the pointer. Desktop only. */
+@media (min-width: 992px) {
+  .le-body .mast .plate--blue[aria-current="page"], .le-body .mast .plate--blue[aria-current="page"]:hover {
+    /* revised (Alex, 2026-12-17: "kak byla, tol'ko transparent bol'she"): the plate as everywhere, its blue let through */
+    background: rgba(0, 73, 148, 0.14); color: rgba(255, 255, 255, 0.5); box-shadow: none; cursor: default; }   /* more transparent still, the word and its icon too (Alex) */
+}
+/* THE LOGIN'S MARK, a trial (Alex, 2026-12-17: "poprobuem na login page takoe logo, desk i mobile"): the original colour
+   mark, navy plate, grey AA, blue N, blue name (fonts-new/logo-v2.svg), over the reverse and the phone's white plate */
+html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(../fonts-new/logo-v2-name-white.svg); }   /* the name in white (Alex, 2026-12-17: "slova all auto network belymi") */
+/* THE SHEET IN THE HEADER'S MARGINS (Alex, 2026-12-17, red lines down from the logo and the menu: "notice box na mobile
+   polja kak u header"): the open notice stands inside the page's side margin, lifted off the foot by the same amount */
+@media (max-width: 599px) {
+  .le-card { left: var(--side, 24px); right: var(--side, 24px); bottom: calc(var(--side, 24px) + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100svh - 64px - 2 * var(--side, 24px)); padding-bottom: 22px; border: 1px solid rgba(255, 255, 255, 0.16); }
+}
+/* A LITTLE ROUND (Alex, 2026-12-17: "nemnogo rounded corners vse-taki"): the notice strip and the open sheet take the
+   softness of the AAN plate's own corners (the mark's rx 5) */
+@media (max-width: 991px) {
+  .le-note:not([hidden]) { border-radius: 6px; }
+  .le-card { border-radius: 8px; overflow: hidden auto; }
+  .le-card-x { border-top-right-radius: 7px; }
+}
+/* THE DESKTOP TAKES THE PHONE'S FORM (Alex, 2026-12-17: "plashki na input fields kak na mobile, sdelaj na desk tozhe;
+   Sign in mozhno ubrat' s deska"): the frosted light fields and no visible "Sign in" at every width */
+@media (min-width: 992px) {
+  .le-row input { border-bottom-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+  .le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.13); }
+  .le-row input:focus { background: rgba(255, 255, 255, 0.15); }
+  .le-row input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #2a2c33 inset; }
+  .le .le-h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .le .le-copy h1 + .le-form, .le .le-form { margin-top: clamp(22px, 3.6vh, 40px); }
+}
+/* the white rule under the fields a little quieter (Alex, 2026-12-17: "belye poloski pod plashkami pritushit'"); the
+   gold of focus and the red of an error keep their strength */
+.le .le-row input:not(:focus):not(.is-bad) { border-bottom-color: rgba(255, 255, 255, 0.28); }
+.le .le-row input:not(:focus):not(.is-bad):hover { border-bottom-color: rgba(255, 255, 255, 0.55); }
+/* the notice card a little round on the desktop too (Alex, 2026-12-17: "rounded corners na notice card na desk tozhe") */
+@media (min-width: 992px) {
+  .le-card { border-radius: 8px; overflow: hidden; }
+  .le-card-x { border-top-right-radius: 7px; }
+}
+
+/* ============================ K2X: the expert review's fixes (k2x_v2.html only, html[data-xp]) ============================ */
+/* 7 the frosted fields stop picking up the helmet's yellow: the colour under the glass muted, a neutral underlay */
+html[data-xp] .le .le-row input { background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), rgba(24, 26, 32, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(0.35); backdrop-filter: blur(16px) saturate(0.35); }
+html[data-xp] .le .le-row input:hover { background: linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13)), rgba(24, 26, 32, 0.35); }
+html[data-xp] .le .le-row input:focus { background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)), rgba(24, 26, 32, 0.35); }
+@media (max-width: 991px) {
+  /* 5 the empty message slot takes no room until there is a message: that height goes back to air */
+  html[data-xp] .le-msg:empty { display: none; }
+  /* 6 the strip 44 px high, as wide as the column (9) */
+  html[data-xp] .le-note:not([hidden]) { min-height: 44px; max-width: 480px; }
+  html[data-xp] .le-note-open, html[data-xp] .le-note-x { min-height: 44px; }
+  html[data-xp] .le-note-open b { font-size: 18px; }
+  /* 8 the menu's close: a true x, two strokes */
+  html[data-xp] .burger[aria-expanded="true"]::after, html[data-xp] .burger[aria-expanded="true"]::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 0; margin: 0 0 0 -9px; border: 0; border-top: 1.5px solid currentColor; }
+  html[data-xp] .burger[aria-expanded="true"]::after { transform: rotate(45deg); }
+  html[data-xp] .burger[aria-expanded="true"]::before { transform: rotate(-45deg); }
+  /* 3 a long sheet shows that it goes on: a fade over its foot while there is more below */
+  html[data-xp] .le-card::after { content: ""; display: block; position: sticky; bottom: -22px; height: 32px; margin: -10px -20px -22px;
+    background: linear-gradient(rgba(11, 12, 16, 0), #0b0c10 85%); pointer-events: none; }
+}
+/* 6 a short phone: no strip over the photo; the footer's Notice switch carries a lit dot while a notice is unread */
+@media (max-width: 991px) and (max-height: 640px) {
+  html[data-xp] .le-note { display: none !important; }
+  html[data-xp] .le-notice-toggle[aria-pressed="true"]::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%;
+    background: var(--gold, #edb000); box-shadow: 0 0 10px rgba(237, 176, 0, 0.8); }
+  html[data-xp] .le .dx-board { padding-top: calc(64px + env(safe-area-inset-top, 0px) + 20px) !important; }
+  /* 3 the sheet's picture lower on a short screen */
+  html[data-xp] .le-card-pic { aspect-ratio: 3 / 1; }
+}
+/* K2X: air between the fields and the Login row (Alex: "u tebja priliplo; podnjat' input forms s titles chut' vyshe, a
+   knopku ne trogat'"): the column stands on the foot, so this lifts the headline and the fields and leaves Login put */
+@media (max-width: 991px) { html[data-xp] .le .le-act { margin-top: clamp(16px, 3svh, 28px); } }

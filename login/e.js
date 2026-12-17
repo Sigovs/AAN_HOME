@@ -69,7 +69,13 @@
       var gap = [user, pw].filter(function (f) { return !f.value.trim(); });
       [user, pw].forEach(function (f) { bad(f, gap.indexOf(f) > -1); }); msg.classList.remove('is-ok');
       if (gap.length) { msg.textContent = gap.length === 2 ? 'Enter your user name and password.' : gap[0] === user ? 'Enter your user name.' : 'Enter your password.'; gap[0].focus(); return; }
-      document.dispatchEvent(new Event('le:go')); msg.classList.add('is-ok'); msg.textContent = 'Mockup: sign-in is not connected yet.'; return;
+      document.dispatchEvent(new Event('le:go'));      // the engine answers the press
+      // THE BACKEND HOOK: give the form a real action (its URL) and it posts there after this check, as an ordinary
+      // form (fields "email" and "password"). The server answers with the next page, or with this page again carrying
+      // its error in <p id="le-msg"> and class "is-bad" on the wrong field(s). With action="#" it stays a mockup.
+      var act = form.getAttribute('action');
+      if (act && act !== '#') { busy = true; go.setAttribute('aria-busy', 'true'); word.textContent = 'Signing in'; setTimeout(function () { form.submit(); }, 450); return; }
+      msg.classList.add('is-ok'); msg.textContent = 'Mockup: sign-in is not connected yet.'; return;
     }
     var miss = [user, pw].filter(function (f) { return !f.value.trim(); });
     [user, pw].forEach(function (f) { bad(f, miss.indexOf(f) > -1); });

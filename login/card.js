@@ -38,7 +38,9 @@
 
   var REVIEW = /[?&]review=1/.test(location.search);
   var n = REVIEW ? +((location.search.match(/[?&]msg=(\d)/) || [])[1] || 1) : 1;
-  if (SAMPLES[n - 1]) { card.innerHTML = SAMPLES[n - 1].html; card.classList.toggle('outage', !!SAMPLES[n - 1].cls); }
+  // the notice comes from the page (the server renders the widget's HTML inside <aside class="le-card">); the sample
+  // stands in only while the aside is empty, or with ?review=1 for the layout samples
+  if (SAMPLES[n - 1] && (REVIEW || !card.innerHTML.trim())) { card.innerHTML = SAMPLES[n - 1].html; card.classList.toggle('outage', !!SAMPLES[n - 1].cls); }
 
   build();
 

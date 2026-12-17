@@ -1,0 +1,320 @@
+/* All Auto Network — a service page. One screen, three scenes; scrolling moves the camera, it does
+   not move the page. Header, footer, face and tokens come from services.css.
+   Planes, back to front: floor grid · the faint word · the car · the type. Each takes its own share
+   of the pointer (--px/--py) and the scenes pass into one another through blur. */
+
+.dx-body { background: #070b16; }
+.dx {
+  --px: 0px; --py: 0px;
+  --navy: #070b16; --glow: #2f6bff;
+  position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: hidden;
+  background: radial-gradient(78% 70% at 60% 46%, #10295e 0%, #0b1738 44%, var(--navy) 80%);
+}
+
+/* ---------- the world ---------- */
+.dx-world { position: absolute; inset: 0; }
+.dx-floor {
+  position: absolute; left: -30%; right: -30%; bottom: -8%; height: 58%;
+  background-image: radial-gradient(circle, rgba(120, 160, 255, 0.5) 1px, rgba(120, 160, 255, 0) 1.6px);
+  background-size: 34px 34px;
+  transform: translate3d(calc(var(--px) * -0.7), 0, 0) perspective(900px) rotateX(74deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(60% 90% at 58% 60%, #000 0%, rgba(0,0,0,0) 78%);
+          mask-image: radial-gradient(60% 90% at 58% 60%, #000 0%, rgba(0,0,0,0) 78%);
+  opacity: 0.55;
+}
+.dx { --tx: 0; --ty: 0; }
+/* the fact stands in the scene's space, behind the car: as the camera swings it turns and slides the other way */
+.dx-ghost {
+  position: absolute; left: 38vw; top: clamp(150px, 21vh, 240px); width: 44vw; height: 46vh; transform-origin: 50% 50%;
+  transform: perspective(1100px) translate3d(calc(var(--tx) * -110px), calc(var(--ty) * -50px), 0) rotateY(calc(var(--tx) * -34deg)) rotateX(calc(var(--ty) * 20deg));
+}
+.dx-ghost p {
+  position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap;
+  opacity: 0; filter: blur(28px); transform: translateX(6vw);
+  transition: opacity .5s ease, filter .8s var(--soft), transform 1.2s var(--soft);
+}
+/* the figure is darker than the ground, like something stamped into it; its label is laid across it, thin and wide */
+.dx-ghost b { display: block; font-size: min(22vw, 39vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; color: rgba(2, 5, 13, 0.56); }
+.dx-ghost b sup { position: relative; top: 0.06em; margin-left: 0.1em; font-size: 0.22em; line-height: 1; letter-spacing: 0; vertical-align: top; }
+/* the unit's own word stands under it, beside the figure: thin and wide */
+.dx-ghost b sup i { position: absolute; left: 0.04em; top: 100%; margin-top: 0.5em; font-style: normal; font-size: clamp(15px, 1.5vw, 24px); font-weight: 300; line-height: 1; letter-spacing: 0.55em; white-space: nowrap; color: rgba(205, 216, 240, 0.34); }
+/* a figure with no unit: its two words stand where the unit would, at the figure's top right, in two lines */
+.dx-ghost b sup.is-note i { top: 0.35em; margin-top: 0; line-height: 1.9; }
+/* a word is wide: it is set a step smaller, so its two lines have room at its right */
+.dx .dx-ghost p.is-word b { font-size: min(5.4vw, 10.4vh); }
+.dx-ghost .is-word b sup.is-note { font-size: 0.3em; }
+.dx-ghost span { position: absolute; left: 0.9em; top: 47%; font-size: clamp(15px, 1.5vw, 24px); font-weight: 300; line-height: 1; letter-spacing: 0.55em; text-transform: uppercase; white-space: nowrap; color: rgba(205, 216, 240, 0.34); }
+.dx-ghost .is-word b { font-size: min(11.5vw, 21vh); line-height: 0.9; }
+.dx-ghost .is-word span { top: 40%; }
+.dx[data-scene="0"] .dx-ghost p:nth-child(1),
+.dx[data-scene="1"] .dx-ghost p:nth-child(2),
+.dx[data-scene="2"] .dx-ghost p:nth-child(3) { opacity: 1; filter: blur(0); transform: none; }
+
+/* the car in three dimensions (desktop): the canvas fills the stage; when it is ready the flat picture steps aside */
+.dx-car3d { position: absolute; inset: 0; }
+.dx-car3d canvas { display: block; width: 100%; height: 100%; }
+.dx.has-3d .dx-car-in, .dx.has-3d .dx-floor { visibility: hidden; }
+/* the flat picture of the car is a fallback, not a first frame: on a desktop with motion allowed it stays
+   out of sight while the 3D scene loads, and shows only if the scene cannot run (.no-3d) */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .dx:not(.no-3d) .dx-car-in, .dx:not(.no-3d) .lg-still { visibility: hidden; }
+}
+/* the instrument frame. It is drawn round the car's own box, a little wider, and moves with the scene. */
+.dx-hud {
+  position: absolute; left: var(--c3x, 62%); top: var(--c3y, 55%); width: calc(var(--c3w, 40vw) + 56px); height: calc(var(--c3h, 30vh) + 44px);
+  transform: translate(-50%, -50%) translate3d(calc(var(--tx) * -26px), calc(var(--ty) * -14px), 0);
+  transition: left 1.5s var(--soft), top 1.5s var(--soft), width 1.5s var(--soft), height 1.5s var(--soft), opacity .8s ease;
+  color: rgba(170, 198, 255, 0.72); opacity: 0; pointer-events: none;
+}
+.dx.has-3d .dx-hud { opacity: 1; }
+.dx.has-3d.is-lap .dx-hud { opacity: 0; transition-duration: 1.5s, 1.5s, 1.5s, 1.5s, .3s; }
+.dx-hud .c { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
+.dx-hud .c1 { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+.dx-hud .c2 { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+.dx-hud .c3 { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+.dx-hud .c4 { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+.dx-hud .r { position: absolute; display: flex; align-items: baseline; gap: 8px; margin: 0; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; }
+.dx-hud .r b { margin-right: 10px; font-weight: 700; letter-spacing: 0.06em; color: #fff; font-variant-numeric: tabular-nums; }
+.dx-hud .r1 { right: 30px; bottom: 100%; margin-bottom: -6px; }
+.dx-hud .r1 b:last-child { margin-right: 0; }
+.dx-hud .r2 { right: 30px; top: 100%; margin-top: -6px; }
+.dx-hud .r2 b { margin-right: 0; }
+/* a heading tape under the car: it slides as the camera goes round */
+.dx-hud .tape {
+  position: absolute; left: 30px; top: 100%; width: min(190px, 38%); height: 9px; margin-top: -4px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px); background-position: calc(var(--tx) * -160px) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  opacity: 0.7;
+}
+.dx-hud .tape::after { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 19px; background: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .dx-hud { transition: none; transform: translate(-50%, -50%); } }
+/* the frame is for a screen with room: on anything smaller it only gets in the way */
+@media (max-width: 1365px), (max-height: 759px) { .dx-hud { display: none; } }
+.dx-car3d.is-moving canvas { animation: dx-pass3d 1.5s ease both; }
+@keyframes dx-pass3d { 0%, 100% { filter: blur(0); } 45% { filter: blur(9px); } }
+@media (prefers-reduced-motion: no-preference) { .is-intro .dx-car3d { animation: dx-fade 1.4s .8s ease backwards; } }
+@media (prefers-reduced-motion: reduce) { .dx-car3d.is-moving canvas { animation: none; } }
+.dx.can-drag { cursor: grab; }
+.dx.is-drag, .dx.is-drag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+@media (max-width: 991px) { .dx-car3d { display: none; } }
+
+/* the car: the home page's own AAN car, read as a blue study rather than a photograph */
+.dx-car {
+  position: absolute; left: 63%; top: 52%; width: min(56vw, 104vh); aspect-ratio: 976 / 346;
+  transform: translate(-50%, -50%) translate3d(calc(var(--px) * 1.3), calc(var(--py) * 1.3), 0);
+}
+.dx-car-in {
+  --cx: 0%; --cy: 0%; --cs: 1;
+  position: relative; width: 100%; height: 100%; isolation: isolate;
+  transform: translate(var(--cx), var(--cy)) scale(var(--cs));
+  transition: transform 1.35s cubic-bezier(.6, 0, .2, 1);
+  filter: drop-shadow(0 0 34px rgba(47, 107, 255, 0.45));
+}
+.dx[data-scene="1"] .dx-car-in { --cx: 26%; --cy: 2%; --cs: 1.7; }      /* in on the nose */
+.dx[data-scene="2"] .dx-car-in { --cx: -4%; --cy: 6%; --cs: 1.32; }     /* round to the tail */
+.dx-car img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.2) brightness(1.02); }
+.dx-car-tint, .dx-car-scan {
+  position: absolute; inset: 0;
+  -webkit-mask: url(car.png) center / contain no-repeat; mask: url(car.png) center / contain no-repeat;
+}
+.dx-car-tint { background: linear-gradient(100deg, #6fa0ff 0%, #2a5cf0 50%, #0f2f8f 100%); mix-blend-mode: multiply; }
+.dx-car-scan { background: repeating-linear-gradient(0deg, rgba(160, 195, 255, 0.2) 0 1px, rgba(160, 195, 255, 0) 1px 4px); mix-blend-mode: screen; }
+.dx-car.is-moving .dx-car-in { animation: dx-pass 1.35s ease both; }
+@keyframes dx-pass { 0%, 100% { filter: drop-shadow(0 0 34px rgba(47, 107, 255, 0.45)) blur(0); } 45% { filter: drop-shadow(0 0 34px rgba(47, 107, 255, 0.45)) blur(14px); } }
+/* ---------- the type ---------- */
+.dx-board { position: relative; z-index: 5; flex: 1 1 auto; }
+.dx-copy {
+  position: absolute; left: 0; top: clamp(128px, 23vh, 250px); width: min(100%, 372px);
+  transform: translate3d(calc(var(--px) * 0.45), calc(var(--py) * 0.45), 0);
+}
+.dx-kicker { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }
+.dx-kicker-num { color: var(--gold); font-weight: 900; letter-spacing: 0; font-size: 1.3em; }
+.dx h1 { margin-top: 10px; font-size: clamp(32px, min(3.5vw, 6.4vh), 62px); font-weight: 250; line-height: 1.04; letter-spacing: 0.03em; text-transform: uppercase; }
+.dx h1 .ln { display: block; white-space: nowrap; }
+.dx-go { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(16px, 3.4vh, 36px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.dx-ring {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22); color: var(--gold); transition: transform .5s var(--soft), border-color .4s ease;
+}
+.dx-ring::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--gold); clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 100%); transition: transform .8s var(--soft); }
+.dx-go:hover .dx-ring { transform: scale(1.08); }
+.dx-go:hover .dx-ring::before { transform: rotate(180deg); }
+.dx-back { display: flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; margin-top: clamp(8px, 2vh, 22px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.dx-back .ico { transition: transform .45s var(--soft); }
+.dx-back:hover .ico { transform: translateX(-6px); }
+/* the kicker is the way to every service: "04 / 06 Name" and a small chevron; it reads as the label it was */
+.dx-svc-open { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; min-height: 44px; margin: -12px 0 -12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.dx-kicker-of { margin-left: -6px; opacity: 0.55; font-size: 0.86em; letter-spacing: 0.04em; }
+/* a narrow desktop: the kicker keeps one line and keeps clear of the picture: the count goes, the tracking tightens */
+@media (min-width: 992px) and (max-width: 1279px) { .dx-svc-open { letter-spacing: 0.07em; } .dx-kicker-of { display: none; } }
+/* the handle: a small ring with a chevron, the same ring the page's own button wears, so it reads as "press" */
+.dx-svc-ring { position: relative; display: inline-flex; align-self: center; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 2px; border: 1px solid currentColor; border-radius: 50%; color: var(--gold); opacity: 0.8; transition: background-color .3s ease, color .3s ease, opacity .3s ease; }
+.dx-svc-ring .ico { transition: transform .35s var(--soft); }
+.dx-svc-name { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--soft); }
+.dx-svc-open:hover .dx-svc-name, .dx-svc-open:focus-visible .dx-svc-name { background-size: 100% 1px; }
+.dx-svc-open:hover .dx-svc-ring, .dx-svc-open:focus-visible .dx-svc-ring, .dx-svc-open[aria-expanded="true"] .dx-svc-ring { opacity: 1; }
+.dx-svc-open:hover .dx-svc-ring .ico, .dx-svc-open:focus-visible .dx-svc-ring .ico { transform: translateY(2px); }
+
+/* the kicker as a plate: number | name | chevron in cells, like a machine label. comic.js-free: svc-menu.js reads the
+   page's own accent off the number (--k-acc) and picks ink or white to stand on it (--k-on), then sets .is-plate.
+   Three treatments to compare, html[data-kick]: a tag (default: the number cell filled), b line (outline only),
+   c solid (the whole plate filled). Without the script the kicker stays the plain line above */
+.dx-svc-open.is-plate { --k-line: color-mix(in srgb, currentColor 50%, transparent); align-items: stretch; gap: 0; height: 44px; margin: 0 0 clamp(16px, 3vh, 30px); border: 1px solid var(--k-line); letter-spacing: 0.14em; }
+.is-plate .dx-svc-no { display: flex; align-items: center; gap: 6px; padding: 0 13px 0 14px; background: var(--k-acc); color: var(--k-on); }
+.is-plate .dx-svc-no .dx-kicker-num { color: inherit !important; line-height: 1; }
+.is-plate .dx-kicker-of { display: inline; margin: 0; opacity: 0.72; }
+.is-plate .dx-svc-name { display: flex; align-items: center; padding: 0 16px; background: none; transition: background-color .3s ease; }
+.is-plate .dx-svc-ring { align-self: stretch; width: 44px; height: auto; margin: 0; border: 0; border-left: 1px solid var(--k-line); border-radius: 0; color: var(--k-acc); opacity: 1; }
+.is-plate:hover .dx-svc-name, .is-plate:focus-visible .dx-svc-name { background-color: color-mix(in srgb, currentColor 9%, transparent); background-size: 0 0; }
+html[data-kick="b"] .is-plate .dx-svc-no { background: none; color: var(--k-acc); border-right: 1px solid var(--k-line); }
+html[data-kick="c"] .is-plate { border-color: var(--k-acc); background: var(--k-acc); color: var(--k-on); --k-line: color-mix(in srgb, var(--k-on) 30%, transparent); }
+html[data-kick="c"] .is-plate .dx-svc-no { background: none; border-right: 1px solid var(--k-line); }
+html[data-kick="c"] .is-plate .dx-svc-ring { color: var(--k-on); }
+@media (min-width: 992px) and (max-width: 1279px) { .is-plate .dx-kicker-of { display: none; } .is-plate .dx-svc-name { padding: 0 12px; } }
+/* a page may ask its plate to give way to its picture (.is-tight, set by its script) */
+.dx-svc-open.is-tight { letter-spacing: 0.08em; } .dx-svc-open.is-tight .dx-kicker-of { display: none; } .dx-svc-open.is-tight .dx-svc-name { padding: 0 12px; }
+.dx-svc-open.is-plate.is-wrap { height: auto; min-height: 44px; white-space: normal; text-align: left; } .dx-svc-open.is-wrap .dx-svc-name { padding: 8px 12px; line-height: 1.2; }
+/* a phone: the plate keeps to the column; a long name wraps inside its cell and the plate grows */
+@media (max-width: 991px) {
+  .dx-svc-open.is-plate { max-width: 100%; height: auto; min-height: 44px; white-space: normal; letter-spacing: 0.1em; text-align: left; }
+  .is-plate .dx-kicker-of { display: none; }
+  .is-plate .dx-svc-name { padding: 10px 14px; line-height: 1.25; }
+}
+/* the drop handle, larger: a cell of its own at the end of the plate. Three grounds to compare, html[data-drop]:
+   1 ink (default), 2 the page's accent (the plate then has two coloured ends), 3 the colour of the text */
+.is-plate .dx-svc-ring { width: 52px; background: #141416; color: var(--k-acc); }
+.is-plate .dx-svc-ring .ico { width: 20px; height: 20px; stroke-width: 2; }
+html[data-drop="2"] .is-plate .dx-svc-ring { background: var(--k-acc); color: var(--k-on); border-left-color: transparent; }
+html[data-drop="3"] .is-plate .dx-svc-ring { color: inherit; background: currentColor; border-left-color: transparent; }
+html[data-drop="3"] .is-plate .dx-svc-ring .ico { color: var(--k-fg-on); }
+html[data-kick="c"] .is-plate .dx-svc-ring { background: rgba(20, 20, 22, 0.88); color: var(--k-acc); }
+
+/* the services strip: the six across the screen on the night ink, a hairline over each, its number small above its
+   name. Yours is lit; the others wait half-lit; the two not built yet are dim and do nothing */
+.svc-menu { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; justify-content: center; background: rgba(12, 12, 14, 0.975); color: #f4f2ee; opacity: 0; transition: opacity .35s ease; }
+.svc-menu.is-open { opacity: 1; }
+.svc-menu[hidden] { display: none; }
+.svc-close { position: absolute; top: 28px; right: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: #f4f2ee; font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+/* the way back to the page of all services: small, top left, across from Close, as a chapter menu says "back";
+   both stand on the edges of the six below */
+.svc-back { position: absolute; top: 28px; left: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px; color: rgba(244, 242, 238, 0.72); font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transition: color .25s ease; }
+.svc-back:hover, .svc-back:focus-visible { color: #fff; }
+.svc-back .ico { transition: transform .4s var(--soft); }
+.svc-back:hover .ico, .svc-back:focus-visible .ico { transform: translateX(-5px); }
+/* the six across the screen */
+.svc-menu ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 44px); width: 100%; max-width: 1680px; margin: 0 auto; padding: 0 var(--side, clamp(24px, 6vw, 120px)); box-sizing: border-box; }
+.svc-menu ol a { display: block; padding: 16px 0 20px; border-top: 1px solid rgba(244, 242, 238, 0.22); color: rgba(244, 242, 238, 0.56); opacity: 0; transform: translateX(28px); transition: color .25s ease, border-color .25s ease, opacity .5s ease calc(var(--i) * 55ms), transform .7s var(--soft) calc(var(--i) * 55ms); }
+.svc-menu.is-open ol a { opacity: 1; transform: none; }
+.svc-menu small { display: block; margin-bottom: 22px; font: 600 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; }
+.svc-menu ol a > span { display: block; font-size: clamp(16px, 1.32vw, 26px); font-weight: 250; line-height: 1.12; letter-spacing: 0.03em; text-transform: uppercase; }
+/* v2 and v3 carry the condensed display face of their headlines */
+html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; font-weight: 300; font-size: clamp(24px, 2.35vw, 46px); line-height: 0.98; letter-spacing: 0.01em; }
+.svc-menu ol a[href]:hover, .svc-menu ol a[href]:focus-visible { color: #fff; border-top-color: #fff; }
+.svc-menu ol a[aria-current="page"] { color: #fff; border-top: 2px solid #fff; padding-top: 15px; }
+.svc-menu ol a[data-off] { color: rgba(244, 242, 238, 0.24); cursor: default; }
+@media (max-width: 991px) {
+  .svc-menu { justify-content: flex-start; overflow-y: auto; padding: 104px 0 40px; }
+  .svc-menu ol { grid-template-columns: 1fr; gap: 0; }
+  .svc-menu ol a { display: flex; align-items: baseline; gap: 18px; padding: 14px 0 16px; }
+  .svc-menu small { margin: 0; flex: 0 0 auto; }
+  .svc-menu ol a > span, html[data-v2] .svc-menu ol a > span { font-size: 22px; } html[data-v2] .svc-menu ol a > span { font-size: 30px; } .svc-menu ol a > span br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .svc-back .ico, .svc-menu, .svc-menu ol a, .dx-svc-ring, .dx-svc-ring .ico, .dx-svc-name { transition: none !important; } }
+/* what the scene says: it belongs to the headline, so it stands under it in the same column — a short
+   gold rule, the scene's name, the sentence. The three share one cell; the tallest sets the height. */
+.dx-facts { display: grid; margin-top: clamp(18px, 3.4vh, 34px); }
+.dx-facts li {
+  grid-area: 1 / 1; position: relative; padding-top: 18px;
+  opacity: 0; filter: blur(12px); transform: translateX(-18px); visibility: hidden;
+  transition: opacity .35s ease, filter .6s ease, transform .8s var(--soft), visibility 0s .6s;
+}
+.dx-facts li::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--soft); }
+.dx-facts li.is-on { opacity: 1; filter: blur(0); transform: none; visibility: visible; transition-delay: .32s, .32s, .32s, 0s; }
+.dx-facts li.is-on::before { transform: scaleX(1); transition-delay: .5s; }
+.dx-facts h2 { margin: 0; font-size: clamp(18px, 1.45vw, 23px); font-weight: 800; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; color: #fff; }
+.dx-facts p { margin-top: 10px; max-width: 22.5em; font-size: clamp(15px, 1.1vw, 16.5px); font-weight: 300; line-height: 1.62; color: rgba(255, 255, 255, 0.86); text-wrap: pretty; }
+
+/* the counter, and the transport */
+.dx-count { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.dx-num { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dx-num b { font-size: 24px; font-weight: 500; line-height: 1; letter-spacing: 0.02em; }
+.dx-num span { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.4); font-size: 14px; font-weight: 300; line-height: 1; color: rgba(255, 255, 255, 0.6); }
+.dx-track { position: relative; width: 1px; height: clamp(60px, 13vh, 130px); background: rgba(255, 255, 255, 0.2); }
+.dx-track i { position: absolute; left: -1px; top: 0; width: 3px; height: 33.34%; background: var(--gold); transition: transform .9s var(--soft); }
+.dx[data-scene="1"] .dx-track i { transform: translateY(100%); }
+.dx[data-scene="2"] .dx-track i { transform: translateY(200%); }
+.dx-step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: 0.8; transition: opacity .3s ease, color .3s ease, transform .4s var(--soft); }
+.dx-step:hover { opacity: 1; color: var(--gold); }
+.dx-step[disabled] { opacity: 0.22; cursor: default; }
+
+/* ---------- arriving ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-intro .dx-car-in { animation: dx-arrive 1.6s .75s cubic-bezier(.16, .84, .3, 1) backwards; }
+  .is-intro h1 { animation: dx-in .9s .45s var(--soft) backwards, dx-ink 1.1s .45s ease backwards !important; }
+  .is-intro .dx-ghost, .is-intro .dx-count { animation: dx-fade 1s 1.2s ease backwards; }
+  @keyframes dx-ink { 0%, 45% { color: var(--gold); } }
+  .is-intro .dx-copy > * { animation: dx-in .9s var(--soft) backwards; }
+  .is-intro .dx-copy > :nth-child(1) { animation-delay: .35s; }
+  .is-intro .dx-copy > :nth-child(2) { animation-delay: .45s; }
+  .is-intro .dx-copy > :nth-child(3) { animation-delay: .55s; }
+  .is-intro .dx-copy > :nth-child(4) { animation-delay: .65s; }
+  .is-intro .dx-copy > :nth-child(5) { animation-delay: .75s; }
+  .is-intro .dx-floor { animation: dx-fade 1.6s .9s ease backwards; }
+  @keyframes dx-arrive { from { opacity: 0; transform: translate(var(--cx), var(--cy)) scale(calc(var(--cs) * 1.12)); filter: blur(26px); } }
+  @keyframes dx-in { from { opacity: 0; filter: blur(12px); transform: translateX(-24px); } }
+  @keyframes dx-fade { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx-ghost, .dx-car, .dx-copy, .dx-floor { transform: none; }
+  .dx-car { transform: translate(-50%, -50%); }
+  .dx-floor { transform: perspective(900px) rotateX(74deg); }
+  .dx-ghost p, .dx-car-in, .dx-facts li, .dx-facts li::before, .dx-track i, .dx-ring, .dx-ring::before, .dx-step, .dx-back .ico { transition: none !important; }
+  .dx-ghost p, .dx-facts li { filter: none; }
+  .dx-car.is-moving .dx-car-in { animation: none; }
+}
+
+/* ---------- phone and tablet: no scenes, everything on the page ---------- */
+@media (max-width: 991px) {
+  .dx { overflow: visible; display: block; }
+  .dx-world { position: relative; inset: auto; height: clamp(190px, 46vw, 360px); overflow: hidden; }
+  .dx-ghost, .dx-count { display: none; }
+  .dx-floor { transform: perspective(900px) rotateX(74deg); }
+  .dx-car { left: 50%; top: 52%; width: 112%; transform: translate(-50%, -50%); }
+  .dx-car-in { --cx: 0% !important; --cy: 0% !important; --cs: 1 !important; }
+  .dx-board { padding: 8px 0 36px; }
+  .dx-copy { position: static; width: auto; transform: none; }
+  .dx h1 { font-size: clamp(30px, 8.4vw, 54px); }
+  .dx h1 .ln { white-space: normal; }
+  .dx-facts { display: block; margin-top: 24px; }
+  .dx-facts li::before { display: none; }
+  .dx-facts li { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); opacity: 1; filter: none; transform: none; visibility: visible; }
+  .dx-facts h2 { color: var(--gold); font-size: 18px; }
+  .dx-facts p { max-width: 34em; font-size: 16px; }
+}
+/* a low window: the column starts higher so its last line keeps clear of the footer */
+@media (min-width: 992px) and (max-height: 800px) {
+  .dx-copy { top: 108px; }
+  .dx-svc-open.is-plate { margin-bottom: 14px; }
+  .dx-ghost { top: 120px; left: 40vw; }
+  .dx-facts { margin-top: 14px; }
+  .dx-go { margin-top: 12px; }
+  .dx-back { margin-top: 2px; }
+}
+
+/* ---------- entering a service: the cut. A dark plane crosses the screen on the 29-degree slant,
+   from the bottom up; the type is already on it, the car comes up out of the dark afterwards ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-hold .8s linear both; }
+  ::view-transition-new(root) { animation: vt-cut .8s cubic-bezier(.7, 0, .2, 1) both; }
+  @keyframes vt-hold { from, to { opacity: 1; transform: none; filter: none; } }
+  @keyframes vt-cut {
+    from { clip-path: polygon(0 160%, 100% 105%, 100% 160%, 0 160%); }
+    to { clip-path: polygon(0 0%, 100% -55%, 100% 160%, 0 160%); }
+  }
+}
+
+/* the "/ 06" of the kicker plate is functional text: never under 14px (Jarvis DNA-TYP-05) */
+.is-plate .dx-kicker-of { font-size: 14px; }
+/* a plate told to wrap may shrink its name cell (a flex item will not go under its text's width otherwise) */
+.dx-svc-open.is-wrap .dx-svc-name { flex: 1 1 auto; min-width: 0; }
