@@ -430,3 +430,11 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
 /* the desktop help line in two lines (Alex, 2026-12-17: "na deske perenesi na vtoruju stroku"): the question, then
    "Call (847) 782-0300 or message support." under it */
 @media (min-width: 992px) { .le-help-long { display: block; } }
+/* THE HEADER LOGIN ON ITS OWN PAGE (Alex, 2026-12-17: "na deske na samoj page login knopka login dolzhna vygljadet' kak
+   already pressed"): the plate sits pressed in, a deeper blue with a shadow inside its top edge, the label a touch
+   dimmer, and it no longer answers the pointer. Desktop only. */
+@media (min-width: 992px) {
+  .le-body .mast .plate--blue[aria-current="page"], .le-body .mast .plate--blue[aria-current="page"]:hover {
+    background: color-mix(in srgb, var(--blue, #0b4ea2) 62%, #000); color: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: default; }
+}
