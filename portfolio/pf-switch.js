@@ -2,9 +2,9 @@
    uglu delaem perekljuchatel' na drugie versii"). Remove once a version is chosen. */
 (function () {
   'use strict';
-  var LIST = [['concept-c.html', 'Pile'], ['concept-c2.html', 'Pile 2'], ['concept-a.html', 'Viewfinder'], ['concept-b.html', 'Track']];
+  var LIST = [['concept-c2.html', 'Pile 2'], ['concept-b.html', 'Track']];      // Pile and Viewfinder dropped (Alex, 2026-12-17)
   var here = location.pathname.slice(location.pathname.lastIndexOf('/') + 1);
-  if (/^index(_v[23])?\.html$|^$/.test(here)) here = 'concept-c.html';      // the portfolio's own address shows Pile
+  if (/^index(_v[23])?\.html$|^$/.test(here)) here = 'concept-c2.html';      // the portfolio's own address shows Pile 2
   var nav = document.createElement('nav'); nav.className = 'pf-ver'; nav.setAttribute('aria-label', 'Portfolio versions');
   LIST.forEach(function (v) { var a = document.createElement('a'); a.href = v[0]; a.textContent = v[1]; if (v[0] === here) a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
   var css = document.createElement('style');

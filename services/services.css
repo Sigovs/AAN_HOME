@@ -278,3 +278,12 @@ h1 .ln { display: block; white-space: nowrap; }
 
 /* links to pages that are not built yet lead nowhere for now (data-off): they look the same, they do not act */
 a[data-off] { cursor: default; }
+
+/* THE LANES, MORE ELEGANT (Alex, 2026-12-17: "davaj eto sdelaem na services bolee elegantno"): the gold mark of the chosen
+   lane is a 1 px line lying ON the rule, not a 3 px bar standing over it; the rule a touch quieter; the slashes between the
+   lanes 1 px, as the menu's. Desktop; the phone list keeps its own rows. */
+@media (min-width: 992px) {
+  .list { border-top-color: rgba(255, 255, 255, 0.16); }
+  .lane::after { top: -1px; height: 1px; }
+  .lane + .lane::before { width: 1px; background: rgba(255, 255, 255, 0.26); }
+}

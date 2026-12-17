@@ -71,11 +71,11 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
 .pf2-lead { margin: clamp(12px, 2.2vh, 24px) 0 0; font: 400 clamp(20px, min(1.9vw, 3.4vh), 34px)/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .24em; }
 .pf2-lead span { display: inline-block; margin-left: -.3em; padding: .04em .3em .03em; background: #000; color: var(--gold, #edb000); text-transform: uppercase; white-space: nowrap; }
 /* the lanes: the services index's row under one rule, a slash between each; here they choose the category */
-.pl-lanes { display: flex; align-items: stretch; border-top: 1px solid rgba(255,255,255,.22); --pad: clamp(12px, 2.2vh, 22px); --gut: clamp(22px, 2vw, 40px); }
+.pl-lanes { display: flex; align-items: stretch; border-top: 1px solid rgba(255,255,255,.16); --pad: clamp(12px, 2.2vh, 22px); --gut: clamp(22px, 2vw, 40px); }
 .pl-lane { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; padding: var(--pad) 0 clamp(14px, 2.6vh, 26px) var(--gut); border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
 .pl-lane:first-child { padding-left: 0; }
-.pl-lane::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--gold, #edb000); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.pl-lane + .pl-lane::before { content: ""; position: absolute; left: 0; top: var(--pad); width: 2px; height: 32px; background: rgba(255,255,255,.22); transform: skewX(-29deg); }
+.pl-lane::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--gold, #edb000); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.pl-lane + .pl-lane::before { content: ""; position: absolute; left: 0; top: var(--pad); width: 1px; height: 32px; background: rgba(255,255,255,.26); transform: skewX(-29deg); }
 .pl-lane.is-on::after { transform: scaleX(1); }
 .pl-name { display: block; font: 800 clamp(19px, 1.55vw, 26px)/1.04 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; opacity: .62; transition: opacity .3s ease, color .3s ease; }
 .pl-keys { display: block; margin-top: 6px; font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
@@ -269,7 +269,7 @@ HEAD = '''<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=24">
+<link rel="stylesheet" href="../services/services.css?v=25">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
@@ -283,6 +283,8 @@ out = (HEAD + hdr + '\n<main class="pf2" id="service">\n' + BODY + '\n' + ftr + 
        + '<script>var FER = ' + json.dumps([{'name': f[1], 'href': f[4], 'img': 'media/featured/%s.webp' % f[0]} for f in FER])
        + ', ARCH = ' + json.dumps([{'name': p['name'], 'cats': p['cats'], 'href': p['href'], 'img': p['img']} for p in ARCH])
        + ', LABEL = ' + json.dumps(LABEL) + ', CHEV = ' + json.dumps(CHEV) + ';</script>\n<script>' + JS + '</script>\n'
-       + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n<script src="pf-switch.js?v=2" defer></script>\n</body>\n</html>\n')
+       + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n<script src="pf-switch.js?v=3" defer></script>\n</body>\n</html>\n')
 io.open('concept-c2.html', 'w', encoding='utf-8', newline='').write(out)
+for n in ('index.html', 'index_v2.html', 'index_v3.html'):      # the portfolio's own address IS Pile 2 (a redirect would drop the page transition)
+    io.open(n, 'w', encoding='utf-8', newline='').write(out)
 print('wrote concept-c2.html', len(ARCH) + 4, 'projects')

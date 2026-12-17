@@ -38,7 +38,7 @@ HEAD = '''<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=24">
+<link rel="stylesheet" href="../services/services.css?v=25">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@ TAIL = '''
   var b = e.target.closest('button'); if (!b) return; [].forEach.call(document.querySelectorAll('.pf-filters button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.f === b.dataset.f)); }); cb(b.dataset.f); }); }); } };</script>
 <script>{JS}</script>
 <script src="../fx/mobile-chrome.js?v=4" defer></script>
-<script src="pf-switch.js?v=2" defer></script>
+<script src="pf-switch.js?v=3" defer></script>
 </body>
 </html>
 '''
@@ -69,9 +69,7 @@ def page(letter, name, css, body, js):
     t = TAIL.replace('{FERJ}', FERJ).replace('{ARCHJ}', ARCHJ).replace('{LABELJ}', json.dumps(LABEL)).replace('{JS}', js)
     html = h + hdr + '\n<main class="pf">\n' + body + '\n' + ftr + '\n</main>' + t
     io.open('concept-%s.html' % letter, 'w', encoding='utf-8', newline='').write(html)
-    if letter == 'c':      # the portfolio's own address IS concept C for now (a redirect page would drop the page transition)
-        for n in ('index.html', 'index_v2.html', 'index_v3.html'):
-            io.open(n, 'w', encoding='utf-8', newline='').write(html)
+
     print('wrote concept-%s.html' % letter)
 
 FILTERS = '<nav class="pf-filters" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="all">All</button>' + ''.join(
