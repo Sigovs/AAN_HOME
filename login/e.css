@@ -285,7 +285,9 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
   .le-body { min-height: 100svh; background: #07080b; }
   .le .le-film, .le .le-film[data-first] { position: fixed; inset: 0; left: 0; width: auto; height: auto; z-index: 0; }
   html[data-lv] .le .le-film[data-first]::after {
-    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0) 34%, rgba(7, 8, 11, 0.62) 50%, rgba(7, 8, 11, 0.86) 64%, rgba(7, 8, 11, 0.94) 100%); }
+    /* the darkening to the foot (Alex: "s zatemneniem k nizu"): the picture clear at the top, deepening steadily
+       under the slogan and the form */
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0) 26%, rgba(7, 8, 11, 0.42) 42%, rgba(7, 8, 11, 0.72) 58%, rgba(7, 8, 11, 0.86) 76%, rgba(7, 8, 11, 0.94) 100%); }
   .le .dx-board { position: relative; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh;
     padding: calc(64px + 72px) 0 clamp(20px, 4svh, 36px); }
   .le .dx-copy, html[data-lv-page] .le .dx-copy { position: relative; top: auto; bottom: auto; width: 100%; max-width: 480px; margin: 0; padding: 0; transform: none; display: block; }
@@ -336,3 +338,8 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
 @keyframes le-sheet { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes le-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
 @keyframes le-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* NO SCROLLBAR (Alex, 2026-12-16: "uberi scroll bar, esli nel'zja, sdelaj nezametnym"): the page, the notice sheet
+   and the phone menu still scroll by touch, wheel and keys; only the bar is not drawn */
+html:has(.le-body), .le-body .le-card, .le-body .nav { scrollbar-width: none; -ms-overflow-style: none; }
+html:has(.le-body)::-webkit-scrollbar, .le-body .le-card::-webkit-scrollbar, .le-body .nav::-webkit-scrollbar { width: 0; height: 0; display: none; }

@@ -25,6 +25,19 @@
   .mast-tel:focus-visible, .burger:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
   .mast-tel:active, .burger:active { background: rgba(255, 255, 255, 0.08); }
 
+  /* STICKY (Alex, 2026-12-16: "nav na mobile sticky, pri prokrutke ostaetsja tol'ko AAN v bokse ... menu i phone",
+     "plashki pod header nav netu"): the header stays at the top with no bar under it. Once the page scrolls
+     (fx/mobile-chrome.js), the scrim goes, the wordmark folds away behind the AAN box, and the two buttons take a
+     frosted fill of their own so they read over whatever passes under them. */
+  .mast { position: fixed; }
+  .mast::before { transition: opacity .3s ease; }
+  html.is-mast-scrolled .mast::before { opacity: 0; }
+  html[data-v2] .mast .logo { display: block; flex: none; width: 152px; overflow: hidden; transition: width .4s cubic-bezier(.6, 0, .2, 1); }
+  html[data-v2] .mast .logo img { flex: none; max-width: none; }
+  html[data-v2].is-mast-scrolled .mast .logo { width: 55px; }      /* the box is 68.85 of the mark's 190 units: 55 of 152 px */
+  html.is-mast-scrolled .mast-tel, html.is-mast-scrolled .burger { background: rgba(7, 8, 11, 0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  @media (prefers-reduced-motion: reduce) { html[data-v2] .mast .logo, .mast::before { transition: none; } }
+
   /* ---------- the menu: a full screen of its own ---------- */
   .nav { display: flex; position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: stretch; margin: 0;
     padding: calc(64px + env(safe-area-inset-top, 0px) + 28px) var(--side, 24px) calc(24px + env(safe-area-inset-bottom, 0px));

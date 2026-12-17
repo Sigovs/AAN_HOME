@@ -35,7 +35,14 @@
   // the AAN pillar's blur once the focus has pulled to the driver: 9 px before; Alex, 2026-12-16: "less blur na stojku
   // s nadpis'ju", so the print on it reads. REVIEW: ?pil=9 (before)
   var PIL_BLUR = (function (m) { return m ? parseFloat(m[1]) : 4; })(location.search.match(/[?&]pil=([\d.]+)/));
-  var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.45;
+  // THE PHONE FRAME (Alex, 2026-12-16, a red box drawn on the desktop frame: "ispol'zuj image na vsju dlinu ekrana na
+  // telefone, s zatemneniem k nizu"): the photo runs from the very top down behind the form (0.78 of the screen's height:
+  // at the full height a phone sees only a quarter of the photo's width, the helmet alone), the slice his box drew,
+  // net, face, allautonetwork.com, McFar; its foot sinks into e.css's darkening. ?mzoom=1.03: the full height.
+  // REVIEW: ?mzoom=0.45 (the zoomed-out concept D that came before), ?mx= the slice's centre
+  var MZOOM = parseFloat((location.search.match(/[?&]mzoom=([\d.]+)/) || [])[1]) || 0.78;
+  var MTOP = parseFloat((location.search.match(/[?&]mtop=([\d.]+)/) || [])[1]) || 0;
+  var MX = parseFloat((location.search.match(/[?&]mx=([\d.]+)/) || [])[1]) || 0.47;
   var ZOOM = parseFloat((location.search.match(/[?&]zoom=([\d.]+)/) || [])[1]) || 0.9;
 
   // THE DRIVER LIVES (Alex, 2026-12-16, two extra frames of driver 3, registered to it): he blinks (only an eye patch
@@ -356,8 +363,9 @@
       rs = MZOOM;
       var cov = box.h / 941, pw = 1672 * cov * rs, ph = box.h * rs;                 // the photo on screen, css px
       var pcx = box.w * 0.6 + (box.w * 0.5 - box.w * 0.6) * rs, pcy = box.h * 0.55 + (box.h * 0.5 - box.h * 0.55) * rs;   // its centre after the rig's scale
-      bx += box.w * 0.5 - (pcx + (0.585 - 0.5) * pw);                                  // the helmet (x 0.585 of the photo) to the middle
-      by += Math.min(box.h * 0.07, 56) - (pcy - ph / 2);                               // the photo's top just under the header
+      bx += box.w * 0.5 - (pcx + (MX - 0.5) * pw);                                     // the frame's centre (x of the photo) to the middle
+      if (rs >= 1) by += box.h * 0.5 - pcy;                                            // full height: centred, the over-scan shared
+      else by += MTOP * box.h - (pcy - ph / 2);                                        // smaller: the photo's top at MTOP of the screen
     }
 
     if (gl) {
