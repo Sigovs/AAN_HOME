@@ -307,3 +307,10 @@ html[data-v3] .ws-cells b, html[data-v3] .ws-cells strong, html[data-v3] .ws-sum
 html[data-v3] .ws-vin { position: relative; display: grid; grid-template-columns: 1fr; align-content: space-between; width: 200px; }
 html[data-v3] .ws-card .ws-vin code { font: 500 16px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
 html[data-v3] .ws-vin em:last-child { position: absolute; right: 0; top: calc(100% + 8px); white-space: nowrap; }
+
+/* COMPACT (Alex, 2026-12-17: "etot blok s ciframi bolee kompaktnyj"): the count and the bay ticket in v2 narrower (v3's departure board keeps its own)
+   (ws.js: 480 px at most), the cells lower, the figures smaller; captions stay at 14 px */
+html[data-v2]:not([data-v3]) .ws-cells > span { height: 58px; gap: 4px; padding: 8px 10px 9px; }
+html[data-v2]:not([data-v3]) .ws-cells b { font-size: 21px; }
+html[data-v2]:not([data-v3]) .ws-cells strong { line-height: 1.05; }
+html[data-v2]:not([data-v3]) .ws-vin { height: 30px; padding: 0 10px; column-gap: 10px; }

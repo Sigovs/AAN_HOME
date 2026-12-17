@@ -272,7 +272,11 @@
         tw = 260; lx = Math.min(lx, lim1 - tw);      // never over the scene counter
         sum.style.left = Math.round(lx) + 'px'; sum.style.top = Math.round(ty3 + sum.offsetHeight) + 'px';
       } else {
-        sum.style.left = Math.round(tx) + 'px'; sum.style.top = Math.round(kp.top + 121) + 'px';
+        tw = Math.min(tw, 480);      // compact (Alex, 2026-12-17: "blok s ciframi bolee kompaktnyj"): no longer the table's full width
+        // flush with the lot's right edge, so it hangs from something (Alex: "vyrovnjaj, ona u tebja boltaetsja")
+        // and its top on the kicker plate's top line ("i po etomu porovnjaj"); the box hangs from its top (translate -100%)
+        sum.style.width = tw + 'px';
+        sum.style.left = Math.round(rx - tw) + 'px'; sum.style.top = Math.round(kp.top + sum.offsetHeight) + 'px';
       }
       sum.style.width = card.style.width = tw + 'px';      // as wide as the table: its head
     }

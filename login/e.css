@@ -454,3 +454,22 @@ html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(.
   .le-card { border-radius: 8px; overflow: hidden auto; }
   .le-card-x { border-top-right-radius: 7px; }
 }
+/* THE DESKTOP TAKES THE PHONE'S FORM (Alex, 2026-12-17: "plashki na input fields kak na mobile, sdelaj na desk tozhe;
+   Sign in mozhno ubrat' s deska"): the frosted light fields and no visible "Sign in" at every width */
+@media (min-width: 992px) {
+  .le-row input { border-bottom-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+  .le-row input:hover { border-bottom-color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.13); }
+  .le-row input:focus { background: rgba(255, 255, 255, 0.15); }
+  .le-row input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #2a2c33 inset; }
+  .le .le-h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .le .le-copy h1 + .le-form, .le .le-form { margin-top: clamp(22px, 3.6vh, 40px); }
+}
+/* the white rule under the fields a little quieter (Alex, 2026-12-17: "belye poloski pod plashkami pritushit'"); the
+   gold of focus and the red of an error keep their strength */
+.le .le-row input:not(:focus):not(.is-bad) { border-bottom-color: rgba(255, 255, 255, 0.28); }
+.le .le-row input:not(:focus):not(.is-bad):hover { border-bottom-color: rgba(255, 255, 255, 0.55); }
+/* the notice card a little round on the desktop too (Alex, 2026-12-17: "rounded corners na notice card na desk tozhe") */
+@media (min-width: 992px) {
+  .le-card { border-radius: 8px; overflow: hidden; }
+  .le-card-x { border-top-right-radius: 7px; }
+}
