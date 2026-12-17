@@ -30,7 +30,7 @@ for page in PAGES:
     head_end = html.index('</head>')
     html = html[:head_end] + extra + html[head_end:]
     # links between the four pages go to the v2 copies
-    html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|search-engine-optimization/|digital-marketing/|social-media-technology/|aan-website-system/)?)index\.html"', r'href="\1index_v2.html"', html)
+    html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|portfolio/|search-engine-optimization/|digital-marketing/|social-media-technology/|aan-website-system/)?)index\.html"', r'href="\1index_v2.html"', html)
     html = html.replace('<html', '<html data-v2="' + ('home' if page == 'index.html' else 'inner') + '"', 1)
     out = page[:-5] + '_v2.html'
     io.open(out, 'w', encoding='utf-8', newline='').write(html)
@@ -65,17 +65,11 @@ if not sys.argv[1:] or 'login/index.html' in sys.argv[1:] or 'login/radar.html' 
         io.open('login/' + name + '_v3.html', 'w', encoding='utf-8', newline='').write(v3)
         print('wrote login/' + name + '.html, login/' + name + '_v3.html')
 
-# THE LOGIN IS COCKPIT 2 (Alex, 2026-12-17: the design list was switched off, so the Login button must open the chosen
-# design, Cockpit 2, in every version). login/index*.html, which every Login link on the site points to, are written as
-# redirects to k2*.html (query and hash kept). Radar, the first design, lives on as radar*.html.
+# THE LOGIN IS COCKPIT 2 (Alex, 2026-12-17). login/index*.html, which every Login link on the site points to, are written as
+# full copies of k2*.html, not as redirects: a redirect page drops the page transition, and every move between pages
+# must stretch (the whip; Alex: "vse dolzhny s tjaguchkoj"). Radar, the first design, lives on as radar*.html.
 if not sys.argv[1:] or 'login/index.html' in sys.argv[1:] or 'login/radar.html' in sys.argv[1:]:
     for suf in ('', '_v2', '_v3'):
-        to = 'k2' + suf + '.html'
-        stub = ('<!doctype html>\n<html lang="en-US">\n<head>\n<meta charset="UTF-8">\n<meta name="robots" content="noindex">\n'
-                '<title>Dealer Login | All Auto Network</title>\n'
-                '<!-- built by make_v2.py: the login opens Cockpit 2 (' + to + '); Radar is radar' + suf + '.html -->\n'
-                "<script>location.replace('" + to + "' + location.search + location.hash);</script>\n"
-                '<meta http-equiv="refresh" content="0; url=' + to + '">\n</head>\n<body style="background:#07080b">\n'
-                '<a href="' + to + '">Dealer Login</a>\n</body>\n</html>\n')
-        io.open('login/index' + suf + '.html', 'w', encoding='utf-8', newline='').write(stub)
-    print('wrote login/index.html, index_v2.html, index_v3.html -> Cockpit 2')
+        page = io.open('login/k2' + suf + '.html', encoding='utf-8').read()
+        io.open('login/index' + suf + '.html', 'w', encoding='utf-8', newline='').write(page)
+    print('wrote login/index.html, index_v2.html, index_v3.html = Cockpit 2')

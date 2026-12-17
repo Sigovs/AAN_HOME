@@ -134,3 +134,19 @@
 :root .foot p a:hover, :root .foot .foot-tel:hover { color: var(--gold, #edb000); }
 body.home footer:not(.foot) .footer-main p, body.home footer:not(.foot) .footer-main p span { color: rgba(255, 255, 255, 0.47) !important; }
 body.home footer:not(.foot) .footer-main a { color: rgba(255, 255, 255, 0.58) !important; }
+
+/* THE MENU'S SLASHES, thinner on every page (Alex, 2026-12-17: "diagonal'nye poloski ton'she, 0.5 navernoe, po vsemu
+   maketu"): one 0.5 px line instead of a 1 px border drawn on both sides (2 px). The inner pages' menu and the home
+   theme's. On a 2x screen it is one device pixel. */
+@media (min-width: 992px) {
+  /* a 1 px line pressed to half its width: a true half pixel at any screen density (a 0.5 px border rounds up to 1 px) */
+  :root .mast .nav li::before { width: 1px; border: 0; background: var(--line, rgba(255, 255, 255, .4)); transform: rotate(29deg) scaleX(.5); }
+  :root header.fixed-top .navbar-nav li::before { width: 1px; border: 0; background: rgba(255, 255, 255, .4); transform: rotate(29deg) scaleX(.5); }
+}
+
+/* HEADER AND FOOTER THE SAME ON EVERY PAGE (Alex, 2026-12-17: "pochemu nav skachet?", "header i footer u vsekh stranic
+   odinakovyj"): a page that scrolls drew a scrollbar, the window lost 15 px and the menu jumped left against the one-screen
+   pages. No page draws a scrollbar now; it still scrolls by wheel, touch and keys, and every header and footer stands in
+   the same place. */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { width: 0; height: 0; display: none; }

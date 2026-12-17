@@ -6,7 +6,7 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var going = false;
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="services/"]');
+    var a = e.target.closest && e.target.closest('a[href^="services/"], a[href^="portfolio/"], a[href^="login/"]');   // every page of the new site
     if (!a || going || calm.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var parts = Array.prototype.filter.call(document.body.children, function (el) {
       return el.tagName !== 'HEADER' && el.tagName !== 'SCRIPT' && el.animate;

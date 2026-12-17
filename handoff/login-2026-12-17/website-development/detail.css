@@ -302,17 +302,9 @@ html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Arc
   .dx-back { margin-top: 2px; }
 }
 
-/* ---------- entering a service: the cut. A dark plane crosses the screen on the 29-degree slant,
-   from the bottom up; the type is already on it, the car comes up out of the dark afterwards ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: vt-hold .8s linear both; }
-  ::view-transition-new(root) { animation: vt-cut .8s cubic-bezier(.7, 0, .2, 1) both; }
-  @keyframes vt-hold { from, to { opacity: 1; transform: none; filter: none; } }
-  @keyframes vt-cut {
-    from { clip-path: polygon(0 160%, 100% 105%, 100% 160%, 0 160%); }
-    to { clip-path: polygon(0 0%, 100% -55%, 100% 160%, 0 160%); }
-  }
-}
+/* ---------- moving between pages: the whip pan, as everywhere on the new AAN site (Alex, 2026-12-17: "perekljuchenie mezhdu
+   pages kak s LOGIN to HOME, rastjagivanie, kak na Red Bull; eto dlja vsego novogo AAN sajta"). The cut that crossed the
+   screen on the 29-degree slant is retired; the whip lives in services/services.css, which every page loads. ---------- */
 
 /* the "/ 06" of the kicker plate is functional text: never under 14px (Jarvis DNA-TYP-05) */
 .is-plate .dx-kicker-of { font-size: 14px; }

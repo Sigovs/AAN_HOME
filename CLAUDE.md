@@ -131,6 +131,16 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
 - **Login = Cockpit 2 with the expert review's fixes** (adopted 2026-12-17, "zameni nashu predydushchuju"): html[data-xp]
   on k2*.html turns them on (still frame in reduced motion, modal notice sheet, chin clamp on every path, no empty
   message slot, 44 px strip / lit dot on short phones, neutral frosted fields, true x, empty Login says what is missing).
+- **RULE, header and footer identical on every page** (Alex, 2026-12-17: "header i footer u vsekh stranic odinakovyj"):
+  same place and style on every page; no scrollbar anywhere (it shifted the menu 15 px on scrolling pages). Shared rules
+  live in fx/mobile-chrome.css, loaded by every page.
+- **RULE, page transitions** (Alex, 2026-12-17: "vse dolzhny s tjaguchkoj"): every move between pages of the new site is
+  the whip stretch (services/services.css; the home page streaks itself away with fx/leave.js; fx/arrive.js marks arrivals
+  from home). No redirect pages on any route (they drop the transition): login/index*.html and portfolio/index*.html are
+  real pages. The retired 29-degree "cut" is not to come back.
 - **RULE, phone header** (Alex, 2026-12-17, "PRAVILO"): the name "ALL AUTO NETWORK" folds away behind the AAN box
   only on a page that scrolls (taller than the screen and really scrolled). A one-screen page keeps the full logo.
+- **Login hand-off (2026-12-17)**: the login went to the backend devs as handoff/login-2026-12-17/ (+ zip). Its links
+  are TEMPORARY to the current live www.allautonetwork.com pages until the new site launches; field `username` (the live
+  system's). Rebuild and republish the package if the login changes before launch; never link it to GitHub Pages.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

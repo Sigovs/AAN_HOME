@@ -10,18 +10,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../wp-content/uploads/fbrfg/favicon-16x16.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro');</script>
-<script>
-/* arriving from the home page: it has already streaked away on its own, so only the arrival plays */
-addEventListener('pagereveal', function (e) {
-  try {
-    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
-    var from = new URL(navigation.activation.from.url).pathname;
-    if (!/\/(services|website-development)\//.test(from)) e.viewTransition.types.add('from-home');
-  } catch (err) {}
-});
-</script>
+<script src="../fx/arrive.js?v=1"></script>
 <link rel="stylesheet" href="services.css?v=24">
-<link rel="stylesheet" href="../fx/mobile-chrome.css?v=18">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=20">
 <!-- v2: Big Shoulders Display + Archivo. Built by make_v2.py from index.html; do not edit by hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +30,7 @@ addEventListener('pagereveal', function (e) {
     <nav id="nav" class="nav" aria-label="Main">
       <ul>
         <li><a href="../index_v2.html">Home</a></li>
-        <li><a data-off aria-disabled="true">Portfolio</a></li>
+        <li><a href="../portfolio/index_v2.html">Portfolio</a></li>
         <li><a href="index_v2.html" aria-current="page">Services</a></li>
         <li><a data-off aria-disabled="true">About</a></li>
         <li><a data-off aria-disabled="true">Contact</a></li>
