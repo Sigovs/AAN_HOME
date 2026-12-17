@@ -441,3 +441,9 @@ html:not([data-v2]), html[data-v3] { --edge: calc((100vw - min(100vw - 2 * var(-
 /* THE LOGIN'S MARK, a trial (Alex, 2026-12-17: "poprobuem na login page takoe logo, desk i mobile"): the original colour
    mark, navy plate, grey AA, blue N, blue name (fonts-new/logo-v2.svg), over the reverse and the phone's white plate */
 html[data-v2][lang] body.dx-body.le-body header.mast a.logo img { content: url(../fonts-new/logo-v2.svg); }
+/* THE SHEET IN THE HEADER'S MARGINS (Alex, 2026-12-17, red lines down from the logo and the menu: "notice box na mobile
+   polja kak u header"): the open notice stands inside the page's side margin, lifted off the foot by the same amount */
+@media (max-width: 599px) {
+  .le-card { left: var(--side, 24px); right: var(--side, 24px); bottom: calc(var(--side, 24px) + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100svh - 64px - 2 * var(--side, 24px)); padding-bottom: 22px; border: 1px solid rgba(255, 255, 255, 0.16); }
+}
