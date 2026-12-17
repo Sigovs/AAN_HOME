@@ -505,3 +505,6 @@ html[data-xp] .le .le-row input:focus { background: linear-gradient(rgba(255, 25
   /* 3 the sheet's picture lower on a short screen */
   html[data-xp] .le-card-pic { aspect-ratio: 3 / 1; }
 }
+/* K2X: air between the fields and the Login row (Alex: "u tebja priliplo; podnjat' input forms s titles chut' vyshe, a
+   knopku ne trogat'"): the column stands on the foot, so this lifts the headline and the fields and leaves Login put */
+@media (max-width: 991px) { html[data-xp] .le .le-act { margin-top: clamp(16px, 3svh, 28px); } }
