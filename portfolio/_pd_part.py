@@ -23,7 +23,49 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 .pd-shot { margin: 0 0 clamp(28px, 4vh, 48px); }
 .pd-cap { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font: 400 14px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); }
 .pd-cap b { font: 700 18px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; color: var(--gold, #edb000); }
-.pd-shot img { display: block; width: 100%; height: auto; background: #000; transition: opacity .2s ease; }
+.pd-shot img, .pd-shot video { display: block; width: 100%; height: auto; background: #000; transition: opacity .2s ease; }
+.pd-film video { aspect-ratio: 16 / 10; object-fit: cover; }
+.pd-film video, .pd-scene { cursor: pointer; }
+/* the device scene (Czinger is the test bed, 2026-12-17): a giant project word and a dark backdrop behind; the devices lie on one tilted
+   plane, the tablet half hidden behind a phone; the plane floats, follows the mouse and the layers move at different depths */
+.pd-scene { position: relative; height: clamp(460px, 50vw, 720px); overflow: hidden; perspective: 1800px; container-type: inline-size; background: #08090b;
+  --mx: 0; --my: 0; --l: 0; }
+.pd-bg { position: absolute; inset: -6%; background: center / cover no-repeat; filter: brightness(.42); transform: translate(calc(var(--mx) * -18px), calc(var(--my) * -12px)) scale(1.04); }
+.pd-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, rgba(8,9,11,0) 40%, rgba(8,9,11,.85) 100%); }
+.pd-word { position: absolute; left: 0; right: 0; top: 4%; margin: 0; text-align: center; font: 700 25cqw/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: -.01em; text-transform: uppercase;
+  color: rgba(255,255,255,.13); white-space: nowrap; pointer-events: none; transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -6px)); }
+.pd-float { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; z-index: 1; pointer-events: none; }
+.pd-dev { pointer-events: auto; }
+.pd-desk { position: relative; --h: 42cqw; height: var(--h); width: calc(var(--h) * var(--dw, 1.42)); transform-style: preserve-3d;
+  --bx: 26deg; --by: -16deg; --bz: -12deg;
+  transform: rotateX(calc(var(--bx) - var(--l) * 14deg - var(--my) * 9deg)) rotateY(calc(var(--by) + var(--mx) * 16deg + var(--l) * 10deg)) rotateZ(calc(var(--bz) + var(--l) * 8deg)) scale(calc(1 - var(--l) * .03)); }
+.pd-dev { position: absolute; transform-style: preserve-3d; transform-origin: 50% 100%; transform: translateZ(calc(var(--z, 0px) + var(--lift, 0px))) rotateX(var(--tx, 0deg)) scale(var(--k, 1)); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
+.pd-body { position: absolute; inset: 0; border-radius: inherit; background: #1b1c21; animation: pd-bob var(--bob, 6s) ease-in-out var(--ph, 0s) infinite alternate;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), -6px 10px 0 -1px #050506, -6px 10px 0 0 rgba(255,255,255,.06); }
+@keyframes pd-bob { from { transform: translate3d(0, -2.2%, 0); } to { transform: translate3d(0, 2.2%, 10px); } }
+.pd-dev video { position: absolute; display: block; object-fit: cover; background: #000; aspect-ratio: auto; }
+.pd-dev.is-phone { height: 80%; aspect-ratio: 402 / 856; border-radius: 12% / 5.6%; }
+.pd-dev.is-phone video { inset: .7% 1.5%; width: 97%; height: 98.6%; border-radius: 10.4% / 4.8%; }
+.pd-dev.is-tablet { height: 100%; aspect-ratio: 1262 / 1802; border-radius: 6% / 4.2%; }
+.pd-dev.is-tablet video { inset: .9% 1.27%; width: 97.46%; height: 98.2%; border-radius: 4.6% / 3.2%; }
+.pd-dev.is-tabletl { height: 74%; aspect-ratio: 1500 / 1050; border-radius: 4.2% / 6%; }
+.pd-dev.is-tabletl video { inset: 1.24% .87%; width: 98.26%; height: 97.52%; border-radius: 3.4% / 4.9%; }
+@media (hover: hover) and (pointer: fine) {
+  .pd-desk:has(.pd-dev:hover) .pd-dev:not(:hover) { filter: brightness(.6); }
+  .pd-dev:hover { --k: 1.02; --lift: calc(190px - var(--z, 0px)); z-index: 9; }
+}
+.pd-scene.is-one .pd-dev { position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 100%; }
+.pd-scene.is-one .pd-desk { width: auto; display: grid; place-items: center; }
+/* a light ground: the bench grey of the Czinger site */
+.pd-scene.is-light { background: radial-gradient(90% 80% at 40% 35%, #eef0f1, #ced0d1 55%, #b4b7b9); }
+.pd-scene.is-light::after { background: radial-gradient(120% 90% at 50% 45%, rgba(206,208,209,0) 55%, rgba(150,153,156,.45) 100%); }
+.pd-scene.is-light .pd-word { color: rgba(10,10,10,.07); }
+.pd-scene.is-light .pd-desk { --bx: 24deg; --by: -16deg; --bz: 0deg;
+  transform: rotateX(calc(var(--bx) - var(--my) * 5deg)) rotateY(calc(var(--by) + var(--mx) * 7deg)) scale(calc(1 - var(--l) * .02)); }
+.pd-scene.is-light .pd-float { inset: 2% 0 -2%; }
+@media (hover: hover) and (pointer: fine) { .pd-scene.is-light .pd-desk:has(.pd-dev:hover) .pd-dev:not(:hover) { filter: brightness(.85) saturate(.8); } }
+@media (max-width: 991px) { .pd-scene { height: 112vw; } .pd-desk { --h: 60cqw; } .pd-scene.is-wide .pd-desk { --h: 52cqw; } }
+@media (prefers-reduced-motion: reduce) { .pd-float, .pd-body { animation: none; } .pd-dev { transition: none; } .pd-desk { transform: rotateX(18deg) rotateY(-10deg) rotateZ(-8deg); } }
 .pd-pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
 .pd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); align-items: start; }
 /* the right column holds still while the screens pass */
@@ -77,11 +119,10 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 .pd.is-in .pd-spec div::after { transform: scaleX(1); }
 .pd-steps::before { transform: scaleY(0); transition: transform 1.1s cubic-bezier(.65,0,.35,1) .5s; }
 .pd.is-in .pd-steps::before { transform: scaleY(1); }
-.pd-shot.is-wait img { opacity: 0; transition: none; }
+.pd-shot.is-wait img, .pd-shot.is-wait video { opacity: 0; transition: none; }
 /* the step nodes stand outside their item: the mask leaves room for them */
 .pd .pd-steps li.rv { clip-path: inset(0 0 100% -40px); }
 .pd.is-in .pd-steps li.rv { clip-path: inset(-6px 0 -2px -40px); }
-html.pd-open .pf-ver { visibility: hidden; }
 @media (max-width: 991px) {
   .pd-in { display: flex; flex-direction: column; }
   .pd-media, .pd-shots { display: contents; }
@@ -137,6 +178,33 @@ PD_JS = r'''
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function visible(){ return PDO.filter(function(s){ var a = document.querySelector('#pf2-grid a[data-slug="' + s + '"]'); return !a || !a.hidden; }); }
   function catLabel(d){ if (d.cat) return d.cat; return d.cats.filter(function(c){ return LABEL[c]; }).map(function(c){ return LABEL[c]; }).join(' / ') || 'Dealer website'; }
+  var filmIO = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { if (v.dataset.held) return; v.preload = 'auto'; v.play().catch(function(){}); } else v.pause(); }); }, { root: null, threshold: .3 });
+  // the scene follows the mouse: the plane lifts towards the viewer and turns after the pointer, the word and the backdrop
+  // move less (depth), and all of it settles back on leave
+  if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) (function(){
+    var el = null, t = [0, 0, 0], c = [0, 0, 0], raf = 0;
+    function draw(){
+      var d = 0; for (var i = 0; i < 3; i++) { c[i] += (t[i] - c[i]) * .07; d += Math.abs(t[i] - c[i]); }
+      if (el) { el.style.setProperty('--l', c[0].toFixed(4)); el.style.setProperty('--mx', c[1].toFixed(4)); el.style.setProperty('--my', c[2].toFixed(4)); }
+      raf = d > .0005 ? requestAnimationFrame(draw) : 0;
+    }
+    function aim(a, x, y){ t = [a, x, y]; if (!raf) raf = requestAnimationFrame(draw); }
+    pd.addEventListener('pointermove', function(e){
+      var st = e.target.closest && e.target.closest('.pd-scene');
+      if (!st) { if (t[0]) aim(0, 0, 0); return; }
+      if (st !== el) { el = st; c = [0, 0, 0]; }
+      var r = st.getBoundingClientRect();
+      aim(.6, Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)), Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)));
+    });
+    pd.addEventListener('pointerleave', function(){ aim(0, 0, 0); });
+  })();
+  // a click on a film pauses it, a second click plays it on (Alex, 2026-12-17); the observer leaves a paused film alone
+  pd.addEventListener('click', function(e){
+    var f = e.target.closest && e.target.closest('.pd-film'); if (!f) return;
+    var vs = f.querySelectorAll('video'), on = [].some.call(vs, function(v){ return !v.paused; });
+    [].forEach.call(vs, function(v){ if (on) { v.dataset.held = '1'; v.pause(); } else { delete v.dataset.held; v.preload = 'auto'; v.play().catch(function(){}); } });
+    f.classList.toggle('is-held', on);
+  });
   function lum(hex){ var n = parseInt(hex.slice(1), 16); return (.2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; }
   function render(slug){
     var d = PD[slug], i = PDO.indexOf(slug); cur = slug;
@@ -165,7 +233,19 @@ PD_JS = r'''
       var fig = function(s, k){ return '<figure class="pd-shot"><figcaption class="pd-cap"><b>/' + pad(k + 1) + '</b></figcaption><img alt="' + esc(d.name) + ' website, screen ' + (k + 1) + '" src="' + base + pad(k + 1) + '.webp" width="' + s[0] + '" height="' + s[1] + '"' + (k ? ' loading="lazy"' : '') + '></figure>'; };
       h = n ? fig(d.shots[0], 0) + (n > 1 ? '<div class="pd-cols">' + d.shots.slice(1).map(function(s, k){ return fig(s, k + 1); }).join('') + '</div>' : '') : '<p class="pd-sub">Screens to come.</p>';
     }
+    if (d.films) h = d.films.map(function(f, k){
+      var vid = function(src, w, ht, pre, label){ return '<video muted loop playsinline preload="' + pre + '" poster="' + src + '.webp" width="' + w + '" height="' + ht + '" aria-label="' + esc(d.name + ', ' + label) + '"><source src="' + src + '.mp4" type="video/mp4"></video>'; };
+      var body = f.devices
+        ? '<div class="pd-scene' + (f.devices.length < 2 ? ' is-one' : '') + (f.theme ? ' is-' + f.theme : '') + (f.wide ? ' is-wide' : '') + '">' + (f.bg ? '<div class="pd-bg" style="background-image:url(' + f.bg + ')"></div>' : '') + (f.word ? '<p class="pd-word" aria-hidden="true">' + esc(f.word) + '</p>' : '')
+          + '<div class="pd-float"><div class="pd-desk"' + (f.dw ? ' style="--dw:' + f.dw + '"' : '') + '>' + f.devices.map(function(v){
+            var tl = v.kind === 'tabletl', tab = v.kind === 'tablet' || tl, ph = !tab, w = tl ? 1474 : tab ? 1230 : 780, ht = tl ? 1024 : tab ? 1770 : 1688;
+            var cls = 'pd-dev is-' + (ph ? 'phone' : v.kind);
+            var inner = vid(v.src, w, ht, 'none', v.label);
+            return '<div class="' + cls + '" style="' + (v.at || '') + '"><div class="pd-body">' + inner + '</div></div>'; }).join('') + '</div></div></div>'
+        : vid(f.src, 1440, 900, k ? 'none' : 'auto', f.label);
+      return '<figure class="pd-shot pd-film"><figcaption class="pd-cap"><b>/F' + (k + 1) + '</b>' + esc(f.label) + '</figcaption>' + body + '</figure>'; }).join('') + h;
     $('pd-shots').innerHTML = h;
+    filmIO.disconnect(); if (!RM) pd.querySelectorAll('.pd-film video').forEach(function(v){ filmIO.observe(v); });
   }
   // card zoom: a copy of the clicked screen flies from its place onto the panel's first screen (and back on close)
   function fly(fromR, toR, src, back, done){
@@ -176,7 +256,7 @@ PD_JS = r'''
     sh.animate([{ transform: t0 }, { transform: 'none' }], { duration: back ? 560 : 760, easing: 'cubic-bezier(.65,0,.2,1)' }).finished.then(function(){ done(sh); });
   }
   function fade(sh){ sh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.then(function(){ sh.remove(); }); }
-  function firstBox(){ var f = pd.querySelector('.pd-shot img'); if (!f) return null; var r = f.getBoundingClientRect(); return { img: f, r: { left: r.left, top: r.top, width: r.width, height: Math.min(r.height, r.width * .625) } }; }
+  function firstBox(){ var f = pd.querySelector('.pd-shot img, .pd-shot video'); if (!f) return null; var r = f.getBoundingClientRect(); return { img: f, r: { left: r.left, top: r.top, width: r.width, height: Math.min(r.height, r.width * .625) } }; }
   function open(slug, src, push){
     if (!PD[slug]) return;
     var was = pd.classList.contains('is-open');
@@ -188,7 +268,7 @@ PD_JS = r'''
     var fb = firstBox();
     if (src && fb && !RM && !was && fb.r.top < innerHeight - 80) {
       var fig = fb.img.closest('.pd-shot'); fig.classList.add('is-wait');
-      fly(src.r, fb.r, src.src, false, function(sh){ fig.classList.remove('is-wait'); if (fb.img.complete) fade(sh); else { fb.img.addEventListener('load', function(){ fade(sh); }, { once: true }); setTimeout(function(){ if (sh.isConnected) fade(sh); }, 1400); } });
+      fly(src.r, fb.r, src.src, false, function(sh){ fig.classList.remove('is-wait'); if (fb.img.tagName === 'VIDEO' ? fb.img.readyState > 1 : fb.img.complete) fade(sh); else { fb.img.addEventListener(fb.img.tagName === 'VIDEO' ? 'loadeddata' : 'load', function(){ fade(sh); }, { once: true }); setTimeout(function(){ if (sh.isConnected) fade(sh); }, 1400); } });
     }
     requestAnimationFrame(function(){ pd.classList.add('is-open'); pd.querySelector('.pd-x').focus({ preventScroll: true }); setTimeout(function(){ pd.classList.add('is-in'); }, was ? 30 : 140); });
   }
@@ -197,7 +277,7 @@ PD_JS = r'''
     var o = origin, fb = firstBox(); origin = null; cur = null; pushed = false;
     if (o && fb && !RM && pd.scrollTop < 120 && o.el.isConnected) {
       var r = o.el.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight && r.width > 0) fly(fb.r, { left: r.left, top: r.top, width: r.width, height: r.height }, fb.img.currentSrc || fb.img.src, true, fade);
+      if (r.bottom > 0 && r.top < innerHeight && r.width > 0) fly(fb.r, { left: r.left, top: r.top, width: r.width, height: r.height }, fb.img.poster || fb.img.currentSrc || fb.img.src, true, fade);
     }
     pd.classList.remove('is-open', 'is-in'); root.classList.remove('pd-open'); if (main) main.inert = false;
     if (o && o.a && o.a.isConnected) { try { o.a.focus({ preventScroll: true }); } catch (e) {} }

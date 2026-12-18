@@ -11,9 +11,7 @@ from PIL import Image
 PR_DIR, ES_DIR, FEAT, RAW = sys.argv[1:5]
 DW, MW = 1280, 600            # stored widths: desktop frame, phone frame
 FIRST_MAX = 12000             # a home page is shown whole, up to this height (desktop px at 1440)
-ORDER = ['czinger-miami', 'ferrari-of-puerto-rico', 'prestige-marine', 'vegas-auto-gallery', 'pagani-of-miami',
-         'ferrari-genuine-store', 'dupont-registry-select', 'gunther-werks-miami', 'ferrari-purosangue-agt',
-         'karma-of-fuquay', 'zt-automotive', 'tarmac-motors', 'rimac-central-florida']
+ORDER = ["czinger-miami", "ferrari-of-puerto-rico", "ferrari-genuine-store", "prestige-marine", "vegas-auto-gallery", "pagani-of-miami"]   # trimmed to these six (Alex, 2026-12-17: 'uberi poka vse ostal'nye')
 
 
 def save(src, dst, width, crop_h=None, crop_w=None, dpr=1):
@@ -122,6 +120,8 @@ if r:
         'specs': [['Client', r['title'] or 'Rimac Central Florida'], ['Category', 'Rimac dealer website'], ['Service', 'Web Site Development'],
                   ['Screens', '%02d' % len(r['shots'])], ['In portfolio since', r['year']], ['Status', 'Design preview']],
         'pal': r['pal'], 'palsrc': 'sampled'}
+
+if 'czinger-miami' in E: E['czinger-miami']['films'] = [{"src": "media/case/czinger-miami/film-b", "label": "Film"}, {"label": "Phone, tablet, phone", "word": "Czinger", "bg": "media/case/czinger-miami/stage-bg-placeholder.webp", "devices": [{"src": "media/case/czinger-miami/home-phone", "kind": "phone", "label": "home page on a phone", "at": "left:0;bottom:-6%;--z:80px;--bob:6s;--ph:0s;z-index:2"}, {"src": "media/case/czinger-miami/home-tablet-l", "kind": "tabletl", "label": "home page on a tablet", "at": "left:10%;top:4%;--z:0px;--bob:7.2s;--ph:-3s;z-index:1"}, {"src": "media/case/czinger-miami/spyder-phone", "kind": "phone", "label": "21C Spyder page on a phone", "at": "right:0;top:18%;--z:150px;--bob:6s;--ph:-6s;z-index:3"}]}, {"src": "media/case/czinger-miami/spyder-scroll", "label": "Scroll, 21C Spyder page"}]   # film B (two directors) + a plain scroll of the Spyder page (Alex, 2026-12-17)
 
 OWN = []
 for slug in ORDER:

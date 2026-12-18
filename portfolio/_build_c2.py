@@ -23,6 +23,7 @@ UP = DOWN.replace('6 9 12 15 18 9', '6 15 12 9 18 15')
 
 lanes = ['<button class="pl-lane is-on is-hot" type="button" aria-pressed="true" data-f="all"><span class="pl-name">All</span><span class="pl-keys">%d projects</span></button>' % (len(ARCH) + len(FER))]
 for c in CATS:
+    if not count[c]: continue   # a category with no project left has no lane (portfolio trimmed, 2026-12-17)
     lanes.append('<button class="pl-lane" type="button" aria-pressed="false" data-f="%s"><span class="pl-name">%s</span><span class="pl-keys">%d projects</span></button>' % (c, LABEL[c], count[c]))
 LANES = '<nav class="pl-lanes" aria-label="Choose a category">' + ''.join(lanes) + '</nav>'
 
@@ -39,6 +40,7 @@ for o in OWN:
           'palsrc': o.get('palsrc', 'tokens')}
     if o.get('pairs'): e['pairs'] = o['pairs']
     else: e['shots'] = o['shots']
+    if o.get('films'): e['films'] = o['films']   # the case films lead the screens
     PD[o['slug']] = e
 for p in P:
     if p['slug'] in FS: continue
@@ -303,7 +305,7 @@ out = (HEAD + hdr + '\n<main class="pf2" id="service">\n' + BODY + '\n' + ftr + 
        + ', ARCH = ' + json.dumps([{'slug': p['slug'], 'name': p['name'], 'cats': p['cats'], 'href': p['href'], 'img': p['img']} for p in ARCH])
        + ', PD = ' + json.dumps(PD, ensure_ascii=False, separators=(',', ':')) + ', PDO = ' + json.dumps(list(PD.keys()))
        + ', LABEL = ' + json.dumps(LABEL) + ', CHEV = ' + json.dumps(CHEV) + ';</script>\n<script>' + JS + '</script>\n<script>' + PD_JS + '</script>\n'
-       + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n<script src="pf-switch.js?v=3" defer></script>\n</body>\n</html>\n')
+       + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n</body>\n</html>\n')
 io.open('concept-c2.html', 'w', encoding='utf-8', newline='').write(out)
 for n in ('index.html', 'index_v2.html', 'index_v3.html'):      # the portfolio's own address IS Pile 2 (a redirect would drop the page transition)
     io.open(n, 'w', encoding='utf-8', newline='').write(out)

@@ -149,4 +149,35 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   the live project pages / AAN's own hand-offs; palettes sampled from the screens or from the project's tokens. AAN's own newest
   work (Ferrari of Puerto Rico, Ferrari Genuine Store) lives in C:\____WORK\FERRARI PROJECTS and leads the Ferrari Collection.
   Run kill-ai-slop (design_dna: node external/kill-ai-slop/scripts/scan.mjs <folder>) on new page work.
+- **Portfolio versions (2026-12-17)**: Track 1/10, deleted. Pile 3 = Pile 2 with ONE sticky tab bar (Featured / All /
+  categories) that swaps the list under it (Alex: the two filter rows were "ne user friendly") and featured cases tilted as
+  if pulled off the heap. Calm (no heap, one straight lead screen, level
+  grid): "fignja", deleted. A level, template-like grid is not the answer either. Later the same day Pile 3 was deleted too: Pile 2 is THE portfolio, no version switch.
+- **Portfolio trimmed (2026-12-17, "uberi poka vse ostal'nye")**: Featured = Czinger, Ferrari of Puerto Rico, Ferrari Genuine
+  Store, Prestige Marine, Vegas Auto Gallery, Pagani of Miami (this order). All = only the first two rows (Ferrari Las Vegas,
+  Ferrari of Greenwich, Cauley Ferrari, High Rollers Hot Rods, Allegheny Trucks, Vegas Classic Muscle Cars, South Beach
+  Classics, Porsche Exchange). Everything else deleted with its media; category lanes with no project are not shown.
+- **Case films (2026-12-17)**: recorded frame by frame from AAN's own builds on GitHub Pages (Playwright, fake clock, page's
+  own Lenis). Czinger panel leads with film B (cut by two art directors from the site's moments; A and the single clips deleted). A plain,
+  human-paced scroll of a whole page (spyder-scroll.mp4, 30 s, top to footer) Alex: "da! eto horosho". Hide the scrollbar
+  gutter before recording (it left a dark 14 px strip).
+  Czinger is the TEST BED for case media (Alex, 2026-12-17: "v czinger soberem mnogie priemy, potom budem raskidyvat' i
+  pereispol'zovat'"). Every technique is built there first, numbered, then reused on other cases. Catalogue so far
+  (portfolio/_pd_part.py, data in own.json "films"):
+  P1 film: one cut from the site's own moments (two directors, film B). P2 desktop scroll: the whole page top to footer at a
+  human pace, slow on scroll scenes, fast on tables. P3 phone/tablet recordings of the same pages (390 / 820, mobile UA).
+  P4 device scene: giant project word + dark backdrop (stage-bg-placeholder.webp, Unsplash rock, ALEX REPLACES IT), devices
+  on one tilted plane at three depths, each breathing out of step, tablet half hidden behind a phone; the scene follows the
+  mouse (word and backdrop move less = depth), the device under the mouse comes IN FRONT of all the others (Alex: "na hover object vihodit vpered pokrivat' drugije") and the others dim. Tilted phone:
+  "ooooi krasivo". P5 click on any film pauses it, a second click plays on. Films play only on screen; reduced motion
+  shows posters, no float, a still plane.
+  REJECTED and deleted (Alex, 2026-12-17: "uberi etu fignju voobshe"): the site's elements as tiles on a tilted plane,
+  in every version (static grid, drifting columns, flight levels). Lessons kept: tiles rising on hover read "grubo";
+  dimming, per-frame speed easing and backdrop-filter over a moving 3D plane flicker ("morgaet").
+  REJECTED: the laptop + glass phone section ("fignja, polnaja"), removed with its code.
+  REJECTED (Alex, 2026-12-17: "kartochki vsplyvajushchie ne imeet smysla"): cards lifting out of the screen as copies of
+  the block it is showing. A copy of what is already on screen adds nothing. In the three-device scene the two phones bob
+  in opposite phase.
+  Tablets are recorded LANDSCAPE (1180 x 820): at 820 portrait the Czinger spec panel (205 mph / 23% / 30 units) spills off
+  the screen ("etot moment vse portit"). Check every recording for panels that overflow at the device width.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
