@@ -178,6 +178,57 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   REJECTED (Alex, 2026-12-17: "kartochki vsplyvajushchie ne imeet smysla"): cards lifting out of the screen as copies of
   the block it is showing. A copy of what is already on screen adds nothing. In the three-device scene the two phones bob
   in opposite phase.
+  P6 candidate (Alex's reference, 2026-12-18, MOOD!!!!/case-refs/mobile-strip-senva.png, "na budushchee"): phone screens as a
+  horizontal strip run sideways by the vertical scroll. Bare screens with no device bezel, on one dark ground, the centre one the largest
+  and the others smaller as they move away from it, each a different page of the site (hero, menu open, about, a film, contact).
+  Not built yet; try it on Czinger first, like every new case technique.
   Tablets are recorded LANDSCAPE (1180 x 820): at 820 portrait the Czinger spec panel (205 mph / 23% / 30 units) spills off
   the screen ("etot moment vse portit"). Check every recording for panels that overflow at the device width.
+- **Case page, a second way to show a case (2026-12-18, Alex: "polnocennuju page ... delaj dlja Prestige Marine")**: portfolio/prestige-marine.html, hand-built (header/footer pasted from _chrome_*.html). The case is read on the client's own sea (marine_blue.js shader ported: azure loop, pointer rings, fish) and her boat sails down the page with the scroll in the lane the words leave free, her wake drawn on the page as the course read so far; the one-scale hull row swaps the boat. Films recorded from the site (stage, phone, brand scroll, Inquire). Small words ride on ice chips (navy on bare azure measures ~3:1). The portfolio card opens it through CASEPAGE in _pd_part.py; ?p=prestige-marine still opens the panel.
+  Alex: 3/10, "ochen' slaben'ko, lodka eta tozhe ... ideja mozhet byt', no ispolnenie i prezentacija celogo proekta" (2026-12-18). Lessons: the project itself was shown small (framed films, ice boxes, a strip of thumbnails) and the decoration (a boat sailing over the page) took the stage from the work. A case page presents the WHOLE PROJECT at full size; no mascot gimmick over it. Rebuild as a NEW page, not a patch.
+  What Alex called "krasivyj moment" in it: the recorded site in its frame (radius, hairline) floating ON our live sea, so the film's water runs on into the page's water, with the "01 · Home" chip, the big serif title and the ice card beside it. Keep that. Also liked (another screenshot, same day): a CALL label, the number in a dark pill button, the hours beside it and a small dashed "Confirm" tag on an unconfirmed fact. Rebuild chosen by Alex: "Scroll drives the site" (each chapter a large recording scrubbed by the scroll).
+  Take 2 notes (2026-12-18): boxes side by side share their top AND bottom lines (Alex: "boxes u tebja vse na raznyh vysotah ... pochemu ne sledish' za akkuratnost'ju"); measure the edges in the browser before showing. The footer lies ON the last video (the surf), never on its own plate under it, and the last section fills the screen to its top with no gap. Check every recording for cut-off content (the Marine plate cards overflowed 390 px; fixed in marine_blue.css, .bplate minmax(0, 1fr)).
+  Take 2 scored 6.5/10 ("uzhe luchshe ... poka ne cepljaet"). Its title screen (big name, lede and facts on empty water, no work in sight): 2/10. A case page opens ON the work: the first screen is the recording already playing, the name beside it. The surf at the end stays FULL SCREEN (Alex: "volna v konce byla horosha na polnyj ekran"); what was too loud was the giant "Vegas Auto Gallery" title across half the screen: the next-case name is set small. Full-page screenshots of a site with pinned sections come out stitched (the boat twice, "kakie-to kuski") and short pages leave white below the footer: show pages as recordings, never as long screenshots. The first screen (Alex, 2026-12-18): the site's hero as a film that plays by itself on a loop, at a normal pace, the pointer shown as a transparent circle clicking each pill in turn (Midnight, VanDutch, Iguana, Tecnomar); no playhead or timecode under it. The loop is three periods of the site's 8.04 s water, with a 12-frame crossfade at the seam. No playhead bar or timecode under ANY film (Alex: "uberi polosu pod vsemi video"). Every section has an entrance as it scrolls in (the frame rises out of the water, the picture fills it from the foot up, the title word by word, then chip and words), the first screen most of all, started once the page and its film are ready. Sizes and lines ALWAYS line up across sections ("vsegda dolzhno byt' vyrovneno"): every frame, the phone included, stands on the same top and foot lines; measure at 1280, 1440 and 1920. The generated-artwork disclosure line was removed at Alex's request ("eto naher uberi"). Desktop layout follows the Services pages (Alex, 2026-12-18): the services .wrap width, words on the left (chip, title,
+  caption on the film's foot line), the recording on the right, a chapter rail 01/05 with arrows at the right edge; every
+  section's content sits in the VERTICAL CENTRE of the screen ("content po centru vertikal'nomu na vseh sekcijah"). Chapter 02
+  is the Czinger device scene (P4) reused: tablet + two phones (home, a boat page = the VDP) on one tilted plane over the
+  sea, in the box of a landscape frame so it keeps the lines. Recordings with site animations are made under CDP virtual
+  time (Emulation.setVirtualTimePolicy pause / advance 33 ms per frame): clock.install does not drive CSS / Web Animations,
+  and the boat swap came out 3x too fast ("lodka uletaet"). Take 3 verdict 5/10 (2026-12-18): "we lost the other brands", the site's
+  own films unused, the scroll-scrubbed films came out in jerks, no detail, the exclusive feel gone, the search and the VDP
+  missing. Rebuilt: every recording now PLAYS BY ITSELF at the site's pace (no scroll scrub); four full-screen brand plates
+  (the brands' own films from the site, logo, the site's own line, sticky, one over the other); chapters for In stock now
+  (hover side views), Search (the site's own dropdown, filter, Clear search) and the boat page (VDP). Chapter 06: four
+  devices, four DIFFERENT screens (home, inventory, VDP, Midnight brand page), no text column, its own spread and tilt
+  (Alex: "ne povtorjaj 1:1 czinger"). References Alex gave for accuracy: Behance SENVA, FoundersCard, Voyeur Verite, and the
+  work of maxshirko: one large precise picture per screen, few small words, the project inside the brand's own world.
+  Motion (Alex, 2026-12-18, ref nsbarbershop.com/barbers "eto kak primer toljko"): sections must not arrive as one block. Every layer moves
+  on its own with the scroll (giant outline chapter number, the film sliding up from below and filling from its foot, chip and each
+  title word sliding in from the column's side, caption last), and they part at different speeds when leaving. Chapters alternate
+  words | work, then work | words ("chereduj"). Intro: the site recording opens large under the header and settles into its frame
+  on scroll while the words slide in. Brand plates: a PIN STOP, the words leave upward first, then the next plate covers it.
+  Lenis on (lerp .085) with its CSS.
+  Take 4 (scroll-led layers, alternating columns, zoom-out intro, plate stops, "As it plays on the site" removed): 6.8/10 (2026-12-18).
+  Then (Alex): chapters 02-05 open like the hero (the main visual large first, on scroll it sets into its frame and the words come,
+  then the next section); 04 VDP opens full bleed; 07 + 08 merged into one chapter (rec-pages.mp4, no second Contact); brand
+  films change SIDEWAYS with an effect inside one held screen (wipe from the right, film travels in, the old one drifts left and dims).
+  Then: captions are plain words on the water, no ice card; ?sea=2 / ?sea=3 darken and saturate the sea (words turn light; default
+  first stayed azure; Alex then chose sea 3 as THE ground, words plain white with NO glow, "text ne podsvechivaj"; ?sea=1 keeps azure). Brand switch = a wave ("morskaja tema, plavnoje": the next film rolls in from the right behind a moving sea-line edge with soft foam on the crest; blinds tried and replaced); order Midnight, Tecnomar (Lambo second),
+  VanDutch, Iguana; the Iguana stacked mark is set larger (76 px) to match the wordmarks; no "Scroll" chip on the hero.
+  No glow anywhere: no foam on the wave, no glow behind words (Alex: "bez etogo uzhasnogo glow"). Brand slides slower (180svh per
+  brand; "dikaja skorost'"). PIN STOP ALWAYS ("PIN STOP nezabivaj!!!!"): each brand HOLDS with its words for the first 40% of its
+  200svh run, then the words leave upward, then the wave brings the next; zoom chapters 01-05 hold the settled frame (--len 150vh). Pantone Color of the Year 2027 scene after the hero (chip falls, rings the sea, floats): copy ONLY from the
+  fact as given ("Aqua Splash (PANTONE 14-4812), a refreshing blue-green hue announced on December 1, 2026"); US spelling "Color".
+  Brand change NOW (Alex: "ooo davaj takoj slider change!!!"): the 21st.dev "webgl-distortion-slider" shader ported to vanilla
+  WebGL on the live brand films (noisy edge sweeps right to left, both pictures stretch towards it, red/blue split on the edge),
+  driven by the scroll inside the pin stop; the wave clip-path stays only as the no-WebGL fallback.
+  Then Orbit-slider look (21st.dev ref): counter over the title, thumbs + frosted round arrows, a thin ring with the brand names on
+  its right arc, a dot with a short ray. The ring is a TIMER (Alex): resting at a stop, the dot travels from its name to the next one along the ring in 3 s (Alex: "3 sekundi"), the arc behind it, then the next
+  brand comes; any scroll or drag resets it. The change itself goes THROUGH THE CIRCLE: the next film opens as a growing circle from
+  the ring's centre (shader), the old one darkens and pushes back.
+  Plus (Alex: "dobavj da"): round arrows bottom right, drag/swipe and the keyboard arrows; all of them MOVE THE SCROLL to a brand's
+  stop (a full drag width = one brand, past a quarter it changes, else it snaps back), so the change and its stop never run apart.
+  Hero film re-recorded: under CDP virtual time the site's WebGL sea froze (rVFC never fires, seeks never finish), so the recording
+  feeds the shader the sea video's own frames (texImage2D patched, frames served via route fulfil, 25 fps mapped to 30); boat entry
+  slowed to 0.45x (WAAPI playbackRate on the hull), the pointer picks a pill every 4 s; loop 16 s = two water periods.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

@@ -1,0 +1,1403 @@
+<!doctype html>
+<html data-v2="inner" lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige Marine, case study | All Auto Network</title>
+<meta name="robots" content="noindex">
+<!-- CASE PAGE, Prestige Marine, take 2 (2026-12-18). Take 1 (a boat sailing the page over small framed films) scored 3/10 and is gone.
+     Idea: your scroll drives the site. Each chapter is a large recording of the real site, floating on Prestige Marine's own
+     live sea, and the scroll is its playhead: the boats switch, the plate arrives, the brand page runs, Inquire slides in.
+     Films recorded frame by frame from the site's review build (Playwright, fake clock, the site's own Lenis). -->
+<link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
+<script src="../fx/arrive.js?v=1"></script>
+<link rel="stylesheet" href="../services/services.css?v=26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&family=Playfair+Display:wght@400..600&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=20">
+<link rel="preload" as="image" href="media/case/prestige-marine/gen-azure-topdown-poster.jpg">
+<style>
+:root { --navy: #062843; --serif: 'Playfair Display', Georgia, serif; --sans: 'Archivo', system-ui, sans-serif;
+  --gut: clamp(16px, 4vw, 64px); --top: 104px; --ease: cubic-bezier(.2, .7, .2, 1); }
+html { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+html:has(.pm), html .pm-body { height: auto !important; overflow: visible !important; }
+body.pm-body { background: #0c8796; }
+@media (min-width: 992px) {
+  .pm-body .mast { position: fixed; }
+  .pm-body .mast::before { content: ""; position: absolute; inset: 0 0 -40px 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,11,13,.86), rgba(11,11,13,.55) 55%, rgba(11,11,13,0)); }
+  .pm-body .mast-row { position: relative; }
+}
+.pm-sea { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; background: #14b0be url(media/case/prestige-marine/gen-azure-topdown-poster.jpg) center / cover; }
+.pm-srcv { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+
+.pm { position: relative; z-index: 2; color: var(--navy); font: 400 16px/1.55 var(--sans); }
+.pm h1, .pm h2, .pm h3, .pm-next b { text-transform: none; }
+.pm a { color: inherit; }
+.pm :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+/* the site's own surfaces: ice (frost + blur + hairline) and the chip; small words never sit on bare water */
+.ice { background: rgba(233, 246, 255, .68); -webkit-backdrop-filter: blur(26px) saturate(1.15); backdrop-filter: blur(26px) saturate(1.15); border: 1px solid rgba(255, 255, 255, .6); border-radius: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: rgba(233, 246, 255, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .6); font: 500 15px/1 var(--sans); letter-spacing: .02em; }
+.big { font: 400 clamp(44px, 4.6vw, 80px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0; text-shadow: 0 0 30px rgba(233, 246, 255, .55), 0 0 3px rgba(233, 246, 255, .4); }
+
+/* ---------- opening ---------- */
+.pm-open { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 140px var(--gut) clamp(40px, 8vh, 90px); box-sizing: border-box; }
+.pm-open > div { max-width: 1100px; }
+.ch-txt .pm-name { font-size: clamp(52px, 5.6vw, 96px); line-height: .95; letter-spacing: -.02em; }
+.pm-lede { margin: 0 0 22px; padding: 18px 22px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
+.pm-facts { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 4px 22px; list-style: none; width: 100%; box-sizing: border-box; }
+.pm-open .pm-lede, .pm-open .pm-facts { max-width: 46rem; box-sizing: border-box; }
+.pm-facts li { flex: 1 1 auto; }
+.pm-facts li { padding: 14px 22px 14px 0; margin-right: 22px; border-right: 1px solid rgba(6, 40, 67, .2); }
+.pm-facts li:last-child { border: 0; margin: 0; }
+.pm-facts b { display: block; font: 600 14px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+.pm-facts span { font: 500 17px/1.3 var(--sans); }
+.pm-go { position: absolute; right: var(--gut); bottom: clamp(40px, 8vh, 90px); }
+.pm-go svg { animation: pm-bob 2.4s var(--ease) infinite; }
+@keyframes pm-bob { 50% { transform: translateY(5px); } }
+
+/* ---------- a chapter: the recording held on the water, the scroll as its playhead ---------- */
+.ch { position: relative; height: calc(100svh + var(--len, 400vh)); }
+.ch-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 380px);
+  column-gap: clamp(24px, 3vw, 48px); align-content: center; align-items: stretch; padding: var(--top) var(--gut) 40px; box-sizing: border-box; }
+.ch-film { position: relative; justify-self: end; width: min(100%, calc((100svh - var(--top) - 96px) * var(--ar, 1.6))); }
+.ch-frame { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: var(--ar, 1.6); background: #0b5d6c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
+.ch-frame video, .ch-frame img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ch--phone .ch-frame { border-radius: 40px; box-shadow: 0 0 0 8px #081a26, 0 0 0 9px rgba(255,255,255,.35), 0 30px 60px -26px rgba(0, 32, 48, .6); }
+.ch--phone .ch-film { justify-self: center; }
+/* the words stand on the frame's lines: chip on its top edge, caption on its bottom edge */
+.ch-txt { display: grid; gap: 18px; grid-template-rows: auto auto 1fr; align-content: start; padding-bottom: 0; box-sizing: border-box; }
+.ch-txt .ch-cap { align-self: end; }
+.ch-cap { position: relative; padding: 22px 24px; min-height: 6em; }
+.ch-cap p { position: absolute; left: 24px; right: 24px; top: 22px; margin: 0; font-size: 17px; line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.ch-cap p { transition-duration: .22s, .3s; }
+.ch-cap p.on { opacity: 1; transform: none; transition-duration: .45s, .55s; transition-delay: .2s; }
+/* 02: the phone in the middle, the title on its top line, the words on its foot line */
+.ch--phone .ch-stage { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+/* the phone stands on the same top and foot lines as every landscape frame on the page: its height is theirs */
+.ch--phone .ch-film { --fh: min(calc(100svh - var(--top) - 96px), calc((100vw - 2 * var(--gut) - clamp(280px, 24vw, 380px) - clamp(24px, 3vw, 48px)) / 1.6));
+  width: calc(var(--fh) * var(--ar)); }
+.ch--phone .ch-txt--l { order: -1; grid-template-rows: auto auto; padding-bottom: 0; justify-self: end; text-align: right; max-width: 380px; }
+.ch--phone .ch-txt--l .chip { justify-self: end !important; }
+.ch--phone .ch-txt--r { grid-template-rows: 1fr; max-width: 380px; }
+/* 04: mirrored */
+.ch--flip .ch-stage { grid-template-columns: clamp(280px, 24vw, 380px) minmax(0, 1fr); }
+.ch--flip .ch-txt { order: -1; }
+.ch--flip .ch-film { justify-self: start; }
+.ch--intro .ch-txt { padding-bottom: 0; }
+
+/* ---------- closing ---------- */
+.pm-close { padding: 18vh var(--gut) 14vh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.pm-close .big { grid-column: 1 / -1; margin-bottom: 18px; }
+.pm-spec { grid-column: 1 / span 6; margin: 0; padding: 8px 26px; display: grid; grid-auto-rows: 1fr; }
+.pm-spec div { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; align-items: center; align-content: center; padding: 15px 0; border-bottom: 1px solid rgba(6, 40, 67, .16); }
+.pm-spec div:last-child { border: 0; }
+.pm-spec dt { font: 600 14px/1.45 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .72; }
+.pm-spec dd { margin: 0; font: 500 16px/1.45 var(--sans); }
+.pm-kit { grid-column: 7 / span 6; display: grid; gap: 24px; grid-template-rows: 1fr auto; }
+.pm-pal { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.55); }
+.pm-pal div { min-height: 190px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 14px/1.45 var(--sans); }
+.pm-pal b { display: block; font: 400 24px/1.1 var(--serif); margin-bottom: 6px; }
+.pm-type { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pm-type .ice { padding: 20px 22px; display: grid; align-content: start; }
+.pm-type .aa { display: block; font-size: 72px; line-height: 1; height: 72px; margin-bottom: 14px; }
+.pm-type p { margin: 0; font-size: 15px; }
+.pm-type p b { display: block; margin-bottom: 2px; }
+
+.pm-shore { position: relative; z-index: 2; min-height: 100svh; overflow: hidden; color: var(--navy); background: #e8dcc4; box-sizing: border-box; padding-bottom: var(--foot-h, 72px); }
+/* the footer lies on the surf (Alex, 2026-12-18): the shore fills the last screen to its top edge, and the footer
+   sits on its foot over a dark tide line, the mirror of the header's scrim, so the shared footer reads unchanged */
+.pm-shore::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--foot-h, 72px) + 240px); pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 16, 26, .8), rgba(4, 16, 26, .62) calc(var(--foot-h, 72px)), rgba(4, 16, 26, .22) calc(var(--foot-h, 72px) + 120px), rgba(4, 16, 26, 0)); }
+.pm-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
+.pm-shore video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pm-next { display: inline-block; text-decoration: none; color: var(--navy); }
+.pm-next small { display: block; font: 600 14px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.pm-next b { font: 400 clamp(34px, 4vw, 64px)/1 var(--serif); letter-spacing: -.015em; }
+.pm-next b span { display: inline-block; transition: transform .5s var(--ease); }
+.pm-next:hover b span { transform: translateX(14px); }
+.pm-back { display: inline-flex; align-items: center; height: 48px; margin-top: 0; padding: 0 20px; border: 1px solid var(--navy); border-radius: 6px; text-decoration: none; font: 600 15px/1 var(--sans); color: var(--navy); }
+.pm-back:hover { background: var(--navy); color: #fff; }
+
+@media (max-width: 1023px) {
+  .ch-txt { padding-bottom: 0; grid-template-rows: none; }
+  :root { --top: 84px; }
+  .ch-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; row-gap: 18px; padding-bottom: 24px; }
+  .ch-film { justify-self: center; width: min(100%, calc((100svh - var(--top) - 330px) * var(--ar, 1.6))); }
+  .ch-txt { gap: 12px; }
+  .ch-txt .big { font-size: clamp(30px, 7.4vw, 44px); }
+  .ch-txt .pm-name { font-size: clamp(40px, 11vw, 60px); }
+  .ch-cap { min-height: 7.4em; padding: 16px 18px; }
+  .ch-cap p { left: 18px; right: 18px; top: 16px; font-size: 16px; }
+  .ch--phone .ch-film { width: min(78%, calc((100svh - var(--top) - 300px) * var(--ar))); }
+  .ch--phone .ch-stage, .ch--flip .ch-stage { grid-template-columns: 1fr; }
+  .ch--phone .ch-txt--l { justify-self: start; text-align: left; order: -1; max-width: none; }
+  .ch--phone .ch-txt--l .chip { justify-self: start !important; }
+  .ch--phone .ch-txt--l .big { font-size: clamp(28px, 7vw, 40px); }
+  .ch--phone .ch-txt--r { max-width: none; }
+  .ch--flip .ch-txt { order: 0; }
+  .ch--flip .ch-film { justify-self: center; }
+  .pm-spec, .pm-kit { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .pm-shore::after { height: calc(var(--foot-h, 72px) + 200px); background: linear-gradient(to top, rgba(4, 16, 26, .9), rgba(4, 16, 26, .8) calc(var(--foot-h, 72px)), rgba(4, 16, 26, 0)); }
+  .pm-facts { width: auto; }
+  .pm-facts li { border: 0; margin: 0; padding: 10px 16px 10px 0; }
+  .pm-go { display: none; }
+  .pm-spec div { grid-template-columns: 1fr; gap: 4px; }
+  .pm-pal { grid-template-columns: 1fr 1fr; }
+  .pm-pal div { min-height: 130px; }
+  .pm-type { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- desktop: laid out like the service pages (Alex, 2026-12-18: "orientirovat'sja blizhe na services"):
+   the service page's own container (.wrap: 1210, 1390 past 1440), words on the left, the work on the right, the chapter
+   rail at the right edge; every chapter's work starts on the same top line, and its caption ends on the work's foot ---------- */
+@media (min-width: 1024px) {
+  :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1210px); --line-top: calc(var(--top) + 6vh); }
+  .ch-stage { width: var(--wrapw); margin-inline: auto; padding: var(--top) 72px var(--top) 0; grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); grid-template-rows: auto;
+    column-gap: clamp(48px, 6vw, 100px); align-content: center; align-items: start; }
+  .ch-txt .ch-cap { align-self: end; }
+  .ch-txt { order: -1; align-self: stretch; grid-template-rows: auto auto 1fr; height: 0; min-height: 100%; }
+  .ch-txt > .big { font-size: clamp(40px, 3.6vw, 60px); }
+  .ch-txt .pm-name { font-size: clamp(52px, 4.8vw, 84px); }
+  .ch-film, .ch--flip .ch-film { justify-self: stretch; width: 100%; }
+  .ch--flip .ch-stage { grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); }
+  .ch--flip .ch-txt { order: -1; }
+  /* chapters alternate: words | work, then work | words */
+  .ch--rev .ch-stage { grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 375px); }
+  .ch--rev .ch-txt { order: 1; }
+  /* the phone stands in the work's column, from the top line down to the foot of the screen's room */
+  .ch--phone .ch-stage { grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); }
+  /* the phone stands on the same top and foot lines as the landscape frames (their height = media column / 1.6) */
+  .ch--phone .ch-film { justify-self: center; width: calc((var(--wrapw) - 72px - clamp(300px, 26vw, 375px) - clamp(48px, 6vw, 100px)) / 1.6 * var(--ar)); }
+  .ch--phone .ch-txt--l, .ch--phone .ch-txt--r { grid-column: 1; grid-row: 1; justify-self: stretch; text-align: left; max-width: none; }
+  .ch--phone .ch-txt--l { align-content: start; }
+  .ch--phone .ch-txt--l .chip { justify-self: start !important; }
+  .ch--phone .ch-txt--r { align-content: end; }
+  .ch--phone .ch-txt > .big { font-size: clamp(40px, 3.6vw, 60px); }
+  .pm-close, .pm-shore .in { width: var(--wrapw); margin-inline: auto; padding-left: 0; padding-right: 0; }
+  @media (min-width: 1441px) { :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1390px); } }
+  /* the rail, as on the service pages: which chapter, of how many */
+  .pm-rail { position: fixed; z-index: 4; top: 50%; right: calc((100vw - var(--wrapw)) / 2); transform: translateY(-50%); display: grid; justify-items: center; gap: 10px; color: var(--navy); transition: opacity .5s; }
+  .pm-rail[hidden] { display: grid; opacity: 0; pointer-events: none; }
+  .pm-rail:not([hidden]) { opacity: calc(1 - var(--rh, 0)); }
+  .pm-rail button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 6px; }
+  .pm-rail button:hover { background: rgba(233, 246, 255, .5); }
+  .pm-rail b { font: 600 40px/1 'Big Shoulders Display', var(--sans); letter-spacing: .01em; text-shadow: 0 0 18px rgba(233, 246, 255, .6); }
+  .pm-rail small { font: 500 14px/1 var(--sans); padding-top: 8px; border-top: 1px solid rgba(6, 40, 67, .4); }
+  .pm-rail i { display: block; width: 2px; height: 110px; background: rgba(6, 40, 67, .22); position: relative; }
+  .pm-rail i::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: calc(var(--rp, 0) * 100%); background: var(--navy); }
+}
+@media (max-width: 1023px) { .pm-rail { display: none; } }
+
+/* ---------- 02: three formats on one tilted plane over the sea (the Czinger device scene, P4); the scene keeps the
+   landscape frame's box, so it stands on the same top and foot lines as every other chapter ---------- */
+.dv-film { aspect-ratio: 16 / 9; position: relative; perspective: 1700px; container-type: inline-size; --mx: 0; --my: 0; --l: 0; }
+.dv-desk { position: absolute; left: 50%; top: 50%; height: 46cqw; width: 90cqw; margin: -23cqw 0 0 -42cqw; transform-style: preserve-3d;
+  transform: rotateX(calc(10deg - var(--l) * 6deg - var(--my) * 6deg)) rotateY(calc(20deg + var(--mx) * 10deg - var(--l) * 12deg)) rotateZ(calc(5deg - var(--l) * 4deg)); }
+@property --lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --k { syntax: '<number>'; inherits: false; initial-value: 1; }
+.dv { position: absolute; transform-style: preserve-3d; transform-origin: 50% 100%; --in: 1; --out: 0;
+  transform: translate3d(0, calc((1 - var(--in)) * 95% - var(--out) * 120%), calc(var(--z, 0px) + var(--lift) - (1 - var(--in)) * 260px + var(--out) * 160px)) scale(var(--k));
+  opacity: min(1, calc(var(--in) * 1.6), calc((1 - var(--out)) * 1.6));
+  transition: --lift .7s cubic-bezier(.2, .7, .2, 1), --k .7s cubic-bezier(.2, .7, .2, 1), filter .5s ease; cursor: pointer; }
+.dv-body { position: absolute; inset: 0; border-radius: inherit; background: #081a26; animation: dv-bob var(--bob, 6s) ease-in-out var(--ph, 0s) infinite alternate;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 34px 60px -24px rgba(0, 32, 48, .6); }
+@keyframes dv-bob { from { transform: translate3d(0, -2%, 0); } to { transform: translate3d(0, 2%, 10px); } }
+.dv video { position: absolute; display: block; object-fit: cover; background: #0c3a4c; }
+.dv--ph { height: 84%; aspect-ratio: 402 / 856; border-radius: 12% / 5.6%; }
+.dv--ph video { inset: 1.6% 3.2%; width: 93.6%; height: 96.8%; border-radius: 9.6% / 4.4%; }
+.dv--tab { height: 70%; aspect-ratio: 1220 / 860; border-radius: 4% / 5.6%; }
+.dv--tab video { inset: 2.3% 1.6%; width: 96.8%; height: 95.4%; border-radius: 2.4% / 3.4%; }
+@media (hover: hover) and (pointer: fine) {
+  .dv-desk:has(.dv:hover) .dv:not(:hover) { filter: brightness(.7) saturate(.85); }
+  .dv:hover { --k: 1.02; --lift: calc(200px - var(--z, 0px)); z-index: 9 !important; }
+}
+@media (max-width: 1023px) { .dv-film { aspect-ratio: 1 / .78; } .dv-desk { height: 58cqw; width: 84cqw; margin: -29cqw 0 0 -42cqw; } }
+@media (prefers-reduced-motion: reduce) { .dv-body { animation: none; } .dv { transition: none; } }
+
+/* ---------- the brands: four full-screen plates, each the brand's own film from the site; each plate slides over the last ---------- */
+.pm-brands { position: relative; }
+/* the stop: a plate holds while its words leave upward, then the next plate slides over it */
+.pm-brands { height: calc(100svh + 3.5 * 200svh); }
+.bp-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.bp-foam { position: absolute; inset: 0; z-index: 5; pointer-events: none; filter: blur(5px); }
+.bp-foam i { position: absolute; inset: 0; background: rgba(236, 250, 255, .62); clip-path: inset(0 0 0 100%); }
+html.rm .bp-foam { display: none; }
+.pm-brands .bp { position: absolute; inset: 0; height: auto; }
+.bp video { will-change: transform; }
+html.rm .pm-brands { height: auto; } html.rm .bp-stage { position: static; height: auto; overflow: visible; } html.rm .pm-brands .bp { position: relative; height: 100svh; }
+/* the zoom chapters: the work first, large; the scroll sets it into its frame and brings the words; a cover chapter opens full bleed */
+.ch--zoom .ch-film { z-index: 2; transform-origin: 50% 50%; }
+.ch { overflow-x: clip; }
+.ch-scrim { position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(rgba(4, 22, 36, .78), rgba(4, 22, 36, 0)); }
+.bp-in > * { will-change: transform, opacity; }
+.bp { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #fff; background: #062843; }
+.bp video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bp::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
+.bp-in { position: absolute; z-index: 1; inset: 0; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; padding: calc(var(--top) + 24px) 0 clamp(40px, 8vh, 88px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 32px; }
+.bp-kick { grid-column: 1; grid-row: 1; margin: 0; display: flex; gap: 18px; align-items: baseline; font: 500 15px/1.3 var(--sans); letter-spacing: .02em; }
+.bp-kick span:first-child { text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
+.bp-kick span + span { opacity: .8; }
+.bp-no { grid-column: 2; grid-row: 1; margin: 0; font: 500 14px/1 var(--sans); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.bp-main { grid-column: 1; grid-row: 3; align-self: end; max-width: 720px; }
+.bp-mark--stack { height: 76px !important; max-width: none !important; margin-bottom: 22px !important; }
+@media (max-width: 1023px) { .bp-mark--stack { height: 60px !important; } }
+.bp-mark { display: block; height: 26px; width: auto; max-width: 240px; object-fit: contain; object-position: left center; filter: brightness(0) invert(1); margin-bottom: 26px; }
+.bp-name { margin: 0 0 18px; font: 400 clamp(52px, 6.4vw, 112px)/.98 var(--serif); letter-spacing: -.015em; }
+.bp-line { margin: 0; max-width: 44ch; font: 400 17px/1.55 var(--sans); }
+.bp-src { grid-column: 2; grid-row: 3; align-self: end; margin: 0; max-width: 20ch; text-align: right; font: 400 14px/1.4 var(--sans); opacity: .8; }
+@media (max-width: 1023px) { .bp-in { grid-template-columns: 1fr; } .bp-no { grid-column: 1; grid-row: 1; justify-self: end; } .bp-src { display: none; } .bp-kick span + span { display: none; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 1024px) { .ch--devs .ch-stage { grid-template-columns: minmax(0, 1fr); } .ch--devs .dv-film { grid-column: 1; } }
+@media (max-width: 1023px) { .ch--devs .dv-film { aspect-ratio: 1 / .86; } .ch--devs .dv-desk { height: 62cqw; width: 86cqw; margin: -31cqw 0 0 -45cqw;
+  transform: rotateX(calc(8deg - var(--l) * 4deg)) rotateY(calc(9deg - var(--l) * 6deg)) rotateZ(calc(3deg - var(--l) * 2deg)); } }
+/* ---------- entrances: each section arrives as it comes in; the first one on load ----------
+   the frame rises out of the water, the picture fills it from the foot up, the title comes word by word, then the chip and the words */
+.ch-film, .ch-txt > .chip, .ch-cap, .pm-close .big, .pm-spec, .pm-kit { transition: transform 1.3s cubic-bezier(.4, 0, .1, 1), opacity 1s cubic-bezier(.4, 0, .2, 1); }
+.ch-frame video { clip-path: inset(0 0 0 0); transition: clip-path 1.25s cubic-bezier(.7, 0, .2, 1) .15s; }
+.big .w { display: inline-block; transition: transform 1.1s cubic-bezier(.4, 0, .1, 1), opacity .9s cubic-bezier(.4, 0, .2, 1); transition-delay: calc(.25s + var(--i) * .07s); }
+.ch-txt > .chip { transition-delay: .2s; }
+.ch-cap { transition-delay: .55s; }
+.pm-spec { transition-delay: .15s; } .pm-kit { transition-delay: .3s; }
+html.js-in .ch:not(.in) .ch-film { transform: translateY(70px) scale(.94); opacity: 0; }
+html.js-in .ch:not(.in) .ch-frame video { clip-path: inset(100% 0 0 0); }
+html.js-in :is(.ch, .pm-close):not(.in) .big .w { transform: translateY(.55em); opacity: 0; }
+html.js-in .ch:not(.in) .ch-txt > .chip, html.js-in .ch:not(.in) .ch-cap, html.js-in .pm-close:not(.in) :is(.pm-spec, .pm-kit) { transform: translateY(28px); opacity: 0; }
+/* the first screen takes its time: it is the page's own entrance */
+.ch--intro .ch-film { transition-duration: 2s, 1.2s; transition-timing-function: cubic-bezier(.5, 0, .1, 1), ease; }
+.ch--intro .ch-frame video { transition-duration: 1.7s; transition-delay: .35s; }
+.ch--intro .big .w { transition-delay: calc(.6s + var(--i) * .12s); transition-duration: 1.3s, 1s; }
+.ch--intro .ch-txt > .chip { transition-delay: .45s; }
+.ch--intro .ch-cap { transition-delay: 1.1s; }
+html.js-in .ch--intro:not(.in) .ch-film { transform: translateY(120px) scale(.9); }
+/* reduced motion: no playhead; each film is a still you can start with a click, every line of its caption shown */
+html.rm .ch { height: auto; }
+html.rm .ch-stage { position: relative; height: auto; padding-top: 60px; padding-bottom: 60px; }
+html.rm .ch-film { width: min(100%, 980px); }
+html.rm .ch--phone .ch-film { width: min(78%, 340px); }
+html.rm .ch-cap { min-height: 0; display: grid; gap: 10px; }
+html.rm .ch-cap p { position: static; opacity: 1; transform: none; }
+html.rm .pm-go svg { animation: none; }
+
+/* ---------- scroll-led motion: every layer of a chapter moves on its own with the scroll (number, work, chip, words, caption) ---------- */
+.ch-film { container-type: inline-size; }
+.ch-num { position: absolute; z-index: -1; left: 50%; top: 50%; font: 600 112cqw/.78 'Big Shoulders Display', var(--sans); letter-spacing: -.02em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(233, 246, 255, .72); transform: translate(-50%, -50%); pointer-events: none; user-select: none; white-space: nowrap; }
+.ch:not(.ch--devs) .ch-film { isolation: isolate; }
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+html.js-sc .ch :is(.ch-film, .ch-txt > .chip, .ch-cap, .big .w, .ch-frame, .ch-frame video) { transition: none !important; }
+html.js-sc .ch:not(.ch--devs) .ch-film { will-change: transform; }
+.pm-cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; gap: 8px; display: none; }
+.pm-cue svg { width: 14px; height: 14px; animation: pm-bob 2.4s var(--ease) infinite; }
+html.js-sc .pm-cue { display: inline-flex; }
+html.rm .ch-num { display: none; }
+
+/* captions are plain words on the water, no card */
+.ch-cap { padding: 0; min-height: 5.2em; }
+.ch-cap p, .ch-cap p { left: 0; right: 0; top: 0; font: 500 18px/1.5 var(--sans); max-width: 30ch;
+  text-shadow: 0 0 14px rgba(233, 246, 255, .9), 0 0 4px rgba(233, 246, 255, .8), 0 0 1px rgba(233, 246, 255, .9); }
+@media (max-width: 1023px) { .ch-cap { min-height: 6.4em; } .ch-cap p { left: 0; right: 0; top: 0; font-size: 16px; max-width: none; } }
+html.rm .ch-cap p { position: static; }
+/* the sea, ?sea=2 / ?sea=3: a little darker and richer; the words turn light on it */
+html[data-sea="2"] .pm-sea { filter: brightness(.68) saturate(1.4) contrast(1.06); }
+html[data-sea="3"] .pm-sea { filter: brightness(.56) saturate(1.55) contrast(1.1); }
+html[data-sea="2"] body.pm-body { background: #096a78; } html[data-sea="3"] body.pm-body { background: #06505c; }
+html[data-sea] .pm .big, html[data-sea] .ch-cap, html[data-sea] .pm-rail { color: #fff; }
+html[data-sea] .pm .big { text-shadow: none; }
+html[data-sea] .ch-cap p { text-shadow: none; }
+html[data-sea] .pm-rail b { text-shadow: none; }
+html[data-sea] .pm-rail small { border-top-color: rgba(242, 251, 255, .5); }
+html[data-sea] .pm-rail i { background: rgba(242, 251, 255, .3); } html[data-sea] .pm-rail i::after { background: #f2fbff; }
+html[data-sea] .pm-rail button:hover { background: rgba(2, 30, 48, .25); }
+html[data-sea] .ch-num { -webkit-text-stroke-color: rgba(233, 246, 255, .5); }
+
+/* ---------- Pantone Color of the Year 2027: a Pantone chip falls onto the sea, rings the water and floats ---------- */
+.pm-coty { position: relative; z-index: 2; height: calc(100svh + 90vh); color: #fff; }
+.coty-stage { position: sticky; top: 0; height: 100svh; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; box-sizing: border-box; padding: var(--top) 72px 40px 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 100px); align-items: center; }
+.coty-txt { display: grid; gap: 22px; justify-items: start; max-width: 520px; }
+.coty-txt .big { color: #fff; text-shadow: none; }
+.coty-txt .chip { color: var(--navy); }
+.coty-line { margin: 0; font: 500 18px/1.5 var(--sans); max-width: 34ch; }
+.coty-pond { position: relative; height: 100%; display: grid; place-items: center; }
+.coty-card { width: clamp(180px, 17vw, 250px); background: #fff; color: #111; border-radius: 4px; padding: 10px 10px 18px; box-sizing: border-box;
+  display: grid; gap: 2px; font: 400 15px/1.25 var(--sans); box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; }
+.coty-chip { display: block; aspect-ratio: 1 / 1.05; background: #85ced1; border-radius: 2px; margin-bottom: 12px; }
+.coty-card b { font: 800 16px/1 var(--sans); letter-spacing: .02em; margin-bottom: 4px; }
+@media (max-width: 1023px) {
+  .coty-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: calc(var(--top) + 12px) var(--gut) 32px; row-gap: 12px; align-items: start; }
+  .coty-card { width: 150px; } .coty-line { font-size: 16px; }
+}
+html.rm .pm-coty { height: auto; } html.rm .coty-stage { position: relative; height: auto; min-height: 100svh; }
+html.rm .coty-card { transform: rotate(6deg); }
+
+/* brand change in WebGL: the films are drawn by one canvas (a noisy edge sweeps right to left, both pictures stretch towards it,
+   colours split along it); the plates above it carry only the words, and one shade sits under the words */
+.bp-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: none; }
+.bp-stage.gl .bp-gl { display: block; }
+.bp-stage.gl .bp { z-index: 1; background: transparent; }
+.bp-stage.gl .bp video { opacity: 0; }
+.bp-stage.gl .bp::after { display: none; }
+.bp-stage.gl::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
+
+/* brand arrows and drag: they move the scroll, so the change and its stop stay one thing */
+.bp-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.bp-stage:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+@media (pointer: fine) { .bp-stage { cursor: grab; } .bp-stage.drag { cursor: grabbing; } }
+.bp-nav { position: absolute; z-index: 3; right: calc((100vw - var(--wrapw, calc(100vw - 48px))) / 2); bottom: clamp(40px, 8vh, 88px); display: flex; gap: 12px; }
+.bp-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: transparent; color: #fff; cursor: pointer;
+  transition: background-color .3s, border-color .3s, color .3s, opacity .3s; }
+.bp-btn svg { width: 16px; height: 16px; }
+.bp-btn:hover { background: #fff; border-color: #fff; color: #062843; }
+.bp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.bp-btn[aria-disabled="true"] { opacity: .3; pointer-events: none; }
+@media (max-width: 1023px) { .bp-nav { right: var(--gut, 20px); bottom: 24px; } }
+html.rm .bp-nav { display: none; }
+
+/* the brand slider, after Alex's reference: counter over the title, thumbnails and frosted arrows bottom right, a thin ring
+   with the brand names on its arc and a dot that travels to the brand on screen */
+.bp-main .bp-no { margin: 0 0 18px; font: 500 15px/1 var(--sans); letter-spacing: .04em; }
+.bp-nav { align-items: center; gap: 14px; }
+.bp-thumbs { display: flex; gap: 10px; margin-right: 14px; }
+.bp-thumb { width: 48px; height: 60px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: #062843; opacity: .7;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); transition: opacity .3s, box-shadow .3s, transform .3s; }
+.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bp-thumb:hover { opacity: 1; transform: translateY(-2px); }
+.bp-thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+.bp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.bp-btn { width: 56px; height: 56px; border: 0; background: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.bp-btn:hover { background: #fff; color: #062843; }
+.bp-ring { position: absolute; z-index: 2; left: 62%; top: 50%; width: min(56vh, 40vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.bp-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bp-ring circle { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: .25; vector-effect: non-scaling-stroke; }
+.bp-ring circle { stroke-width: 1.2px; }
+.bp-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; }
+.bp-lab { position: absolute; pointer-events: auto; transform: translate(18px, -50%); white-space: nowrap; padding: 8px 4px; border: 0; background: none; color: #fff;
+  font: 600 15px/1 var(--sans); cursor: pointer; opacity: .55; transition: opacity .3s; }
+.bp-lab:hover, .bp-lab[aria-current="true"] { opacity: 1; }
+.bp-lab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 1023px) { .bp-ring { display: none; } .bp-thumbs { display: none; } }
+html.rm .bp-ring { display: none; }
+.bp-ring circle { stroke: rgba(255, 255, 255, .32); }
+.bp-ring .bp-arc { fill: none; stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.bp-ray { position: absolute; width: 72px; height: 1px; background: rgba(255, 255, 255, .7); transform-origin: 0 50%; }
+.bp-thumb[aria-current="true"] { display: none; }
+</style>
+</head>
+<body class="pf-body pm-body">
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+(function () { var v = new URLSearchParams(location.search).get('sea') || '3'; if (v === '2' || v === '3') document.documentElement.setAttribute('data-sea', v); })();</script>
+<canvas class="pm-sea" aria-hidden="true"></canvas>
+<video class="pm-srcv" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="../index_v2.html"><img src="../wp-content/themes/hello-elementor/assets/images/brand-logo.svg" alt="All Auto Network home" width="149" height="51"></a>
+    <a class="mast-tel" href="tel:8477820300" aria-label="Call (847) 782-0300"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index_v2.html">Home</a></li>
+        <li><a href="index_v2.html" aria-current="page">Portfolio</a></li>
+        <li><a href="../services/index_v2.html">Services</a></li>
+        <li><a data-off aria-disabled="true">About</a></li>
+        <li><a data-off aria-disabled="true">Contact</a></li>
+      </ul>
+      <div class="tools">
+        <a class="plate plate--line" href="tel:8477820300" aria-label="Call (847) 782-0300">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="plate plate--blue" href="../login/index_v2.html">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="pm" id="service">
+
+
+  <section class="ch ch--intro ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="pm-name">
+    <div class="ch-stage">
+      <div class="ch-film">
+        <div class="ch-frame"><video class="ch-loop" data-src="media/case/prestige-marine/hero-loop.mp4" poster="media/case/prestige-marine/hero-loop.webp" muted loop playsinline preload="auto" width="1440" height="900" aria-label="The home page hero, recorded from the site: the pointer picks each boat in turn"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">Case study · Prestige Imports</span>
+        <h1 class="big pm-name" id="pm-name">Prestige Marine</h1>
+        <div class="ch-cap">
+          <p data-t="0">The Miami boat dealer of the Prestige Imports family. The home page opens on a live sea.</p>
+          <p data-t=".25">Pick your wake: the boat you choose sails in from below, while the last one leaves off the top.</p>
+          <p data-t=".5">Each boat brings her own line. "Miami-built, family-owned." "Essential lines, refined power."</p>
+          <p data-t=".75">The pointer rings the water, and now and then a school of fish passes under the surface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-coty" aria-labelledby="pm-coty">
+    <div class="coty-stage">
+      <div class="coty-txt">
+        <span class="chip">Pantone Color of the Year 2027</span>
+        <h2 class="big" id="pm-coty">Aqua Splash.</h2>
+        <p class="coty-line">PANTONE 14-4812, a refreshing blue-green hue, announced on December 1, 2026. A Miami boat dealer could not ask for better timing.</p>
+      </div>
+      <div class="coty-pond">
+        <div class="coty-card" aria-hidden="true">
+          <i class="coty-chip"></i>
+          <b>PANTONE&#174;</b>
+          <span>14-4812</span>
+          <span>Aqua Splash</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-brands" aria-label="The brands">
+   <div class="bp-stage" tabindex="0" aria-roledescription="carousel" aria-label="The brands, drag or use the arrows">
+    <canvas class="bp-gl" aria-hidden="true"></canvas>
+    <div class="bp-ring" aria-hidden="false"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6"/><path class="bp-arc" d=""/></svg><i class="bp-ray"></i><i class="bp-dot"></i></div>
+    <div class="bp-nav">
+      <div class="bp-thumbs"></div>
+      <button type="button" class="bp-btn" data-d="-1" aria-label="Previous brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" class="bp-btn" data-d="1" aria-label="Next brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+    <article class="bp" aria-labelledby="bp-1">
+      <video data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="bp-in">
+      <p class="bp-kick"><span>The brands</span><span>The Prestige Marine brands, in their own films</span></p>
+        <div class="bp-main">
+          <p class="bp-no">01 / 04</p>
+          <img class="bp-mark" src="media/case/prestige-marine/logos/midnight.svg" alt="Midnight Express">
+          <h2 class="bp-name" id="bp-1">Midnight Express</h2>
+          <p class="bp-line">High performance center console boats built in Miami, Florida, from 34&#8217; to 60&#8217;. Family owned and operated.</p>
+        </div>
+      </div>
+    </article>
+    <article class="bp" aria-labelledby="bp-0">
+      <video data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="bp-in">
+        <div class="bp-main">
+          <p class="bp-no">02 / 04</p>
+          <img class="bp-mark" src="media/case/prestige-marine/logos/tecnomar-w.svg" alt="Tecnomar">
+          <h2 class="bp-name" id="bp-0">Tecnomar for Lamborghini 63</h2>
+          <p class="bp-line">Conceived in synergy between Automobili Lamborghini and The Italian Sea Group. Twin MAN V12, 2000 HP each.</p>
+        </div>
+      </div>
+    </article>
+    <article class="bp" aria-labelledby="bp-2">
+      <video data-src="media/case/prestige-marine/brand-vd-lines.mp4" data-src-m="media/case/prestige-marine/brand-vd-lines-m.mp4" poster="media/case/prestige-marine/brand-vd-lines.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="bp-in">
+        <div class="bp-main">
+          <p class="bp-no">03 / 04</p>
+          <img class="bp-mark" src="media/case/prestige-marine/logos/vandutch.svg" alt="VanDutch">
+          <h2 class="bp-name" id="bp-2">VanDutch</h2>
+          <p class="bp-line">Essential lines, refined power, uncompromising luxury. From the compact VanDutch 32 to the VanDutch 75, built by Cantiere del Pardo in Italy.</p>
+        </div>
+      </div>
+    </article>
+    <article class="bp" aria-labelledby="bp-3">
+      <video data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="bp-in">
+        <div class="bp-main">
+          <p class="bp-no">04 / 04</p>
+          <img class="bp-mark bp-mark--stack" src="media/case/prestige-marine/logos/iguana.png" alt="Iguana Yachts">
+          <h2 class="bp-name" id="bp-3">Iguana Yachts</h2>
+          <p class="bp-line">French luxury amphibious boats. From land to sea in seconds.</p>
+        </div>
+      </div>
+    </article>
+   </div>
+  </section>
+
+  <section class="ch ch--rev ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-stock">
+    <div class="ch-stage">
+      <div class="ch-film">
+        <span class="ch-num" aria-hidden="true">02</span>
+        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-stock.mp4" poster="media/case/prestige-marine/rec-stock.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The In stock now row on the home page, recorded from the site: the pointer rests on each boat and walks the row"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">02 · In stock now</span>
+        <h2 class="big" id="ch-stock">Every boat in one row.</h2>
+        <div class="ch-cap">
+          <p data-t="0">Every boat in stock in one row: the price, the hours, the power, length and beam.</p>
+          <p data-t=".3">Point at a boat and she turns: the photo from above gives way to her side view.</p>
+          <p data-t=".62">The arrow walks the row a boat at a time; View all inventory opens the full list.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-search">
+    <div class="ch-stage">
+      <div class="ch-film">
+        <span class="ch-num" aria-hidden="true">03</span>
+        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-search.mp4" poster="media/case/prestige-marine/rec-search.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The inventory search, recorded from the site: VanDutch picked, the length pulled up, then cleared"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">03 · Search</span>
+        <h2 class="big" id="ch-search">The search answers at once.</h2>
+        <div class="ch-cap">
+          <p data-t="0">Year, make, length and price on one line, under the film band.</p>
+          <p data-t=".14">Pick VanDutch from the site&#8217;s own list and nine boats close to four.</p>
+          <p data-t=".42">Pull the shortest length up to 46 ft and three are left.</p>
+          <p data-t=".76">Clear search brings all nine back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--rev ch--zoom ch--cover" style="--len:150vh; --ar:1.6" aria-labelledby="ch-vdp">
+    <div class="ch-stage">
+      <span class="ch-scrim" aria-hidden="true"></span>
+      <div class="ch-film">
+        <span class="ch-num" aria-hidden="true">04</span>
+        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-vdp.mp4" poster="media/case/prestige-marine/rec-vdp.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Tecnomar for Lamborghini 63 boat page, recorded from the site from top to footer"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">04 · Boat page</span>
+        <h2 class="big" id="ch-vdp">A page for every boat.</h2>
+        <div class="ch-cap">
+          <p data-t="0">The boat first, on the water: her name, price on request, Inquire and the phone.</p>
+          <p data-t=".15">The photos pass a card that stays: length, beam, draft, cabins, Inquire, and Kevin Fishman&#8217;s number.</p>
+          <p data-t=".5">A bar keeps Photos, Details, Specs and Inquire one click away, down to the similar boats.</p>
+          <p data-t=".8">At the foot, Kevin Fishman by name, and the form already set to this boat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--flip ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch4">
+    <div class="ch-stage">
+      <div class="ch-film">
+        <span class="ch-num" aria-hidden="true">05</span>
+        <div class="ch-frame"><video data-src="media/case/prestige-marine/scrub-inquire.mp4" poster="media/case/prestige-marine/inquire.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Inquire panel on a boat page"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">05 · Inquire</span>
+        <h2 class="big" id="ch4">One form on the whole site.</h2>
+        <div class="ch-cap">
+          <p data-t="0">On a boat's page, Inquire slides a panel in from the right, half the screen, the page frosted behind it.</p>
+          <p data-t=".5">The fields step in after it, and the boat is already chosen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--devs" style="--len:260vh; --ar:1.78" aria-labelledby="ch6">
+    <h2 class="sr-only" id="ch6">06 · Tablet and phone: four screens of the site</h2>
+    <div class="ch-stage">
+      <div class="ch-film dv-film">
+        <div class="dv-desk">
+          <div class="dv dv--tab" style="left:0;top:16%;--z:0px;--bob:7.2s;--ph:-3s;z-index:1"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-tablet.mp4" poster="media/case/prestige-marine/dev-tablet.webp" muted loop playsinline preload="none" width="1180" height="820" aria-label="The home page on a tablet: the pointer picks each boat in turn"></video></div></div>
+          <div class="dv dv--ph" style="left:40%;top:-2%;--z:90px;--bob:6s;--ph:0s;z-index:2"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-inv.mp4" poster="media/case/prestige-marine/dev-phone-inv.webp" muted loop playsinline preload="none" width="780" height="1688" aria-label="The inventory on a phone: the search, then every boat in stock"></video></div></div>
+          <div class="dv dv--ph" style="left:54%;top:20%;--z:170px;--bob:6.6s;--ph:-4s;z-index:4"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-boat.mp4" poster="media/case/prestige-marine/dev-phone-boat.webp" muted loop playsinline preload="none" width="780" height="1688" aria-label="A boat page on a phone, the Tecnomar for Lamborghini 63"></video></div></div>
+          <div class="dv dv--ph" style="left:68%;top:4%;--z:120px;--bob:5.6s;--ph:-2s;z-index:3"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-brand.mp4" poster="media/case/prestige-marine/dev-phone-brand.webp" muted loop playsinline preload="none" width="780" height="1688" aria-label="The Midnight Express brand page on a phone, its own film first"></video></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--rev" style="--len:0vh; --ar:1.6" aria-labelledby="ch3">
+    <div class="ch-stage">
+      <div class="ch-film">
+        <span class="ch-num" aria-hidden="true">07</span>
+        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-pages.mp4" poster="media/case/prestige-marine/rec-pages.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Tecnomar for Lamborghini 63 brand page, then the Inventory and About pages, recorded from the site"></video></div>
+      </div>
+      <div class="ch-txt">
+        <span class="chip" style="justify-self:start">07 · The other pages</span>
+        <h2 class="big" id="ch3">One template, sized by the brand.</h2>
+        <div class="ch-cap">
+          <p data-t="0">A brand page: the brand's own film first, under the brand's own mark.</p>
+          <p data-t=".13">Then the boat, and full-screen chapters whose words drive in, hold, and leave upward.</p>
+          <p data-t=".3">Views in stepped groups, the boats in stock, the other brands.</p>
+          <p data-t=".48">Inventory: the film is a band half the screen high, the filters under it, and the boats right after.</p>
+          <p data-t=".72">About: the client's own words, one paragraph to a section, down to the surf footer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pm-close" aria-labelledby="pm-close">
+    <h2 class="big" id="pm-close">Navy on azure.</h2>
+    <dl class="pm-spec ice">
+      <div><dt>Client</dt><dd>Prestige Imports (Prestige Marine)</dd></div>
+      <div><dt>Location</dt><dd>North Miami Beach, FL</dd></div>
+      <div><dt>Category</dt><dd>Boat dealer site (Prestige Imports division)</dd></div>
+      <div><dt>Brands</dt><dd>Tecnomar for Lamborghini 63, Midnight Express, VanDutch, Iguana Yachts</dd></div>
+      <div><dt>Pages</dt><dd>Home, 4 brand pages, Inventory, Sold, 9 boat pages, About, Contact</dd></div>
+      <div><dt>Typeface</dt><dd>Playfair Display, Inter Tight</dd></div>
+      <div><dt>Status</dt><dd>Client approved, 2026</dd></div>
+    </dl>
+    <div class="pm-kit">
+      <div class="pm-pal">
+        <div style="background:#062843;color:#fff"><b>Navy</b>#062843</div>
+        <div style="background:#557A95;color:#fff"><b>Accent</b>#557A95</div>
+        <div style="background:#E9F6FF;color:#062843"><b>Mist</b>#E9F6FF</div>
+        <div style="background:#087A8A;color:#fff"><b>Deep</b>#087A8A</div>
+      </div>
+      <div class="pm-type">
+        <div class="ice"><span class="aa" style="font-family:'Playfair Display',serif">Aa</span><p><b>Playfair Display</b> Headlines and boat names.</p></div>
+        <div class="ice"><span class="aa" style="font-family:'Inter Tight',sans-serif;font-weight:600">Aa</span><p><b>Inter Tight</b> Everything read or pressed.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="pm-rail" aria-label="Chapters" hidden>
+  <button type="button" data-go="-1" aria-label="Previous chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7l6-6 6 6"/></svg></button>
+  <b>01</b><small>05</small><i></i>
+  <button type="button" data-go="1" aria-label="Next chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>
+</nav>
+
+<section class="pm-shore" aria-labelledby="pm-next">
+  <video class="pm-surfv" muted loop playsinline preload="none" poster="media/case/prestige-marine/gen-surf-topdown-poster.jpg" aria-hidden="true"
+    data-src="media/case/prestige-marine/gen-surf-topdown.mp4" data-src-m="media/case/prestige-marine/gen-surf-topdown-m.mp4"></video>
+  <div class="in">
+    <a class="pm-next" id="pm-next" href="index_v2.html?p=vegas-auto-gallery"><small>Next case</small><b>Vegas Auto <span>Gallery&nbsp;&rarr;</span></b></a>
+    <a class="pm-back" href="index_v2.html">All work</a>
+  </div>
+</section>
+<footer class="foot">
+    <div class="wrap foot-row">
+      <p><span class="foot-legal">&copy; 2026 All Auto Network. All Rights Reserved.</span><span class="foot-sep"> | </span><a data-off aria-disabled="true">Privacy Policy</a> | <a data-off aria-disabled="true">Sitemap</a></p>
+      <a class="foot-tel" href="tel:8477820300"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (847) 782-0300</a>
+    </div>
+  </footer>
+
+<script src="../fx/lenis.min.js?v=1"></script>
+<script>
+(function () {
+  var RM = document.documentElement.classList.contains('rm');
+  var phone = matchMedia('(max-width: 720px)');
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var M = 'media/case/prestige-marine/';
+  if (!RM && window.Lenis) window.__lenis = new Lenis({ anchors: true, autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9 });
+  var mmss = function (s) { s = Math.max(0, Math.round(s)); return '00:' + (s < 10 ? '0' : '') + s; };
+
+  /* ---------- chapters: the scroll is the playhead ---------- */
+  var CH = [].slice.call(document.querySelectorAll('.ch')).map(function (el) {
+    return { el: el, v: el.querySelector('video'), imgs: [].slice.call(el.querySelectorAll('.ch-frame img')), bar: el.querySelector('.ch-bar i'), tc: el.querySelector('.ch-tc'),
+      knob: el.querySelector('.ch-knob'), time: el.querySelector('.ch-time'), intro: el.classList.contains('ch--intro'), devs: el.classList.contains('ch--devs'), p: 0,
+      caps: [].slice.call(el.querySelectorAll('.ch-cap p')).map(function (p) { return { p: p, at: parseFloat(p.dataset.at) }; }), frame: el.querySelector('.ch-frame'), cap: -1, page: -1, dur: 0 };
+  });
+  function load(c) {
+    if (!c.v || c.busy || c.devs) return; c.busy = true; c.v.preload = 'auto';
+    // the whole film is fetched once and played from memory: a scrub seeks on every frame, and seeking needs every byte at hand
+    fetch(c.v.dataset.src).then(function (r) { return r.blob(); }).then(function (b) { c.v.src = URL.createObjectURL(b); c.v.load(); })
+      .catch(function () { c.v.src = c.v.dataset.src; });
+    c.v.addEventListener('loadedmetadata', function () { c.dur = c.v.duration; });
+    // a poster stays up until a video has played once: drop it, so a seek paints the frame
+    c.v.addEventListener('loadeddata', function () { c.v.removeAttribute('poster'); }, { once: true });
+  }
+  /* every recording plays on its own at the site's own pace while it is on screen (a scrub by the scroll came out in jerks);
+     its caption follows the moment on screen */
+  var PLAY = CH.filter(function (c) { return c.v && !c.devs; });
+  PLAY.forEach(function (c) {
+    c.tcaps = [].slice.call(c.el.querySelectorAll('.ch-cap p[data-t]')); c.last = -1;
+    if (c.intro && !RM) { c.v.src = c.v.dataset.src; c.v.play().catch(function () {}); }
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (RM) return;
+      if (e.isIntersecting) { if (!c.v.getAttribute('src')) c.v.src = c.v.dataset.src; c.v.play().catch(function () {}); } else c.v.pause();
+    }); }, { rootMargin: '10% 0px' }).observe(c.el);
+  });
+  (function capTick() {
+    PLAY.forEach(function (c) {
+      var d = c.v.duration || 0, k = 0;
+      if (d) c.tcaps.forEach(function (p, i) { if (c.v.currentTime / d >= parseFloat(p.dataset.t)) k = i; });
+      if (k !== c.last) { c.tcaps.forEach(function (p, i) { p.classList.toggle('on', i === k); }); c.last = k; }
+    });
+    requestAnimationFrame(capTick);
+  })();
+  /* the brand plates: the brand's own film, the phone cut on a phone. The plates are stuck one over another, so only the plate on top
+     and the one sliding over it play; a covered plate rests */
+
+  /* ---------- the playhead is a handle: drag it (or arrow keys) and the page scrolls to that moment ---------- */
+  var drag = null;
+  function seekTo(c, p) {
+    var top = c.el.getBoundingClientRect().top + scrollY, span = c.el.offsetHeight - innerHeight, y = top + clamp(p, 0, 1) * span;
+    if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+  }
+  CH.forEach(function (c) {
+    if (!c.time || RM) return;
+    var bar = c.time.querySelector('.ch-bar');
+    var at = function (e) { var b = bar.getBoundingClientRect(); return (e.clientX - b.left) / b.width; };
+    c.time.addEventListener('pointerdown', function (e) { drag = c; c.time.classList.add('drag'); c.time.setPointerCapture(e.pointerId); seekTo(c, at(e)); e.preventDefault(); });
+    c.time.addEventListener('pointermove', function (e) { if (drag === c) seekTo(c, at(e)); });
+    var up = function () { if (drag === c) { drag = null; c.time.classList.remove('drag'); } };
+    c.time.addEventListener('pointerup', up); c.time.addEventListener('pointercancel', up);
+    c.time.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 0.05 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -0.05 : 0;
+      if (e.key === 'Home') d = -1; if (e.key === 'End') d = 1;
+      if (d) { e.preventDefault(); seekTo(c, c.p + d); }
+    });
+  });
+
+  function caption(c, p) {
+    var k = 0; c.caps.forEach(function (x, i) { if (p >= x.at) k = i; });
+    if (k !== c.cap) { c.caps.forEach(function (x, i) { x.p.classList.toggle('on', i === k); }); c.cap = k; }
+  }
+  function step(c) {
+    if (!c.devs) return;
+    var r = c.el.getBoundingClientRect(), span = r.height - innerHeight;
+    if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    var p = clamp(-r.top / span, 0, 1); c.p = p;
+    caption(c, p);
+    if (c.bar) c.bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (c.knob) c.knob.style.left = (p * 100).toFixed(2) + '%';
+    if (c.time) c.time.setAttribute('aria-valuenow', Math.round(p * 100));
+    if (c.devs) {
+      c.el.style.setProperty('--l', p.toFixed(3));
+      // one by one in, a short hold with all four, then one by one out
+      if (!c.dvs) c.dvs = [].slice.call(c.el.querySelectorAll('.dv'));
+      var ez = function (x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+      c.dvs.forEach(function (d, i) {
+        d.style.setProperty('--in', ez((p - 0.02 - i * 0.09) / 0.16).toFixed(3));
+        d.style.setProperty('--out', (function (x) { x = clamp(x, 0, 1); return x * x * x; })((p - 0.68 - i * 0.06) / 0.16).toFixed(3));
+      });
+      return;
+    }
+    if (c.v && !c.v.paused) c.v.pause();
+    if (c.v) {
+      if (c.dur) {
+        var t = p * (c.dur - 0.05);
+        if (!c.v.seeking && Math.abs(c.v.currentTime - t) > 0.02) c.v.currentTime = t;
+        if (c.tc) c.tc.textContent = mmss(t) + ' / ' + mmss(c.dur);
+      }
+    } else if (c.imgs.length) {
+      // the wall: every page runs from its top to its foot over the same scroll, so the long home moves fastest
+      c.imgs.forEach(function (im) {
+        var box = im.parentNode, fh = box.clientHeight, ih = box.clientWidth * im.height / im.width;
+        im.style.transform = 'translate3d(0,' + (-Math.max(0, ih - fh) * p).toFixed(1) + 'px,0)';
+      });
+    }
+  }
+  if (RM) CH.forEach(function (c) {
+    if (!c.v || c.devs) return;
+    c.v.loop = true; c.v.style.cursor = 'pointer'; c.v.tabIndex = 0;
+    var flip = function () { if (!c.v.src) c.v.src = c.v.dataset.src; if (c.v.paused) c.v.play().catch(function () {}); else c.v.pause(); };
+    c.v.addEventListener('click', flip);
+    c.v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+
+  /* ---------- entrances ---------- */
+  if (!RM && 'IntersectionObserver' in window) {
+    document.querySelectorAll('.ch .big, .pm-close .big').forEach(function (h) {
+      var words = h.textContent.trim().split(/\s+/);
+      h.innerHTML = words.map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+    });
+    document.documentElement.classList.add('js-in');
+    var secs = [].slice.call(document.querySelectorAll('.ch, .pm-close'));
+    var eio = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add('in');
+      else if (e.boundingClientRect.top > 0) e.target.classList.remove('in');   // gone below: it will arrive again
+    }); }, { rootMargin: '0px 0px -30% 0px' });
+    secs.forEach(function (el) { if (!el.classList.contains('ch--intro')) eio.observe(el); });
+    var first = document.querySelector('.ch--intro');
+    // the page's own entrance waits until there is something to show: the page loaded and the hero film ready to play
+    if (first) {
+      var fv = first.querySelector('video'), gone = false, need = 2;
+      var go = function () { if (gone || --need > 0) return; gone = true; requestAnimationFrame(function () { requestAnimationFrame(function () { first.classList.add('in'); }); }); };
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+      if (fv.readyState >= 3) go(); else fv.addEventListener('canplay', go, { once: true });
+      setTimeout(function () { need = 1; go(); }, 3500);   // never wait longer than this
+    }
+  }
+
+
+
+
+
+
+  /* ---------- scroll-led motion: each layer of a chapter has its own window and its own travel, so nothing arrives as one block ----------
+     zoom chapters (01-05): the work arrives large (04 full bleed), the scroll sets it into its frame and brings the words one by one,
+     a short hold, then the next chapter. Other chapters: the number rises slowest, the work slides up and fills from its foot,
+     chip and each word slide in from the column's side, the caption last; leaving, the layers part at different speeds. */
+  if (!RM) {
+    document.documentElement.classList.add('js-sc');
+    var ease = function (x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+    var ease2 = function (x) { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var win = function (e, s, d) { return ease((e - s) / d); };
+    var mob = function () { return innerWidth < 1024; };
+    var hdr = document.querySelector('header.mast');
+    var SC = CH.filter(function (c) { return !c.devs; }).map(function (c) {
+      return { el: c.el, intro: c.intro, zoom: c.el.classList.contains('ch--zoom'), cover: c.el.classList.contains('ch--cover'), rev: c.el.classList.contains('ch--rev'),
+        stage: c.el.querySelector('.ch-stage'), film: c.el.querySelector('.ch-film'), frame: c.frame, vid: c.el.querySelector('.ch-frame video'), num: c.el.querySelector('.ch-num'),
+        chip: c.el.querySelector('.ch-txt > .chip'), words: [].slice.call(c.el.querySelectorAll('.ch-txt .big .w')), cap: c.el.querySelector('.ch-cap'),
+        cue: c.el.querySelector('.pm-cue'), scrim: c.el.querySelector('.ch-scrim'), B: null };
+    });
+    function measure() {
+      SC.forEach(function (c) {
+        if (!c.zoom) return; c.film.style.transform = 'none';
+        var r = c.film.getBoundingClientRect(), st = c.stage.getBoundingClientRect().top, vw = innerWidth, vh = innerHeight;
+        var fy = r.top - st, s, cy;
+        if (c.cover && !mob()) { s = Math.max(vw / r.width, vh / r.height); cy = vh / 2; }
+        else {
+          var hb = hdr ? hdr.getBoundingClientRect().bottom : 70, top = Math.max(hb, 60) + 12, bot = c.intro ? 70 : 28;
+          var ah = vh - top - bot; s = Math.max(1, Math.min((vw - (mob() ? 24 : 96)) / r.width, ah / r.height)); cy = top + ah / 2;
+        }
+        c.B = { s: s, dx: vw / 2 - (r.left + r.width / 2), dy: cy - (fy + r.height / 2) };
+      });
+    }
+    measure(); addEventListener('resize', measure);
+    var started = false;
+    function put(el, a, sx, dy) {
+      if (!el) return;
+      el.style.transform = 'translate3d(' + ((1 - a) * sx).toFixed(1) + 'px,' + ((1 - a) * 26 + (dy || 0)).toFixed(1) + 'px,0)';
+      el.style.opacity = a.toFixed(3);
+    }
+    var railEl = document.querySelector('.pm-rail');
+    (function scTick() {
+      var vh = innerHeight, rh = 0;
+      SC.forEach(function (c) {
+        var r = c.el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
+        var side = mob() ? 0 : (c.rev ? 1 : -1), dist = mob() ? 0 : 90;
+        if (c.zoom) {
+          if (!c.B) return;
+          var span = Math.max(1, r.height - vh), p = clamp(-r.top / span, 0, 1), q = ease2(p / 0.5), u = 1 - q;
+          var sc = 1 + (c.B.s - 1) * u;
+          if (!c.intro || started) c.film.style.transform = 'translate3d(' + (c.B.dx * u).toFixed(1) + 'px,' + (c.B.dy * u).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+          c.frame.style.borderRadius = (10 * (c.cover ? q : 1) / sc).toFixed(2) + 'px';
+          if (c.scrim) c.scrim.style.opacity = u.toFixed(3);
+          if (r.top < vh * 0.5 && r.bottom > vh * 0.5) rh = Math.max(rh, clamp(u * 1.6, 0, 1));
+          if (c.num) { c.num.style.opacity = win(q, 0.6, 0.4).toFixed(3); c.num.style.transform = 'translate(-50%,-50%) translate3d(0,' + ((1 - win(q, 0.5, 0.5)) * 160).toFixed(1) + 'px,0)'; }
+          var zs = side || -1;
+          put(c.chip, win(q, 0.3, 0.35), zs * 120);
+          c.words.forEach(function (w, j) { put(w, win(q, 0.38 + j * 0.07, 0.35), zs * 160); });
+          put(c.cap, win(q, 0.62, 0.35), zs * 120);
+          if (c.cue) c.cue.style.opacity = clamp(1 - p * 8, 0, 1).toFixed(3);
+          return;
+        }
+        var e = clamp((vh - r.top) / vh, 0, 1.2), x = clamp(-r.top / vh, 0, 1);
+        var fa = win(e, 0.05, 0.6), fill = win(e, 0.18, 0.55);
+        c.film.style.transform = 'translate3d(0,' + ((1 - fa) * vh * 0.45 - x * vh * 0.06).toFixed(1) + 'px,0) scale(' + (0.92 + 0.08 * fa).toFixed(4) + ')';
+        c.film.style.opacity = clamp(fa * 2, 0, 1).toFixed(3);
+        if (c.vid) c.vid.style.clipPath = 'inset(' + ((1 - fill) * 100).toFixed(2) + '% 0 0 0)';
+        if (c.num) {
+          var na = win(e, 0, 0.85);
+          c.num.style.transform = 'translate(-50%,-50%) translate3d(0,' + ((1 - na) * vh * 0.7 + x * vh * 0.22).toFixed(1) + 'px,0)';
+          c.num.style.opacity = na.toFixed(3);
+        }
+        var lift = -x * vh * 0.16;
+        put(c.chip, win(e, 0.22, 0.4), side * dist * 0.8, lift);
+        c.words.forEach(function (w, j) { put(w, win(e, 0.28 + j * 0.05, 0.42), side * dist * 1.4, lift); });
+        put(c.cap, win(e, 0.5, 0.4), side * dist, lift);
+      });
+      if (railEl) railEl.style.setProperty('--rh', rh.toFixed(3));
+      requestAnimationFrame(scTick);
+    })();
+    var I = SC.filter(function (x) { return x.intro; })[0];
+    if (I) {
+      I.frame.style.opacity = '0';
+      var arrive = function () {
+        if (started) return; started = true; I.frame.style.opacity = '';
+        I.frame.animate([{ transform: 'translateY(80px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        I.vid.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1400, delay: 200, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+      };
+      if (I.vid.readyState >= 3) arrive(); else I.vid.addEventListener('canplay', arrive, { once: true });
+      setTimeout(arrive, 3000);
+    }
+  }
+
+
+  /* ---------- Colour of the Year: the chip falls with the scroll, lands, rings the water, then floats on the swell ---------- */
+  (function () {
+    var sec = document.querySelector('.pm-coty'); if (!sec || RM) return;
+    var card = sec.querySelector('.coty-card'), parts = [].slice.call(sec.querySelectorAll('.coty-txt > *')), landed = false;
+    var ez = function (x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+    parts.forEach(function (x) { x.style.opacity = '0'; });
+    (function tick() {
+      var vh = innerHeight, r = sec.getBoundingClientRect();
+      if (r.bottom > -vh * 0.2 && r.top < vh * 1.2) {
+        var p = Math.max(0, Math.min(1, -r.top / (r.height - vh))), e = Math.max(0, Math.min(1, 1 - r.top / vh)), t = performance.now() / 1000;
+        var span = r.height - vh, fall = Math.max(0, Math.min(1, (vh * 0.4 - r.top) / (vh * 0.4 + span * 0.3))), y, rot, sc = 1;
+        if (fall < 1) { y = -(vh * 0.85) * (1 - fall * fall); rot = -28 + 34 * fall; if (landed && fall < 0.8) landed = false; }
+        else {
+          var since = Math.max(0, p - 0.3);
+          y = Math.sin(t * 1.5) * 5 + Math.exp(-since * 14) * 14; rot = 6 + Math.sin(t * 1.1) * 2.2; sc = 1 - Math.exp(-since * 14) * 0.04;
+          if (!landed) { landed = true; var b = card.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.7 + scrollY;
+            if (window.__seaRing) { window.__seaRing(cx, cy, 1.6); setTimeout(function () { window.__seaRing(cx - 30, cy + 10, 0.9); }, 260); setTimeout(function () { window.__seaRing(cx + 36, cy - 6, 0.7); }, 520); } }
+        }
+        card.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+        card.style.opacity = fall === 0 ? '0' : '1';
+        parts.forEach(function (x, j) { var a = ez((p - 0.3 - j * 0.1) / 0.3); x.style.opacity = a.toFixed(3);
+          x.style.transform = 'translate3d(' + ((1 - a) * -110).toFixed(1) + 'px,' + ((1 - a) * 20).toFixed(1) + 'px,0)'; });
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  /* ---------- the brands: one held screen, the plates change sideways. Each plate's words leave upward, then the next plate opens
+     from the right edge with its film travelling in against it, while the one under it drifts left and dims ---------- */
+  var BPS = [].slice.call(document.querySelectorAll('.bp')).map(function (el) {
+    var m = el.querySelector('.bp-main');
+    return { el: el, v: el.querySelector('video'), parts: [m.querySelector('.bp-mark'), m.querySelector('.bp-name'), m.querySelector('.bp-line')],
+      side: [el.querySelector('.bp-kick'), el.querySelector('.bp-no')] };
+  });
+  var BW = document.querySelector('.pm-brands');
+  function feed(v, on) {
+    if (on) { if (!v.getAttribute('src')) v.src = innerWidth < 700 && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.paused) v.play().catch(function () {}); }
+    else if (!v.paused) v.pause();
+  }
+  // the swell: the next brand comes in from the right as a wave, its edge a moving sea line that bends most mid-way and never
+  // stops rolling, with soft foam riding the crest
+  var foam = document.querySelector('.bp-foam i');
+  function edge(w) {
+    var t = performance.now() / 1000, AM = 7, A = AM * (0.35 + 0.65 * Math.sin(Math.PI * w)), X = (1 - w) * (100 + 2 * AM) - AM, ph = t * 1.4 + w * 5, e = [];
+    for (var y = 105; y >= -5; y -= 5) e.push([X + A * Math.sin(y / 100 * Math.PI * 2.2 + ph) + A * 0.35 * Math.sin(y / 100 * Math.PI * 5.1 - ph * 1.7), y]);
+    return e;
+  }
+  function swell(w) {
+    if (w <= 0) return 'inset(0 0 0 100%)';
+    var pts = ['110% -5%', '110% 105%'];
+    edge(w).forEach(function (q) { pts.push(q[0].toFixed(2) + '% ' + q[1] + '%'); });
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  function foamAt(w) {
+    if (!foam) return;
+    if (w <= 0 || w >= 1) { foam.style.clipPath = 'inset(0 0 0 100%)'; return; }
+    var e = edge(w), k = Math.sin(Math.PI * w), a = [], b = [];
+    e.forEach(function (q) { a.push((q[0] - 1.6 * k).toFixed(2) + '% ' + q[1] + '%'); b.unshift((q[0] + 0.5).toFixed(2) + '% ' + q[1] + '%'); });
+    foam.style.clipPath = 'polygon(' + a.concat(b).join(',') + ')';
+    foam.parentNode.style.opacity = (0.4 + 0.6 * k).toFixed(3);
+  }
+
+  /* the WebGL change, after the distortion slider: two films framed like object-cover; a noisy edge sweeps in the direction of
+     travel, both pictures stretch towards it, most at the middle of the change, and the new one comes through behind it */
+  var GLB = (function () {
+    var st = document.querySelector('.bp-stage'), cv = st && st.querySelector('.bp-gl'); if (!cv || RM) return null;
+    var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false }); if (!gl) return null;
+    var VS = 'attribute vec2 position;varying vec2 vUv;void main(){vUv=position*0.5+0.5;gl_Position=vec4(position,0.0,1.0);}';
+    var FS = ['precision highp float;varying vec2 vUv;uniform sampler2D uFrom;uniform sampler2D uTo;uniform vec2 uBox;uniform vec2 uFromSize;uniform vec2 uToSize;',
+      'uniform float uProgress;uniform float uDir;uniform float uIntensity;uniform float uSplit;uniform vec2 uCtr;uniform float uR0;uniform float uR1;uniform float uPx;',
+      'vec2 cover(vec2 uv,vec2 box,vec2 img){float rb=box.x/box.y;float ri=img.x/img.y;vec2 s=rb>ri?vec2(1.0,ri/rb):vec2(rb/ri,1.0);return (uv-0.5)*s+0.5;}',
+      'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}',
+      'void main(){float p=uProgress;float e=p<0.5?4.0*p*p*p:1.0-pow(-2.0*p+2.0,3.0)/2.0;',
+      'vec2 px=vUv*uBox;float d=length(px-uCtr);float r=mix(uR0*0.2,uR1,e);',
+      'float edge=smoothstep(r-uPx,r+uPx,d);vec2 c=uCtr/uBox;',
+      'vec2 fu=(vUv-c)/(1.0+0.07*e)+c;vec4 from=texture2D(uFrom,cover(fu,uBox,uFromSize))*(1.0-0.35*e);',
+      'vec2 tu=(vUv-c)/(1.18-0.18*e)+c;float shift=uSplit*sin(p*3.14159265)*0.006*smoothstep(r*0.6,r,d);',
+      'vec2 toUv=cover(tu,uBox,uToSize);vec4 to=vec4(texture2D(uTo,toUv+vec2(shift,0.0)).r,texture2D(uTo,toUv).g,texture2D(uTo,toUv-vec2(shift,0.0)).b,1.0);',
+      'gl_FragColor=mix(to,from,edge);}'].join('\n');
+    var sh = function (t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var pos = gl.getAttribLocation(pr, 'position'); gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['uFrom', 'uTo', 'uBox', 'uFromSize', 'uToSize', 'uProgress', 'uDir', 'uIntensity', 'uSplit', 'uCtr', 'uR0', 'uR1', 'uPx'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    gl.uniform1i(U.uFrom, 0); gl.uniform1i(U.uTo, 1);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    var tx = BPS.map(function (b) {
+      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 40, 67, 255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return { t: t, v: b.v, w: 16, h: 9 };
+    });
+    function size() { var d = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); }
+    st.classList.add('gl'); size(); addEventListener('resize', size);
+    function up(k) { var e = tx[k]; if (e.v.readyState >= 2 && e.v.videoWidth) { gl.bindTexture(gl.TEXTURE_2D, e.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, e.v); e.w = e.v.videoWidth; e.h = e.v.videoHeight; } }
+    return function (a, b, p) {
+      up(a); if (b !== a) up(b);
+      gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.uBox, cv.width, cv.height);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx[a].t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx[b].t);
+      gl.uniform2f(U.uFromSize, tx[a].w, tx[a].h); gl.uniform2f(U.uToSize, tx[b].w, tx[b].h);
+      var rg = st.querySelector('.bp-ring'), cr = cv.getBoundingClientRect(), k = cv.width / (cr.width || 1), cx = cr.width * 0.62, cy = cr.height * 0.5, r0 = cr.height * 0.28;
+      if (rg && rg.offsetWidth) { var rr = rg.getBoundingClientRect(); cx = rr.left - cr.left + rr.width / 2; cy = rr.top - cr.top + rr.height / 2; r0 = rr.width / 2; }
+      var far = Math.max(Math.hypot(cx, cy), Math.hypot(cr.width - cx, cy), Math.hypot(cx, cr.height - cy), Math.hypot(cr.width - cx, cr.height - cy));
+      gl.uniform2f(U.uCtr, cx * k, (cr.height - cy) * k); gl.uniform1f(U.uR0, r0 * k); gl.uniform1f(U.uR1, far * k); gl.uniform1f(U.uPx, 1.2 * k);
+      gl.uniform1f(U.uProgress, p); gl.uniform1f(U.uDir, 1); gl.uniform1f(U.uIntensity, 0.6); gl.uniform1f(U.uSplit, 1);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  })();
+  if (BW && !RM) (function bpMove() {
+    var vh = innerHeight, r = BW.getBoundingClientRect(), n = BPS.length;
+    var near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
+    var U = clamp(-r.top / (vh * 2), 0, n), arr = clamp(1 - r.top / vh, 0, 1);
+    var ein = function (u) { var x = clamp(u, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var W = BPS.map(function (b, i) { return i === 0 ? 1 : ein((U - (i - 1) - 0.62) / 0.38); });
+    BPS.forEach(function (b, i) {
+      var w = W[i], wn = i + 1 < n ? W[i + 1] : 0;
+      feed(b.v, near && w > 0 && wn < 1);
+      if (!near) return;
+      b.el.style.clipPath = GLB ? (w > 0 ? '' : 'inset(0 0 0 100%)') : (i === 0 || w >= 1 ? '' : swell(w));
+      b.v.style.transform = 'translate3d(' + (((1 - w) * 22) - wn * 12).toFixed(2) + '%,' + (Math.sin(Math.PI * w) * 1.5 * (w < 1 ? 1 : 0)).toFixed(2) + '%,0) scale(' + (1.14 - 0.14 * w + wn * 0.05).toFixed(4) + ')';
+      b.v.style.filter = wn > 0 ? 'brightness(' + (1 - wn * 0.55).toFixed(3) + ')' : '';
+      var tin = i === 0 ? arr : clamp((U - (i - 1) - 0.9) / 0.25, 0, 1), tout = i < n - 1 ? clamp((U - i - 0.4) / 0.22, 0, 1) : 0;
+      b.parts.forEach(function (x, j) {
+        var ia = win(tin, j * 0.15, 0.6), oa = win(tout, j * 0.15, 0.55);
+        x.style.transform = 'translate3d(' + ((1 - ia) * 80).toFixed(1) + 'px,' + (-oa * vh * 0.4).toFixed(1) + 'px,0)';
+        x.style.opacity = Math.min(ia, 1 - oa).toFixed(3);
+      });
+      b.side.forEach(function (x) { if (x) x.style.opacity = Math.min(win(tin, 0.3, 0.6), 1 - win(tout, 0, 0.5)).toFixed(3); });
+    });
+    if (GLB && near) { var k = 0; W.forEach(function (w, i) { if (w > 0) k = i; }); if (k > 0 && W[k] < 1) GLB(k - 1, k, W[k]); else GLB(k, k, 0); }
+    requestAnimationFrame(bpMove);
+  })();
+
+  /* arrows, drag and keys: each moves the page's scroll to a brand's stop (or follows the hand between two), so nothing runs apart */
+  (function () {
+    var st = document.querySelector('.bp-stage'); if (!st || RM || !BW) return;
+    var n = BPS.length, btns = [].slice.call(st.querySelectorAll('.bp-btn'));
+    var unit = function () { return innerHeight * 2; }, y0 = function () { return BW.getBoundingClientRect().top + scrollY; };
+    var at = function () { return clamp((scrollY - y0()) / unit(), 0, n); };
+    var stopOf = function (i) { return y0() + (i + 0.2) * unit(); };
+    var cur = function () { return clamp(Math.floor(at() + 0.4), 0, n - 1); };
+    var to = function (y, quick) { if (window.__lenis) window.__lenis.scrollTo(y, quick ? { immediate: true, force: true } : { duration: 1.6, force: true }); else scrollTo({ top: y, behavior: quick ? 'auto' : 'smooth' }); };
+    var go = function (d) { to(stopOf(clamp(cur() + d, 0, n - 1))); };
+    btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.d); }); });
+    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    (function sync() {
+      var c = cur(); btns[0].setAttribute('aria-disabled', c === 0 ? 'true' : 'false'); btns[1].setAttribute('aria-disabled', c === n - 1 ? 'true' : 'false');
+      requestAnimationFrame(sync);
+    })();
+
+    // thumbnails and the ring: built from the plates themselves (poster, the mark's name)
+    var thumbs = st.querySelector('.bp-thumbs'), ring = st.querySelector('.bp-ring'), dot = ring && ring.querySelector('.bp-dot');
+    var ANG = [-38, -13, 12, 37], labs = [], tbs = [], Q = 0, AUTO = null, arc = ring && ring.querySelector('.bp-arc');
+    BPS.forEach(function (b, i) {
+      var name = (b.parts[0] && b.parts[0].alt) || b.el.querySelector('.bp-name').textContent;
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'bp-thumb'; t.setAttribute('aria-label', name);
+      t.innerHTML = '<img alt="" src="' + b.v.getAttribute('poster') + '">'; t.addEventListener('click', function () { to(stopOf(i)); }); thumbs.appendChild(t); tbs.push(t);
+      if (ring) { var l = document.createElement('button'); l.type = 'button'; l.className = 'bp-lab'; l.textContent = name; l.addEventListener('click', function () { to(stopOf(i)); });
+        var a = ANG[i] * Math.PI / 180; l.style.left = (50 + 50 * Math.cos(a)) + '%'; l.style.top = (50 + 50 * Math.sin(a)) + '%'; ring.appendChild(l); labs.push(l); }
+    });
+    (function ringTick() {
+      var U = at(), c = 0;
+      for (var i = 0; i < n; i++) { if (U >= i) c = i + (i < n - 1 ? clamp((U - i - 0.62) / 0.38, 0, 1) : 0); }
+      c = clamp(c, 0, n - 1);
+      if (AUTO !== null) { if (c >= AUTO - 0.002 || c < AUTO - 1.5) AUTO = null; else c = Math.max(c, AUTO); }
+      if (AUTO === null) c = Math.max(c, Math.floor(c) + Q);
+      var k = Math.floor(c), f = c - k, a = (ANG[k] + (ANG[Math.min(k + 1, n - 1)] - ANG[k]) * (f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2)) * Math.PI / 180;
+      if (dot) { dot.style.left = (50 + 50 * Math.cos(a)) + '%'; dot.style.top = (50 + 50 * Math.sin(a)) + '%'; }
+      if (arc) { var k0 = Math.floor(c + 1e-6), a0 = ANG[Math.min(k0, n - 1)] * Math.PI / 180, P = function (t) { return (50 + 49.6 * Math.cos(t)).toFixed(2) + ' ' + (50 + 49.6 * Math.sin(t)).toFixed(2); };
+        arc.setAttribute('d', a - a0 > 0.002 ? 'M' + P(a0) + ' A49.6 49.6 0 0 1 ' + P(a) : ''); }
+      var ray = ring && ring.querySelector('.bp-ray'); if (ray) { ray.style.left = dot.style.left; ray.style.top = dot.style.top; ray.style.transform = 'rotate(' + (a * 180 / Math.PI) + 'deg)'; }
+      var on = Math.round(c);
+      labs.forEach(function (l, i) { l.setAttribute('aria-current', i === on ? 'true' : 'false'); });
+      tbs.forEach(function (t, i) { t.setAttribute('aria-current', i === on ? 'true' : 'false'); });
+      requestAnimationFrame(ringTick);
+    })();
+    var T = 3000, t0 = 0, ly = -1;
+    (function timer(now) {
+      var u = at(), i = Math.floor(u), f = u - i, still = Math.abs(scrollY - ly) < 0.5 && !d0;
+      var live = ring && ring.offsetWidth && !document.hidden && i < n - 1 && f > 0.08 && f < 0.42;
+      ly = scrollY;
+      if (!live || !still) t0 = now;
+      var q = live ? clamp((now - t0) / T, 0, 1) : 0;
+      Q = q < 1 ? q * q * (3 - 2 * q) : 0;
+      if (q >= 1) { t0 = now + 1e9; AUTO = i + 1; if (window.__lenis) window.__lenis.scrollTo(stopOf(i + 1), { duration: 2.8, force: true }); else to(stopOf(i + 1)); }
+      requestAnimationFrame(timer);
+    })(performance.now());
+    var d0 = null;
+    st.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button') || e.button > 0) return;
+      d0 = { x: e.clientX, y: scrollY, i: cur(), w: st.clientWidth, moved: false };
+    });
+    addEventListener('pointermove', function (e) {
+      if (!d0) return;
+      var dx = (e.clientX - d0.x) / d0.w;
+      if (!d0.moved && Math.abs(e.clientX - d0.x) < 8) return;
+      if (!d0.moved) { d0.moved = true; st.classList.add('drag'); try { st.setPointerCapture(e.pointerId); } catch (_) {} }
+      // a full width of drag is one brand: from this stop through the change to the next
+      var y = d0.y - dx * unit(); to(clamp(y, stopOf(0), stopOf(n - 1)), true);
+    });
+    var end = function (e) {
+      if (!d0) return; var dd = d0; d0 = null; st.classList.remove('drag'); if (!dd.moved) return;
+      var dx = (e.clientX - dd.x) / dd.w, k = dx < -0.25 ? 1 : dx > 0.25 ? -1 : 0;
+      to(stopOf(clamp(dd.i + k, 0, n - 1)));
+    };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  })();
+
+  /* ---------- 02: the device scene plays on its own while on screen, follows the pointer, and the device under it comes forward ---------- */
+  [].slice.call(document.querySelectorAll('.dv-film')).forEach(function (sc) {
+    var vids = [].slice.call(sc.querySelectorAll('video'));
+    if (RM) {   // still: posters, a click plays a device
+      vids.forEach(function (v) { v.tabIndex = 0; var flip = function () { if (!v.src) v.src = v.dataset.src; if (v.paused) v.play().catch(function () {}); else v.pause(); };
+        v.addEventListener('click', flip); v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } }); });
+      return;
+    }
+    new IntersectionObserver(function (es) { es.forEach(function (e) {
+      vids.forEach(function (v) { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause(); });
+    }); }, { rootMargin: '20% 0px' }).observe(sc);
+    var tx = 0, ty = 0, mx = 0, my = 0, run = false;
+    var loop = function () { mx += (tx - mx) * .08; my += (ty - my) * .08; sc.style.setProperty('--mx', mx.toFixed(3)); sc.style.setProperty('--my', my.toFixed(3));
+      if (Math.abs(tx - mx) + Math.abs(ty - my) > .002) requestAnimationFrame(loop); else run = false; };
+    var kick = function () { if (!run) { run = true; requestAnimationFrame(loop); } };
+    sc.addEventListener('pointermove', function (e) { var b = sc.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width * 2 - 1; ty = (e.clientY - b.top) / b.height * 2 - 1; kick(); });
+    sc.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+  });
+
+
+  /* each caption box is as tall as its longest line-up, no taller: no empty glass under the words */
+  function capFit() { document.querySelectorAll('.ch-cap').forEach(function (c) {
+    var m = 0; c.querySelectorAll('p').forEach(function (p) { m = Math.max(m, p.offsetHeight); });
+    var cs = getComputedStyle(c); c.style.minHeight = Math.ceil(m + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px'; }); }
+  capFit(); addEventListener('resize', capFit); if (document.fonts) document.fonts.ready.then(capFit);
+
+  /* ---------- the chapter rail ---------- */
+  var rail = document.querySelector('.pm-rail'), railN = rail.querySelector('b'), railK = -1;
+  var chs = [].slice.call(document.querySelectorAll('.ch'));
+  rail.querySelector('small').textContent = ('0' + chs.length).slice(-2);
+  function railStep() {
+    var k = -1, p = 0, mid = innerHeight * 0.5;
+    chs.forEach(function (c, i) { var r = c.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { k = i; p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); } });
+    rail.hidden = k < 0;
+    if (k >= 0 && k !== railK) { railN.textContent = ('0' + (k + 1)).slice(-2); railK = k; }
+    rail.style.setProperty('--rp', ((k < 0 ? 0 : k + p) / chs.length).toFixed(3));
+    requestAnimationFrame(railStep);
+  }
+  railStep();
+  rail.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = clamp(railK + parseInt(b.dataset.go, 10), 0, chs.length - 1), y = chs[k].getBoundingClientRect().top + scrollY;
+    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.4 }); else window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- the shore ---------- */
+  var shore = document.querySelector('.pm-shore'), surf = shore.querySelector('video');
+  if (!RM) new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.isIntersecting) { if (!surf.src) surf.src = phone.matches ? surf.dataset.srcM : surf.dataset.src; surf.play().catch(function () {}); } else surf.pause(); }); }, { rootMargin: '300px 0px' }).observe(surf);
+
+  /* ---------- fish: the site's own school, under the surface ---------- */
+  var fishC = document.createElement('canvas'), fx = fishC.getContext('2d');
+  var FISH = [
+    { n: [18, 44], len: [26, 40], dens: [0.75, 1.35], spread: 0.5, speed: 205, wide: 0.066, fin: 0.1, flex: 0.5, wag: 11, soft: 1.1 },
+    { n: [3, 7], len: [56, 84], dens: [0.85, 1.4], spread: 0.7, speed: 140, wide: 0.082, fin: 0.1, flex: 0.4, wag: 5, soft: 1.8 }
+  ];
+  var pick = function (r) { return r[0] + Math.random() * (r[1] - r[0]); };
+  var FS = 0.75, SP = 15, Sx = new Float32Array(SP), Sy = new Float32Array(SP), Nx = new Float32Array(SP), Ny = new Float32Array(SP), Hw = new Float32Array(SP);
+  function drawFish(f, type, t) {
+    var L = f.len, W = L * type.wide, ds = L / (SP - 1), x = L * 0.3, y = 0, i;
+    for (i = 0; i < SP; i++) {
+      var q = i / (SP - 1), th = type.flex * Math.pow(q, 1.5) * Math.sin(t * type.wag + f.ph - q * 4.6) + f.bend * q;
+      Sx[i] = x; Sy[i] = y; Nx[i] = -Math.sin(th); Ny[i] = Math.cos(th);
+      Hw[i] = W * (q < 0.24 ? Math.sqrt(Math.sin((q / 0.24) * Math.PI / 2)) : Math.pow(1 - (q - 0.24) / 0.76, 1.55));
+      x -= Math.cos(th) * ds; y -= Math.sin(th) * ds;
+    }
+    fx.beginPath(); fx.moveTo(Sx[0], Sy[0]);
+    for (i = 1; i < SP; i++) fx.lineTo(Sx[i] + Nx[i] * Hw[i], Sy[i] + Ny[i] * Hw[i]);
+    for (i = SP - 1; i > 0; i--) fx.lineTo(Sx[i] - Nx[i] * Hw[i], Sy[i] - Ny[i] * Hw[i]);
+    fx.closePath();
+    var a = 3, b = 5, open = 1 + 0.2 * Math.sin(t * type.wag * 0.5 + f.ph), fl = L * type.fin;
+    [1, -1].forEach(function (side) {
+      fx.moveTo(Sx[a] + side * Nx[a] * Hw[a], Sy[a] + side * Ny[a] * Hw[a]);
+      fx.lineTo(Sx[b] + side * Nx[b] * (Hw[b] + fl * 0.62 * open) - fl * 0.5, Sy[b] + side * Ny[b] * (Hw[b] + fl * 0.62 * open));
+      fx.lineTo(Sx[b] + side * Nx[b] * Hw[b], Sy[b] + side * Ny[b] * Hw[b]);
+      fx.closePath();
+    });
+    fx.fill();
+  }
+  var school = { kind: 1, on: false, next: performance.now() + 1500, fish: [], t0: 0, dur: 11000, route: null, soft: 1 };
+  var ptrX = -9999, ptrY = -9999;
+  function spawnSchool(now) {
+    var w = innerWidth, h = innerHeight, k = clamp(w / 1440, 0.62, 1.2);
+    fishC.width = Math.ceil(w * FS); fishC.height = Math.ceil(h * FS);
+    school.kind = (school.kind + 1) % FISH.length;
+    var type = FISH[school.kind], n = Math.max(3, Math.round(pick(type.n) * (phone.matches ? 0.65 : 1)));
+    var L = pick(type.len) * k, rx = type.spread * Math.sqrt(n) * L * pick(type.dens), ry = rx * 0.38, off = rx + L + 40;
+    var routes = [
+      [[-off, h * 0.9], [w * 0.5, h * 0.96], [w + off, h * 0.86]], [[w + off, h * 0.92], [w * 0.5, h * 0.84], [-off, h * 0.95]],
+      [[-off, h * 0.16], [w * 0.45, h * 0.12], [w + off, h * 0.2]], [[w + off, h * 0.18], [w * 0.5, h * 0.24], [-off, h * 0.12]],
+      [[w * 0.03, h + off], [w * 0.05, h * 0.5], [w * 0.02, -off]]
+    ];
+    var i = Math.floor(Math.random() * routes.length); if (i === school.last) i = (i + 1) % routes.length; school.last = i;
+    school.route = routes[i];
+    var A = school.route[0], B = school.route[1], C = school.route[2];
+    var way = Math.hypot(B[0] - A[0], B[1] - A[1]) + Math.hypot(C[0] - B[0], C[1] - B[1]);
+    school.dur = way / (type.speed * k * pick([0.85, 1.2]) * (phone.matches ? 1.6 : 1)) * 1000;
+    school.soft = type.soft; school.t0 = now; school.on = true; school.fish = [];
+    for (var j = 0; j < n; j++) {
+      var ang = j * 2.39996 + Math.random() * 0.5, r = Math.sqrt((j + 0.5) / n), ox = Math.cos(ang) * r * rx, oy = Math.sin(ang) * r * ry;
+      school.fish.push({ x: A[0] + ox, y: A[1] + oy, vx: 0, vy: 0, ox: ox, oy: oy, ph: Math.random() * 6.28, len: L * (0.85 + Math.random() * 0.3), a: 0.86 + Math.random() * 0.14, ang: null, bend: 0 });
+    }
+  }
+  function stepSchool(now, dt) {
+    if (RM) return null;
+    if (!school.on) { if (now > school.next) spawnSchool(now); if (!school.on) return null; }
+    var raw = (now - school.t0) / school.dur, s = clamp(raw, 0, 1), m = 1 - s, A = school.route[0], B = school.route[1], C = school.route[2];
+    var lx = m * m * A[0] + 2 * m * s * B[0] + s * s * C[0], ly = m * m * A[1] + 2 * m * s * B[1] + s * s * C[1];
+    var dx = 2 * m * (B[0] - A[0]) + 2 * s * (C[0] - B[0]), dy = 2 * m * (B[1] - A[1]) + 2 * s * (C[1] - B[1]);
+    var lvx = dx / (school.dur / 1000), lvy = dy / (school.dur / 1000), hd = Math.atan2(dy, dx), cs = Math.cos(hd), sn = Math.sin(hd), t = now / 1000;
+    fx.setTransform(FS, 0, 0, FS, 0, 0); fx.clearRect(0, 0, innerWidth, innerHeight);
+    var visible = false, type = FISH[school.kind];
+    school.fish.forEach(function (f) {
+      var sw = 1 + 0.08 * Math.sin(t * 0.8 + f.ph);
+      var tx = lx + (f.ox * cs - f.oy * sn) * sw, ty = ly + (f.ox * sn + f.oy * cs) * sw;
+      var ax = (tx - f.x) * 6 + (lvx - f.vx) * 3.4, ay = (ty - f.y) * 6 + (lvy - f.vy) * 3.4;
+      var px = f.x - ptrX, py = f.y - ptrY, d = Math.hypot(px, py);
+      if (d < 210 && d > 0.1) { var push = (1 - d / 210) * 2600; ax += px / d * push; ay += py / d * push; }
+      f.vx += ax * dt; f.vy += ay * dt; f.x += f.vx * dt; f.y += f.vy * dt;
+      if (f.x > -60 && f.x < innerWidth + 60 && f.y > -60 && f.y < innerHeight + 60) visible = true;
+      var want = Math.atan2(f.vy, f.vx); if (f.ang === null) f.ang = hd;
+      var turn = Math.atan2(Math.sin(want - f.ang), Math.cos(want - f.ang));
+      f.ang += turn * Math.min(1, dt * 7); f.bend += (clamp(turn * 1.4, -0.7, 0.7) - f.bend) * Math.min(1, dt * 5);
+      fx.save(); fx.translate(f.x, f.y); fx.rotate(f.ang); fx.fillStyle = 'rgba(0,0,0,' + f.a.toFixed(3) + ')'; drawFish(f, type, t); fx.restore();
+    });
+    if (raw > 1 && !visible) { school.on = false; school.next = now + (phone.matches ? 1200 + Math.random() * 1000 : 4000 + Math.random() * 3000); return null; }
+    return fishC;
+  }
+
+  /* ---------- the sea: marine_blue.js's shader (azure ramp, pointer rings, fish); the water moves with the page ---------- */
+  var canvas = document.querySelector('.pm-sea'), video = document.querySelector('.pm-srcv');
+  function initSea() {
+    var gl = null;
+    try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
+    var fs = [
+'precision highp float;',
+'uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; uniform vec2 uCenter; uniform vec2 uTile; uniform float uTime; uniform float uScroll;',
+'uniform vec4 uRip[10]; uniform sampler2D uFish; uniform float uFishOn; uniform float uReady;',
+'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+'float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }',
+'float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*n(p); p = p*2.03 + 17.1; a *= .5; } return s; }',
+'float ew(vec2 f){ vec2 e = min(f, 1. - f); return smoothstep(0., .2, min(e.x, e.y)) + .0001; }',
+'vec3 tap(vec2 u){ vec2 a = fract(u), b = fract(u + vec2(.5, .5)), c = fract(u + vec2(.25, .75)); float wa = ew(a), wb = ew(b), wc = ew(c);',
+'  return (texture2D(uTex, a).rgb * wa + texture2D(uTex, b).rgb * wb + texture2D(uTex, c).rgb * wc) / (wa + wb + wc); }',
+'float luma(vec3 c){ return dot(c, vec3(.299, .587, .114)); }',
+'vec3 ramp(float t){ vec3 d = vec3(.031, .478, .541); vec3 m = vec3(.078, .690, .745); vec3 s = vec3(.400, .847, .839);',
+'  if (t < .5) return mix(d, m, max(t, 0.) / .5); return mix(m, s, (t - .5) / .5); }',
+'void main(){',
+'  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr; vec2 pp = p + vec2(0., uScroll);',
+'  vec2 disp = vec2(0.); float sh = 0.;',
+'  for (int i = 0; i < 10; i++){ vec4 r = uRip[i]; float age = uTime - r.z; if (r.w <= 0. || age < 0. || age > 3.2) continue;',
+'    vec2 d = pp - r.xy; float dist = length(d) + .001; float env = exp(-pow((dist - age * 240.) / 95., 2.)) * exp(-age * 1.15) * r.w;',
+'    float w = sin(dist * .085 - age * 10.) * env; disp += d / dist * w * 9.; sh += w; }',
+'  vec2 q = p + disp; vec2 world = uCenter + (q - uRes * .5);',
+'  vec2 warp = vec2(fbm(world / 1500. + 3.1), fbm(world / 1500. - 7.7)) - .5; vec2 uv = (world + warp * 320.) / uTile;',
+'  vec3 c = tap(uv); vec2 o = 10. / uTile;',
+'  vec3 m = (tap(uv + vec2(o.x, 0.)) + tap(uv - vec2(o.x, 0.)) + tap(uv + vec2(0., o.y)) + tap(uv - vec2(0., o.y))) * .25;',
+'  float L = luma(c), M = luma(m); float hi = max(L - M, 0.); float vt = smoothstep(.40, .90, M); float ft = smoothstep(.28, .72, fbm(world / 1100. + 40.));',
+'  float t = mix(ft, vt, .8); t = mix(.42, t, uReady); vec3 col = ramp(t);',
+'  if (uFishOn > 0.){ vec2 fq = q + vec2(sin(q.y * .04 + uTime * 1.3), cos(q.x * .035 + uTime * 1.1)) * 2.5;',
+'    vec2 fr = vec2(uFishOn * uRes.y / 900.) / uRes, fp = fq / uRes;',
+'    float fm = texture2D(uFish, fp).a * .2 + (texture2D(uFish, fp + vec2(fr.x, 0.)).a + texture2D(uFish, fp - vec2(fr.x, 0.)).a + texture2D(uFish, fp + vec2(0., fr.y)).a + texture2D(uFish, fp - vec2(0., fr.y)).a) * .12',
+'      + (texture2D(uFish, fp + fr * .7).a + texture2D(uFish, fp - fr * .7).a + texture2D(uFish, fp + fr * vec2(.7, -.7)).a + texture2D(uFish, fp + fr * vec2(-.7, .7)).a) * .08;',
+'    col = mix(col, vec3(.012, .17, .215), fm * .66); }',
+'  col += hi * 1.7 * vec3(.85, 1., 1.) * uReady; col += sh * .08;',
+'  gl_FragColor = vec4(col, 1.);',
+'}'].join('\n');
+    var mk = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+    var prog = gl.createProgram(), v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) return null;
+    gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['uTex', 'uRes', 'uDpr', 'uCenter', 'uTile', 'uTime', 'uScroll', 'uRip', 'uFish', 'uFishOn', 'uReady'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([20, 176, 190]));
+    var ready = 0, srcW = 1600, srcH = 900, dirty = false, dpr = 1, W = 0, H = 0, tile = [1600, 900], fishTex = null;
+    var poster = new Image();
+    poster.src = M + (phone.matches ? 'gen-azure-topdown-m2-poster.jpg' : 'gen-azure-topdown-poster.jpg');
+    poster.onload = function () { if (ready === 2) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, poster); srcW = poster.naturalWidth; srcH = poster.naturalHeight; ready = 1; fit(); if (RM) paint(); };
+    if (!RM) {
+      video.src = M + (phone.matches ? 'gen-azure-topdown-m2.mp4' : 'gen-azure-topdown.mp4');
+      video.play().catch(function () {});
+      var onFrame = function () { dirty = true; if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(onFrame); };
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(onFrame);
+      video.addEventListener('playing', function () { srcW = video.videoWidth; srcH = video.videoHeight; ready = 2; fit(); dirty = true; });
+      video.addEventListener('seeked', function () { dirty = true; });
+    }
+    function fit() { var s = Math.max(W / srcW, H / srcH); tile = [srcW * s, srcH * s]; }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, phone.matches ? 2 : 1.5);
+      W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height); fit();
+    }
+    resize();
+    function draw(s) {
+      if (ready === 2 && (dirty || !video.requestVideoFrameCallback) && video.readyState >= 2) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); dirty = false; }
+      var rip = new Float32Array(40); s.ripples.forEach(function (r, i) { rip.set(r, i * 4); });
+      gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uDpr, dpr);
+      gl.uniform2f(U.uCenter, tile[0] / 2, tile[1] / 2 + s.scroll);
+      gl.uniform2f(U.uTile, tile[0], tile[1]); gl.uniform1f(U.uTime, s.now / 1000); gl.uniform1f(U.uScroll, s.scroll);
+      gl.uniform4fv(U.uRip, rip);
+      gl.uniform1i(U.uFish, 1); gl.uniform1f(U.uFishOn, s.fish ? s.fishSoft : 0);
+      if (s.fish) {
+        gl.activeTexture(gl.TEXTURE1);
+        if (!fishTex) { fishTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, fishTex); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
+        else gl.bindTexture(gl.TEXTURE_2D, fishTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s.fish);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+      gl.uniform1f(U.uReady, ready ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    return { draw: draw, resize: resize };
+  }
+  var sea = initSea();
+  var ripples = [];
+  function ring(x, y, s) { ripples.unshift([x, y, performance.now() / 1000, s]); if (ripples.length > 10) ripples.length = 10; }
+  window.__seaRing = ring;
+  var lx = -999, ly = -999, lt = 0;
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') { ptrX = e.clientX; ptrY = e.clientY; }
+    if (RM) return;
+    var now = performance.now();
+    if (Math.hypot(e.clientX - lx, e.clientY - ly) > 60 && now - lt > 90) { ring(e.clientX, e.clientY + scrollY, 0.35); lx = e.clientX; ly = e.clientY; lt = now; }
+  }, { passive: true });
+  addEventListener('pointerdown', function (e) { if (!RM) ring(e.clientX, e.clientY + scrollY, 1); }, { passive: true });
+  addEventListener('resize', function () { if (sea) sea.resize(); if (RM) paint(); });
+
+  function paint() { if (sea && shore.getBoundingClientRect().top > 0) sea.draw({ now: performance.now(), scroll: scrollY, ripples: [], fish: null, fishSoft: 0 }); }
+  var fT = performance.now(), lastY = scrollY, wakeT = 0;
+  // the frame rides the sea: while the page moves, its corners cut rings into the water, harder the faster you go
+  function wake(now) {
+    var v = scrollY - lastY; lastY = scrollY;
+    if (Math.abs(v) < 2 || now - wakeT < 130) return;
+    wakeT = now;
+    var s = clamp(Math.abs(v) / 28, 0.18, 0.7);
+    CH.forEach(function (c) {
+      var r = c.el.getBoundingClientRect(); if (r.top > 0 || r.bottom < innerHeight) return;
+      var boxes = [c.frame || c.el.querySelector('.ch-film')];
+      boxes.forEach(function (b) { var q = b.getBoundingClientRect(), y = (v > 0 ? q.bottom : q.top) + scrollY;
+        ring(q.left, y, s); ring(q.right, y, s * 0.8); });
+    });
+  }
+  function frame(now) {
+    var dt = Math.min(0.05, (now - fT) / 1000); fT = now;
+    CH.forEach(step);
+    wake(now);
+    if (sea && shore.getBoundingClientRect().top > 0) sea.draw({ now: now, scroll: scrollY, ripples: ripples, fish: stepSchool(now, dt), fishSoft: school.soft });
+    requestAnimationFrame(frame);
+  }
+  if (RM) { addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true }); setTimeout(paint, 60); }
+  else requestAnimationFrame(frame);
+})();
+</script>
+<script src="../fx/mobile-chrome.js?v=4" defer></script>
+<script>
+/* the footer's own height sets how far it sinks into the shore, so it lands on the surf at any width */
+(function () { var f = document.querySelector('.foot'), r = document.documentElement;
+  function m() { r.style.setProperty('--foot-h', f.offsetHeight + 'px'); }
+  m(); addEventListener('resize', m); if (window.ResizeObserver) new ResizeObserver(m).observe(f); })();
+</script>
+</body>
+</html>

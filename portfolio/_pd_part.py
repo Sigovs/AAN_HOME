@@ -167,6 +167,7 @@ def pd_html(chev):
 PD_JS = r'''
 (function(){
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  var CASEPAGE = { 'prestige-marine': 'prestige-marine.html' };
   var pd = document.getElementById('pd'), info = pd.querySelector('.pd-info'), main = document.querySelector('main');
   // AAN's own three words for every site it builds (the website-development page, verbatim)
   var STEPS = [['Design', 'We are very passionate about our designs and take great pride in creating what we believe to be the most premier automobile websites online.'],
@@ -289,6 +290,7 @@ PD_JS = r'''
     var a = e.target.closest('[data-slug]');
     if (a && !pd.contains(a)) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (CASEPAGE[a.dataset.slug]) { e.preventDefault(); location.href = CASEPAGE[a.dataset.slug]; return; }   // a case with a page of its own (Prestige Marine, 2026-12-18)
       e.preventDefault();
       var it = a.closest('.pf2-fer-item'), img = a.querySelector('img') || (it && it.querySelector('.pf2-fig img'));
       open(a.dataset.slug, img ? { r: img.getBoundingClientRect(), src: img.currentSrc || img.src, el: img, a: a } : null, true);
