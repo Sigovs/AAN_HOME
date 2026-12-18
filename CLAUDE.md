@@ -226,6 +226,13 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   its right arc, a dot with a short ray. The ring is a TIMER (Alex): resting at a stop, the dot travels from its name to the next one along the ring in 3 s (Alex: "3 sekundi"), the arc behind it, then the next
   brand comes; any scroll or drag resets it. The change itself goes THROUGH THE CIRCLE: the next film opens as a growing circle from
   the ring's centre (shader), the old one darkens and pushes back.
+  THEN (Alex gave the 21st.dev orbit-slider code itself): rebuilt in vanilla as that component. Each brand is one screen of scroll
+  (pin stop); the change plays in time (1.2 s) as a circle opening out of the ring's dot, the old film darkening behind; the ring's
+  stroke counts 3 s, then the next brand; three words per brand ride the ring (only from the plates' own copy) and hand over round it;
+  the title swaps word by word; a reel of the next three posters; frosted arrows. The WebGL distortion change is gone.
+  VanDutch film replaced (Alex: the strobe baked into vd-lines "ochen' razdrazhaet"): brand-vd-56 = the clean first 2.68 s of the
+  VanDutch 56 4K drone run (bow towards camera), slowed 2x with motion interpolation, 0.6 s crossfade seam. Check every brand film
+  for baked flicker (frame-to-frame luma jumps) and baked text. The giant outline chapter numbers are REMOVED ("uberi cifri na fone").
   Plus (Alex: "dobavj da"): round arrows bottom right, drag/swipe and the keyboard arrows; all of them MOVE THE SCROLL to a brand's
   stop (a full drag width = one brand, past a quarter it changes, else it snaps back), so the change and its stop never run apart.
   Hero film re-recorded: under CDP virtual time the site's WebGL sea froze (rVFC never fires, seeks never finish), so the recording

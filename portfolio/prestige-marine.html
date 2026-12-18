@@ -226,7 +226,7 @@ body.pm-body { background: #0c8796; }
 /* ---------- the brands: four full-screen plates, each the brand's own film from the site; each plate slides over the last ---------- */
 .pm-brands { position: relative; }
 /* the stop: a plate holds while its words leave upward, then the next plate slides over it */
-.pm-brands { height: calc(100svh + 3.5 * 200svh); }
+.pm-brands { height: calc(100svh + 4 * 100svh); }
 .bp-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .bp-foam { position: absolute; inset: 0; z-index: 5; pointer-events: none; filter: blur(5px); }
 .bp-foam i { position: absolute; inset: 0; background: rgba(236, 250, 255, .62); clip-path: inset(0 0 0 100%); }
@@ -356,6 +356,42 @@ html.rm .coty-card { transform: rotate(6deg); }
 .bp-stage.gl::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
 
+
+/* the brands as an orbit slider (Alex's 21st.dev reference, 2026-12-18): a thin ring over the film carries three words and a dot;
+   each new brand opens out of the dot as a growing circle, the ring fills as the brand's time runs down (3 s), the words swap by line */
+.bp-stage.orb .bp { z-index: 3; background: transparent; pointer-events: none; visibility: hidden; }
+.bp-stage.orb .bp.on, .bp-stage.orb .bp.go { visibility: visible; }
+.bp-stage.orb .bp::after { display: none; }
+.bp-media { position: absolute; inset: 0; z-index: 0; background: #062843; }
+.bp-layer { position: absolute; inset: 0; overflow: hidden; }
+.bp-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.bp-stage.orb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
+.bp-fixed { z-index: 3; pointer-events: none; color: #fff; }
+.bp-orbit { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.bp-orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bp-tags { position: absolute; left: 0; top: 0; }
+.bp-tag { position: absolute; left: 0; top: 0; margin-top: -.5em; font: 500 clamp(14px, 1.2vw, 17px)/1 var(--sans); white-space: nowrap; color: #fff; }
+.bp-tag.in-ring span { display: block; transform: translateX(-100%); }
+.bp-clip { clip-path: inset(-.2em -2em); }
+.bp-w { display: inline-block; padding: .1em 0; clip-path: inset(0 -.3em); }
+.bp-w > span { display: inline-block; }
+.bp-nav { align-items: center; gap: 12px; }
+.bp-reel { position: relative; width: 152px; height: 56px; margin-right: 8px; }
+.bp-thumb { position: absolute; left: 0; top: 0; width: 44px; height: 56px; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #062843;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); transition: translate .9s cubic-bezier(.76, 0, .24, 1), opacity .9s cubic-bezier(.76, 0, .24, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
+.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bp-thumb:hover { scale: 1.06; }
+.bp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bp-stage .bp-btn { width: 48px; height: 48px; border: 0; background: rgba(255, 255, 255, .15); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff;
+  transition: background-color .5s cubic-bezier(.19, 1, .22, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
+.bp-stage .bp-btn:hover { background: rgba(255, 255, 255, .3); color: #fff; border: 0; }
+.bp-btn:active { scale: .94; }
+.bp-btn svg { width: 18px; height: 18px; }
+@media (max-width: 639px) { .bp-reel { display: none; } }
+@media (max-width: 1023px) { .bp-main .bp-no { justify-self: auto; text-align: left; } }
+html.rm .bp-orbit, html.rm .bp-reel { display: none; }
+
 /* brand arrows and drag: they move the scroll, so the change and its stop stay one thing */
 .bp-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
 .bp-stage:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
@@ -374,30 +410,8 @@ html.rm .bp-nav { display: none; }
    with the brand names on its arc and a dot that travels to the brand on screen */
 .bp-main .bp-no { margin: 0 0 18px; font: 500 15px/1 var(--sans); letter-spacing: .04em; }
 .bp-nav { align-items: center; gap: 14px; }
-.bp-thumbs { display: flex; gap: 10px; margin-right: 14px; }
-.bp-thumb { width: 48px; height: 60px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: #062843; opacity: .7;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); transition: opacity .3s, box-shadow .3s, transform .3s; }
-.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bp-thumb:hover { opacity: 1; transform: translateY(-2px); }
-.bp-thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px #fff; }
-.bp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.bp-btn { width: 56px; height: 56px; border: 0; background: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.bp-btn:hover { background: #fff; color: #062843; }
-.bp-ring { position: absolute; z-index: 2; left: 62%; top: 50%; width: min(56vh, 40vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
-.bp-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.bp-ring circle { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: .25; vector-effect: non-scaling-stroke; }
-.bp-ring circle { stroke-width: 1.2px; }
-.bp-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; }
-.bp-lab { position: absolute; pointer-events: auto; transform: translate(18px, -50%); white-space: nowrap; padding: 8px 4px; border: 0; background: none; color: #fff;
-  font: 600 15px/1 var(--sans); cursor: pointer; opacity: .55; transition: opacity .3s; }
-.bp-lab:hover, .bp-lab[aria-current="true"] { opacity: 1; }
-.bp-lab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (max-width: 1023px) { .bp-ring { display: none; } .bp-thumbs { display: none; } }
-html.rm .bp-ring { display: none; }
-.bp-ring circle { stroke: rgba(255, 255, 255, .32); }
-.bp-ring .bp-arc { fill: none; stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.bp-ray { position: absolute; width: 72px; height: 1px; background: rgba(255, 255, 255, .7); transform-origin: 0 50%; }
-.bp-thumb[aria-current="true"] { display: none; }
+
+
 </style>
 </head>
 <body class="pf-body pm-body">
@@ -470,15 +484,14 @@ html.rm .bp-ring { display: none; }
   </section>
 
   <section class="pm-brands" aria-label="The brands">
-   <div class="bp-stage" tabindex="0" aria-roledescription="carousel" aria-label="The brands, drag or use the arrows">
-    <canvas class="bp-gl" aria-hidden="true"></canvas>
-    <div class="bp-ring" aria-hidden="false"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6"/><path class="bp-arc" d=""/></svg><i class="bp-ray"></i><i class="bp-dot"></i></div>
+   <div class="bp-stage" tabindex="0" aria-roledescription="carousel" aria-label="The brands, swipe or use the arrows">
+    <div class="bp-orbit" aria-hidden="true"></div>
     <div class="bp-nav">
-      <div class="bp-thumbs"></div>
-      <button type="button" class="bp-btn" data-d="-1" aria-label="Previous brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <button type="button" class="bp-btn" data-d="1" aria-label="Next brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="bp-reel"></div>
+      <button type="button" class="bp-btn" data-d="-1" aria-label="Previous brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="bp-btn" data-d="1" aria-label="Next brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <article class="bp" aria-labelledby="bp-1">
+    <article class="bp" data-tags="Center consoles|Miami, Florida|34&#8217; to 60&#8217;" aria-labelledby="bp-1">
       <video data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="bp-in">
       <p class="bp-kick"><span>The brands</span><span>The Prestige Marine brands, in their own films</span></p>
@@ -490,7 +503,7 @@ html.rm .bp-ring { display: none; }
         </div>
       </div>
     </article>
-    <article class="bp" aria-labelledby="bp-0">
+    <article class="bp" data-tags="Lamborghini 63|Twin MAN V12|2000 HP each" aria-labelledby="bp-0">
       <video data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="bp-in">
         <div class="bp-main">
@@ -501,8 +514,8 @@ html.rm .bp-ring { display: none; }
         </div>
       </div>
     </article>
-    <article class="bp" aria-labelledby="bp-2">
-      <video data-src="media/case/prestige-marine/brand-vd-lines.mp4" data-src-m="media/case/prestige-marine/brand-vd-lines-m.mp4" poster="media/case/prestige-marine/brand-vd-lines.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <article class="bp" data-tags="VanDutch 32 to 75|Cantiere del Pardo|Italy" aria-labelledby="bp-2">
+      <video data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="bp-in">
         <div class="bp-main">
           <p class="bp-no">03 / 04</p>
@@ -512,7 +525,7 @@ html.rm .bp-ring { display: none; }
         </div>
       </div>
     </article>
-    <article class="bp" aria-labelledby="bp-3">
+    <article class="bp" data-tags="Amphibious|French|Land to sea" aria-labelledby="bp-3">
       <video data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="bp-in">
         <div class="bp-main">
@@ -529,7 +542,6 @@ html.rm .bp-ring { display: none; }
   <section class="ch ch--rev ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-stock">
     <div class="ch-stage">
       <div class="ch-film">
-        <span class="ch-num" aria-hidden="true">02</span>
         <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-stock.mp4" poster="media/case/prestige-marine/rec-stock.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The In stock now row on the home page, recorded from the site: the pointer rests on each boat and walks the row"></video></div>
       </div>
       <div class="ch-txt">
@@ -547,7 +559,6 @@ html.rm .bp-ring { display: none; }
   <section class="ch ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-search">
     <div class="ch-stage">
       <div class="ch-film">
-        <span class="ch-num" aria-hidden="true">03</span>
         <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-search.mp4" poster="media/case/prestige-marine/rec-search.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The inventory search, recorded from the site: VanDutch picked, the length pulled up, then cleared"></video></div>
       </div>
       <div class="ch-txt">
@@ -567,7 +578,6 @@ html.rm .bp-ring { display: none; }
     <div class="ch-stage">
       <span class="ch-scrim" aria-hidden="true"></span>
       <div class="ch-film">
-        <span class="ch-num" aria-hidden="true">04</span>
         <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-vdp.mp4" poster="media/case/prestige-marine/rec-vdp.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Tecnomar for Lamborghini 63 boat page, recorded from the site from top to footer"></video></div>
       </div>
       <div class="ch-txt">
@@ -586,7 +596,6 @@ html.rm .bp-ring { display: none; }
   <section class="ch ch--flip ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch4">
     <div class="ch-stage">
       <div class="ch-film">
-        <span class="ch-num" aria-hidden="true">05</span>
         <div class="ch-frame"><video data-src="media/case/prestige-marine/scrub-inquire.mp4" poster="media/case/prestige-marine/inquire.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Inquire panel on a boat page"></video></div>
       </div>
       <div class="ch-txt">
@@ -617,7 +626,6 @@ html.rm .bp-ring { display: none; }
   <section class="ch ch--rev" style="--len:0vh; --ar:1.6" aria-labelledby="ch3">
     <div class="ch-stage">
       <div class="ch-film">
-        <span class="ch-num" aria-hidden="true">07</span>
         <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-pages.mp4" poster="media/case/prestige-marine/rec-pages.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Tecnomar for Lamborghini 63 brand page, then the Inventory and About pages, recorded from the site"></video></div>
       </div>
       <div class="ch-txt">
@@ -956,178 +964,144 @@ html.rm .bp-ring { display: none; }
     if (on) { if (!v.getAttribute('src')) v.src = innerWidth < 700 && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.paused) v.play().catch(function () {}); }
     else if (!v.paused) v.pause();
   }
-  // the swell: the next brand comes in from the right as a wave, its edge a moving sea line that bends most mid-way and never
-  // stops rolling, with soft foam riding the crest
-  var foam = document.querySelector('.bp-foam i');
-  function edge(w) {
-    var t = performance.now() / 1000, AM = 7, A = AM * (0.35 + 0.65 * Math.sin(Math.PI * w)), X = (1 - w) * (100 + 2 * AM) - AM, ph = t * 1.4 + w * 5, e = [];
-    for (var y = 105; y >= -5; y -= 5) e.push([X + A * Math.sin(y / 100 * Math.PI * 2.2 + ph) + A * 0.35 * Math.sin(y / 100 * Math.PI * 5.1 - ph * 1.7), y]);
-    return e;
-  }
-  function swell(w) {
-    if (w <= 0) return 'inset(0 0 0 100%)';
-    var pts = ['110% -5%', '110% 105%'];
-    edge(w).forEach(function (q) { pts.push(q[0].toFixed(2) + '% ' + q[1] + '%'); });
-    return 'polygon(' + pts.join(',') + ')';
-  }
-  function foamAt(w) {
-    if (!foam) return;
-    if (w <= 0 || w >= 1) { foam.style.clipPath = 'inset(0 0 0 100%)'; return; }
-    var e = edge(w), k = Math.sin(Math.PI * w), a = [], b = [];
-    e.forEach(function (q) { a.push((q[0] - 1.6 * k).toFixed(2) + '% ' + q[1] + '%'); b.unshift((q[0] + 0.5).toFixed(2) + '% ' + q[1] + '%'); });
-    foam.style.clipPath = 'polygon(' + a.concat(b).join(',') + ')';
-    foam.parentNode.style.opacity = (0.4 + 0.6 * k).toFixed(3);
-  }
-
-  /* the WebGL change, after the distortion slider: two films framed like object-cover; a noisy edge sweeps in the direction of
-     travel, both pictures stretch towards it, most at the middle of the change, and the new one comes through behind it */
-  var GLB = (function () {
-    var st = document.querySelector('.bp-stage'), cv = st && st.querySelector('.bp-gl'); if (!cv || RM) return null;
-    var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false }); if (!gl) return null;
-    var VS = 'attribute vec2 position;varying vec2 vUv;void main(){vUv=position*0.5+0.5;gl_Position=vec4(position,0.0,1.0);}';
-    var FS = ['precision highp float;varying vec2 vUv;uniform sampler2D uFrom;uniform sampler2D uTo;uniform vec2 uBox;uniform vec2 uFromSize;uniform vec2 uToSize;',
-      'uniform float uProgress;uniform float uDir;uniform float uIntensity;uniform float uSplit;uniform vec2 uCtr;uniform float uR0;uniform float uR1;uniform float uPx;',
-      'vec2 cover(vec2 uv,vec2 box,vec2 img){float rb=box.x/box.y;float ri=img.x/img.y;vec2 s=rb>ri?vec2(1.0,ri/rb):vec2(rb/ri,1.0);return (uv-0.5)*s+0.5;}',
-      'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-      'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}',
-      'void main(){float p=uProgress;float e=p<0.5?4.0*p*p*p:1.0-pow(-2.0*p+2.0,3.0)/2.0;',
-      'vec2 px=vUv*uBox;float d=length(px-uCtr);float r=mix(uR0*0.2,uR1,e);',
-      'float edge=smoothstep(r-uPx,r+uPx,d);vec2 c=uCtr/uBox;',
-      'vec2 fu=(vUv-c)/(1.0+0.07*e)+c;vec4 from=texture2D(uFrom,cover(fu,uBox,uFromSize))*(1.0-0.35*e);',
-      'vec2 tu=(vUv-c)/(1.18-0.18*e)+c;float shift=uSplit*sin(p*3.14159265)*0.006*smoothstep(r*0.6,r,d);',
-      'vec2 toUv=cover(tu,uBox,uToSize);vec4 to=vec4(texture2D(uTo,toUv+vec2(shift,0.0)).r,texture2D(uTo,toUv).g,texture2D(uTo,toUv-vec2(shift,0.0)).b,1.0);',
-      'gl_FragColor=mix(to,from,edge);}'].join('\n');
-    var sh = function (t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var pos = gl.getAttribLocation(pr, 'position'); gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uFrom', 'uTo', 'uBox', 'uFromSize', 'uToSize', 'uProgress', 'uDir', 'uIntensity', 'uSplit', 'uCtr', 'uR0', 'uR1', 'uPx'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
-    gl.uniform1i(U.uFrom, 0); gl.uniform1i(U.uTo, 1);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    var tx = BPS.map(function (b) {
-      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 40, 67, 255]));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return { t: t, v: b.v, w: 16, h: 9 };
+  /* the brands as an orbit slider: each brand is one screen of scroll (the pin stop); the change itself plays in time, out of the
+     ring's dot; arrows, swipes, keys, the reel and the ring's count all move the scroll to the brand's screen */
+  if (BW && !RM) (function orbit() {
+    var st = BW.querySelector('.bp-stage'), n = BPS.length, vh = innerHeight;
+    var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', DUR = 1200, INT = 3000, DOT = -32, STEP = 17;
+    st.classList.add('orb');
+    // the films go into one layer under everything, each in its own frame so the circle can open it
+    var media = document.createElement('div'); media.className = 'bp-media'; st.insertBefore(media, st.firstChild);
+    BPS.forEach(function (b) { var l = document.createElement('div'); l.className = 'bp-layer'; l.appendChild(b.v); media.appendChild(l); b.layer = l; });
+    // "The brands" heading stays put while the plates change under it
+    var kick = BW.querySelector('.bp-kick');
+    if (kick) { var fx = document.createElement('div'); fx.className = 'bp-in bp-fixed'; fx.appendChild(kick); st.appendChild(fx); }
+    // the words: each line in its own clip, the title word by word
+    BPS.forEach(function (b) {
+      var m = b.el.querySelector('.bp-main'), name = m.querySelector('.bp-name');
+      name.innerHTML = name.textContent.trim().split(/\s+/).map(function (w) { return '<span class="bp-w"><span>' + w + '</span></span>'; }).join(' ');
+      var wrap = function (el) { var c = document.createElement('div'); c.className = 'bp-clip'; el.parentNode.insertBefore(c, el); c.appendChild(el); return el; };
+      b.lines = [[wrap(m.querySelector('.bp-no')), 0], [wrap(m.querySelector('.bp-mark')), 30]];
+      [].slice.call(name.querySelectorAll('.bp-w > span')).forEach(function (w, k) { b.lines.push([w, 60 + k * 55]); });
+      b.lines.push([wrap(m.querySelector('.bp-line')), 120]);
+      b.tags = (b.el.dataset.tags || '').split('|');
+      b.thumb = b.v.getAttribute('poster');
     });
-    function size() { var d = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); }
-    st.classList.add('gl'); size(); addEventListener('resize', size);
-    function up(k) { var e = tx[k]; if (e.v.readyState >= 2 && e.v.videoWidth) { gl.bindTexture(gl.TEXTURE_2D, e.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, e.v); e.w = e.v.videoWidth; e.h = e.v.videoHeight; } }
-    return function (a, b, p) {
-      up(a); if (b !== a) up(b);
-      gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.uBox, cv.width, cv.height);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx[a].t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx[b].t);
-      gl.uniform2f(U.uFromSize, tx[a].w, tx[a].h); gl.uniform2f(U.uToSize, tx[b].w, tx[b].h);
-      var rg = st.querySelector('.bp-ring'), cr = cv.getBoundingClientRect(), k = cv.width / (cr.width || 1), cx = cr.width * 0.62, cy = cr.height * 0.5, r0 = cr.height * 0.28;
-      if (rg && rg.offsetWidth) { var rr = rg.getBoundingClientRect(); cx = rr.left - cr.left + rr.width / 2; cy = rr.top - cr.top + rr.height / 2; r0 = rr.width / 2; }
-      var far = Math.max(Math.hypot(cx, cy), Math.hypot(cr.width - cx, cy), Math.hypot(cx, cr.height - cy), Math.hypot(cr.width - cx, cr.height - cy));
-      gl.uniform2f(U.uCtr, cx * k, (cr.height - cy) * k); gl.uniform1f(U.uR0, r0 * k); gl.uniform1f(U.uR1, far * k); gl.uniform1f(U.uPx, 1.2 * k);
-      gl.uniform1f(U.uProgress, p); gl.uniform1f(U.uDir, 1); gl.uniform1f(U.uIntensity, 0.6); gl.uniform1f(U.uSplit, 1);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-  })();
-  if (BW && !RM) (function bpMove() {
-    var vh = innerHeight, r = BW.getBoundingClientRect(), n = BPS.length;
-    var near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
-    var U = clamp(-r.top / (vh * 2), 0, n), arr = clamp(1 - r.top / vh, 0, 1);
-    var ein = function (u) { var x = clamp(u, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-    var W = BPS.map(function (b, i) { return i === 0 ? 1 : ein((U - (i - 1) - 0.62) / 0.38); });
-    BPS.forEach(function (b, i) {
-      var w = W[i], wn = i + 1 < n ? W[i + 1] : 0;
-      feed(b.v, near && w > 0 && wn < 1);
-      if (!near) return;
-      b.el.style.clipPath = GLB ? (w > 0 ? '' : 'inset(0 0 0 100%)') : (i === 0 || w >= 1 ? '' : swell(w));
-      b.v.style.transform = 'translate3d(' + (((1 - w) * 22) - wn * 12).toFixed(2) + '%,' + (Math.sin(Math.PI * w) * 1.5 * (w < 1 ? 1 : 0)).toFixed(2) + '%,0) scale(' + (1.14 - 0.14 * w + wn * 0.05).toFixed(4) + ')';
-      b.v.style.filter = wn > 0 ? 'brightness(' + (1 - wn * 0.55).toFixed(3) + ')' : '';
-      var tin = i === 0 ? arr : clamp((U - (i - 1) - 0.9) / 0.25, 0, 1), tout = i < n - 1 ? clamp((U - i - 0.4) / 0.22, 0, 1) : 0;
-      b.parts.forEach(function (x, j) {
-        var ia = win(tin, j * 0.15, 0.6), oa = win(tout, j * 0.15, 0.55);
-        x.style.transform = 'translate3d(' + ((1 - ia) * 80).toFixed(1) + 'px,' + (-oa * vh * 0.4).toFixed(1) + 'px,0)';
-        x.style.opacity = Math.min(ia, 1 - oa).toFixed(3);
+    // the orbit
+    var orb = st.querySelector('.bp-orbit');
+    orb.innerHTML = '<svg><circle class="o-base" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/><circle class="o-fill" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+      '<circle class="o-pulse" r="5" fill="none" stroke="#fff" stroke-width="1" opacity="0"/><circle class="o-dot" r="5" fill="#fff"/><line class="o-ray" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg><div class="bp-tags"></div>';
+    var base = orb.querySelector('.o-base'), fill = orb.querySelector('.o-fill'), pulse = orb.querySelector('.o-pulse'), dotc = orb.querySelector('.o-dot'), ray = orb.querySelector('.o-ray'), tagBox = orb.querySelector('.bp-tags');
+    var G = {}, LEN = 0;
+    var LR = function () { return G.phone ? G.r - 14 : G.r + 18; };
+    var tf = function (a) { return 'rotate(' + a + 'deg) translateX(' + LR() + 'px) rotate(' + (-a) + 'deg)'; };
+    function place(t, k) { t.style.transform = tf(DOT + k * STEP); t.classList.toggle('in-ring', !!G.phone); }
+    function fit() {
+      var w = st.clientWidth, h = st.clientHeight; vh = innerHeight;
+      G = w < 640 ? { cx: w * 0.5, cy: h * 0.4, r: w * 0.4, w: w, h: h, phone: true } : { cx: w * 0.64, cy: h * 0.5, r: Math.min(w, h) * 0.34, w: w, h: h, phone: false };
+      var a = DOT * Math.PI / 180; G.x = G.cx + Math.cos(a) * G.r; G.y = G.cy + Math.sin(a) * G.r; LEN = 2 * Math.PI * G.r;
+      [base, fill].forEach(function (c) { c.setAttribute('cx', G.cx); c.setAttribute('cy', G.cy); c.setAttribute('r', G.r); });
+      fill.setAttribute('transform', 'rotate(' + DOT + ' ' + G.cx + ' ' + G.cy + ')'); fill.style.strokeDasharray = LEN;
+      [pulse, dotc].forEach(function (c) { c.setAttribute('cx', G.x); c.setAttribute('cy', G.y); });
+      ray.setAttribute('x1', G.x); ray.setAttribute('y1', G.y); ray.setAttribute('x2', G.x + 60); ray.setAttribute('y2', G.y - 60);
+      tagBox.style.left = G.cx + 'px'; tagBox.style.top = G.cy + 'px';
+      [].slice.call(tagBox.children).forEach(function (t) { place(t, +t.dataset.slot); });
+    }
+    function tagsOf(i) {
+      return BPS[i].tags.map(function (txt, k) { var t = document.createElement('div'); t.className = 'bp-tag'; t.dataset.slot = k; t.innerHTML = '<span>' + txt + '</span>'; place(t, k); return t; });
+    }
+    // the reel: the next three, small; the one showing leaves at the front, a new one joins at the back
+    var reel = st.querySelector('.bp-reel'), btns = [].slice.call(st.querySelectorAll('.bp-btn'));
+    var thumbs = BPS.map(function (b, i) {
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'bp-thumb'; t.setAttribute('aria-label', 'Go to ' + (b.parts[0] ? b.parts[0].alt : ''));
+      t.innerHTML = '<img alt="" src="' + b.thumb + '">'; t.addEventListener('click', function () { go(i); }); reel.appendChild(t); return t;
+    });
+    function reelTo(c) {
+      thumbs.forEach(function (t, i) { var k = (i - c + n) % n; t.style.translate = ((k - 1) * 54) + 'px 0'; t.style.opacity = k === 0 ? 0 : 0.85; t.style.pointerEvents = k === 0 ? 'none' : ''; t.tabIndex = k === 0 ? -1 : 0; });
+      btns[0].setAttribute('aria-disabled', c === 0 ? 'true' : 'false'); btns[1].setAttribute('aria-disabled', c === n - 1 ? 'true' : 'false');
+    }
+    // state
+    var y0 = function () { return BW.getBoundingClientRect().top + scrollY; };
+    var zone = function () { return clamp(Math.floor((scrollY - y0()) / vh), 0, n - 1); };
+    var cur = zone(), want = cur, busy = false, prog = false, t0 = 0, ly = scrollY, entered = false;
+    fit(); addEventListener('resize', fit);
+    BPS.forEach(function (b, i) { b.layer.style.clipPath = i === cur ? '' : 'circle(0px at 0px 0px)'; b.layer.style.zIndex = i === cur ? 2 : 1; b.el.classList.toggle('on', i === cur); });
+    tagsOf(cur).forEach(function (t) { tagBox.appendChild(t); });
+    reelTo(cur);
+    function words(b, dir, out) {
+      b.lines.forEach(function (L) {
+        var k = out ? ['translateY(0)', 'translateY(' + (-dir * 135) + '%)'] : ['translateY(' + (dir * 135) + '%)', 'translateY(0)'];
+        L[0].getAnimations().forEach(function (a) { a.cancel(); });
+        L[0].animate({ transform: k }, { duration: 1000, easing: EASE, delay: L[1] + (out ? 0 : 120), fill: 'both' });
       });
-      b.side.forEach(function (x) { if (x) x.style.opacity = Math.min(win(tin, 0.3, 0.6), 1 - win(tout, 0, 0.5)).toFixed(3); });
+    }
+    function show(next) {
+      if (busy || next === cur) return;
+      busy = true;
+      var dir = next > cur ? 1 : -1, a = BPS[cur], b = BPS[next];
+      feed(b.v, true);
+      var reach = Math.hypot(Math.max(G.x, G.w - G.x), Math.max(G.y, G.h - G.y)) + 4;
+      b.layer.style.zIndex = 2; a.layer.style.zIndex = 1;
+      pulse.animate({ r: ['5px', '34px'], opacity: [0.7, 0] }, { duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      b.layer.animate({ clipPath: ['circle(0px at ' + G.x + 'px ' + G.y + 'px)', 'circle(' + reach + 'px at ' + G.x + 'px ' + G.y + 'px)'] }, { duration: DUR, easing: EASE, fill: 'forwards' })
+        .onfinish = function () {
+          b.layer.style.clipPath = ''; b.layer.getAnimations().forEach(function (x) { x.cancel(); });
+          a.layer.style.clipPath = 'circle(0px at 0px 0px)'; a.v.getAnimations().forEach(function (x) { x.cancel(); }); feed(a.v, false);
+          a.el.classList.remove('go'); busy = false;
+          if (want !== cur) show(want);
+        };
+      b.v.animate({ transform: ['scale(1.18)', 'scale(1)'] }, { duration: DUR, easing: EASE });
+      a.v.animate({ transform: ['scale(1)', 'scale(1.06)'], filter: ['brightness(1)', 'brightness(0.55)'] }, { duration: DUR, easing: EASE, fill: 'forwards' });
+      // the words: the old leave in the direction of travel as the new arrive
+      a.el.classList.remove('on'); a.el.classList.add('go'); b.el.classList.add('on');
+      words(a, dir, true); words(b, dir, false);
+      // the ring's words: the old three travel on round the ring and fade, the new three follow them in
+      [].slice.call(tagBox.children).forEach(function (t) {
+        var ang = DOT + (+t.dataset.slot) * STEP;
+        t.animate({ transform: [tf(ang), tf(ang + dir * 70)], opacity: [1, 0] }, { duration: DUR * 0.9, easing: EASE, fill: 'forwards' }).onfinish = function () { t.remove(); };
+      });
+      tagsOf(next).forEach(function (t) {
+        var k = +t.dataset.slot, ang = DOT + k * STEP; tagBox.appendChild(t);
+        t.animate({ transform: [tf(ang - dir * 70), tf(ang)], opacity: [0, 1] }, { duration: DUR * 0.9, easing: EASE, fill: 'backwards', delay: DUR * 0.12 + k * 60 });
+      });
+      cur = next; reelTo(cur);
+      // the ring: the old fill fades, the new count starts once the reveal is under way
+      fill.animate({ opacity: [1, 0, 0, 1] , offset: [0, 0.27, 0.5, 0.6] }, { duration: DUR });
+      t0 = performance.now() + DUR * 0.6;
+    }
+    // every way round moves the page's scroll to the brand's screen, so the change and its stop stay one thing
+    function go(i) {
+      i = clamp(i, 0, n - 1); if (i === cur && i === want) return;
+      want = i; prog = true; show(i);
+      var y = y0() + (i + 0.5) * vh, done = function () { prog = false; };
+      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1, force: true, onComplete: done }); else scrollTo({ top: y, behavior: 'smooth' });
+      setTimeout(done, 1700);
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { go(cur + +b.dataset.d); }); });
+    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+    var sx = null;
+    st.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) sx = { x: e.clientX, y: e.clientY }; });
+    addEventListener('pointerup', function (e) {
+      if (!sx) return; var dx = e.clientX - sx.x;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sx.y)) go(cur + (dx < 0 ? 1 : -1));
+      sx = null;
     });
-    if (GLB && near) { var k = 0; W.forEach(function (w, i) { if (w > 0) k = i; }); if (k > 0 && W[k] < 1) GLB(k - 1, k, W[k]); else GLB(k, k, 0); }
-    requestAnimationFrame(bpMove);
-  })();
-
-  /* arrows, drag and keys: each moves the page's scroll to a brand's stop (or follows the hand between two), so nothing runs apart */
-  (function () {
-    var st = document.querySelector('.bp-stage'); if (!st || RM || !BW) return;
-    var n = BPS.length, btns = [].slice.call(st.querySelectorAll('.bp-btn'));
-    var unit = function () { return innerHeight * 2; }, y0 = function () { return BW.getBoundingClientRect().top + scrollY; };
-    var at = function () { return clamp((scrollY - y0()) / unit(), 0, n); };
-    var stopOf = function (i) { return y0() + (i + 0.2) * unit(); };
-    var cur = function () { return clamp(Math.floor(at() + 0.4), 0, n - 1); };
-    var to = function (y, quick) { if (window.__lenis) window.__lenis.scrollTo(y, quick ? { immediate: true, force: true } : { duration: 1.6, force: true }); else scrollTo({ top: y, behavior: quick ? 'auto' : 'smooth' }); };
-    var go = function (d) { to(stopOf(clamp(cur() + d, 0, n - 1))); };
-    btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.d); }); });
-    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    (function sync() {
-      var c = cur(); btns[0].setAttribute('aria-disabled', c === 0 ? 'true' : 'false'); btns[1].setAttribute('aria-disabled', c === n - 1 ? 'true' : 'false');
-      requestAnimationFrame(sync);
-    })();
-
-    // thumbnails and the ring: built from the plates themselves (poster, the mark's name)
-    var thumbs = st.querySelector('.bp-thumbs'), ring = st.querySelector('.bp-ring'), dot = ring && ring.querySelector('.bp-dot');
-    var ANG = [-38, -13, 12, 37], labs = [], tbs = [], Q = 0, AUTO = null, arc = ring && ring.querySelector('.bp-arc');
-    BPS.forEach(function (b, i) {
-      var name = (b.parts[0] && b.parts[0].alt) || b.el.querySelector('.bp-name').textContent;
-      var t = document.createElement('button'); t.type = 'button'; t.className = 'bp-thumb'; t.setAttribute('aria-label', name);
-      t.innerHTML = '<img alt="" src="' + b.v.getAttribute('poster') + '">'; t.addEventListener('click', function () { to(stopOf(i)); }); thumbs.appendChild(t); tbs.push(t);
-      if (ring) { var l = document.createElement('button'); l.type = 'button'; l.className = 'bp-lab'; l.textContent = name; l.addEventListener('click', function () { to(stopOf(i)); });
-        var a = ANG[i] * Math.PI / 180; l.style.left = (50 + 50 * Math.cos(a)) + '%'; l.style.top = (50 + 50 * Math.sin(a)) + '%'; ring.appendChild(l); labs.push(l); }
-    });
-    (function ringTick() {
-      var U = at(), c = 0;
-      for (var i = 0; i < n; i++) { if (U >= i) c = i + (i < n - 1 ? clamp((U - i - 0.62) / 0.38, 0, 1) : 0); }
-      c = clamp(c, 0, n - 1);
-      if (AUTO !== null) { if (c >= AUTO - 0.002 || c < AUTO - 1.5) AUTO = null; else c = Math.max(c, AUTO); }
-      if (AUTO === null) c = Math.max(c, Math.floor(c) + Q);
-      var k = Math.floor(c), f = c - k, a = (ANG[k] + (ANG[Math.min(k + 1, n - 1)] - ANG[k]) * (f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2)) * Math.PI / 180;
-      if (dot) { dot.style.left = (50 + 50 * Math.cos(a)) + '%'; dot.style.top = (50 + 50 * Math.sin(a)) + '%'; }
-      if (arc) { var k0 = Math.floor(c + 1e-6), a0 = ANG[Math.min(k0, n - 1)] * Math.PI / 180, P = function (t) { return (50 + 49.6 * Math.cos(t)).toFixed(2) + ' ' + (50 + 49.6 * Math.sin(t)).toFixed(2); };
-        arc.setAttribute('d', a - a0 > 0.002 ? 'M' + P(a0) + ' A49.6 49.6 0 0 1 ' + P(a) : ''); }
-      var ray = ring && ring.querySelector('.bp-ray'); if (ray) { ray.style.left = dot.style.left; ray.style.top = dot.style.top; ray.style.transform = 'rotate(' + (a * 180 / Math.PI) + 'deg)'; }
-      var on = Math.round(c);
-      labs.forEach(function (l, i) { l.setAttribute('aria-current', i === on ? 'true' : 'false'); });
-      tbs.forEach(function (t, i) { t.setAttribute('aria-current', i === on ? 'true' : 'false'); });
-      requestAnimationFrame(ringTick);
-    })();
-    var T = 3000, t0 = 0, ly = -1;
-    (function timer(now) {
-      var u = at(), i = Math.floor(u), f = u - i, still = Math.abs(scrollY - ly) < 0.5 && !d0;
-      var live = ring && ring.offsetWidth && !document.hidden && i < n - 1 && f > 0.08 && f < 0.42;
+    (function tick(now) {
+      var r = BW.getBoundingClientRect(), near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
+      if (near) {
+        feed(BPS[cur].v, true);
+        if (!entered && r.top < vh * 0.35) { entered = true; words(BPS[cur], 1, false); }
+        if (!prog) { var z = zone(); if (z !== want) { want = z; show(z); } }
+      } else BPS.forEach(function (b) { feed(b.v, false); });
+      // the count runs only while the screen holds still on a brand
+      var pinned = r.top <= 1 && r.bottom >= vh - 1, still = Math.abs(scrollY - ly) < 0.5;
       ly = scrollY;
-      if (!live || !still) t0 = now;
-      var q = live ? clamp((now - t0) / T, 0, 1) : 0;
-      Q = q < 1 ? q * q * (3 - 2 * q) : 0;
-      if (q >= 1) { t0 = now + 1e9; AUTO = i + 1; if (window.__lenis) window.__lenis.scrollTo(stopOf(i + 1), { duration: 2.8, force: true }); else to(stopOf(i + 1)); }
-      requestAnimationFrame(timer);
+      if ((!pinned || !still || prog || cur >= n - 1 || document.hidden) && !busy) t0 = now;
+      var q = clamp((now - t0) / INT, 0, 1);
+      fill.style.strokeDashoffset = (LEN * (1 - q)).toFixed(2);
+      if (q >= 1 && !busy) go(cur + 1);
+      requestAnimationFrame(tick);
     })(performance.now());
-    var d0 = null;
-    st.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button') || e.button > 0) return;
-      d0 = { x: e.clientX, y: scrollY, i: cur(), w: st.clientWidth, moved: false };
-    });
-    addEventListener('pointermove', function (e) {
-      if (!d0) return;
-      var dx = (e.clientX - d0.x) / d0.w;
-      if (!d0.moved && Math.abs(e.clientX - d0.x) < 8) return;
-      if (!d0.moved) { d0.moved = true; st.classList.add('drag'); try { st.setPointerCapture(e.pointerId); } catch (_) {} }
-      // a full width of drag is one brand: from this stop through the change to the next
-      var y = d0.y - dx * unit(); to(clamp(y, stopOf(0), stopOf(n - 1)), true);
-    });
-    var end = function (e) {
-      if (!d0) return; var dd = d0; d0 = null; st.classList.remove('drag'); if (!dd.moved) return;
-      var dx = (e.clientX - dd.x) / dd.w, k = dx < -0.25 ? 1 : dx > 0.25 ? -1 : 0;
-      to(stopOf(clamp(dd.i + k, 0, n - 1)));
-    };
-    addEventListener('pointerup', end); addEventListener('pointercancel', end);
   })();
 
   /* ---------- 02: the device scene plays on its own while on screen, follows the pointer, and the device under it comes forward ---------- */
