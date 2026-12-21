@@ -37,10 +37,10 @@ html[data-v2] .dx.dm h1 { font-size: clamp(44px, min(4.3vw, 8vh), 82px); }
 
 /* rows of small type between hairlines, at the head of the poster */
 .dm-rows { position: absolute; left: 53vw; right: 16.6vw; top: clamp(108px, 13.5vh, 150px); color: var(--paper); }
-.dm-rows p { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0; padding: 9px 0 8px; border-top: 1px solid rgba(236, 230, 216, 0.34); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.dm-rows p { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: 0; padding: var(--s-2) 0 var(--s-2); border-top: 1px solid rgba(236, 230, 216, 0.34); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .dm-rows p:last-child { border-bottom: 1px solid rgba(236, 230, 216, 0.34); }
 .dm-rows .is-mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.22em; color: rgba(236, 230, 216, 0.82); }
-.dm-chip { padding: 4px 8px 3px; background: var(--paper); color: var(--ink); font-weight: 900; font-style: italic; letter-spacing: 0; }
+.dm-chip { padding: var(--s-1) var(--s-2) 3px; background: var(--paper); color: var(--ink); font-weight: 900; font-style: italic; letter-spacing: 0; }
 .dm-chk { width: 22px; height: 15px; background: conic-gradient(var(--paper) 25%, transparent 0 50%, var(--paper) 0 75%, transparent 0) 0 0 / 7.4px 7.5px; }
 .dm-aim { width: 15px; height: 15px; border: 1.5px solid var(--hot); border-radius: 50%; background: linear-gradient(var(--hot), var(--hot)) 50% 50% / 1.5px 23px no-repeat, linear-gradient(var(--hot), var(--hot)) 50% 50% / 23px 1.5px no-repeat; }
 .dm-bar { flex: 0 1 26%; height: 11px; background: linear-gradient(90deg, #e0201a, #f47a1c 70%, rgba(244, 122, 28, 0)); }
@@ -72,13 +72,13 @@ html[data-v2] .dx.dm h1 { font-size: clamp(44px, min(4.3vw, 8vh), 82px); }
   .dm-p:hover .dm-in::before, .dm-p:hover .dm-in::after { opacity: 0; }
 }
 /* a paper scrap with the parts of the job, in the page's own words */
-.dm-note { padding: 14px 16px 16px; background: var(--paper); color: var(--ink); filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.5)); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; }
-.dm-note b { display: block; padding-bottom: 8px; border-bottom: 1px dashed rgba(20, 20, 22, 0.5); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.dm-note ol { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: n; }
-.dm-note li { counter-increment: n; display: flex; gap: 10px; padding: 4px 0; font-size: 12px; font-weight: 600; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.dm-note { padding: var(--s-4) var(--s-4) var(--s-4); background: var(--paper); color: var(--ink); filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.5)); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; }
+.dm-note b { display: block; padding-bottom: var(--s-2); border-bottom: 1px dashed rgba(20, 20, 22, 0.5); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.dm-note ol { margin: var(--s-2) 0 0; padding: 0; list-style: none; counter-reset: n; }
+.dm-note li { counter-increment: n; display: flex; gap: var(--s-3); padding: var(--s-1) 0; font-size: 12px; font-weight: 600; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .dm-note li::before { content: "0" counter(n); color: #c41d14; font-weight: 900; }
 /* the yellow tape, with its hazard stripes */
-.dm-tape { display: flex; align-items: center; gap: 12px; padding: 9px 16px 8px 12px; background: var(--tape); color: var(--ink); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.45)); }
+.dm-tape { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-4) var(--s-2) var(--s-3); background: var(--tape); color: var(--ink); font-family: 'Zalando Sans Expanded', system-ui, sans-serif; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.45)); }
 .dm-tape i { flex: none; width: 30px; height: 20px; background: repeating-linear-gradient(-60deg, var(--ink) 0 3px, transparent 3px 7px); }
 /* ---------- mixed media: materials other than paper ---------- */
 .dm-defs { position: absolute; }
@@ -92,8 +92,8 @@ html[data-v2] .dx.dm h1 { font-size: clamp(44px, min(4.3vw, 8vh), 82px); }
 .dm-stamp span { font-size: 0.9em; font-weight: 700; letter-spacing: 0.12em; }
 .dm-stamp b { padding: 0.3em 0; border-block: 0.14em solid var(--ink); font-size: 1.75em; font-weight: 900; letter-spacing: -0.01em; }
 /* a barcode, with our own telephone number under it */
-.dm-code { padding: 5px 7px 4px; background: var(--paper); color: var(--ink); font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10px; letter-spacing: 0.2em; line-height: 1; text-align: center; white-space: nowrap; }
-.dm-code i { display: block; height: 22px; margin-bottom: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); }
+.dm-code { padding: var(--s-1) var(--s-2) var(--s-1); background: var(--paper); color: var(--ink); font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10px; letter-spacing: 0.2em; line-height: 1; text-align: center; white-space: nowrap; }
+.dm-code i { display: block; height: 22px; margin-bottom: var(--s-1); background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); }
 /* the printer's colour strip */
 .dm-cmyk { background: linear-gradient(90deg, #00a7d6 0 12.5%, #d6227f 0 25%, #f2d000 0 37.5%, #141416 0 50%, #ece6d8 0 62.5%, #a8a297 0 75%, #6c675f 0 87.5%, #34322e 0); outline: 1px solid rgba(236, 230, 216, 0.5); outline-offset: 2px; }
 /* masking tape: every print is held down by a strip of it, the photograph by two */
@@ -122,7 +122,7 @@ html[data-v2] .dx.dm h1 { font-size: clamp(44px, min(4.3vw, 8vh), 82px); }
   .dm-field, .dm-p, .dm-note, .dm-tape, .dm-ab, .dm-word, .dm-brush, .dm-arrow, .dm-stamp, .dm-code, .dm-cmyk { transition: none !important; }
 }
 /* a narrower desktop: the rows give up their last line */
-@media (min-width: 992px) and (max-width: 1365px) { .dm-rows p { font-size: 11px; gap: 8px; } .dm-rows .is-mono { display: none; } .dm-rows p:nth-child(2) { border-bottom: 1px solid rgba(236, 230, 216, 0.34); } }
+@media (min-width: 992px) and (max-width: 1365px) { .dm-rows p { font-size: 11px; gap: var(--s-2); } .dm-rows .is-mono { display: none; } .dm-rows p:nth-child(2) { border-bottom: 1px solid rgba(236, 230, 216, 0.34); } }
 
 /* ---------- phone and tablet: the poster on top, as one still sheet; the text under it ---------- */
 @media (max-width: 991px) {
@@ -237,7 +237,7 @@ html .dm-ab { font-size: 3.6vh; }
 @media (max-width: 991px) { html .dm-stage::before { left: auto; width: 150vw; right: -22vw; } }
 
 /* the list (v2) is written on a piece of real torn paper */
-.dm-note { background: url(work/paper1.png) center / 100% 100% no-repeat; clip-path: none !important; padding: 26px 30px 30px 34px; }
+.dm-note { background: url(work/paper1.png) center / 100% 100% no-repeat; clip-path: none !important; padding: var(--s-5) var(--s-6) var(--s-6) var(--s-6); }
 
 /* ---------- the taped headlight (every version). Before a race a headlight is taped over with a cross; here it is a
    disc of paper stuck on the race car's own headlight, with a cross of black tape. It sits on the photograph and

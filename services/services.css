@@ -6,7 +6,7 @@
   --ink: #141416;              /* page ground (same as home) */
   --gold: #edb000;
   --blue: #004994;
-  --line: rgba(255, 255, 255, 0.4);
+  --line: var(--line-frame);
   --mute: #727272;
   --side: clamp(24px, 4vw, 48px);
   --soft: cubic-bezier(.16, .84, .3, 1);
@@ -26,26 +26,26 @@ h1, p { margin: 0; }
 .wrap { width: min(100% - 2 * var(--side), 1210px); margin-inline: auto; }
 @media (min-width: 1441px) { .wrap { width: min(100% - 2 * var(--side), 1390px); } }
 
-.skip { position: absolute; left: var(--side); top: -80px; z-index: 50; padding: 12px 18px; background: var(--gold); color: var(--ink); font-weight: 700; }
+.skip { position: absolute; left: var(--side); top: -80px; z-index: 50; padding: var(--s-3) var(--s-4); background: var(--gold); color: var(--ink); font-weight: 700; }
 .skip:focus { top: 12px; }
 
 /* ---------- header (as on the home page) ---------- */
 .mast { position: absolute; inset: 0 0 auto 0; z-index: 20; }
-.mast-row { display: flex; align-items: center; min-height: 74px; margin-top: 20px; }
-.logo { display: block; margin-left: 14px; line-height: 0; }
+.mast-row { display: flex; align-items: center; min-height: 74px; margin-top: 20px; }   /* header geometry (94 = 20 + 74), fixed by the design system, not spacing */
+.logo { display: block; margin-left: 14px; line-height: 0; }   /* header geometry, fixed */
 .logo img { width: 149px; height: auto; }
 .nav { display: flex; align-items: center; margin-left: auto; }
 .nav ul { display: flex; align-items: center; }
-.nav li { position: relative; padding: 0 25px; }
+.nav li { position: relative; padding: 0 25px; }   /* header geometry, fixed */
 .nav li::before { content: ""; position: absolute; right: 0; top: 6.5px; height: 38px; border: 1px solid var(--line); transform: rotate(29deg); }
 .nav li:last-child::before { display: none; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; transition: color .3s ease; }
 .nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--gold); }
-.tools { display: flex; align-items: center; gap: 10px; margin-left: 100px; margin-right: 14px; }
+.tools { display: flex; align-items: center; gap: 10px; margin-left: 100px; margin-right: 14px; }   /* header geometry, fixed */
 .plate { display: inline-flex; align-items: center; justify-content: center; height: 44px; color: #fff; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 .plate--line { width: 48px; border: 1px solid var(--line); }
 .plate--line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
-.plate--blue { gap: 10px; padding: 0 24px; background: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.plate--blue { gap: var(--s-3); padding: 0 var(--s-5); background: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
 .plate--blue:hover { background: #fff; color: var(--blue); }
 .burger { display: none; }
 
@@ -117,7 +117,7 @@ h1 .ln { display: block; white-space: nowrap; }
 }
 
 /* the pit lane: six lanes under one rule, a slash between each; the chosen lane opens */
-.list { display: flex; align-items: stretch; margin-top: auto; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.list { display: flex; align-items: stretch; margin-top: auto; border-top: 1px solid var(--line-rule); }
 .lane { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow .7s var(--soft); }
 .lane.is-on { flex-grow: 1.6; }
 .lane::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--soft); }
@@ -151,14 +151,14 @@ h1 .ln { display: block; white-space: nowrap; }
 .lane.is-on .keys { filter: blur(0); }
 
 /* ---------- footer (as on the home page) ---------- */
-.foot { position: relative; z-index: 5; padding-bottom: 25px; }
-.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.foot { position: relative; z-index: 5; padding-bottom: var(--s-5); }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
 /* the old footer grey measured 2.2-2.7:1 over the lit floors; this is readable on every page */
 .foot p, .foot p a { color: rgba(255, 255, 255, 0.62); font-size: 14px; line-height: 17px; }
 .foot p { text-wrap: balance; }
 .foot p a { transition: color .3s ease; }
 .foot p a:hover { color: var(--gold); }
-.foot-tel { display: inline-flex; align-items: center; gap: 10px; min-height: 17px; font-size: 14px; line-height: 17px; white-space: nowrap; }
+.foot-tel { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--hit); margin-block: calc((17px - var(--hit)) / 2);   /* a 44 px target that keeps the footer's 17 px line */  font-size: 14px; line-height: 17px; white-space: nowrap; }
 .foot-tel .ico { opacity: 0.8; }
 
 /* one screen, no scroll — whenever the window is tall enough to hold the board */
@@ -168,64 +168,64 @@ h1 .ln { display: block; white-space: nowrap; }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
   .nav li { padding: 0 15px; }
-  .tools { margin-left: 50px; }
-  .mast-row { margin-top: 14px; min-height: 58px; }
+  .tools { margin-left: 50px; }   /* header geometry, fixed */
+  .mast-row { margin-top: 14px; min-height: 58px; }   /* header geometry, fixed */
   .logo img { width: 124px; }
 }
 /* narrower desktop: the lanes will not hold the names, so they stand three by two, all open */
 @media (min-width: 992px) and (max-width: 1279px) {
-  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --num: clamp(30px, 3.4vw, 44px); --pad: 12px; row-gap: 4px; }
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --num: clamp(30px, 3.4vw, 44px); --pad: 12px; row-gap: var(--s-1); }
   .lane, .lane.is-on { flex: none; }
-  .lane:nth-child(n+4) { border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .lane:nth-child(n+4) { border-top: 1px solid var(--line-rule); }
   .lane:nth-child(4)::before { display: none; }
   .lane:nth-child(4) .row { padding-left: 0; }
-  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; padding-bottom: 10px; }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); align-content: start; padding-bottom: var(--s-3); }
   .num { grid-row: 1 / span 2; min-width: 1.5em; }
   .name { margin-top: 2px; }
-  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: var(--s-1); opacity: 1; transform: none; filter: none; }
   .chev { display: none; }
   .lane.is-on + .lane::before, .lane.is-on::before { transform: skewX(-29deg); }
 }
 
 /* ---------- phone and tablet: composed on their own ---------- */
 @media (max-width: 991px) {
-  .mast { position: relative; background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+  .mast { position: relative; background: #000; border-bottom: 1px solid var(--line-frame); }
   .mast-row { margin-top: 0; min-height: 88px; justify-content: space-between; }
   .logo { margin-left: 0; }
   .burger {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 88px; height: 44px; padding: 0 18px;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 88px; height: 44px; padding: 0 var(--s-4);
     border: 1px solid var(--line); background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
   }
-  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; flex-direction: column; align-items: stretch; margin: 0; padding: 8px var(--side) 24px; background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; flex-direction: column; align-items: stretch; margin: 0; padding: var(--s-2) var(--side) var(--s-5); background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
   .nav.is-open { display: flex; }
   .nav ul { flex-direction: column; align-items: stretch; }
   .nav li { padding: 0; }
   .nav li::before { display: none; }
   .nav a { min-height: 52px; font-size: 18px; }
-  .tools { margin: 16px 0 0; }
+  .tools { margin: var(--s-4) 0 0; }
 
   .stage { overflow: visible; }
   .scene { position: relative; inset: auto; height: clamp(240px, 52vw, 440px); overflow: hidden; }
   .scene-img { left: 0; top: 0; width: 100%; height: 100%; object-position: 62% 60%; transform: none; filter: brightness(2.2) saturate(1.06); }
   .scene-shade { background: linear-gradient(0deg, var(--ink) 0%, rgba(20, 20, 22, 0) 40%); }
-  .board { display: block; padding: 20px 0 40px; }
+  .board { display: block; padding: var(--s-5) 0 var(--s-7); }
   h1 { font-size: clamp(30px, 8.6vw, 56px); }
   h1 .ln { white-space: normal; }
-  .lead { margin-top: 14px; font-size: clamp(24px, 7vw, 44px); }
+  .lead { margin-top: var(--s-4); font-size: clamp(24px, 7vw, 44px); }
   .lead span { margin-left: 0; padding: 0.1em 0.36em; }
-  .list { display: block; margin-top: 32px; border-top: 0; --num: 1.5em; }
-  .lane, .lane.is-on { flex: none; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .list { display: block; margin-top: var(--s-6); border-top: 0; --num: 1.5em; }
+  .lane, .lane.is-on { flex: none; border-top: 1px solid var(--line-rule); }
   .lane::before, .lane::after { display: none !important; }
-  .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.6em; align-items: start; padding: 16px 0; font-size: clamp(16px, 4.2vw, 22px); overflow: visible; }
+  .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.6em; align-items: start; padding: var(--s-4) 0; font-size: clamp(16px, 4.2vw, 22px); overflow: visible; }
   .num { grid-row: 1 / span 2; min-width: 1.75em; color: var(--gold); }
   .name { margin-top: 0; opacity: 1; }
   .name .l { display: inline; white-space: normal; }
-  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: 4px; opacity: 1; transform: none; filter: none; }
+  .keys { grid-column: 2; width: auto; max-width: 13em; min-height: 0; margin-top: var(--s-1); opacity: 1; transform: none; filter: none; }
   .ghost { display: none; }
   .intro { transform: none; }
   .chev { position: static; grid-column: 3; grid-row: 1 / span 2; align-self: center; opacity: 1; transform: none; }
-  .foot { padding: 8px 0 28px; }
-  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
+  .foot { padding: var(--s-2) 0 var(--s-6); }
+  .foot-row { flex-direction: column-reverse; align-items: flex-start; gap: var(--s-4); }
   .foot-tel { min-height: 44px; }
   .foot p a { display: inline-flex; align-items: center; min-height: 44px; }
 }
@@ -283,7 +283,7 @@ a[data-off] { cursor: default; }
    lane is a 1 px line lying ON the rule, not a 3 px bar standing over it; the rule a touch quieter; the slashes between the
    lanes 1 px, as the menu's. Desktop; the phone list keeps its own rows. */
 @media (min-width: 992px) {
-  .list { border-top-color: rgba(255, 255, 255, 0.16); }
+  .list { border-top-color: var(--line-rule); }
   .lane::after { top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(237, 176, 0, 0)); }
   .lane + .lane::before { width: 1px; background: rgba(255, 255, 255, 0.26); }
 }

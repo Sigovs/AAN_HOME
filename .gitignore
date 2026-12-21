@@ -17,3 +17,16 @@ login/variants.js
 login/HANDOFF-login-v2.md
 login/HISTORY-login-v2.md
 LOGIN PAGE/
+# Never published (CLAUDE.md): mood boards, checkpoints, tool caches, local 3D and light labs, source assets for the login
+.claude/
+.impeccable/
+.jarvis-report.json
+jarvis/
+MOOD!!!!/
+_checkpoints/
+_screens-*/
+3d/
+fx/lights/
+lab-lights.html
+login/LOGIN ASSETS/
+login/___UPDATED ASSETS/

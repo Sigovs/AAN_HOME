@@ -28,7 +28,7 @@ html body .bk, html body .bk .bk-line { font-weight: 300 !important; letter-spac
   html body .banner-section .banner-top .banner-top-hover h1 { font-weight: 800 !important; line-height: 0.92 !important; }
   html body .banner-section .banner-top .banner-top-hover p, html body .banner-section .banner-top .banner-top-hover p span {
     font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif !important; }
-  html body .banner-section .banner-top .banner-top-hover p { font-size: clamp(22px, 6.4vw, 36px) !important; font-weight: 400 !important; line-height: 1.1 !important; letter-spacing: 0.06em !important; text-transform: uppercase; color: #edb000 !important; margin-top: 12px !important; }
+  html body .banner-section .banner-top .banner-top-hover p { font-size: clamp(22px, 6.4vw, 36px) !important; font-weight: 400 !important; line-height: 1.1 !important; letter-spacing: 0.06em !important; text-transform: uppercase; color: #edb000 !important; margin-top: var(--s-3) !important; }
 }
 @media (min-width: 992px) {
   html body .banner-section .banner-top .banner-top-hover h1 { translate: 0 5.55vh; }      /* 60px lower at 1080 */
@@ -52,6 +52,7 @@ html body .see-chev .see-word { font-size: 20px !important; font-weight: 700 !im
 /* menu, buttons, footer */
 #menu-header-menu a { font-size: 15px !important; font-weight: 500 !important; letter-spacing: 0.01em !important; }
 .login-btn span, .call-us-btn { font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.1em !important; }
+.login-btn span { letter-spacing: 0 !important; }
 footer .footer-main p, footer .footer-main a { font-size: 14px !important; font-weight: 400 !important; }
 
 
@@ -63,7 +64,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px !important; font-
 html[data-v2="inner"] body { font-family: 'Archivo', system-ui, sans-serif; }
 html[data-v2="inner"] .mast, html[data-v2="inner"] .foot, html[data-v2="inner"] .nav a, html[data-v2="inner"] .plate { font-family: 'Archivo', system-ui, sans-serif; }
 html[data-v2="inner"] .nav ul a { font-size: 15px; font-weight: 500; letter-spacing: 0.01em; }
-html[data-v2="inner"] .plate--blue { font-weight: 700; letter-spacing: 0.1em; }
+html[data-v2="inner"] .plate--blue { font-weight: 700; letter-spacing: 0; }
 html[data-v2="inner"] .stage h1, html[data-v2="inner"] .dx h1, html[data-v2="inner"] .lead, html[data-v2="inner"] .num, html[data-v2="inner"] .name, html[data-v2="inner"] .ghost,
 html[data-v2="inner"] .dx-kicker-num, html[data-v2="inner"] .dx-facts h2, html[data-v2="inner"] .dx-go, html[data-v2="inner"] .dx-back, html[data-v2="inner"] .dx-ghost b,
 html[data-v2="inner"] .dx-num, html[data-v2="inner"] .lg-go { font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; }
@@ -152,7 +153,7 @@ html[data-v2="inner"]:not([data-v3]) .mast .nav { margin-left: auto; }
    it (Figma background blur 11.1 = 5.5px here), and a little more room after the last letter */
 @media (min-width: 992px) {
   html[data-v2="home"].car-depth body .bk-plate {
-    background: rgba(0, 0, 0, 0.6) !important; box-sizing: content-box; padding-right: 8px;
+    background: rgba(0, 0, 0, 0.6) !important; box-sizing: content-box; padding-right: var(--s-2);
     -webkit-backdrop-filter: blur(5.5px); backdrop-filter: blur(5.5px);
   }
 }

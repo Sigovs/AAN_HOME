@@ -16,7 +16,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
 .banner-section .banner-bottom .banner-bottom-content .see-more a:after { display: none !important; }
 .banner-section .banner-bottom .banner-bottom-content .see-more a {
   display: inline-block; font-size: 14px; font-weight: 400; letter-spacing: .06em;
-  padding: 6px 0; text-decoration: underline; text-decoration-color: transparent;
+  padding: var(--s-2) 0; text-decoration: underline; text-decoration-color: transparent;
   text-underline-offset: 6px; transition: text-decoration-color .3s ease;
 }
 .banner-section .banner-bottom .banner-bottom-content .see-more a:hover,
@@ -25,7 +25,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
 /* Sub-line under the headline: same face as the title, set lower. */
 .banner-section .banner-top .banner-top-hover p {
   font-weight: 400; font-size: 17px; letter-spacing: 0; line-height: 1.3;
-  margin-top: 6px; margin-bottom: 1.5rem; padding-bottom: 0;
+  margin-top: var(--s-2); margin-bottom: 1.5rem; padding-bottom: 0;
 }
 @media (min-width: 992px) { .banner-section .banner-top .banner-top-hover p { margin-bottom: 0; } }
 .banner-section .banner-top .banner-top-hover h1 { margin-bottom: 0; line-height: 1.08; }
@@ -72,7 +72,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
     padding-top: 0 !important;
   }
   .banner-section .banner-bottom > .row { margin: 0 -24px; }
-  .banner-section .banner-bottom > .row > [class*="col-"] { padding: 0 24px; margin-bottom: 0 !important; display: flex; flex-direction: column; }
+  .banner-section .banner-bottom > .row > [class*="col-"] { padding: 0 var(--s-5); margin-bottom: 0 !important; display: flex; flex-direction: column; }
 
   /* text blocks: plain text on the footage, no card */
   .banner-section .banner-bottom .banner-bottom-content,
@@ -80,8 +80,8 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
     flex: 1 1 auto; padding: 0 !important; border: 0 !important; opacity: 1;
     max-width: 34rem;
   }
-  .banner-section .banner-bottom .banner-bottom-content h2 { font-size: clamp(17px, 1.7vw, 27px); line-height: 1.25; margin: 0 0 14px; }
-  .banner-section .banner-bottom .banner-bottom-content p { padding-right: 0; opacity: .86; line-height: 1.65; margin-bottom: 14px; }
+  .banner-section .banner-bottom .banner-bottom-content h2 { font-size: clamp(17px, 1.7vw, 27px); line-height: 1.25; margin: 0 0 var(--s-4); }
+  .banner-section .banner-bottom .banner-bottom-content p { padding-right: 0; opacity: .86; line-height: 1.65; margin-bottom: var(--s-4); }
 
   .banner-section .banner-bottom .banner-bottom-content p { text-wrap: pretty; }
   /* Two services and the slash between them: text | / | text.
@@ -100,7 +100,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
   .banner-section .banner-bottom > .row > [class*="col-"]:last-child { grid-column: 3; }
   .banner-section .banner-bottom > .row::before {
     content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: stretch;
-    width: 2px; margin-top: 4px;
+    width: 2px; margin-top: var(--s-1);
     /* never taller than the column can hold at 29deg with its air */
     max-height: calc((var(--slash) - 2 * var(--slash-air)) / 0.554);
     background: rgba(255, 255, 255, 0.4);
@@ -128,7 +128,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
 
 /* Header controls: phone and LOGIN as two square-cut plates. Desktop header only. */
 @media (min-width: 992px) {
-  header .navigation-login { gap: 10px; }
+  header .navigation-login { gap: var(--s-3); }
   header .navigation-login .call-btn,
   header .navigation-login .login-btn {
     position: relative; isolation: isolate;
@@ -142,17 +142,17 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
     transition: background-color .3s ease, border-color .3s ease;
   }
   header .navigation-login .call-btn { width: 48px; color: #fff; }
-  header .navigation-login .call-btn::before { border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; }
+  header .navigation-login .call-btn::before { border: 1px solid var(--line-frame); background: transparent; }
   header .navigation-login .call-btn:hover::before,
   header .navigation-login .call-btn:focus-visible::before { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
 
   header .navigation-login .login-btn {
-    padding: 0 24px; color: #fff;
+    padding: 0 var(--s-5); color: #fff;
     font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
   }
   header .navigation-login .login-btn::before { background: #004994; }
-  header .navigation-login .login-btn svg { display: block; margin: 0 10px 0 0; }
-  header .navigation-login .login-btn span { width: auto; font-size: inherit; letter-spacing: inherit; margin-right: -0.12em; }
+  header .navigation-login .login-btn svg { display: block; margin: 0 var(--s-3) 0 0; }
+  header .navigation-login .login-btn span { width: auto; font-size: inherit; letter-spacing: 0; margin-right: 0; }
   header .navigation-login .login-btn:hover,
   header .navigation-login .login-btn:focus-visible { color: #004994; }
   header .navigation-login .login-btn:hover::before,
@@ -163,15 +163,15 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
 /* Icons: one line set (Feather, MIT), 1.5 stroke, coloured by their control. */
 .ico { flex: 0 0 auto; }
 .ico, .ico * { fill: none !important; stroke: currentColor !important; transition: none !important; }
-.call-us-btn .ico { margin-right: 8px; vertical-align: -3px; }
-footer .footer-center a { display: inline-flex; align-items: center; gap: 10px; }
+.call-us-btn .ico { margin-right: var(--s-2); vertical-align: -3px; }
+footer .footer-center a { display: inline-flex; align-items: center; gap: var(--s-3); }
 footer .footer-center .ico { opacity: .8; }
 
 /* Sub-line plate: "What is yours?" / "Design yours!" sits on a black plate,
    cut at the same 29deg as the header plates. */
 .banner-section .banner-top .banner-top-hover p {
   position: relative; isolation: isolate; display: inline-block;
-  padding: 8px 18px; margin-top: 12px; margin-left: 0;
+  padding: var(--s-2) var(--s-4); margin-top: var(--s-3); margin-left: 0;
 }
 .banner-section .banner-top .banner-top-hover p::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -236,7 +236,7 @@ footer .footer-center .ico { opacity: .8; }
     font-size: clamp(34px, min(5vw, 8.4vh), 104px) !important;
     line-height: 1.0; max-width: 10.4em; text-wrap: balance;
   }
-  .banner-section .banner-top .banner-top-hover p { font-size: clamp(16px, 1.15vw, 20px); margin-top: 16px; }
+  .banner-section .banner-top .banner-top-hover p { font-size: clamp(16px, 1.15vw, 20px); margin-top: var(--s-4); }
 }
 
 /* Service numbers and selection state. The script sets html[data-car]; with no

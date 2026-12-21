@@ -10,12 +10,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=26">
+<link rel="stylesheet" href="../services/services.css?v=27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
-<link rel="stylesheet" href="../fx/mobile-chrome.css?v=20">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=23">
 <style>
 /* ground: the services' ink with a low blue light from the right (no colour another page owns) */
 .pf2 { position: relative; overflow-x: clip; background: radial-gradient(ellipse 60% 55% at 82% 18%, rgba(0, 73, 148, .28), rgba(0, 73, 148, 0) 70%), #0b0b0d; }
@@ -34,18 +34,18 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
 .pf2-veil { position: absolute; inset: 0; z-index: 5; pointer-events: none;
   background: linear-gradient(90deg, rgba(11,11,13,.9) 0%, rgba(11,11,13,.62) 30%, rgba(11,11,13,0) 52%), linear-gradient(0deg, rgba(11,11,13,.96) 0%, rgba(11,11,13,.6) 22%, rgba(11,11,13,0) 42%); }
 /* the kicker plate, as the service pages' */
-.pf2-kick { display: inline-flex; align-items: stretch; height: 44px; margin: 0 0 clamp(16px, 3vh, 30px); border: 1px solid rgba(255,255,255,.5); font: 600 14px/1 'Archivo', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
-.pf2-kick .no { display: flex; align-items: center; gap: 6px; padding: 0 13px 0 14px; background: var(--gold, #edb000); color: #141416; }
+.pf2-kick { display: inline-flex; align-items: stretch; height: 44px; margin: 0 0 clamp(16px, 3vh, 30px); border: 1px solid var(--line-frame); font: 600 14px/1 'Archivo', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.pf2-kick .no { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-3) 0 var(--s-4); background: var(--gold, #edb000); color: #141416; }
 .pf2-kick .no b { font: 800 1.7em/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; }
 .pf2-kick .no i { font-style: normal; opacity: .72; font-size: .86em; letter-spacing: .04em; }
-.pf2-kick .nm { display: flex; align-items: center; padding: 0 16px; }
-.pf2-kick .ch { display: flex; align-items: center; padding: 0 10px; border-left: 1px solid rgba(255,255,255,.5); color: var(--gold, #edb000); }
+.pf2-kick .nm { display: flex; align-items: center; padding: 0 var(--s-4); }
+.pf2-kick .ch { display: flex; align-items: center; padding: 0 var(--s-3); border-left: 1px solid var(--line-frame); color: var(--gold, #edb000); }
 .pf2 h1 { margin: 0; font-family: 'Big Shoulders Display', 'Archivo', sans-serif; font-size: clamp(54px, min(6vw, 10.6vh), 116px); line-height: .88; letter-spacing: .005em; text-transform: uppercase; }
 .pf2 h1 .ln { display: block; white-space: nowrap; } .pf2 h1 .ln:first-child { font-weight: 300; } .pf2 h1 .ln:last-child { font-weight: 900; }
 .pf2-lead { margin: clamp(12px, 2.2vh, 24px) 0 0; font: 400 clamp(20px, min(1.9vw, 3.4vh), 34px)/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .24em; }
 .pf2-lead span { display: inline-block; margin-left: -.3em; padding: .04em .3em .03em; background: #000; color: var(--gold, #edb000); text-transform: uppercase; white-space: nowrap; }
 /* the lanes: the services index's row under one rule, a slash between each; here they choose the category */
-.pl-lanes { display: flex; align-items: stretch; border-top: 1px solid rgba(255,255,255,.16); --pad: clamp(12px, 2.2vh, 22px); --gut: clamp(22px, 2vw, 40px); }
+.pl-lanes { display: flex; align-items: stretch; border-top: 1px solid var(--line-rule); --pad: clamp(12px, 2.2vh, 22px); --gut: clamp(22px, 2vw, 40px); }
 .pl-lane { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.16,.84,.3,1); min-height: 44px; padding: var(--pad) 0 clamp(14px, 2.6vh, 26px) var(--gut); border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
 .pl-lane:first-child { padding-left: 0; }
 .pl-lane::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, var(--gold, #edb000), rgba(237,176,0,0)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -56,14 +56,14 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
 .pl-lane.is-hot::before { transform: translateX(-10px) skewX(-29deg); }
 .pl-lane.is-hot::after { transform: scaleX(1); }
 .pl-name { display: block; font: 800 clamp(19px, 1.55vw, 26px)/1.04 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; opacity: .62; transition: opacity .3s ease, color .3s ease; }
-.pl-keys { display: block; margin-top: 6px; font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
+.pl-keys { display: block; margin-top: var(--s-2); font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
 .pl-lane.is-hot .pl-name { opacity: 1; color: var(--gold, #edb000); }
 .pl-lane:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
 /* the scene counter, as the service pages' */
-.pf2-count { position: fixed; z-index: 7; right: clamp(20px, 4vw, 64px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.pf2-count .n { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.pf2-count { position: fixed; z-index: 7; right: clamp(20px, 4vw, 64px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
+.pf2-count .n { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); margin: 0; }
 .pf2-count .n b { font: 700 34px/1 'Big Shoulders Display', 'Archivo', sans-serif; }
-.pf2-count .n span { padding-top: 8px; border-top: 1px solid rgba(255,255,255,.4); font: 400 14px/1 'Archivo', sans-serif; color: rgba(255,255,255,.6); }
+.pf2-count .n span { padding-top: var(--s-2); border-top: 1px solid var(--line-frame); font: 400 14px/1 'Archivo', sans-serif; color: rgba(255,255,255,.6); }
 .pf2-count .tr { position: relative; width: 1px; height: clamp(60px, 13vh, 130px); background: rgba(255,255,255,.2); }
 .pf2-count .tr i { position: absolute; left: -1px; top: 0; width: 3px; height: 33.34%; background: var(--gold, #edb000); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .pf2-count button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: .8; }
@@ -82,60 +82,63 @@ html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !impo
 .pf2-card:hover { z-index: 4; }
 .pf2-card:hover .in { transform: translateY(-10px) scale(1.06) rotate(calc(var(--r) * -.5deg)); box-shadow: 0 30px 70px rgba(0,0,0,.75); }
 .pf2-card:hover img { filter: none; }
-.pf2-tag { position: absolute; left: 0; top: 100%; display: inline-flex; align-items: stretch; height: 32px; margin-top: 8px; border: 1px solid rgba(255,255,255,.4); background: #0b0b0d;
+.pf2-tag { position: absolute; left: 0; top: 100%; display: inline-flex; align-items: stretch; height: 32px; margin-top: var(--s-2); border: 1px solid var(--line-frame); background: #0b0b0d;
   font: 600 13px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: calc(1 - var(--p) * 2.5); }
-.pf2-tag .no { display: flex; align-items: center; padding: 0 9px; background: var(--gold, #edb000); color: #141416; font: 800 18px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; }
-.pf2-tag .nm { display: flex; align-items: center; padding: 0 10px; }
+.pf2-tag .no { display: flex; align-items: center; padding: 0 var(--s-2); background: var(--gold, #edb000); color: #141416; font: 800 18px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; }
+.pf2-tag .nm { display: flex; align-items: center; padding: 0 var(--s-3); color: var(--tx-muted); }
 .pf2-card:not(.is-fer) .pf2-tag { opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
 .pf2-card:not(.is-fer):hover .pf2-tag { opacity: 1; transform: none; }
 /* ---------- the lot: the Ferrari Collection, then every project ---------- */
 .pf2-sec { position: relative; z-index: 1; padding: clamp(64px, 10vh, 120px) 0 0; }
-.pf2-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(26px, 4vh, 44px); }
+.pf2-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-6); flex-wrap: wrap; margin-bottom: clamp(26px, 4vh, 44px); }
 .pf2-sec-head h2 { margin: 0; font: 900 clamp(40px, 4vw, 72px)/.9 'Big Shoulders Display', 'Archivo', sans-serif; text-transform: uppercase; }
 .pf2-sec-head h2 span { display: block; font-weight: 300; }
 .pf2-fer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 6vh, 72px) clamp(28px, 3vw, 56px); }
+/* one row, one CTA line: the description's lines are reserved, so View Project stands on the same line in every card of a row (Alex, 2026-12-21) */
+.pf2-fer-item { display: flex; flex-direction: column; }
+.pf2-fer-item .pf2-fact { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
+.pf2-fer-item .pf2-fact > p:not(.pf2-plate) { margin-bottom: clamp(14px, 2.6vh, 26px); }
+.pf2-fer-item .pf2-fact > .dx-go { margin-top: auto; }
+/* the plate (number + company name) lives in fx/tokens.css: the design system's component */
+
 .pf2-fig { display: block; } .pf2-fig figure, .pf2-grid figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
 .pf2-fig img, .pf2-grid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .is-flying .pf2-fig img, .is-flying .pf2-grid figure img { opacity: 0; }
 .pf2-fig:hover img { transform: scale(1.035); }
-.pf2-fact { position: relative; padding-top: 22px; margin-top: 22px; }
-.pf2-fact::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 3px; background: var(--gold, #edb000); }
-.pf2-plate { display: inline-flex; align-items: stretch; height: 30px; margin: 0 0 14px; border: 1px solid rgba(255,255,255,.35); font: 600 13px/1 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.pf2-plate .pf2-no { display: flex; align-items: center; padding: 0 9px; background: var(--gold, #edb000); color: #141416; font: 800 17px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; }
-.pf2-plate .pf2-pname { display: flex; align-items: center; padding: 0 11px; color: rgba(255,255,255,.85); }
+.pf2-fact { position: relative; margin-top: var(--s-5); }   /* no rule over the plate: nothing before a label (design system) */
 .pf2-fact h3 { margin: 0; font: 800 clamp(24px, 2vw, 32px)/1.05 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
-.pf2-fact > p:not(.pf2-plate) { max-width: 30em; margin: 10px 0 0; font: 400 16px/1.62 'Archivo', sans-serif; color: rgba(255,255,255,.86); }
-.dx-go { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(14px, 2.6vh, 26px); color: #fff; font: 700 20px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.dx-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); color: var(--gold, #edb000); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.pf2-fact > p:not(.pf2-plate) { max-width: 30em; margin: var(--s-3) 0 0; font: 400 16px/1.62 'Archivo', sans-serif; color: rgba(255,255,255,.86); }
+.dx-go { display: inline-flex; align-items: center; gap: var(--s-4); margin-top: clamp(14px, 2.6vh, 26px); color: #fff; font: 700 20px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.dx-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line-frame); color: var(--gold, #edb000); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .dx-ring::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--gold, #edb000); clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 100%); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .dx-go:hover .dx-ring { transform: scale(1.08); } .dx-go:hover .dx-ring::before { transform: rotate(180deg); }
-.pf2-all-bar { position: sticky; top: 74px; z-index: 5; margin: 0 0 clamp(26px, 4vh, 40px); padding-top: 6px; background: linear-gradient(#0b0b0d 75%, rgba(11,11,13,0)); }
+.pf2-all-bar { position: sticky; top: 74px; z-index: 5; margin: 0 0 clamp(26px, 4vh, 40px); padding-top: var(--s-2); background: linear-gradient(#0b0b0d 75%, rgba(11,11,13,0)); }
 .pf2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(34px, 5vh, 48px) clamp(20px, 2vw, 32px); padding-bottom: 120px; }
 .pf2-grid a { position: relative; display: block; color: #fff; }
 .pf2-grid a[hidden] { display: none; }
 .pf2-grid a::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--gold, #edb000); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .pf2-grid a:hover::after, .pf2-grid a:focus-visible::after { transform: scaleX(1); }
 .pf2-grid a:hover img { transform: scale(1.04); }
-.pf2-grid .nm { display: block; margin-top: 12px; font: 800 clamp(18px, 1.3vw, 22px)/1.04 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; }
-.pf2-grid .ks { display: block; margin-top: 5px; font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
+.pf2-grid .nm { display: block; margin-top: var(--s-3); font: 800 clamp(18px, 1.3vw, 22px)/1.04 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.pf2-grid .ks { display: block; margin-top: var(--s-1); font: 300 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); }
 .pf2-grid .cv { position: absolute; right: 0; bottom: 4px; color: var(--gold, #edb000); opacity: 0; transform: translateX(-10px); transition: opacity .3s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
 .pf2-grid a:hover .cv { opacity: 1; transform: none; }
-.pf2-empty { display: none; padding: 40px 0 120px; color: rgba(255,255,255,.62); }
+.pf2-empty { display: none; padding: var(--s-7) 0 120px; color: rgba(255,255,255,.62); }
 @media (max-width: 1199px) { .pf2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 991px) {
   .pf2-stage { height: 92svh; min-height: 600px; }
-  .pf2-board { padding-top: 96px; }
-  .pf2-copy { padding-bottom: 20px; }
+  .pf2-board { padding-top: var(--s-9); }
+  .pf2-copy { padding-bottom: var(--s-5); }
   .pf2 h1 { font-size: clamp(44px, 13vw, 84px); }
   .pf2-count { display: none; }
   .pf2-kick .no i { display: none; }      /* "106 / projects | Our Portfolio" broke into two lines at 390: fewer words, never smaller type */
   .pf2-kick .nm { white-space: nowrap; }
   .pl-lanes { overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--side, 24px)); padding-right: var(--side, 24px); }
-  .pl-lane { flex: 0 0 auto; padding-right: 4px; }
+  .pl-lane { flex: 0 0 auto; padding-right: var(--s-1); }
   .pl-name { font-size: 20px; } .pl-keys { font-size: 14px; }
   .pf2-fer { grid-template-columns: 1fr; }
   .pf2-all-bar { top: 64px; }
-  .pf2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+  .pf2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
   .pf2-grid .nm { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .pf2-card .in, .pf2-card img, .dx-ring, .dx-ring::before, .pl-lane::after, .pl-lane, .pl-lane::before { transition: none; } }
@@ -150,12 +153,12 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 .pd.is-open { opacity: 1; visibility: visible; transition: opacity .38s ease; }
 .pd-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); min-height: 100%; }
 .pd-media { padding: 128px clamp(28px, 3.4vw, 64px) 120px var(--side, clamp(24px, 6vw, 120px)); }
-.pd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 0 clamp(24px, 4vh, 40px); }
+.pd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); margin: 0 0 clamp(24px, 4vh, 40px); }
 .pd-h { margin: 0; font: 900 clamp(40px, 4vw, 72px)/.9 'Big Shoulders Display', 'Archivo', sans-serif; text-transform: uppercase; }
 .pd-h span { display: block; font-weight: 300; }
-.pd-sub { margin: 0 0 6px; font: 400 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); white-space: nowrap; }
+.pd-sub { margin: 0 0 var(--s-2); font: 400 15px/1.4 'Archivo', sans-serif; color: rgba(255,255,255,.62); white-space: nowrap; }
 .pd-shot { margin: 0 0 clamp(28px, 4vh, 48px); }
-.pd-cap { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font: 400 14px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.pd-cap { display: flex; align-items: baseline; gap: var(--s-3); margin: 0 0 var(--s-3); font: 400 14px/1 'Archivo', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); }
 .pd-cap b { font: 700 18px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; color: var(--gold, #edb000); }
 .pd-shot img, .pd-shot video { display: block; width: 100%; height: auto; background: #000; transition: opacity .2s ease; }
 .pd-film video { aspect-ratio: 16 / 10; object-fit: cover; }
@@ -175,7 +178,7 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
   transform: rotateX(calc(var(--bx) - var(--l) * 14deg - var(--my) * 9deg)) rotateY(calc(var(--by) + var(--mx) * 16deg + var(--l) * 10deg)) rotateZ(calc(var(--bz) + var(--l) * 8deg)) scale(calc(1 - var(--l) * .03)); }
 .pd-dev { position: absolute; transform-style: preserve-3d; transform-origin: 50% 100%; transform: translateZ(calc(var(--z, 0px) + var(--lift, 0px))) rotateX(var(--tx, 0deg)) scale(var(--k, 1)); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
 .pd-body { position: absolute; inset: 0; border-radius: inherit; background: #1b1c21; animation: pd-bob var(--bob, 6s) ease-in-out var(--ph, 0s) infinite alternate;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), -6px 10px 0 -1px #050506, -6px 10px 0 0 rgba(255,255,255,.06); }
+  box-shadow: inset 0 0 0 1px var(--line-rule), -6px 10px 0 -1px #050506, -6px 10px 0 0 rgba(255,255,255,.06); }
 @keyframes pd-bob { from { transform: translate3d(0, -2.2%, 0); } to { transform: translate3d(0, 2.2%, 10px); } }
 .pd-dev video { position: absolute; display: block; object-fit: cover; background: #000; aspect-ratio: auto; }
 .pd-dev.is-phone { height: 80%; aspect-ratio: 402 / 856; border-radius: 12% / 5.6%; }
@@ -204,7 +207,7 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 .pd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); align-items: start; }
 /* the right column holds still while the screens pass */
 .pd-info { position: sticky; top: 132px; margin-top: 132px; align-self: start; height: calc(100vh - 132px); height: calc(100dvh - 132px); overflow-y: auto; scrollbar-width: none;
-  padding: 24px var(--side, clamp(24px, 6vw, 120px)) 48px clamp(24px, 2.4vw, 44px); border-left: 1px solid rgba(255,255,255,.1);
+  padding: var(--s-5) var(--side, clamp(24px, 6vw, 120px)) var(--s-7) clamp(24px, 2.4vw, 44px); border-left: 1px solid var(--line-rule);
   -webkit-mask-image: linear-gradient(transparent, #000 24px); mask-image: linear-gradient(transparent, #000 24px); }   /* starts under the header: the case never runs under the menu */
 .pd-media { padding-top: 156px; }
 .pd-info::-webkit-scrollbar { display: none; }
@@ -214,32 +217,32 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 .pd-btn:focus-visible, .pd .dx-go:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 2px; }
 .pd-x::before, .pd-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
 .pd-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.pd .pf2-plate { margin-bottom: 16px; }
-.pd .pf2-no i { margin-left: 5px; font: 400 13px/1 'Archivo', sans-serif; font-style: normal; opacity: .72; }
+.pd .pf2-plate { margin-bottom: var(--s-4); }
+.pd .pf2-no i { margin-left: var(--s-1); font: 400 13px/1 'Archivo', sans-serif; font-style: normal; opacity: .72; }
 .pd-name { margin: 0; font: 900 clamp(40px, 3.5vw, 74px)/.88 'Big Shoulders Display', 'Archivo', sans-serif; text-transform: uppercase; letter-spacing: .005em; overflow-wrap: anywhere; }
 .pd-name span { display: block; }
 .pd-name span:first-child { font-weight: 300; }
 /* the facts, as a case study's table: label left, value right, a hairline under each */
 .pd-spec { margin: clamp(20px, 3.6vh, 38px) 0 0; }
-.pd-spec div { position: relative; display: flex; justify-content: space-between; gap: 20px; padding: 13px 0 12px; font: 400 15px/1.35 'Archivo', sans-serif; }
-.pd-spec div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.18); transform-origin: 0 50%; }
+.pd-spec div { position: relative; display: flex; justify-content: space-between; gap: var(--s-5); padding: var(--s-3) 0 var(--s-3); font: 400 15px/1.35 'Archivo', sans-serif; }
+.pd-spec div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-rule); transform-origin: 0 50%; }
 .pd-spec dt { color: rgba(255,255,255,.62); }
 .pd-spec dd { margin: 0; text-align: right; color: #fff; }
 /* the steps: /01 the client in its own words, then AAN's three words for every site (website-development page) */
-.pd-steps { position: relative; margin: clamp(30px, 5vh, 52px) 0 0; padding: 0 0 0 30px; list-style: none; }
+.pd-steps { position: relative; margin: clamp(30px, 5vh, 52px) 0 0; padding: 0 0 0 var(--s-6); list-style: none; }
 /* deslop-ignore-next-line 06 (the line Alex asked for: gold to zero) */
 .pd-steps::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 10px; width: 1px; background: linear-gradient(180deg, var(--gold, #edb000), rgba(237,176,0,0)); transform-origin: 50% 0; }
 .pd-steps li { position: relative; margin: 0 0 clamp(20px, 3.2vh, 30px); }
-.pd-steps .k { display: flex; align-items: baseline; gap: 14px; margin: 0 0 8px; }
+.pd-steps .k { display: flex; align-items: baseline; gap: var(--s-4); margin: 0 0 var(--s-2); }
 .pd-steps .k i { font: 700 18px/1 'Big Shoulders Display', 'Archivo', sans-serif; font-style: normal; color: var(--gold, #edb000); }
 .pd-steps .k b { font: 600 14px/1.2 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-.pd-steps p { margin: 0 0 8px; font: 400 15px/1.6 'Archivo', sans-serif; color: rgba(255,255,255,.74); }
+.pd-steps p { margin: 0 0 var(--s-2); font: 400 15px/1.6 'Archivo', sans-serif; color: rgba(255,255,255,.74); }
 /* the palette, as colour plates: hex and rgb on the colour itself */
-.pd-palh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: clamp(8px, 2vh, 20px) 0 12px; }
+.pd-palh { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin: clamp(8px, 2vh, 20px) 0 var(--s-3); }
 .pd-palh b { font: 600 14px/1.2 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .pd-palh span { font: 400 14px/1.3 'Archivo', sans-serif; color: rgba(255,255,255,.62); text-align: right; }
 .pd-pal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.pd-sw { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 112px; padding: 14px 16px; font: 400 14px/1.45 'Archivo', sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.pd-sw { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-3); min-height: 112px; padding: var(--s-4) var(--s-4); font: 400 14px/1.45 'Archivo', sans-serif; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .pd-sw b { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .pd-sw.is-dark { color: #fff; } .pd-sw.is-light { color: #141416; }
 .pd .dx-go { margin-top: clamp(28px, 5vh, 48px); padding: 0; border: 0; background: none; cursor: pointer; }
@@ -261,11 +264,11 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
   .pd-in { display: flex; flex-direction: column; }
   .pd-media, .pd-shots { display: contents; }
   /* the phone reads the case first, then the screens: a whole home page before the name would bury it */
-  .pd-head { order: 2; margin: 48px var(--side, 24px) 20px; }
+  .pd-head { order: 2; margin: var(--s-7) var(--side, 24px) var(--s-5); }
   .pd-shots > * { order: 3; margin-left: var(--side, 24px); margin-right: var(--side, 24px); }
-  .pd-shots > :last-child { margin-bottom: 72px; }
-  .pd-info { order: 1; padding-top: 128px !important; position: static; margin-top: 0; height: auto; overflow: visible; padding: 8px var(--side, 24px) 8px; border-left: 0; -webkit-mask-image: none; mask-image: none; }
-  .pd-bar { position: fixed; z-index: 2; top: 0; left: 0; right: 0; margin: 0; padding: calc(64px + env(safe-area-inset-top, 0px)) calc(var(--side, 24px) - 10px) 8px var(--side, 24px); background: linear-gradient(#0b0b0d 82%, rgba(11,11,13,0)); }   /* from the very top: the panel scrolls inside itself, so the phone header's own scrim never wakes */
+  .pd-shots > :last-child { margin-bottom: var(--s-8); }
+  .pd-info { order: 1; padding-top: 128px !important; position: static; margin-top: 0; height: auto; overflow: visible; padding: var(--s-2) var(--side, 24px) var(--s-2); border-left: 0; -webkit-mask-image: none; mask-image: none; }
+  .pd-bar { position: fixed; z-index: 2; top: 0; left: 0; right: 0; margin: 0; padding: calc(64px + env(safe-area-inset-top, 0px)) calc(var(--side, 24px) - 10px) var(--s-2) var(--side, 24px); background: linear-gradient(#0b0b0d 82%, rgba(11,11,13,0)); }   /* from the very top: the panel scrolls inside itself, so the phone header's own scrim never wakes */
   .pd-cols { grid-template-columns: 1fr; }
   .pd-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .pd-head .pd-sub { white-space: normal; text-align: right; }
@@ -319,7 +322,7 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
 <div class="pf2-fly" id="pf2-fly" aria-hidden="true"></div>
 <section class="wrap pf2-sec" id="pf2-fer" aria-labelledby="pf2-fer-h">
   <div class="pf2-sec-head"><h2 id="pf2-fer-h"><span>Featured</span> Projects</h2></div>
-  <div class="pf2-fer" id="pf2-fer-list"><article class="pf2-fer-item"><a class="pf2-fig" href="?p=czinger-miami" data-slug="czinger-miami"><figure><img alt="Czinger Miami website" src="media/featured/czinger-miami.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">01</span><span class="pf2-pname">North Miami Beach, FL</span></p><h3>Czinger Miami</h3><p>The home page of Czinger Miami, the only Czinger dealer in Florida: a scroll-scrubbed bench that compares the three 21C expressions, then the engineering, manufacturing and records films and the allocation form.</p><a class="dx-go" href="?p=czinger-miami" data-slug="czinger-miami"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=ferrari-of-puerto-rico" data-slug="ferrari-of-puerto-rico"><figure><img alt="Ferrari of Puerto Rico website" src="media/featured/ferrari-of-puerto-rico.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">02</span><span class="pf2-pname">San Juan, PR</span></p><h3>Ferrari of Puerto Rico</h3><p>The website of the official Ferrari dealer in San Juan, Puerto Rico: pre-owned stock, service and test drives, motorsports programmes, owners and events, in the Ferrari dealer language.</p><a class="dx-go" href="?p=ferrari-of-puerto-rico" data-slug="ferrari-of-puerto-rico"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=ferrari-genuine-store" data-slug="ferrari-genuine-store"><figure><img alt="Ferrari Genuine Store website" src="media/featured/ferrari-genuine-store.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">03</span><span class="pf2-pname">Cauley Ferrari, Detroit</span></p><h3>Ferrari Genuine Store</h3><p>An online store for Ferrari Genuine parts, accessories, apparel and collectibles, built inside the Cauley Ferrari site.</p><a class="dx-go" href="?p=ferrari-genuine-store" data-slug="ferrari-genuine-store"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=prestige-marine" data-slug="prestige-marine"><figure><img alt="Prestige Marine website" src="media/featured/prestige-marine.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">04</span><span class="pf2-pname">North Miami Beach, FL</span></p><h3>Prestige Marine</h3><p>Prestige Marine, the Miami boat dealer of the Prestige Imports family: the home page opens on a live sea where you pick a boat seen from above, and her plate and facts arrive beside her.</p><a class="dx-go" href="?p=prestige-marine" data-slug="prestige-marine"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=vegas-auto-gallery" data-slug="vegas-auto-gallery"><figure><img alt="Vegas Auto Gallery website" src="media/featured/vegas-auto-gallery.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">05</span><span class="pf2-pname">Las Vegas, NV</span></p><h3>Vegas Auto Gallery</h3><p>Curated exotic, luxury and collector vehicles in Las Vegas: buying, selling and consigning, service, vehicle sourcing and a VIP experience.</p><a class="dx-go" href="?p=vegas-auto-gallery" data-slug="vegas-auto-gallery"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=pagani-of-miami" data-slug="pagani-of-miami"><figure><img alt="Pagani of Miami website" src="media/featured/pagani-of-miami.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">06</span><span class="pf2-pname">North Miami Beach, FL</span></p><h3>Pagani of Miami</h3><p>The site of Pagani of Miami, the official Pagani dealer for the State of Florida: a dark stage of black, white and silver, with a hero film, the lineup and eleven model pages.</p><a class="dx-go" href="?p=pagani-of-miami" data-slug="pagani-of-miami"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article></div>
+  <div class="pf2-fer" id="pf2-fer-list"><article class="pf2-fer-item"><a class="pf2-fig" href="?p=czinger-miami" data-slug="czinger-miami"><figure><img alt="Czinger Miami website" src="media/featured/czinger-miami.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">01</span><span class="pf2-pname">Czinger Miami</span></p><h3>Czinger Miami</h3><p>The home page of Czinger Miami, the only Czinger dealer in Florida: a scroll-scrubbed bench that compares the three 21C expressions, then the engineering, manufacturing and records films and the allocation form.</p><a class="dx-go" href="?p=czinger-miami" data-slug="czinger-miami"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=ferrari-of-puerto-rico" data-slug="ferrari-of-puerto-rico"><figure><img alt="Ferrari of Puerto Rico website" src="media/featured/ferrari-of-puerto-rico.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">02</span><span class="pf2-pname">Ferrari of Puerto Rico</span></p><h3>Ferrari of Puerto Rico</h3><p>The website of the official Ferrari dealer in San Juan, Puerto Rico: pre-owned stock, service and test drives, motorsports programmes, owners and events, in the Ferrari dealer language.</p><a class="dx-go" href="?p=ferrari-of-puerto-rico" data-slug="ferrari-of-puerto-rico"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=ferrari-genuine-store" data-slug="ferrari-genuine-store"><figure><img alt="Ferrari Genuine Store website" src="media/featured/ferrari-genuine-store.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">03</span><span class="pf2-pname">Ferrari Genuine Store</span></p><h3>Ferrari Genuine Store</h3><p>An online store for Ferrari Genuine parts, accessories, apparel and collectibles, built inside the Cauley Ferrari site.</p><a class="dx-go" href="?p=ferrari-genuine-store" data-slug="ferrari-genuine-store"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=prestige-marine" data-slug="prestige-marine"><figure><img alt="Prestige Marine website" src="media/featured/prestige-marine.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">04</span><span class="pf2-pname">Prestige Marine</span></p><h3>Prestige Marine</h3><p>Prestige Marine, the Miami boat dealer of the Prestige Imports family: the home page opens on a live sea where you pick a boat seen from above, and her plate and facts arrive beside her.</p><a class="dx-go" href="?p=prestige-marine" data-slug="prestige-marine"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=vegas-auto-gallery" data-slug="vegas-auto-gallery"><figure><img alt="Vegas Auto Gallery website" src="media/featured/vegas-auto-gallery.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">05</span><span class="pf2-pname">Vegas Auto Gallery</span></p><h3>Vegas Auto Gallery</h3><p>Curated exotic, luxury and collector vehicles in Las Vegas: buying, selling and consigning, service, vehicle sourcing and a VIP experience.</p><a class="dx-go" href="?p=vegas-auto-gallery" data-slug="vegas-auto-gallery"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article><article class="pf2-fer-item"><a class="pf2-fig" href="?p=pagani-of-miami" data-slug="pagani-of-miami"><figure><img alt="Pagani of Miami website" src="media/featured/pagani-of-miami.webp" width="1440" height="900"></figure></a><div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">06</span><span class="pf2-pname">Pagani of Miami</span></p><h3>Pagani of Miami</h3><p>The site of Pagani of Miami, the official Pagani dealer for the State of Florida: a dark stage of black, white and silver, with a hero film, the lineup and eleven model pages.</p><a class="dx-go" href="?p=pagani-of-miami" data-slug="pagani-of-miami"><span>View Project</span><i class="dx-ring"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></i></a></div></article></div>
 </section>
 <section class="wrap pf2-sec" id="pf2-all" aria-labelledby="pf2-all-h">
   <div class="pf2-sec-head"><h2 id="pf2-all-h"><span>All</span> Projects</h2></div>
@@ -578,6 +581,6 @@ html.pd-open, html.pd-open body { overflow: hidden !important; }
   if (m && PD[m[1]]) { history.replaceState({ pd: m[1] }, '', location.href); open(m[1], null, false); }
 })();
 </script>
-<script src="../fx/mobile-chrome.js?v=4" defer></script>
+<script src="../fx/mobile-chrome.js?v=5" defer></script>
 </body>
 </html>

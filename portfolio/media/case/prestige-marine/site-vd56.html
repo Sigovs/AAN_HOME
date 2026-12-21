@@ -1,0 +1,2012 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="https://sigovs.github.io/PRESTIGE-_MARINE/site/">
+<!-- AAN case page copy, built by portfolio/_build_inv.py: boat-2027-vandutch-56.html whole, vh fixed at a 900 px window. --><script>(function () { var mm = window.matchMedia.bind(window), no = function () {};
+  window.matchMedia = function (q) { return /prefers-reduced-motion:\s*reduce/.test(q) ? { matches: true, media: q, onchange: null, addListener: no, removeListener: no, addEventListener: no, removeEventListener: no } : mm(q); };
+  addEventListener('load', function () { document.querySelectorAll('video[data-surf], video[data-film-loop]').forEach(function (v) {
+    v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.load(); v.play().catch(no); }); });
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 VanDutch 56</title>
+<meta name="description" content="2027 VanDutch 56 at Prestige Marine: Request price, Miami, Florida. 15050 Biscayne Blvd, North Miami Beach. 833-290-6284.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Inter+Tight:wght@300..700&amp;display=swap">
+<style>
+/* Prestige Marine — homepage FINALE, round 2 (27 Oct 2026).
+   The dress comes from Alex's reference board (OPTION FINALE/): deep water, a serif headline, hairline
+   rules and tracked capitals, a light catalogue. The motion is the finale's own: one WebGL sea under the
+   page, the yellow Tecnomar sailing up it, its facts rising one by one, rings under the pointer.
+   Palette from the board, every text pair checked for AA:
+   navy #062843 on white 15.4:1 · ink-2 #46677F on white 5.9:1, on mist 5.5:1 · white on accent #557A95 4.6:1. */
+
+:root {
+  --navy: #062843;          /* the board's dark blue: ink on light, ground of the land band */
+  --accent: #557A95;        /* the board's accent blue: primary buttons, the footer panel, the scale bars */
+  --blue: #7395AE;          /* decorative only (bars, hairlines): 3.1:1, never text */
+  --mist: #E9F6FF;          /* the board's light blue: image wells and fields */
+  --white: #FFFFFF;
+  --ink: var(--navy);
+  --ink-2: #46677F;         /* secondary text on white and mist */
+  --line: rgba(6, 40, 67, .14);
+  --line-2: rgba(6, 40, 67, .3);
+  --hair: rgba(255, 255, 255, .22);   /* hairlines on water */
+  --deep: #087A8A;          /* the azure's deep channel, behind the canvas */
+  --hair-ink: rgba(6, 40, 67, .28);   /* hairlines on the azure */
+
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Raleway", "Helvetica Neue", Arial, sans-serif;
+
+  --t-14: .875rem; --t-16: 1rem; --t-18: 1.125rem; --t-20: 1.25rem; --t-22: 1.375rem;
+  --t-h3: clamp(1.875rem, 1.5rem + .8vw, 2.25rem);
+  --t-h2: clamp(2.5rem, 1.6rem + 2.4vw, 4rem);
+  --t-h1: clamp(3rem, 1.3rem + 4.3vw, 5.75rem);
+  --t-price: clamp(1.25rem, 1.1rem + .4vw, 1.5rem);
+  --caps: .16em;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: clamp(16px, 4vw, 64px);
+  --max: 1600px;
+
+  --bar-h: 76px;            /* the header's first row */
+  --nav-h: 56px;            /* its section row, folded away once the page moves */
+  --hdr-h: var(--bar-h);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0; background: var(--deep); color: var(--ink);
+  font-family: var(--sans); font-size: var(--t-18); line-height: 1.65; font-weight: 400;
+  overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--s-4); top: -60px; z-index: 100; background: var(--white); color: var(--navy); padding: var(--s-2) var(--s-4); }
+.skip:focus { top: var(--s-4); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+
+/* voices: one serif for display (≥30px only), one sans for everything that is read or pressed */
+.eyebrow { margin: 0; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; color: rgba(255, 255, 255, .86); }
+.stage .eyebrow { color: var(--white); }
+.eyebrow--ink { color: var(--ink-2); }
+.h2 { margin: 0; font-family: var(--serif); font-size: var(--t-h2); line-height: 1.08; font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--ink-2); max-width: 40ch; font-size: var(--t-18); line-height: 1.65; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 var(--s-6); border: 1px solid transparent; border-radius: 0;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; text-decoration: none; cursor: pointer;
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn--ghost { border-color: rgba(255, 255, 255, .9); color: var(--white); background: transparent; }
+.btn--ghost:hover { background: var(--white); color: var(--navy); }
+
+.btn--solid { background: var(--accent); color: var(--white); }
+.btn--solid:hover { background: var(--navy); }
+.btn--line { border-color: var(--navy); color: var(--navy); background: transparent; }
+.btn--line:hover { background: var(--navy); color: var(--white); }
+.link-btn {
+  display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--blue);
+  transition: text-decoration-color .2s var(--ease), color .2s var(--ease);
+}
+.link-btn:hover { text-decoration-color: currentColor; color: var(--accent); }
+
+/* ── header: two rows of hairline cells over the water; the section row folds away once the page
+   moves; the bar takes a ground from whatever it is over, so type never crosses live content ── */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--navy); --hl: var(--hair-ink);
+  transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+.hdr__bar { height: var(--bar-h); max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+.hdr__bar::after { content: ""; position: absolute; left: 0; right: 0; top: var(--bar-h); height: 1px; background: var(--hl); }
+.hdr__cell { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3); padding-inline: var(--s-6);
+  border-inline: 1px solid var(--hl); background: none; border-block: 0; cursor: pointer; text-decoration: none;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; transition: background-color .25s var(--ease); }
+.hdr__cell:hover { background: rgba(255, 255, 255, .08); }
+.hdr__tel { justify-self: start; }
+.hdr__end { justify-self: end; display: flex; }
+.hdr__end .hdr__cell + .hdr__cell { border-left: 0; }
+.hdr__logo { display: grid; justify-items: center; align-content: center; gap: 2px; text-decoration: none; padding-inline: var(--s-4); white-space: nowrap; }
+.hdr__name { font-family: var(--serif); font-size: 1.625rem; line-height: 1; letter-spacing: .01em; }
+.hdr__div { font-size: .6875rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .82; }   /* part of the logotype */
+.hdr__burger { display: grid; gap: 6px; width: 22px; }
+.hdr__burger i { display: block; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
+.hdr__menu[aria-expanded="true"] .hdr__burger i:first-child { transform: translateY(3.75px) rotate(45deg); }
+.hdr__menu[aria-expanded="true"] .hdr__burger i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.hdr__nav { height: var(--nav-h); max-width: var(--max); margin-inline: auto; padding-inline: calc(var(--gutter) + var(--s-6));
+  display: flex; justify-content: space-between; align-items: stretch; overflow: hidden;
+  transition: height .45s var(--ease), opacity .3s var(--ease), visibility .45s; }
+.hdr__nav::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar-h) + var(--nav-h)); height: 1px; background: var(--hl); transition: opacity .3s var(--ease); }
+.hdr__nav a { position: relative; display: inline-flex; align-items: center; text-decoration: none;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.hdr__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.hdr__nav a:hover::after { transform: scaleX(1); }
+.hdr.is-compact .hdr__nav { height: 0; opacity: 0; visibility: hidden; }
+.hdr.is-compact .hdr__nav::after { opacity: 0; }
+.hdr[data-tone="water"] { background: rgba(240, 250, 252, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.hdr[data-tone="deep"] { color: var(--white); --hl: var(--hair); background: rgba(6, 40, 67, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.hdr[data-tone="light"] { background: rgba(255, 255, 255, .94); color: var(--navy); --hl: var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.hdr[data-tone="light"] .hdr__cell:hover { background: var(--mist); }
+.hdr[data-tone="dark"] { color: var(--white); --hl: var(--hair); background: rgba(6, 40, 67, .96); }
+.menu-open .hdr { background: var(--navy); color: var(--white); --hl: var(--hair); }
+
+.menu { position: fixed; inset: 0; z-index: 40; background: var(--navy); color: var(--white); overflow-y: auto;
+  padding: calc(var(--bar-h) + var(--nav-h) + var(--s-9)) 0 var(--s-8); }   /* clear of both header rows, never against the rule */
+/* the menu's left edge is the phone cell's text edge: the bar's gutter + the cell's padding + its hairline */
+.menu__inner { max-width: var(--max); margin-inline: auto; padding-inline: calc(var(--gutter) + var(--s-6) + 1px); display: grid; gap: var(--s-6); }
+.menu__label { margin: 0; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; opacity: .86; }
+.menu__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.menu__list a { display: inline-block; padding-block: var(--s-2); text-decoration: none; font-size: var(--t-20); }
+.menu__list--big a { font-family: var(--serif); font-size: var(--t-h3); line-height: 1.2; }
+.menu__list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.menu__foot { margin: 0; opacity: .86; }
+
+/* ── the sea: one WebGL water under the whole page ── */
+.sea { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sea__still, .sea__gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sea__gl { opacity: 0; transition: opacity .6s var(--ease); }
+.gl-on .sea__gl { opacity: 1; }
+.sea__src { position: absolute; width: 2px; height: 2px; opacity: 0; }
+main, .foot { position: relative; z-index: 1; }
+
+/* ── the stage: words left, the boat in its lane right, a counter on a rail at the edge ── */
+.stage { position: relative; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr) 72px; column-gap: var(--s-7); color: var(--white); }
+/* white on the azure (Alex, 27 Oct: "text white"): a tight glyph shade, never a pool under the words */
+.hero { text-shadow: 0 1px 2px rgba(3, 52, 60, .35), 0 0 22px rgba(3, 52, 60, .28); }
+.stage > * { min-width: 0; }
+.hero { grid-column: 1; grid-row: 1; min-height: 900px; min-height: 900px; position: relative; z-index: 2;
+  display: grid; grid-template-rows: 1fr auto auto 1fr auto; padding-top: calc(var(--bar-h) + var(--nav-h)); }
+.hero__words { grid-row: 2; display: grid; gap: var(--s-5); }
+.hero__h1 { margin: 0; font-family: var(--serif); font-size: var(--t-h1); line-height: 1.06; font-weight: 400; letter-spacing: -.012em; max-width: 11em; text-wrap: balance; }
+.hero__cta { grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-8); }
+.hero__tel { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 1px; text-underline-offset: 8px; transition: text-decoration-color .2s var(--ease); }
+.hero__tel:hover { text-decoration-color: currentColor; }
+.hero__brands { grid-row: 5; list-style: none; margin: 0; padding: 0 0 var(--s-7); display: flex; flex-wrap: nowrap; }
+.hero__brands li { border-left: 1px solid var(--hair); }
+.hero__brands li:last-child { border-right: 1px solid var(--hair); }
+.hero__brands a { display: inline-flex; align-items: center; gap: .45em; min-height: 56px; padding-inline: var(--s-5); text-decoration: none; white-space: nowrap;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .86; transition: opacity .2s var(--ease); }
+.hero__brands a span { font-weight: 400; }
+.hero__brands a { opacity: 1; }
+/* on the azure the hero's small words are set as large text (19px bold): navy holds 3:1 on every pixel of the water */
+.stage .hero .eyebrow, .stage .hero__tel, .stage .hero__brands a { font-size: 1.1875rem; font-weight: 700; letter-spacing: .08em; }
+.hero__brands a:hover { opacity: 1; }
+
+/* the passage: the name plate and the facts, held while the boat sails up past them */
+.passage { grid-column: 1; grid-row: 2; min-height: 1575px; position: relative; z-index: 2; }
+.passage__hold { position: sticky; top: calc(var(--hdr-h) + 72px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; padding-bottom: var(--s-9); }
+.ice { background: rgba(240, 250, 252, .8); color: var(--navy); border: 1px solid rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.ice .eyebrow { color: var(--ink-2); }
+.ice { text-shadow: none; }
+.voyage__plate { padding: var(--s-6); display: grid; gap: var(--s-3); }
+.voyage__name { margin: 0; font-family: var(--serif); font-size: var(--t-h3); line-height: 1.12; font-weight: 400; }
+.voyage__stock { margin: 0; font-size: var(--t-16); color: var(--ink-2); }
+.voyage__price { margin: var(--s-2) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-price); font-weight: 500; letter-spacing: .02em; }
+.voyage__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-3); }
+
+.voyage__cta .btn { padding-inline: var(--s-4); letter-spacing: .12em; }
+.voyage__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.card { padding: var(--s-4) var(--s-5); font-size: var(--t-16); line-height: 1.6; color: var(--navy); }
+.card__k { display: block; margin-bottom: var(--s-1); font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; color: var(--ink-2); }
+
+/* the boat's lane: sticky, the hull crossing it slowly over the whole stage (js), rocking a little */
+.lane { grid-column: 2; grid-row: 1 / span 2; position: relative; --start: .2; }
+.voyage__hull { position: sticky; top: 0; height: 900px; height: 900px; margin: 0; display: flex; justify-content: center; --hh: min(1250px, 648px); }
+.voyage__hull img { height: var(--hh); width: auto; max-width: none; will-change: transform; transform-origin: 50% 45%;
+  transform: translateY(calc(900px * var(--start)));
+  filter: drop-shadow(calc(var(--hh) * .05) calc(var(--hh) * .06) 22px rgba(2, 40, 48, .62)); }
+.rail { grid-column: 3; grid-row: 1 / span 2; }
+.rail__hold { position: sticky; top: 0; height: 900px; height: 900px; display: grid; align-content: center; justify-items: center; gap: var(--s-6); padding-top: var(--bar-h); }
+.rail__line { position: relative; display: block; width: 1px; height: 252px; background: var(--hair); }
+.rail__line i { position: absolute; inset: 0; background: var(--white); transform-origin: top; transform: scaleY(0); }
+.rail__count { margin: 0; display: grid; justify-items: end; line-height: 1; }
+.rail__count [data-count] { font-family: var(--serif); font-size: 2.5rem; }
+.rail__of { margin-top: var(--s-1); font-size: var(--t-14); font-weight: 600; letter-spacing: .12em; }
+
+.js .rise { opacity: 0; transform: translateY(56px); transition: opacity .7s var(--ease), transform .9s cubic-bezier(.16, 1, .3, 1); }
+.js .rise.is-in { opacity: 1; transform: none; }
+
+/* ── the catalogue: one continuous light page after the stage; the water returns in the footer ── */
+.panel { background: var(--white); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6) var(--s-8); flex-wrap: wrap; margin-bottom: var(--s-8); }
+.sec-head > div:first-child { display: grid; gap: var(--s-4); }
+.sec-head__aside { display: grid; justify-items: end; gap: var(--s-5); }
+.sec-head__aside .lede { text-align: right; }
+
+/* brands: four tiles, the name set on the picture */
+.brands { padding: var(--s-10) 0; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+.tile { display: grid; align-content: start; gap: var(--s-4); scroll-margin-top: calc(var(--hdr-h) + var(--s-5)); }
+.tile__img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); color: var(--white); text-decoration: none; }
+.tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tile__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 24, 40, .82) 0, rgba(4, 24, 40, .45) 30%, rgba(4, 24, 40, 0) 58%); }
+.tile__label { position: absolute; left: var(--s-5); right: var(--s-5); bottom: var(--s-5); z-index: 1; display: grid; gap: var(--s-2); }
+.tile__name { font-family: var(--serif); font-size: var(--t-h3); line-height: 1.1; }
+.tile__more { font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; }
+.tile__more::after { content: " ›"; }
+.tile__img:hover img { transform: scale(1.05); }
+.tile__img:hover .tile__more { text-decoration: underline; text-underline-offset: 6px; }
+.tile__fact { margin: 0; font-size: var(--t-16); line-height: 1.6; color: var(--ink-2); }
+.tile__links { margin: calc(var(--s-2) * -1) 0 0; }
+
+/* the land band, on navy */
+.land { background: var(--navy); color: var(--white); padding: var(--s-10) 0; }
+.land__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-9); align-items: center; }
+.land__img { margin: 0; }
+.land__img img { width: 100%; height: auto; }
+.land__copy { display: grid; gap: var(--s-5); }
+.land__copy p:not(.eyebrow) { margin: 0; max-width: 44ch; color: rgba(255, 255, 255, .82); font-size: var(--t-18); }
+
+/* inventory: four cards on one base — the same facts in the same rows (subgrid), a bar to one scale */
+.inv { padding: var(--s-10) 0; }
+.boats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--s-6); }
+.boat { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.boat__img { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--mist); }
+.boat__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s var(--ease), transform 1.2s var(--ease); }
+.boat__side { opacity: 0; }
+.boat:hover .boat__side, .boat__img:focus-visible .boat__side { opacity: 1; }
+.boat:hover .boat__plan { transform: scale(1.04); }
+.boat__brand { margin: var(--s-5) 0 0; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; color: var(--ink-2); }
+.boat__name { margin: var(--s-2) 0 0; font-size: var(--t-20); line-height: 1.3; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.boat__name a { text-decoration: none; }
+.boat__name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.boat__nick { font-weight: 400; color: var(--ink-2); }
+.boat__paint { margin: var(--s-2) 0 0; font-size: var(--t-16); line-height: 1.55; color: var(--ink-2); }
+.boat__scale { margin: var(--s-4) 0 0; height: 2px; background: var(--mist); align-self: end; }
+.boat__scale span { display: block; height: 100%; width: calc(var(--ft) / var(--scale) * 100%); background: var(--accent); }
+.boat__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); margin-top: var(--s-3); }
+.boat__row p { margin: 0; }
+.boat__len { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-16); white-space: nowrap; }
+.ico--len { width: 20px; height: 20px; color: var(--ink-2); }
+.boat__price { font-size: var(--t-price); font-weight: 500; letter-spacing: .03em; white-space: nowrap; }
+.boat__spec { margin: var(--s-3) 0 0; display: grid; gap: var(--s-1); font-size: var(--t-14); }
+.boat__spec div { display: grid; grid-template-columns: 6em 1fr; gap: var(--s-2); }
+.boat__spec dt { color: var(--ink-2); }
+.boat__spec dd { margin: 0; }
+.boat__enq { justify-self: start; margin-top: var(--s-2); }
+.sold { margin-top: var(--s-10); padding-top: var(--s-6); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5) var(--s-6); }
+.sold__h { margin: 0; font-family: var(--serif); font-size: var(--t-h3); font-weight: 400; line-height: 1.1; }
+.sold__run { margin: 0 0 var(--s-3); font-size: var(--t-18); line-height: 1.8; color: var(--ink-2); max-width: 62ch; }
+
+/* contact: underlined fields, labels in tracked capitals */
+.contact { padding: var(--s-10) 0; margin-bottom: 0; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--s-9); align-items: start; }
+.contact__info { display: grid; gap: var(--s-4); }
+.contact__info p { margin: 0; }
+.contact__info .h2 { margin-bottom: var(--s-2); }
+.contact__tel a { font-family: var(--serif); font-size: var(--t-h3); text-decoration: none; }
+.contact__tel a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.contact__note { color: var(--ink-2); font-size: var(--t-16); }
+.hours { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-1) var(--s-5); margin: 0; font-size: var(--t-16); }
+.hours dt { color: var(--ink-2); }
+.hours dd { margin: 0; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-6); }
+.field { grid-column: 1 / -1; display: grid; gap: var(--s-1); }
+.field--half { grid-column: auto; }
+.field label { font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; color: var(--ink-2); }
+.opt { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: var(--s-2) 0; background: transparent; appearance: none;
+  border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; font-size: var(--t-18); transition: border-color .2s var(--ease);
+}
+.field select { padding-right: var(--s-6); cursor: pointer;
+  background: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23062843' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center / 14px no-repeat; }
+.field textarea { resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: var(--navy); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom: 2px solid var(--navy); }
+.field.is-invalid input { border-bottom-color: #A3332B; }
+.field__err { margin: 0; font-size: var(--t-14); color: #8E2B24; }
+.form__send { justify-self: start; }
+.form__note { grid-column: 1 / -1; margin: calc(var(--s-4) * -1) 0 0; font-size: var(--t-14); color: var(--ink-2); }
+.form__done { grid-column: 1 / -1; margin: 0; font-family: var(--serif); font-size: var(--t-h3); line-height: 1.2; }
+
+/* footer: the surf is the whole footer — its words on the dry sand, the foam and the water open below.
+   The sand's top is near-white, so the white page above runs into it through a short fade, no line. */
+.foot { position: relative; min-height: 684px; min-height: 684px; color: var(--navy); background: #9FDCDC; overflow: hidden; }
+.foot__surf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 90px; z-index: 1; background: linear-gradient(var(--white), rgba(255, 255, 255, 0)); pointer-events: none; }
+.foot__panel { position: relative; z-index: 2; padding: var(--s-9) 0 var(--s-8); }
+.foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--s-6); }
+.foot__brand { display: grid; gap: var(--s-2); align-content: start; justify-items: start; }
+.foot__name { margin: 0; font-family: var(--serif); font-size: var(--t-h3); font-weight: 400; line-height: 1.1; }
+.foot__brand p, .foot__col p { margin: 0; font-size: var(--t-16); }
+.foot__cta { margin-top: var(--s-5); }
+.foot__col { display: grid; gap: var(--s-1); align-content: start; font-size: var(--t-16); }
+.foot__col a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+.foot__col a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.foot__k { font-size: var(--t-14) !important; font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; margin-bottom: var(--s-2) !important; color: var(--ink-2); }
+.foot__legal { grid-column: 1 / -1; margin: var(--s-6) 0 0; padding-top: var(--s-5); border-top: 1px solid var(--line-2); font-size: var(--t-14); }
+.foot__powered { grid-column: 1 / -1; margin: calc(var(--s-3) * -1) 0 0; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; }
+
+.film { border: 0; padding: 0; background: #000; width: min(92vw, 1280px); max-height: 810px; }
+.film::backdrop { background: rgba(4, 18, 28, .88); }
+.film__video { width: 100%; height: auto; max-height: 810px; }
+.film__close { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 2; min-height: 44px; padding: 0 var(--s-4); background: var(--white); color: var(--navy); border: 0;
+  font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; cursor: pointer; }
+
+/* ── tablet ── */
+@media (max-width: 1100px) {
+  .menu { padding-top: calc(var(--bar-h) + var(--s-9)); }
+  .menu__inner { padding-inline: calc(var(--gutter) + var(--s-5) + 1px); }
+  .hdr__nav { display: none; }
+  .hdr__tel-num { display: none; }
+  .hdr__cell { padding-inline: var(--s-5); }
+  .hero { padding-top: var(--bar-h); }
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); }
+  .rail { display: none; }
+  .hero__brands { display: grid; grid-template-columns: repeat(2, max-content); row-gap: var(--s-2); }
+  .hero__brands li:nth-child(2n) { border-right: 1px solid var(--hair); }
+  .passage__hold { grid-template-columns: 1fr; }
+  .lane { --start: .22; }
+  .voyage__hull { --hh: min(1250px, 630px); }
+  .sec-head__aside { justify-items: start; }
+  .sec-head__aside .lede { text-align: left; }
+  .tiles, .boats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .boats { row-gap: var(--s-8); }
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+  .land__grid, .contact__grid { gap: var(--s-7); }
+}
+
+@media (max-width: 1000px) { .hdr__div { display: none; } }
+@media (max-width: 900px) { .hdr__inv { display: none; } }
+
+/* ── phone: the words take the full width over the water; the boat sails up its lane on the right,
+   starting below them; the facts rise in the left column ── */
+@media (max-width: 720px) {
+  :root { --bar-h: 64px; }
+  body { font-size: var(--t-16); }
+  .hdr__bar { padding-inline: 0; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hdr__cell { padding-inline: var(--s-4); }
+  .menu { padding-top: calc(var(--bar-h) + var(--s-8)); }
+  .menu__inner { padding-inline: calc(var(--s-4) + 1px); }
+  .hdr__inv, .hdr__div { display: none; }
+  .hdr__name { font-size: 1.25rem; }
+  .hdr__logo { padding-inline: var(--s-4); justify-items: start; }
+  .hdr__menu span[data-menu-label] { font-size: var(--t-14); }
+  .stage { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-3); }
+  .hero { grid-column: 1 / -1; grid-template-rows: auto auto auto 1fr; padding-top: calc(var(--bar-h) + 63px); }
+  .hero__words { grid-row: 1; }
+  .hero__cta { grid-row: 2; margin-top: var(--s-6); gap: var(--s-5); }
+  .hero__brands { display: none; }
+  .hero__h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); }
+  .lane { grid-row: 1; --start: .5; }
+  .voyage__hull { --hh: min(1250px, 558px); }
+  .passage { grid-column: 1 / -1; min-height: 1710px; }
+  .passage__hold { top: calc(var(--bar-h) + 36px); gap: var(--s-3); grid-template-columns: 1fr; }
+  .voyage__plate { padding: var(--s-5); }
+  .voyage__cta .btn { flex: 1 1 auto; padding-inline: var(--s-4); }
+  .card { padding: var(--s-3) var(--s-4); font-size: var(--t-16); }
+
+  .sec-head { margin-bottom: var(--s-7); }
+  .sec-head__aside { justify-items: start; }
+  .sec-head__aside .lede { text-align: left; }
+  .tiles { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 80vw; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-4); overscroll-behavior-x: contain; }
+  .tile { scroll-snap-align: start; }
+  .boats { grid-template-columns: 1fr; row-gap: var(--s-8); }
+  .boat { grid-row: auto; grid-template-rows: none; }
+  .land__grid, .contact__grid { grid-template-columns: 1fr; }
+  .sold { grid-template-columns: 1fr; margin-top: var(--s-9); }
+  .form { grid-template-columns: 1fr; }
+  .field--half { grid-column: 1 / -1; }
+  .foot__panel { padding: var(--s-8) 0 var(--s-9); }
+  .foot__grid { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); }
+  .foot__brand { grid-column: 1 / -1; }
+  .foot__col a { min-height: 44px; }
+}
+
+/* ── reduced motion: the still, authored — every card shown, the boat held in its lane ── */
+@media (prefers-reduced-motion: reduce) {
+  .js .rise { opacity: 1; transform: none; transition: none; }
+  .passage { min-height: 0; }
+  .passage__hold { position: static; padding-top: var(--s-6); }
+  .voyage__hull { position: relative; height: auto; padding-top: 162px; }
+  .voyage__hull img { transform: none; }
+  .rail { display: none; }
+  .sea__gl, .hdr, .hdr__nav, .btn, .tile__img img, .boat__img img { transition: none; }
+}
+
+/* ── 27 Oct: the section row is the current prestigemarine.co navigation (as on blue); Brands opens a small list ── */
+.hdr:not(.is-compact) .hdr__nav { overflow: visible; }
+.hdr__drop { position: relative; display: flex; }
+.hdr__droptgl { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
+  font: inherit; font-size: var(--t-14); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.ico--chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .25s var(--ease); }
+.hdr__drop:hover .ico--chev, .hdr__droptgl[aria-expanded="true"] .ico--chev { transform: rotate(180deg); }
+.hdr__droplist { list-style: none; margin: 0; padding: var(--s-2); position: absolute; top: calc(100% + var(--s-3)); left: calc(var(--s-4) * -1); min-width: 340px; z-index: 5;
+  background: rgba(255, 255, 255, .97); border-radius: 10px; box-shadow: 0 18px 40px -18px rgba(2, 30, 45, .45); color: var(--navy);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s; }
+.hdr__droplist::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--s-3) * -1 - 2px); height: calc(var(--s-3) + 2px); }
+.hdr__drop:hover .hdr__droplist, .hdr__drop:focus-within .hdr__droplist, .hdr__droptgl[aria-expanded="true"] + .hdr__droplist { opacity: 1; visibility: visible; transform: none; }
+.hdr__nav .hdr__droplist a { display: flex; min-height: 44px; padding: 0 var(--s-4); border-radius: 6px; font-size: var(--t-16); font-weight: 500; letter-spacing: 0; text-transform: none; text-shadow: none; }
+.hdr__droplist a:hover { background: var(--mist); }
+.hdr__droplist a::after { display: none; }
+.hdr__droptgl:focus { outline: none; }
+.hdr__droptgl:focus-visible { outline: none; box-shadow: inset 0 -2px 0 currentColor; }
+
+/* ── 27 Oct: several boats, as on blue. The brand row on the first screen chooses the boat (one at a time: the
+   last sails off the top before the next rises); the plate carries the same choice, kept in sync ── */
+.hero__brands button { display: inline-flex; align-items: center; min-height: 56px; padding-inline: var(--s-5); white-space: nowrap; cursor: pointer;
+  position: relative; background: none; border: 0; border-left: 1px solid var(--hair); color: inherit;
+  font: inherit; font-size: 1.1875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background-color .25s var(--ease); }
+.hero__brands button:last-child { border-right: 1px solid var(--hair); }
+.hero__brands button::after { content: ""; position: absolute; left: var(--s-5); right: var(--s-5); bottom: 10px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.hero__brands button:hover { background: rgba(255, 255, 255, .14); }
+.hero__brands button[aria-pressed="true"] { background: rgba(255, 255, 255, .26); }
+.hero__brands button[aria-pressed="true"]::after { transform: scaleX(1); }
+.hero__brands button:focus { outline: none; }
+.hero__brands button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px currentColor; }
+.bswitch { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; gap: var(--s-6); padding: 0 var(--s-6); }
+.bswitch__btn { position: relative; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: var(--t-14); font-weight: 600; letter-spacing: var(--caps); text-transform: uppercase; color: var(--ink-2); transition: color .2s var(--ease); }
+.bswitch__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.bswitch__btn:hover, .bswitch__btn[aria-pressed="true"] { color: var(--navy); }
+.bswitch__btn[aria-pressed="true"]::after { transform: scaleX(1); }
+.bswitch__btn:focus { outline: none; }
+.bswitch__btn:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--accent); }
+@media (max-width: 1100px) { .hero__brands button { padding-inline: var(--s-4); } .hero__brands button:nth-child(2n) { border-right: 1px solid var(--hair); } }
+@media (max-width: 720px) { .bswitch { justify-content: space-between; gap: var(--s-3); padding: 0 var(--s-4); } .bswitch__btn { letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero__brands button, .hero__brands button::after, .bswitch__btn::after, .hdr__droplist, .ico--chev { transition: none; } }
+
+</style>
+<style>
+/* Prestige Marine — BLUE layout (27 Oct 2026). Loaded after marine_finale.css: the storyboard lends the
+   layout (a held stage, the promise and the boat side by side, a plate with four facts, brand rows beside
+   one large picture); every material, type style and colour is the finale's own. The boats on the stage
+   are shown at one width (Alex's composition, 27 Oct): large, the bow just above the pills, the stern running off
+   the bottom of the screen, never under the header bar. */
+
+/* a pinned screen is as tall as the largest the phone can show, or Safari hiding its bar cuts it short; the words keep above that bar with --pin-gap */
+:root { --pin: 900px; --pin-gap: 0px; }
+@supports (height: 900px) { :root { --pin: 900px; --pin-gap: calc(900px - 900px); } }
+
+/* ── the held stage, on the sea ── */
+.bstage { position: relative; height: 4320px; color: var(--white); }
+/* the brands panel slides up over the held stage: its last screen is the overlap */
+.bstage + .brands { position: relative; z-index: 3; margin-top: calc(var(--pin) * -1); }
+.bstage__pin { position: sticky; top: 0; height: var(--pin); overflow: hidden;
+  max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); padding-bottom: var(--pin-gap);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); grid-template-rows: minmax(0, 1fr); column-gap: var(--s-7); }
+.bstage__copy { position: relative; z-index: 2; }
+.bintro, .bplate { position: absolute; inset: 0; display: grid; align-content: center; }
+.bintro { will-change: transform, opacity; }   /* never on .bplate: will-change opacity is a backdrop root, the cards' blur would see nothing */
+.bstage .hero__h1, .bstage .bplate__h, .bstage .bplate__price, .bstage .eyebrow, .bstage .hero__tel, .bstage .btn--ghost {
+  text-shadow: 0 1px 2px rgba(3, 52, 60, .35), 0 0 22px rgba(3, 52, 60, .28); }
+/* the promise sits at the middle of the height; the headline keeps two lines of room whatever the boat,
+   so a new line never moves the pills or the buttons */
+.bintro { align-content: center; gap: var(--s-6); padding-top: calc(var(--bar-h) + var(--nav-h)); }
+.bintro .hero__h1 { min-height: 2.12em; }
+.bintro .hero__cta { margin-top: 0; grid-row: auto; }
+/* on the azure the small words are set as large text (19px bold) and the pills carry their own glass */
+.bstage .eyebrow, .bstage .hero__tel { font-size: 1.1875rem; font-weight: 700; letter-spacing: .08em; color: var(--white); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pill { background: rgba(255, 255, 255, .34); border: 1px solid rgba(255, 255, 255, .62); color: var(--navy);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 10px 30px -18px rgba(2, 40, 48, .55);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.25); backdrop-filter: blur(1.5px) saturate(1.25); text-shadow: none; }
+.pill { min-height: 44px; padding: 0 var(--s-5); border-radius: 999px; cursor: pointer;
+  font-size: var(--t-14); font-weight: 700; letter-spacing: var(--caps); text-transform: uppercase;
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.pill:hover { border-color: var(--white); background: rgba(255, 255, 255, .4); }
+.pill[aria-pressed="true"] { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+.bplate { gap: var(--s-3); padding-top: calc(var(--bar-h) + var(--s-5)); pointer-events: none; }
+.bplate.is-live { pointer-events: auto; }
+.bplate__h { margin: 0; font-family: var(--serif); font-size: clamp(2.25rem, 1.3rem + 2.4vw, 3.75rem); line-height: 1.06; font-weight: 400; max-width: 12em; text-wrap: balance; }
+.bplate__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); font-size: var(--t-price); font-weight: 600; letter-spacing: .02em; }
+.bplate__status { font-size: 1.1875rem; font-weight: 700; }
+.bfacts { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); max-width: 46rem; }
+/* the facts are plain cards on a background blur (Alex, 27 Oct: "ordinary cards, with background blur",
+   Figma's 26px): the water behind is blurred and lightly deepened so the white type reads; a small radius */
+.bfacts .card { background: rgba(6, 40, 67, .36); border: 0; box-shadow: none;
+  -webkit-backdrop-filter: blur(26px) saturate(1.15); backdrop-filter: blur(26px) saturate(1.15);
+  border-radius: 10px; padding: var(--s-5) var(--s-6); color: var(--white); font-size: var(--t-16); font-weight: 500; line-height: 1.55; text-shadow: none; }
+.bfacts .card .card__k { margin-bottom: var(--s-2); font-size: var(--t-14); font-weight: 600; color: rgba(255, 255, 255, .8); }
+.no-gl .bfacts .card { background: rgba(3, 50, 62, .55); }
+.bstage .btn--solid { background: var(--white); color: var(--navy); text-shadow: none; }
+.bstage .btn--solid:hover { background: var(--navy); color: var(--white); }
+.bplate__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-3); }
+.js .step { opacity: 0; }
+
+.bstage__hull { position: relative; z-index: 1; margin: 0; min-height: 0; height: 100%; display: flex; justify-content: center; align-items: flex-start; --hw: min(24vw, 420px); }
+.bstage__hull img { --hh: calc(var(--hw) * 3.4); width: calc(var(--hw) * var(--boat, 1));   /* --boat: a hull's own size (JS), 1 for most */ height: auto; max-width: none; will-change: transform; transform-origin: 50% 45%;
+  transform: translateY(calc(var(--bar-h) + 27px)); filter: drop-shadow(calc(var(--hh) * .05) calc(var(--hh) * .06) 22px rgba(2, 40, 48, .62)); }
+
+/* ── brands: rows beside one large picture, the row in the middle of the screen owns it ── */
+.brows__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-9); align-items: start; }
+.brows { list-style: none; margin: 0; padding: 0; }
+.brow { min-height: 414px; display: grid; align-content: center; gap: var(--s-3); padding-block: var(--s-7); border-top: 1px solid var(--line); scroll-margin-top: calc(var(--bar-h) + var(--s-5)); }
+.brow:last-child { border-bottom: 1px solid var(--line); }
+.brow__name { margin: 0; font-family: var(--serif); font-size: var(--t-h3); line-height: 1.1; font-weight: 400; color: var(--ink-2); transition: color .3s var(--ease); }
+.brow.is-on .brow__name { color: var(--navy); }
+.brow__fact { margin: 0; max-width: 40ch; font-size: var(--t-16); line-height: 1.6; color: var(--ink-2); }
+.brow__links { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.brow__media { display: none; }
+.bframe__hold { position: sticky; top: calc(450px - (min(54vw, 860px) * .66) / 2 + var(--bar-h) / 2); }
+.bframe { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: var(--mist); }
+.bframe__item { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); }
+.bframe__item.is-on { opacity: 1; }
+
+/* short screens: the plate set tighter so its actions stay on screen */
+@media (max-height: 920px) and (min-width: 721px) {
+  .bplate { gap: var(--s-2); }
+  .bplate__h { font-size: clamp(2rem, 1.1rem + 2vw, 3rem); }
+  .bfacts { gap: var(--s-2); margin-top: var(--s-2); }
+  .bfacts .card { padding: var(--s-4) var(--s-5); font-size: var(--t-14); line-height: 1.5; border-radius: 10px; }
+}
+
+@media (max-width: 1100px) {
+  .bintro { padding-top: var(--bar-h); }
+  .bstage__pin { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); }
+  .bstage__hull { --hw: min(26vw, 360px); }
+  .bintro .hero__h1 { min-height: 3.18em; }
+  .brows__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); }
+}
+
+@media (max-width: 900px) { .bfacts { grid-template-columns: 1fr; max-width: 30rem; } }
+
+/* phone: the words take the screen; the boat keeps a lane at the right edge and slips out of the plate's way */
+@media (max-width: 720px) {
+  .bstage__pin { grid-template-columns: minmax(0, 1fr) 30vw; column-gap: 0; }
+  .bstage__copy { grid-column: 1 / -1; grid-row: 1; }
+  .bstage__hull { grid-column: 2; grid-row: 1; --hw: 26vw; }
+  .bintro { align-content: start; padding-top: calc(var(--bar-h) + 45px); gap: var(--s-5); }
+  .bintro .hero__h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); max-width: 7em; min-height: 3.18em; }
+  .pill { padding: 0 var(--s-3); }
+  .bplate { align-content: start; padding-top: calc(var(--bar-h) + 27px); gap: var(--s-2); }
+  .bplate__h { font-size: clamp(1.875rem, 8vw, 2.25rem); }
+  .bplate__status { font-size: var(--t-16); }
+  .bfacts { grid-template-columns: 1fr; gap: var(--s-2); margin-top: var(--s-2); }
+  .bfacts .card { padding: var(--s-3) var(--s-4); font-size: var(--t-14); border-radius: 10px; }
+
+  .brows__grid { display: block; }
+  .bframe__hold { display: none; }
+  .brows { display: grid; grid-auto-flow: column; grid-auto-columns: 82vw; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-4); overscroll-behavior-x: contain; }
+  .brow { min-height: 0; scroll-snap-align: start; align-content: start; border: 0; padding: 0; }
+  .brow:last-child { border: 0; }
+  .brow__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
+  .brow__media img { width: 100%; height: 100%; object-fit: cover; }
+  .brow__name { color: var(--navy); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bstage { height: auto; }
+  .bstage + .brands { margin-top: 0; }
+  .bstage__pin { position: relative; height: auto; overflow: visible; padding-bottom: var(--s-9); }
+  .bintro, .bplate { position: relative; inset: auto; }
+  .bintro { min-height: 900px; }
+  .bplate { pointer-events: auto; padding-top: 0; }
+  .js .step { opacity: 1; }
+  .pill, .bframe__item { transition: none; }
+}
+
+/* ── inventory: each boat on its own card — white, a hairline, a radius; a soft shadow lifts it on hover ── */
+.inv .boats { row-gap: var(--s-6); }
+.inv .boat { grid-row: span 7; }
+.inv .boat__row { justify-content: flex-end; }
+.inv .boat__spec div { grid-template-columns: 7.5em 1fr; }
+.inv .boat__enq { justify-self: stretch; margin-top: var(--s-5); min-height: 48px; }
+/* the side view takes over from the plan slowly, the plan settling as it goes */
+.inv .boat__img img { transition: opacity .9s cubic-bezier(.4, 0, .2, 1), transform 1.6s cubic-bezier(.22, .61, .36, 1); }
+.inv .boat { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: var(--s-3) var(--s-3) var(--s-5);
+  transition: box-shadow .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+.inv .boat:hover { border-color: transparent; transform: translateY(-2px); box-shadow: 0 2px 6px rgba(6, 40, 67, .06), 0 24px 48px -24px rgba(6, 40, 67, .32); }
+.inv .boat > :not(.boat__img) { margin-inline: var(--s-2); }
+.inv .boat__img { border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .inv .boat { transition: none; } .inv .boat:hover { transform: none; } }
+
+/* footer: the legal line sits beside the name (Alex, 27 Oct); "Powered by" closes the page under a hairline */
+.foot__id { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); }
+.foot__meta { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); font-size: var(--t-14); }
+.foot__meta span { opacity: .5; }
+.foot__meta a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(6, 40, 67, .35); }
+.foot__meta a:hover { text-decoration-color: currentColor; }
+.foot__powered { margin: var(--s-6) 0 0 !important; padding-top: var(--s-5); border-top: 1px solid var(--line-2); }
+
+/* no tracked capitals (Alex, 27 Oct: "don't stretch the letters", "don't make it all capitals"): every
+   label, button and link is set in sentence case at normal spacing; only the logotype keeps its small caps */
+.pill, .btn, .link-btn, .hdr__cell, .hdr__nav a, .eyebrow, .card__k, .boat__brand, .boat__name, .field label,
+.foot__k, .foot__powered, .menu__label, .tile__more, .bstage .eyebrow, .bstage .hero__tel, .hero__tel, .rail__of {
+  text-transform: none; letter-spacing: 0; }
+.pill { font-size: var(--t-16); font-weight: 600; }
+.btn, .hdr__cell, .hdr__nav a { font-size: var(--t-16); font-weight: 600; }
+.link-btn { font-size: var(--t-16); }
+.bstage .eyebrow, .bstage .hero__tel { font-size: 1.1875rem; }
+.boat__name { font-size: var(--t-22); font-weight: 600; }
+
+
+
+/* the brands head: the title on two lines, the paragraph under it (Alex, 27 Oct) */
+.brands .sec-head { display: grid; justify-content: start; gap: var(--s-5); }
+.brands .sec-head .h2 { max-width: 9.5em; }
+.brands .sec-head .lede { max-width: 34ch; }
+
+/* the section row is the current prestigemarine.co navigation; Brands opens a small list */
+.hdr:not(.is-compact) .hdr__nav { overflow: visible; }
+.hdr__drop { position: relative; display: flex; }
+.hdr__droptgl { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font-size: var(--t-16); font-weight: 600; }
+.ico--chev { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.hdr__drop:hover .ico--chev, .hdr__droptgl[aria-expanded="true"] .ico--chev { transform: rotate(180deg); }
+.hdr__droplist { list-style: none; margin: 0; padding: var(--s-2); position: absolute; top: 100%; left: calc(var(--s-4) * -1); min-width: 300px;
+  background: rgba(255, 255, 255, .97); border-radius: 10px; box-shadow: 0 18px 40px -18px rgba(2, 30, 45, .45); color: var(--navy);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s; }
+.hdr__drop:hover .hdr__droplist, .hdr__drop:focus-within .hdr__droplist, .hdr__droptgl[aria-expanded="true"] + .hdr__droplist { opacity: 1; visibility: visible; transform: none; }
+.hdr__droplist a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: 6px; text-decoration: none; font-size: var(--t-16); font-weight: 500; }
+.hdr__droplist a:hover { background: var(--mist); }
+.hdr__droplist a::after { display: none; }
+
+/* small grey brand marks over each brand row (the brands' own logos, set as a mask so they take one tone) */
+.brow__logo { display: block; width: 150px; height: 26px; background: #9AA6B1; opacity: .9;
+  -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.brow.is-on .brow__logo { background: #7E8C99; }
+
+/* facts cards hierarchy (Alex, 27 Oct): the title leads, the paragraph follows — 16 over 14, not the other way */
+.bfacts .card { font-size: var(--t-14); line-height: 1.55; font-weight: 400; color: rgba(255, 255, 255, .9); }
+.bfacts .card .card__k { font-size: var(--t-16); font-weight: 600; color: var(--white); margin-bottom: var(--s-1); }
+
+/* pills as before the glass round (Alex, 27 Oct: "glass pills not needed, as it was"): a light tint and a white
+   hairline; the chosen boat solid white. No focus ring after a click; keyboard focus gets a soft white halo. */
+.pill:focus { outline: none; }
+.pill:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
+
+/* Inter Tight replaces Raleway for everything read or pressed (Alex, 27 Oct) */
+:root { --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+body { font-family: var(--sans); }
+
+/* the white page runs into the sand through a long, eased fade, not a band */
+.foot::before { height: 306px; background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, .86) 22%, rgba(255, 255, 255, .55) 48%, rgba(255, 255, 255, .22) 74%, rgba(255, 255, 255, 0) 100%); }
+
+/* the closing line: copyright and links, the division, and "Powered by" on one row under the hairline */
+.foot__bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-6);
+  margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line-2); font-size: var(--t-14); }
+.foot__bar p { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: var(--t-14); }
+.foot__bar .foot__powered { margin-left: auto !important; font-weight: 600; }
+
+/* brand marks a little larger and clearer, still grey and quiet */
+.brow__logo { width: 210px; height: 34px; background: #8B98A5; opacity: 1; margin-bottom: var(--s-2); }
+.brow.is-on .brow__logo { background: #6F7E8C; }
+#brand-midnight .brow__logo { height: 24px; }
+
+@media (max-width: 1100px) { .menu__inner { padding-inline: calc(var(--gutter) + var(--s-5) + 1px); } }
+@media (max-width: 720px) { .menu__inner { padding-inline: calc(var(--s-4) + 1px); } }
+
+/* footer columns: the heading leads (18, navy, semibold), the links follow (16, quieter, tighter rows) */
+.foot__k { font-size: var(--t-18) !important; font-weight: 600; color: var(--navy) !important; margin-bottom: var(--s-3) !important; }
+.foot__col { gap: 0; }
+.foot__col a, .foot__col p { font-size: var(--t-16); color: var(--ink-2); }
+.foot__col a { min-height: 34px; transition: color .2s var(--ease); }
+.foot__col a:hover { color: var(--navy); }
+.foot__col p { margin: var(--s-1) 0 !important; line-height: 1.55; }
+@media (max-width: 720px) { .foot__col a { min-height: 44px; } }
+
+/* the stage's actions: primary = solid white with navy type, secondary = a white-outline ghost on the water;
+   one height, one radius-free shape, one weight */
+.bstage .btn { min-height: 52px; padding: 0 var(--s-6); gap: var(--s-2); text-shadow: none; }
+.bstage .btn--solid { background: var(--white); color: var(--navy); border: 1px solid var(--white); }
+.bstage .btn--solid:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.bstage .btn--ghost { background: rgba(4, 52, 62, .18); color: var(--white); border: 1px solid rgba(255, 255, 255, .85);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.bstage .btn--ghost:hover { background: var(--white); color: var(--navy); }
+.bstage .btn--ghost .ico { width: 18px; height: 18px; }
+.bintro .hero__cta, .bplate__cta { gap: var(--s-3); }
+
+/* the logo is the current site's own script mark (no subline), larger; set as a mask so it takes the bar's
+   ink — white over the water, navy over the white pages */
+.hdr__mark { display: block; width: 172px; height: 70px; background: currentColor;
+  -webkit-mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/../img/logos/prestige-marine.png) center / contain no-repeat; mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/../img/logos/prestige-marine.png) center / contain no-repeat; }
+@media (max-width: 720px) { .hdr__mark { width: 128px; height: 52px; } }
+/* no backing over the hero: the bar sits bare on the water until the page moves */
+.hdr[data-tone="water"] { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--white); --hl: rgba(255, 255, 255, .32); }
+.hdr[data-tone="water"] .hdr__cell, .hdr[data-tone="water"] .hdr__nav a, .hdr[data-tone="water"] .hdr__droptgl { text-shadow: 0 1px 2px rgba(0, 40, 50, .3); }
+
+/* a soft shade from the top of the water, under the bare header, so its white type sits on deeper water */
+.sea::after { content: ""; position: absolute; inset: 0 0 auto; height: 414px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(2, 44, 56, .62) 0%, rgba(2, 44, 56, .3) 45%, rgba(2, 44, 56, 0) 100%); }
+
+/* the brands panel arrives over the water with rounded top corners */
+.bstage + .brands { border-radius: 32px 32px 0 0; }   /* no overflow clip here: it would break the sticky picture inside */
+@media (max-width: 720px) { .bstage + .brands { border-radius: 20px 20px 0 0; } }
+
+/* "Recently sold" uses the contact section's columns, so the list starts on the form's left edge below */
+.sold { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: var(--s-9); }
+@media (max-width: 1100px) { .sold { column-gap: var(--s-7); } }
+@media (max-width: 720px) { .sold { grid-template-columns: 1fr; } }
+
+/* pills without an outline: only the light tint on the water; the chosen one solid white */
+.pill { border: 0; box-shadow: none; }
+.pill:hover { border: 0; }
+
+/* inactive pills: white type, a little transparent; the chosen one keeps navy on white */
+.pill:not([aria-pressed="true"]) { color: rgba(255, 255, 255, .86); background: rgba(255, 255, 255, .18); }
+.pill:not([aria-pressed="true"]):hover { color: var(--white); background: rgba(255, 255, 255, .28); }
+
+/* the Brands list opens a clear step below the nav's hairline (a transparent bridge keeps the hover alive) */
+.hdr__droplist { top: calc(100% + var(--s-3)); }
+.hdr__droplist::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--s-3) * -1 - 2px); height: calc(var(--s-3) + 2px); }
+.hdr__droplist a { text-shadow: none !important; }
+
+/* header cells: no box left behind after a click or when focus returns from the menu; keyboard gets an inset line */
+.hdr__cell:focus, .hdr__droptgl:focus { outline: none; }
+.hdr__cell:focus-visible, .hdr__droptgl:focus-visible { outline: none; box-shadow: inset 0 -2px 0 currentColor; }
+
+/* About us: the current site's own film (Prestige's Iguana Commuter off Miami) in place of the still */
+.land__img--film { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #0c2a3a; }
+.land__img--film video { width: 100%; height: 100%; object-fit: cover; }
+
+/* the logo never touches an edge: a taller bar and a mark with at least 14px clear above and below
+   (12px on the phone) — the rule that keeps coming back */
+:root { --bar-h: 88px; }
+.hdr__logo { padding-block: 14px; }
+.hdr__mark { width: 150px; height: 60px; }
+@media (max-width: 720px) { :root { --bar-h: 68px; } .hdr__logo { padding-block: 12px; } .hdr__mark { width: 110px; height: 44px; } }
+
+/* About us: the copy starts on the film's top edge; the heading's cap height sits on that line */
+.land__grid { align-items: start; }
+.land__copy .h2 { margin-top: -.14em; }
+
+/* text in motion: heading words slide up out of a mask, paragraph words fade and lift (js scrubs both) */
+.tw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.tw__in { display: inline-block; will-change: transform; }
+.pw { display: inline-block; will-change: opacity, transform; }
+@media (prefers-reduced-motion: reduce) { .tw__in, .pw { transform: none !important; opacity: 1 !important; } }
+
+/* the plate, as in the finale: a light ice card on the left, the facts beside it in one column of ice cards
+   that arrive one by one like steps (navy type on ice); our hierarchy inside: 16 title over 14 text */
+.bplate { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-4); align-content: center; align-items: start; }
+.bplate__card { padding: var(--s-6); display: grid; gap: var(--s-3); border-radius: 10px; color: var(--navy); text-shadow: none;
+  background: rgba(238, 250, 252, .9); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 18px 40px -24px rgba(5, 60, 70, .55); }
+.bstage .bplate__card .bplate__h, .bstage .bplate__card .bplate__price, .bstage .bplate__card .eyebrow { text-shadow: none; color: var(--navy); }
+.bplate__card .bplate__h { font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.5rem); }
+.bplate__card .bplate__price { padding-top: var(--s-3); border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+.bplate__card .bplate__status { font-size: var(--t-14); font-weight: 500; color: var(--ink-2); }
+.bstage .bplate__card .btn--solid { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.bstage .bplate__card .btn--solid:hover { background: var(--accent); border-color: var(--accent); }
+.bstage .bplate__card .btn--line { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+.bstage .bplate__card .btn--line:hover { background: var(--navy); color: var(--white); }
+.bfacts { grid-template-columns: 1fr; max-width: 24rem; margin: 0; gap: var(--s-3); }
+.bfacts .ice.card { background: rgba(238, 250, 252, .9); color: var(--ink-2); border-radius: 10px; padding: var(--s-4) var(--s-5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 18px 40px -24px rgba(5, 60, 70, .55); }
+.bfacts .ice.card .card__k { color: var(--navy); }
+
+/* the rail at the stage's right edge: the line fills with the facts, the counter names the one on show */
+.brail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); z-index: 3; display: grid; justify-items: end; gap: var(--s-6); color: var(--white); opacity: 0; pointer-events: none; }
+.brail .rail__line { display: block; position: relative; width: 1px; height: 252px; background: rgba(255, 255, 255, .35); margin-right: .9em; }
+.brail .rail__line i { position: absolute; inset: 0; background: var(--white); transform-origin: top; transform: scaleY(0); }
+.brail .rail__count { margin: 0; display: grid; justify-items: end; line-height: 1; text-shadow: 0 1px 2px rgba(0, 40, 50, .3); }
+.brail .rail__count [data-count] { font-family: var(--serif); font-size: 2.5rem; }
+.brail .rail__of { margin-top: var(--s-1); font-size: var(--t-14); font-weight: 600; }
+@media (max-width: 1100px) { .brail { display: none; } .bplate { grid-template-columns: 1fr; } .bfacts { max-width: 30rem; } }
+@media (max-height: 920px) and (min-width: 721px) { .bplate__card { padding: var(--s-5); gap: var(--s-2); } .bfacts { gap: var(--s-2); } .bfacts .ice.card { padding: var(--s-3) var(--s-4); } }
+
+/* narrow screens: the facts sit two by two under the plate, and everything is set tighter so the plate's
+   actions and the last fact stay on screen */
+@media (max-width: 1100px) {
+  .bplate { gap: var(--s-2); align-content: start; padding-top: calc(var(--bar-h) + var(--s-4)); }
+  .bfacts { grid-template-columns: 1fr 1fr; max-width: none; gap: var(--s-2); }
+  .bplate__card { padding: var(--s-4) var(--s-5); gap: var(--s-2); }
+  .bplate__card .bplate__price { flex-direction: row; align-items: baseline; gap: var(--s-1) var(--s-3); flex-wrap: wrap; }
+  .bfacts .ice.card { padding: var(--s-3) var(--s-4); font-size: var(--t-14); line-height: 1.45; }
+  .bfacts .ice.card .card__k { font-size: var(--t-16); margin-bottom: 2px; }
+}
+@media (max-width: 720px) {
+  .bplate { padding-top: calc(var(--bar-h) + var(--s-2)); }
+  .bplate__card .bplate__h { font-size: 1.625rem; }
+  .bplate__card .btn { min-height: 44px; padding-inline: var(--s-4); }
+  .bfacts .ice.card { padding: var(--s-2) var(--s-3); }
+}
+
+/* the plate card runs the full height of the facts column, for every boat; its actions sit on the card's floor */
+.bplate { align-items: stretch; }
+.bplate__card { display: flex; flex-direction: column; gap: var(--s-3); }
+.bplate__card .bplate__cta { margin-top: auto; padding-top: var(--s-4); }
+@media (max-width: 1100px) { .bplate { align-items: start; } .bplate__card .bplate__cta { padding-top: var(--s-2); } }
+
+/* headings now step in from the side (no mask needed; opacity carries it) */
+.tw { overflow: visible; padding-bottom: 0; margin-bottom: 0; }
+
+/* footer: the same script mark as the header (the current site's logo), navy */
+.foot__mark { display: block; width: 190px; height: 80px; background: var(--navy);
+  -webkit-mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/../img/logos/prestige-marine.png) left center / contain no-repeat; mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/../img/logos/prestige-marine.png) left center / contain no-repeat; }
+@media (max-width: 720px) { .foot__mark { width: 150px; height: 63px; } }
+
+/* the boat switch inside the plate card: the same choice as the hero's pills (kept in sync), set quietly on
+   the ice — three names on a hairline, the chosen one navy and underlined */
+.bswitch { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: calc(var(--s-2) * -1) 0 var(--s-2); border-bottom: 1px solid var(--line); }
+.bswitch__btn { position: relative; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  font-size: var(--t-14); font-weight: 600; color: var(--ink-2); transition: color .2s var(--ease); }
+.bswitch__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.bswitch__btn:hover { color: var(--navy); }
+.bswitch__btn[aria-pressed="true"] { color: var(--navy); }
+.bswitch__btn[aria-pressed="true"]::after { transform: scaleX(1); }
+.bswitch__btn:focus { outline: none; }
+.bswitch__btn:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--accent); }
+@media (max-width: 720px) { .bswitch { gap: 0 var(--s-4); margin-top: 0; } .bswitch__btn { min-height: 40px; } }
+
+/* the line over the pills says there is a choice, in the page's own voice; it sits tight on the row it names */
+.pills__label { margin: 0 0 calc(var(--s-6) * -1 + var(--s-3)); font-size: 1.1875rem; font-weight: 600; color: var(--white); text-shadow: 0 1px 2px rgba(0, 40, 50, .3); }
+/* the Brands toggle reads like the rest of the row: no capitals, no tracking */
+.hdr__droptgl { text-transform: none; letter-spacing: 0; }
+
+/* frosted glass on the plate and the facts: the sea really blurred and lifted behind them, a thin sheen from the
+   top left, a fine grain so the blur reads as frozen rather than as a flat tint, a lit top edge, no outline */
+.bplate__card, .bfacts .ice.card { position: relative; isolation: isolate; border: 0; border-radius: 14px; color: var(--navy);
+  background: linear-gradient(140deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .3) 55%, rgba(255, 255, 255, .36) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.08); backdrop-filter: blur(24px) saturate(165%) brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -28px rgba(2, 40, 48, .6); }
+.bplate__card::before, .bfacts .ice.card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; }
+.bfacts .ice.card { color: rgba(6, 40, 67, .86); }
+.bplate__card .bplate__status { color: rgba(6, 40, 67, .82); }
+.bplate__card .bplate__price { border-top-color: rgba(6, 40, 67, .18); }
+
+/* the switch in the card: small pills, plainly pressable; the chosen boat solid navy */
+.bplate__card .bswitch { flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 var(--s-1); border: 0; justify-content: flex-start; }
+.bplate__card .bswitch__btn { min-height: 32px; padding: 0 var(--s-3); border-radius: 999px; background: rgba(6, 40, 67, .1); color: var(--navy);
+  font-size: var(--t-14); font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.bplate__card .bswitch__btn::after { display: none; }
+.bplate__card .bswitch__btn:hover { background: rgba(6, 40, 67, .2); }
+.bplate__card .bswitch__btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.bplate__card .bswitch__btn:focus-visible { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--navy); }
+@media (max-width: 720px) { .bplate__card .bswitch__btn { min-height: 36px; } }
+
+/* one plate size for all three boats: the heights are measured in holdPlate(); spare room falls between the facts and above the buttons */
+.bplate__card { box-sizing: border-box; min-height: var(--card-h, 0); }
+.bplate__card .bplate__h { min-height: var(--name-h, 0); }
+.bfacts { box-sizing: border-box; min-height: var(--facts-h, 0); }
+
+/* the switch stays on one row on a phone; the full name is in the headline right below it */
+@media (max-width: 420px) {
+  .bplate__card .bswitch { flex-wrap: nowrap; }
+  .bplate__card .bswitch__btn { padding: 0 var(--s-3); }
+  .bswitch__more { display: none; }
+}
+@media (max-width: 420px) and (max-height: 780px) {
+  .bplate__card { padding: var(--s-3) var(--s-4); gap: var(--s-1); }
+  .bplate__card .bplate__cta { padding-top: var(--s-1); }
+  .bfacts .ice.card { padding: var(--s-2) var(--s-3); line-height: 1.35; }
+}
+
+/* a dropdown's text never touches its field: clear room on the left, the arrow clear of the right edge (Alex, 31 Oct, binding) */
+.field select { min-height: 52px; padding: 0 var(--s-7) 0 var(--s-3); background-position: right var(--s-3) center; }
+
+/* phone footer: every word on clear sand, the surf opens below the last line; links sized for a thumb */
+@media (max-width: 720px) {
+  .foot__panel { padding-bottom: 46vw; background: linear-gradient(to bottom, #fff 0, rgba(255, 255, 255, .94) calc(100% - 46vw - 70px), rgba(255, 255, 255, 0) calc(100% - 46vw + 30px)); }
+  .foot__col a, .foot__col p, .foot__meta, .foot__div, .foot__powered { color: var(--navy); }
+  .foot__meta a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot__bar { row-gap: 0; }
+  .foot__bar .foot__powered { margin-left: 0 !important; }
+}
+@media (max-width: 720px) { .boat__name a { display: inline-block; padding-block: 9px; margin-block: -9px; } }
+
+/* the phone's own stage: the boat on the middle of the screen under the words, sailing straight up with the finger; the plate arrives on open water after it */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .bstage__pin { grid-template-columns: minmax(0, 1fr); }
+  .bstage__hull { grid-column: 1; --hw: 46vw; }
+}
+
+/* the brands rail on the phone: a large glass circle, the plate's glass, says there is more to the side; at the end of the rail its arrow turns back */
+.brows__go { display: none; }
+@media (max-width: 720px) {
+  .brows__grid { position: relative; }
+  .brows__go { position: absolute; z-index: 2; right: var(--gutter); top: calc(82vw * .625 - 32px); display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; color: var(--navy); cursor: pointer;
+    background: linear-gradient(140deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .3) 55%, rgba(255, 255, 255, .36) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.08); backdrop-filter: blur(24px) saturate(165%) brightness(1.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -28px rgba(2, 40, 48, .6); }
+  .brows__go[hidden] { display: none; }
+  .brows__go .ico { width: 26px; height: 26px; transition: transform .35s var(--ease); }
+  .brows__go.is-back .ico { transform: rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) { .brows__go .ico { transition: none; } }
+
+/* the full film, on the picture that shows a moment of it: the plate's glass, the words beside the sign */
+.land__img--film, .absplit__img--film { position: relative; }
+.absplit__img--film video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.filmgo { position: absolute; z-index: 2; left: var(--s-4); bottom: var(--s-4); display: inline-flex; align-items: center; gap: var(--s-2); min-height: 52px; padding: 0 var(--s-5) 0 var(--s-4); border: 0; border-radius: 999px; color: var(--navy); font: inherit; font-size: var(--t-16); font-weight: 600; cursor: pointer;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .44) 55%, rgba(255, 255, 255, .5) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.08); backdrop-filter: blur(24px) saturate(165%) brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -28px rgba(2, 40, 48, .6);
+  transition: background-color .25s var(--ease), color .25s var(--ease); }
+.filmgo:hover { background: var(--white); }
+.filmgo .ico { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+@media (max-width: 720px) { .filmgo { left: var(--s-3); bottom: var(--s-3); } }
+.film__close { text-transform: none; letter-spacing: normal; }
+
+/* Inquire: half the screen slides in from the right, the page frosted behind it, the steps following; our serif, our fields */
+.inq { position: fixed; inset: 0 0 0 auto; width: clamp(520px, 50vw, 960px); max-width: 100%; height: 900px; max-height: none; margin: 0; padding: 0; border: 0; color: var(--navy); overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, .62) 55%, rgba(255, 255, 255, .68) 100%);
+  -webkit-backdrop-filter: blur(36px) saturate(165%) brightness(1.08); backdrop-filter: blur(36px) saturate(165%) brightness(1.08);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .65);
+  transform: translate3d(100%, 0, 0); transition: transform .42s cubic-bezier(.55, 0, .85, .4); }
+.inq.is-in { transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.inq::backdrop { background: rgba(2, 30, 45, .2); opacity: 0; transition: opacity .42s var(--ease); }
+.inq.is-in::backdrop { opacity: 1; }
+.inq__in { display: flex; flex-direction: column; justify-content: center; gap: var(--s-7); width: min(620px, 100%); min-height: 100%; margin-inline: auto; padding: var(--s-8) var(--gutter); box-sizing: border-box; }
+.inq__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.inq__h { margin: 0; font-family: var(--serif); font-size: var(--t-h2); line-height: 1.08; font-weight: 400; letter-spacing: -.01em; }
+.inq__x { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: var(--navy); color: var(--white); cursor: pointer; transition: background-color .25s var(--ease); }
+.inq__x:hover { background: var(--accent); }
+.inq__x .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.inq .field label, .inq .opt, .inq .field input, .inq .field select, .inq .field textarea, .inq .form__done { color: var(--navy); }
+.inq .field input, .inq .field select, .inq .field textarea { border-bottom-color: rgba(6, 40, 67, .5); }
+.inq .field input:hover, .inq .field select:hover, .inq .field textarea:hover { border-bottom-color: var(--navy); }
+.inq .field__err { color: #7A1F19; }
+.inq .form__done:focus { outline: none; }
+.inq__head, .inq .form > * { opacity: 0; transform: translate3d(36px, 0, 0); transition: opacity .15s linear, transform 0s .42s; }
+.inq.is-in .inq__head, .inq.is-in .form > * { opacity: 1; transform: none; transition: opacity .6s var(--ease) calc(.14s + var(--i, 0) * .055s), transform .8s cubic-bezier(.16, 1, .3, 1) calc(.14s + var(--i, 0) * .055s); }
+@media (max-width: 720px) {
+  .inq { width: 100%; }
+  .inq.is-in { transition-duration: .55s; }
+  .inq__in { justify-content: flex-start; gap: var(--s-6); padding-block: var(--s-6) var(--s-7); }
+  .inq.is-in .inq__head, .inq.is-in .form > * { transition-delay: calc(.08s + var(--i, 0) * .035s); transition-duration: .4s, .55s; }
+}
+@media (pointer: coarse) { .inq-open { overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .inq, .inq.is-in { transform: none; transition: none; }
+  .inq::backdrop { transition: none; }
+  .inq__head, .inq .form > *, .inq.is-in .inq__head, .inq.is-in .form > * { opacity: 1; transform: none; transition: none; }
+}
+
+/* the menu's three lines are waves, after Alex's drawing (31 Oct): in step, a wave and a half wide. They run under the pointer, rippling down, and roll on to where they began when it leaves; open, a straight cross */
+.hdr__burger { gap: 0; width: 28px; grid-auto-rows: 4.4px; padding-bottom: 2.1px; }
+.hdr__burger i { position: relative; height: 6.5px; overflow: hidden; background: none; transition: transform .3s var(--ease), opacity .2s var(--ease); }
+.hdr__burger i::before { content: ""; position: absolute; top: 0; left: 0; width: 46px; height: 6.5px; background: currentColor;
+  -webkit-mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='6.5' viewBox='0 0 46 6.5' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M-8.5 3.25Q-4 6.75 .5 3.25T9.5 3.25T18.5 3.25T27.5 3.25T36.5 3.25T45.5 3.25T54.5 3.25'/%3E%3C/svg%3E") left top / 46px 6.5px no-repeat; mask: url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='6.5' viewBox='0 0 46 6.5' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M-8.5 3.25Q-4 6.75 .5 3.25T9.5 3.25T18.5 3.25T27.5 3.25T36.5 3.25T45.5 3.25T54.5 3.25'/%3E%3C/svg%3E") left top / 46px 6.5px no-repeat; transition: opacity .2s var(--ease); }
+.hdr__burger i::after { content: ""; position: absolute; left: 0; right: 0; top: 2.5px; height: 1.5px; background: currentColor; opacity: 0; transition: opacity .2s var(--ease); }
+@keyframes swell { to { transform: translate3d(-18px, 0, 0); } }
+/* a phone has no pointer to follow: the same water, drifting slowly */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .hdr__burger i::before { animation: swell 3.6s linear infinite; }
+  .hdr__burger i:nth-child(2)::before { animation-delay: -.25s; }
+  .hdr__burger i:nth-child(3)::before { animation-delay: -.5s; }
+}
+.hdr__menu[aria-expanded="true"] .hdr__burger i { overflow: visible; }
+.hdr__menu[aria-expanded="true"] .hdr__burger i::before { opacity: 0; animation-play-state: paused; }
+.hdr__menu[aria-expanded="true"] .hdr__burger i::after { left: 2.5px; right: 2.5px; opacity: 1; }
+.hdr__menu[aria-expanded="true"] .hdr__burger i:first-child { transform: translateY(4.4px) rotate(45deg); }
+.hdr__menu[aria-expanded="true"] .hdr__burger i:nth-child(2) { opacity: 0; }
+.hdr__menu[aria-expanded="true"] .hdr__burger i:last-child { transform: translateY(-4.4px) rotate(-45deg); }
+
+/* phone footer: the whole frame of the surf stands under the last line, sand fading into the page, then the tide coming in, then open water */
+@media (max-width: 720px) {
+  .foot { background: var(--white); }
+  .foot__surf { inset: auto 0 0; height: 125vw; object-position: 50% 50%; }
+  .foot__panel { padding-bottom: 100vw; background: linear-gradient(to bottom, #fff 0, #fff calc(100% - 125vw), rgba(255, 255, 255, 0) calc(100% - 92vw)); }
+}
+
+/* one form on the whole site, on the page and in the panel: lines, every field the dropdown's height, all text on one edge clear of the line's start */
+.field input, .field textarea { padding-inline: var(--s-3); }
+.field input { min-height: 52px; }
+/* the phone footer's address on one line */
+@media (max-width: 720px) { .foot__grid > .foot__col:nth-child(4) { grid-column: 1 / -1; } }
+/* the About film stays on YouTube: the player covers its frame, a little oversized so YouTube's own corners fall outside it, and takes no input */
+.ytfilm { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--navy); }
+.ytfilm > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease; }
+.ytfilm.is-on > img { opacity: 0; }
+.ytfilm iframe { position: absolute; left: 50%; top: 50%; width: max(130cqw, 231cqh); height: max(130cqh, 73.2cqw); translate: -50% -50%; border: 0; pointer-events: none; }
+.absplit__img--film { aspect-ratio: 3 / 2; }
+a.filmgo { color: var(--navy); text-decoration: none; }
+.film__yt { display: block; width: min(100%, calc((900px - 96px) * 16 / 9)); aspect-ratio: 16 / 9; margin: auto; border: 0; }
+/* v2 (10 Nov 2026): four boats in the hero row; on phones Midnight Express reads Midnight (its aria-label keeps the name) */
+@media (max-width: 720px) { .pill__more { display: none; } }
+/* v2: four boats on a phone or a tablet stand two by two, all the same width, not three and one */
+@media (max-width: 1023.98px) { .pills--four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; } .pills--four .pill { padding-inline: var(--s-2); } }
+/* v2 (10 Nov 2026): In stock now is a rail. It starts at the content's left edge and runs off the right edge of the
+   screen, so the next boat shows in the space beside the last whole card; --bleed is that space (JS measures it) */
+.boats--rail { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 3 * var(--s-6)) / 4);
+  column-gap: var(--s-6); row-gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-right: calc(var(--bleed, 0px) * -1); padding-right: var(--bleed, 0px);
+  /* room for a card's hover shadow (24px blur below, lift above): the rail clips what it scrolls, so it is padded and pulled
+     back by the same amount; the cards stay where they were and the snap still lands on the content's edge */
+  --sh: 28px; padding-block: 8px 56px; margin-block: -8px -56px; padding-left: var(--sh); margin-left: calc(var(--sh) * -1); scroll-padding-left: var(--sh); }
+.boats--rail.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.boats--rail.is-drag a { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .boats--rail { cursor: grab; } }
+.boats--rail::-webkit-scrollbar { display: none; }
+.boats--rail > .boat { scroll-snap-align: start; }
+.boats--rail:focus-visible { outline: 2px solid var(--navy); outline-offset: 6px; }
+.boats__aside { display: flex; align-items: center; gap: var(--s-3); }
+.boats__go { width: var(--btn-h, 52px); padding: 0; justify-content: center; }
+.boats__go[hidden] { display: none; }
+.boats__go .ico { width: 22px; height: 22px; transition: transform .35s var(--ease); }
+.boats__go.is-back .ico { transform: rotate(180deg); }
+/* the next boat must show at every width: four whole cards only where the screen leaves room beside them */
+@media (max-width: 1699.98px) { .boats--rail { grid-auto-columns: calc((100% - 3 * var(--s-6)) / 3.35); } }
+@media (max-width: 1023.98px) { .boats--rail { grid-auto-columns: calc((100% - 2 * var(--s-6)) / 2.3); } }
+@media (max-width: 720px) { .boats--rail { grid-auto-columns: 82%; column-gap: var(--s-4); } }
+@media (prefers-reduced-motion: reduce) { .boats__go .ico { transition: none; } }
+/* the neutral first line of a dropdown reads as a prompt, not as a choice; the open list keeps the ink (10 Nov 2026) */
+.field select:has(> option[value=""]:checked) { color: var(--ink-2); }
+.field select option { color: var(--ink); }
+/* Facebook and Instagram in the contact block: square line buttons at the button height (10 Nov 2026) */
+.social { display: flex; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.social__a { width: 52px; padding: 0; }
+.social__a .ico { width: 22px; height: 22px; }
+.contact__dir { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.menu__end { display: grid; gap: var(--s-4); justify-items: start; }
+/* home v2: the Instagram row after Recently sold, in its grammar; six small squares, three a row on phones (10 Nov 2026) */
+.igfeed__grid { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); }
+.igfeed__grid a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--line); }
+.igfeed__grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.igfeed__grid a:hover img { transform: scale(1.04); }
+.igfeed__grid a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 1023.98px) { .igfeed__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .igfeed__grid img { transition: none; } .igfeed__grid a:hover img { transform: none; } }
+
+</style>
+<style>
+/* Prestige Marine — inner pages (30 Oct 2026). Loaded after marine_finale.css and marine_blue.css: the header, the sea,
+   the plate, the cards, the contact and the footer are theirs. Here only what a brand page adds. */
+
+body { background: var(--white); }
+:root { --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+
+/* ── the first screen is the brand's own film, held while the page's first panel slides over it ── */
+.vhero { position: relative; height: calc(var(--pin) * 2); background: var(--navy); color: var(--white); }
+.vhero + .panel { position: relative; z-index: 3; margin-top: calc(var(--pin) * -1); border-radius: 32px 32px 0 0; }
+.vhero__pin { position: sticky; top: 0; height: var(--pin); padding-bottom: var(--pin-gap); overflow: hidden; display: grid; align-items: end; }
+.vhero__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; background: var(--navy); }
+.vhero__pin::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3, 26, 44, .62) 0, rgba(3, 26, 44, .18) 24%, rgba(3, 26, 44, 0) 42%), linear-gradient(to top, rgba(3, 26, 44, .82) 0, rgba(3, 26, 44, .5) 32%, rgba(3, 26, 44, 0) 66%), linear-gradient(to var(--scrim-to, right), rgba(3, 26, 44, .42) 0, rgba(3, 26, 44, 0) 52%); }
+/* the words take the side the footage leaves empty */
+.vhero--right { --scrim-to: left; }
+.vhero--right .vhero__copy { justify-self: end; width: auto; max-width: 620px; margin: 0; padding-inline: 0 var(--edge); }
+.vhero__copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--s-4); padding-bottom: var(--s-8); will-change: transform, opacity; }
+.vhero__h1 { margin: 0; }
+.vhero__logo { display: block; width: min(560px, 74vw); aspect-ratio: var(--logo-r, 3.6); background: var(--white);
+  -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.vhero__sub { margin: 0; max-width: 34ch; font-size: var(--t-22); line-height: 1.4; font-weight: 500; }
+.vhero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+.vhero .btn { min-height: 52px; padding: 0 var(--s-6); }
+.vhero .btn--solid { background: var(--white); color: var(--navy); border: 1px solid var(--white); }
+.vhero .btn--solid:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.vhero .btn--ghost { background: rgba(3, 26, 44, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); font-size: var(--t-16); font-weight: 500; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color .2s var(--ease); }
+.crumbs a:hover { text-decoration-color: currentColor; }
+.crumbs span[aria-hidden] { opacity: .6; }
+
+/* ── three chapters, each a full screen of film and a few words; the next one rides up over the last ── */
+.chaps { position: relative; background: var(--navy); }
+.chap { position: relative; height: calc(var(--pin) * 2.5); color: var(--white); }
+.chap + .chap { margin-top: calc(var(--pin) * -1); }
+.chap__frame { position: sticky; top: 0; height: var(--pin); padding-bottom: var(--pin-gap); overflow: hidden; display: grid; align-items: end; background: var(--navy); transform-origin: 50% 40%; will-change: transform; }
+.chaps + .panel { position: relative; z-index: 2; margin-top: calc(var(--pin) * -1); border-radius: 32px 32px 0 0; }
+main > .panel { position: relative; z-index: 2; }
+.chap__frame video, .chap__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.chap__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(3, 26, 44, .86) 0, rgba(3, 26, 44, .66) 28%, rgba(3, 26, 44, 0) 62%); }
+.chap__copy { position: relative; z-index: 1; padding-bottom: calc(var(--s-9) + var(--s-4)); }
+.chap__line { will-change: transform, opacity; text-wrap: balance; font-size: clamp(3rem, 1.2rem + 6vw, 7.5rem); line-height: 1.02; max-width: 11em; color: var(--white); }
+.others { padding-block: var(--s-10); }
+
+/* ── the range: one model or many, on one base. Many pass sideways while the page holds (a free swipe on the phone, under
+   reduced motion and without the script); one opens out into a single large plate ── */
+.range { padding-block: var(--s-10); overflow: clip; }
+.reel__pin { padding-inline: var(--edge); }
+.reel__head { margin-bottom: var(--s-7); }
+.reel__head .h2 { max-width: 6em; }
+.reel__track { list-style: none; margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge) var(--s-4); display: flex; gap: var(--s-6); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.reel__line { display: none; }
+.model { flex: none; width: min(46vw, 760px); scroll-snap-align: center; display: grid; gap: var(--s-5); align-content: start; }
+.model__img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: var(--navy); }
+.model__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .9s cubic-bezier(.4, 0, .2, 1), transform 1.6s cubic-bezier(.22, .61, .36, 1); }
+.model__b { opacity: 0; }
+.model:hover .model__b, .model:focus-within .model__b { opacity: 1; }
+.model:hover .model__a { transform: scale(1.04); }
+.model { transition: opacity .4s var(--ease); }
+.reel__track:hover .model:not(:hover) { opacity: .62; }
+.model__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-6); align-items: start; }
+.model__name { grid-column: 1; margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--t-h3); line-height: 1.1; }
+.model__line { grid-column: 1; margin: 0; font-size: var(--t-16); line-height: 1.5; color: var(--ink-2); }
+.model__figs { grid-column: 1 / -1; margin: var(--s-3) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.model__figs dt { font-size: var(--t-14); color: var(--ink-2); }
+.model__figs dd { margin: var(--s-1) 0 0; font-size: var(--t-20); font-weight: 600; line-height: 1.2; }
+.model__power { grid-column: 1 / -1; margin: 0; font-size: var(--t-16); color: var(--ink-2); }
+.model__go { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+
+.range.is-pin { padding-block: 0; }
+.range.is-pin .reel__pin { position: sticky; top: 0; height: 900px; height: 900px; overflow: hidden; display: grid; align-items: center; padding: var(--bar-h) 0 var(--s-8); }
+.range.is-pin .reel__head { position: absolute; left: var(--edge); top: calc(50% + var(--bar-h) / 2 - var(--s-5)); margin: 0; transform: translateY(-50%); will-change: transform; }
+.range.is-pin .reel__track { width: max-content; margin: 0; padding: 0 var(--edge) 0 var(--head-w, 30vw); overflow: visible; will-change: transform; }
+.range.is-pin .model { width: min(46vw, calc((900px - var(--bar-h) - 300px) * 1.5), 760px); }
+.range.is-pin .reel__line { display: block; position: absolute; left: var(--edge); right: calc(var(--edge) + var(--pbar-w, 0px) + var(--s-6)); bottom: calc(var(--s-4) + 26px); height: 1px; background: var(--line); }
+.range.is-pin .reel__line i { display: block; height: 1px; background: var(--navy); transform-origin: left; transform: scaleX(0); }
+
+/* one model: the picture large, its facts beside it, the top edges together */
+.range--one .reel__head { margin-bottom: var(--s-7); }
+.range--one .reel__head .h2 { max-width: none; }
+.range--one .reel__track { overflow: visible; margin-inline: 0; padding: 0; }
+.range--one .model { width: 100%; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); }
+.range--one .model__body { grid-template-columns: minmax(0, 1fr); }
+.range--one .model__name { font-size: var(--t-h2); line-height: 1.06; }
+.range--one .model__line { font-size: var(--t-18); line-height: 1.6; }
+.range--one .model__go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--s-3); }
+
+/* ── views: large pictures side by side, in groups; within a group they slide in a step apart ── */
+.views { padding-block: var(--s-10) var(--s-9); overflow: clip; }
+.views__h { margin-bottom: var(--s-8); max-width: 9em; }
+.views__wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6); align-items: start; }
+.view { margin: 0; }
+.view img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--mist); will-change: transform, opacity; }
+.view--0 { grid-column: 1 / span 7; }
+.view--1 { grid-column: 8 / span 5; margin-top: var(--s-9); }
+.view--2 { grid-column: 1 / span 5; margin-top: var(--s-7); }
+.view--3 { grid-column: 6 / span 7; }
+.view--4 { grid-column: 1 / -1; margin-top: var(--s-5); }
+
+/* ── stock: the home page's own cards at their own size; the heading takes the columns the cards leave ── */
+.inv__split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; }
+.inv__split .sec-head { grid-column: 1 / -1; }
+.inv--two .inv__split .sec-head { grid-column: 1 / span 2; display: grid; justify-content: start; gap: var(--s-5); margin: 0; }
+.inv--two .boats { grid-column: 3 / span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inv--one .inv__split .sec-head { grid-column: 1 / span 2; display: grid; justify-content: start; gap: var(--s-5); margin: 0; }
+.inv--one .boats { grid-column: 3 / span 2; grid-template-columns: minmax(0, 1fr); }
+.inv--none .inv__none, .inv--many .boats { grid-column: 1 / -1; }
+.inv__split .sec-head__aside { justify-items: start; }
+.inv__none { padding-block: var(--s-6); border-top: 1px solid var(--line); display: grid; justify-items: start; gap: var(--s-4); }
+.inv__none p { margin: 0; font-size: var(--t-18); color: var(--ink-2); max-width: 44ch; }
+.others { padding-block: var(--s-10); }
+.others .h2 { margin-bottom: var(--s-7); }
+.others__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.other { display: grid; gap: var(--s-3); text-decoration: none; }
+.other__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--mist); }
+.other__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.other__name { font-family: var(--serif); font-size: var(--t-h3); line-height: 1.1; color: var(--ink-2); transition: color .25s var(--ease); }
+.other:hover .other__img img, .other:focus-visible .other__img img { transform: scale(1.05); }
+.other:hover .other__name, .other:focus-visible .other__name { color: var(--navy); }
+.hdr__droplist a[aria-current], .menu__list a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* ── the page's own bar, on from the first panel: where you are, and the one action always in reach ── */
+.pbar { position: fixed; right: var(--edge); bottom: var(--s-4); z-index: 30; display: flex; align-items: stretch; height: 52px; color: var(--navy);
+  background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-radius: 10px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(6, 40, 67, .08), 0 18px 40px -20px rgba(2, 30, 45, .5);
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s var(--ease), transform .45s var(--ease), visibility .35s; }
+.pbar.is-on { opacity: 1; visibility: visible; transform: none; }
+.pbar a { display: inline-flex; align-items: center; padding-inline: var(--s-4); font-size: var(--t-14); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.pbar__name { font-size: var(--t-16) !important; border-right: 1px solid var(--line); padding-inline: var(--s-5) !important; }
+.pbar__name:hover, .pbar__link:hover { background: var(--mist); }
+.pbar__link { position: relative; color: var(--ink-2); }
+.pbar__link::after { content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 12px; height: 1px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.pbar__link[aria-current="true"] { color: var(--navy); }
+.pbar__link[aria-current="true"]::after { transform: scaleX(1); }
+.pbar__go { background: var(--navy); color: var(--white); padding-inline: var(--s-5) !important; margin-left: var(--s-2); }
+.pbar__go:hover { background: var(--accent); }
+.foot__panel { padding-bottom: var(--s-9); }
+
+@media (max-width: 1100px) {
+  .inv__split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inv--two .inv__split .sec-head, .inv--one .inv__split .sec-head { grid-column: 1 / -1; margin-bottom: var(--s-7); }
+  .inv--two .boats, .inv--many .boats { grid-column: 1 / -1; }
+  .inv--one .boats { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .inv__split { grid-template-columns: minmax(0, 1fr); }
+  .inv--two .boats, .inv--one .boats { grid-template-columns: minmax(0, 1fr); grid-column: 1; }
+
+  .vhero + .panel, .chaps + .panel { border-radius: 20px 20px 0 0; }
+  .vhero__copy { padding-bottom: var(--s-9); }
+  .vhero__sub { font-size: var(--t-18); }
+  .vhero--right .vhero__copy { justify-self: stretch; max-width: none; padding-inline: var(--gutter); }
+  .vhero__pin::after { background: linear-gradient(to bottom, rgba(3, 26, 44, .62) 0, rgba(3, 26, 44, .18) 16%, rgba(3, 26, 44, 0) 28%), linear-gradient(to top, rgba(3, 26, 44, .9) 0, rgba(3, 26, 44, .78) 52%, rgba(3, 26, 44, .5) 66%, rgba(3, 26, 44, 0) 82%); }
+  .chap__copy { padding-bottom: var(--s-10); }
+  .pbar { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); justify-content: space-between; }
+  .pbar__link { display: none !important; }
+  .pbar__name { flex: 1; border-right: 0; }
+  .pbar__go { margin-left: 0; }
+  .range { padding-block: var(--s-8); }
+  .model { width: 84vw; }
+  .model__body { grid-template-columns: minmax(0, 1fr); }
+  .model__go { grid-column: 1; grid-row: auto; justify-self: start; }
+  .range--one .model { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .views__wall { gap: var(--s-4); }
+  .view { grid-column: 1 / -1; margin-top: 0; }
+  .inv--two .boat { grid-row: auto; grid-template-rows: none; }
+  .others__grid { grid-template-columns: 1fr; gap: var(--s-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vhero { height: auto; }
+  .vhero__pin { position: relative; }
+  .vhero + .panel { margin-top: 0; }
+  .chap { height: auto; }
+  .chap + .chap { margin-top: 0; }
+  .chap__frame { position: relative; }
+  .chaps + .panel { margin-top: 0; }
+  .other__img img, .other__name, .model__img img, .pbar { transition: none; }
+}
+
+/* ── list pages (inventory, sold): for buying, not for presenting: a short heading and the boats on the first screen ── */
+.lhero { position: relative; height: 450px; height: 450px; min-height: calc(var(--bar-h) + var(--nav-h) + 200px); overflow: hidden; display: grid; align-items: end; background: var(--navy); color: var(--white); }
+.lhero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lhero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(3, 26, 44, .62) 0, rgba(3, 26, 44, .32) 42%, rgba(3, 26, 44, .7) 100%); }
+.lhero__copy { position: relative; z-index: 1; padding-bottom: var(--s-6); }
+.lhero__h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--t-h2); line-height: 1.06; }
+.inv--list { padding-top: var(--s-5); }
+.crumbs--ink { color: var(--ink-2); }
+.crumbs--ink [aria-current] { color: var(--navy); }
+.inv__h { margin: var(--s-1) 0 var(--s-5); font-size: clamp(2.25rem, 1.6rem + 1.4vw, 3rem); }
+.inv--list .ifilter { margin-bottom: var(--s-6); }
+.inv--list .boats { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-6); }
+.inv__note { margin: var(--s-5) 0 0; font-size: var(--t-14); color: var(--ink-2); }
+/* a sold card has the home card's picture, line and name, and one action */
+.inv .boat--sold { grid-row: span 5; }
+.inv .boat--sold .boat__enq { margin-top: var(--s-4); align-self: end; }
+.boat__plate { position: absolute; inset: 0; display: grid; align-content: end; padding: var(--s-4); background: var(--navy); color: var(--white); font-family: var(--serif); font-size: var(--t-h3); line-height: 1.1; }
+
+/* ── tags on a card: Available now, Sale pending, New arrival, Sold ── */
+.tag { position: absolute; left: var(--s-2); top: var(--s-2); z-index: 1; display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-3); border-radius: 999px; background: var(--white); color: var(--navy); font-size: var(--t-14); font-weight: 600; line-height: 1; box-shadow: 0 1px 4px rgba(6, 40, 67, .22); }
+.tag--sale-pending { background: var(--accent); color: var(--white); }
+.tag--sold { background: var(--navy); color: var(--white); }
+.ifilter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); margin-bottom: var(--s-7); padding-block: var(--s-3); border-block: 1px solid var(--line); }
+.ifilter[hidden] { display: none; }
+.ifilter__brands { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.ifilter__brands button { position: relative; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font-size: var(--t-16); font-weight: 600; color: var(--ink-2); transition: color .2s var(--ease); }
+.ifilter__brands button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.ifilter__brands button:hover, .ifilter__brands button[aria-pressed="true"] { color: var(--navy); }
+.ifilter__brands button:hover::after, .ifilter__brands button[aria-pressed="true"]::after { transform: scaleX(1); }
+.ifilter__sort { display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--t-14); color: var(--ink-2); }
+.ifilter__sort select { min-height: 44px; padding: 0 var(--s-6) 0 var(--s-2); border: 0; border-bottom: 1px solid var(--line-2); background: transparent url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23062843' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center / 14px no-repeat; appearance: none; font-size: var(--t-16); color: var(--navy); cursor: pointer; }
+.boat[hidden] { display: none; }
+.inv__none[hidden] { display: none; }
+@media (max-width: 1100px) { .lhero { min-height: calc(var(--bar-h) + 180px); } .inv--list .boats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .inv--list .boats { grid-template-columns: minmax(0, 1fr); }
+  .inv .boat--sold { grid-row: auto; }
+}
+
+/* ── about: the three words first, the film opening behind them by itself; the first panel slides over ── */
+.abintro { position: relative; height: calc(var(--pin) * 2); background: var(--navy); color: var(--white); }
+.abintro + .panel { position: relative; z-index: 3; margin-top: calc(var(--pin) * -1); border-radius: 32px 32px 0 0; }
+.abintro__pin { position: sticky; top: 0; height: var(--pin); padding-bottom: var(--pin-gap); overflow: hidden; display: grid; place-items: center; }
+.abintro__media { position: absolute; inset: 0; will-change: clip-path; }
+.abintro__media video { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.abintro__shade { position: absolute; inset: 0; background: rgba(3, 26, 44, .5); }
+.abintro__h { position: relative; z-index: 1; margin: 0; display: grid; justify-items: center; font-family: var(--serif); font-weight: 400; font-size: clamp(3.5rem, min(2rem + 9vw, 153px), 11rem); line-height: 1; letter-spacing: -.012em; text-align: center; }
+.abintro__h span { display: block; will-change: transform; }
+.abintro__foot { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--s-6) + var(--pin-gap)); display: grid; justify-items: center; gap: var(--s-3); }
+.abintro__hint { margin: 0; text-align: center; font-size: var(--t-16); font-weight: 500; }
+.abintro__foot .filmgo { position: static; }
+
+/* one thought per section: a picture and its words, top edges together, the sides trading places */
+.absplit { padding-block: var(--s-9); }
+.abintro + .absplit { padding-top: var(--s-10); }
+.absplit__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+.absplit__img { margin: 0; overflow: hidden; border-radius: 6px; background: var(--mist); }
+.absplit__img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.absplit__copy { display: grid; gap: var(--s-5); }
+.absplit__copy .h2 { margin-top: -.14em; }
+.absplit__copy p { margin: 0; max-width: 48ch; font-size: var(--t-18); line-height: 1.65; color: var(--ink-2); }
+.absplit--flip .absplit__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.absplit--flip .absplit__img { grid-column: 2; grid-row: 1; }
+.absplit--flip .absplit__copy { grid-column: 1; grid-row: 1; }
+.others__more { margin: var(--s-6) 0 0; font-size: var(--t-18); color: var(--ink-2); }
+.absvc { padding-block: var(--s-10); }
+.absvc__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; margin-bottom: var(--s-8); }
+.absvc__head .h2 { margin-top: -.14em; }
+.absvc__head p { margin: 0; font-size: var(--t-18); line-height: 1.65; color: var(--ink-2); max-width: 48ch; }
+.absvc__list { list-style: none; margin: 0; padding: 0; }
+.absvc__list li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: baseline; gap: var(--s-5); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.absvc__list li:last-child { border-bottom: 1px solid var(--line); }
+.absvc__list span { font-size: var(--t-16); color: var(--ink-2); }
+.absvc__list h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--t-h3); line-height: 1.15; color: var(--navy); }
+.others__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .others__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .abintro + .panel { border-radius: 20px 20px 0 0; }
+  .absplit { padding-block: var(--s-7); }
+  .abintro + .absplit { padding-top: var(--s-8); }
+  .absplit__grid, .absplit--flip .absplit__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .absplit--flip .absplit__img, .absplit--flip .absplit__copy { grid-column: 1; grid-row: auto; }
+  .absvc { padding-block: var(--s-8); }
+  .absvc__head { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-bottom: var(--s-6); }
+  .absvc__list li { grid-template-columns: 3em minmax(0, 1fr); gap: var(--s-3); }
+  .others__grid--4 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .abintro { height: auto; } .abintro + .panel { margin-top: 0; } .abintro__pin { position: relative; } }
+
+/* phone: a lower band and one scrolling row of brands, so the first boat is on the first screen */
+@media (max-width: 720px) {
+  .lhero { height: 270px; height: 270px; min-height: calc(var(--bar-h) + 130px); }
+  .lhero__copy { padding-bottom: var(--s-4); }
+  .inv--list { padding-top: var(--s-2); }
+  .inv--list .ifilter { gap: 0 var(--s-5); margin-bottom: var(--s-4); padding-block: var(--s-1); flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
+  .ifilter__brands { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .ifilter__brands button { flex: none; white-space: nowrap; }
+  .ifilter__sort { justify-content: space-between; }
+}
+
+/* ── contact: a monochrome map under the bar, the words and the form on the first screen after it ── */
+.cmap { position: relative; height: 414px; height: 414px; min-height: 340px; overflow: hidden; background: #E6E8EA; }
+.cmap iframe { position: absolute; inset: -40px 0 -40px; width: 100%; height: calc(100% + 80px); border: 0; filter: grayscale(1) contrast(1.08) brightness(1.04); pointer-events: none; }
+.cmap__pin { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 5px rgba(255, 255, 255, .92), 0 6px 18px rgba(6, 40, 67, .45); }
+.cmap__pin i { position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--navy); animation: pin 2.6s var(--ease) infinite; }
+@keyframes pin { 0% { transform: scale(.7); opacity: .7; } 100% { transform: scale(3.4); opacity: 0; } }
+.cmap__credit { position: absolute; right: var(--s-2); bottom: var(--s-2); margin: 0; padding: 2px var(--s-2); border-radius: 4px; background: rgba(255, 255, 255, .86); font-size: var(--t-14); color: var(--ink-2); }
+.cmap__credit a { text-decoration: none; }
+.cmap__credit a:hover { text-decoration: underline; }
+.contact--page { padding-block: var(--s-7) var(--s-10); }
+.contact--page .h2 { margin-block: var(--s-1) var(--s-2); }
+.contact__dir { margin: var(--s-2) 0 !important; }
+.hours__now { margin: var(--s-2) 0 0 !important; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-16); font-weight: 600; color: var(--navy); }
+.hours__now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.hours__now.is-closed { color: var(--ink-2); }
+.hours__now.is-closed::before { background: var(--blue); }
+.hours dt.is-today, .hours dd.is-today { color: var(--navy); font-weight: 600; }
+
+/* ── sitemap and privacy: plain pages, clear of the header ── */
+.textp { padding-block: calc(var(--bar-h) + var(--nav-h) + var(--s-7)) var(--s-10); min-height: 558px; }
+.textp__lede { margin: 0; max-width: 60ch; font-size: var(--t-18); line-height: 1.65; color: var(--ink-2); }
+.textp__lede a { color: var(--navy); }
+.smap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); margin-top: var(--s-6); }
+.smap nav { display: grid; align-content: start; gap: var(--s-1); }
+.smap h2 { margin: 0 0 var(--s-3); }
+.smap a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; font-size: var(--t-18); color: var(--ink-2); transition: color .2s var(--ease); }
+.smap a:hover { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+@media (max-width: 1100px) { .textp { padding-top: calc(var(--bar-h) + var(--s-7)); } }
+@media (max-width: 720px) {
+  .cmap { height: 342px; min-height: 280px; }
+  .contact--page { padding-block: var(--s-6) var(--s-8); }
+  .smap { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+}
+@media (prefers-reduced-motion: reduce) { .cmap__pin i { animation: none; opacity: 0; } }
+
+/* ── inventory search: year and make as menus, length and price as two-handled sliders ── */
+.isearch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1.6fr); gap: var(--s-4) var(--s-7); align-items: start; padding-block: var(--s-4); }
+.isearch__f { display: grid; gap: var(--s-2); min-width: 0; font-size: var(--t-14); color: var(--ink-2); }
+.isearch__f > span:first-child, .isearch__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-weight: 600; }
+.isearch__val { color: var(--navy); font-weight: 500; white-space: nowrap; }
+.isearch select { width: 100%; min-height: 44px; padding: 0 var(--s-6) 0 0; border: 0; border-bottom: 1px solid var(--line-2); background: transparent url(https://sigovs.github.io/PRESTIGE-_MARINE/site/assets/css/"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23062843' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center / 14px no-repeat; appearance: none; font-size: var(--t-16); color: var(--navy); cursor: pointer; }
+.isearch select:hover { border-bottom-color: var(--navy); }
+.irange { position: relative; height: 44px; --a: 0%; --b: 100%; }
+.irange::before, .irange::after { content: ""; position: absolute; top: 21px; height: 2px; border-radius: 2px; }
+.irange::before { left: 0; right: 0; background: var(--line-2); }
+.irange::after { left: var(--a); right: calc(100% - var(--b)); background: var(--navy); }
+.irange input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; }
+.irange input::-webkit-slider-runnable-track { background: none; height: 44px; }
+.irange input::-moz-range-track { background: none; }
+.irange input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; margin-top: 11px; border-radius: 50%; background: var(--white); border: 2px solid var(--navy); cursor: grab; transition: transform .2s var(--ease), background-color .2s var(--ease); }
+.irange input::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 2px solid var(--navy); cursor: grab; }
+.irange input:hover::-webkit-slider-thumb { background: var(--mist); transform: scale(1.1); }
+.irange input:focus-visible { outline: none; }
+.irange input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(6, 40, 67, .3); }
+.isearch__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-4); }
+.isearch__count { margin: 0; font-size: var(--t-16); font-weight: 600; color: var(--navy); }
+.isearch__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); }
+.isearch__tools .link-btn[hidden] { display: none; }
+.form [hidden] { display: none !important; }
+@media (max-width: 1100px) { .isearch { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .isearch { gap: var(--s-2) var(--s-5); padding-block: var(--s-3); } .isearch__f--wide { grid-column: 1 / -1; } }
+
+/* about: the client's own paragraphs, set large, one to a section */
+.abpara { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.75rem, 1.35rem + 1vw, 2.5rem); line-height: 1.28; color: var(--navy); text-wrap: pretty; }
+.absplit__copy .abpara { max-width: none; margin-top: -.2em; font-size: clamp(1.625rem, 1.3rem + .75vw, 2.125rem); color: var(--navy); }
+.abpara--wide { max-width: 26em; margin-bottom: var(--s-8); }
+.abpara--end { margin-bottom: 0; }
+.chap__line.chap__line--para { max-width: 24em; font-size: clamp(1.75rem, 1.2rem + 1.5vw, 3rem); line-height: 1.2; color: var(--white); text-wrap: pretty; }
+@media (max-width: 720px) { .abpara--wide { margin-bottom: var(--s-6); } .chap__line.chap__line--para { font-size: 1.625rem; } }
+
+/* a dropdown's text never touches its field: clear room on the left, the arrow clear of the right edge (Alex, 31 Oct, binding) */
+select { text-indent: 0; }
+.field select, .isearch select, .ifilter__sort select { padding: 0 var(--s-7) 0 var(--s-3); background-position: right var(--s-3) center; }
+.field select { min-height: 52px; }
+
+/* whatever is still sliding in stays inside its own section; a split below 900 stands in one column, so its words keep a readable width */
+main > .panel { overflow-x: clip; }
+@media (max-width: 900px) {
+  .absplit__grid, .absplit--flip .absplit__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .absplit--flip .absplit__img, .absplit--flip .absplit__copy { grid-column: 1; grid-row: auto; }
+}
+
+/* ── boat page: the boat first, with its name and price on it; then the photos beside a rail that stays, the story, the numbers, the people ── */
+.vhero--boat { height: calc(var(--pin) * 1.86); }
+.vhero--boat + .panel { margin-top: calc(var(--pin) * -.86); }
+.vhero--boat .vhero__copy { padding-bottom: calc(126px + var(--s-5)); }
+.vdtop { gap: var(--s-2); justify-items: stretch; width: 100%; }
+.vdtop__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5) var(--s-8); }
+.tag.vdtop__tag { position: static; display: inline-flex; margin-bottom: var(--s-3); }
+.vdtop__h { margin: 0; max-width: 14em; font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 1.6rem + 4vw, 5.5rem); line-height: 1.02; text-wrap: balance; }
+.vdtop__loc { margin: var(--s-3) 0 0; font-size: var(--t-18); font-weight: 500; }
+.vdtop__buy { display: grid; justify-items: end; gap: var(--s-2); }
+.vdtop__price { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); line-height: 1.05; }
+.vdtop .vhero__cta { margin-top: var(--s-2); }
+
+.vdmain { padding-block: var(--s-8) var(--s-9); }
+.vdmain__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3.4fr); gap: var(--s-7); align-items: start; }
+.vdgal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4); align-items: start; }
+.vdg { display: block; padding: 0; border: 0; overflow: hidden; border-radius: 6px; background: var(--mist); cursor: zoom-in; will-change: transform, opacity; }
+.vdg img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, .61, .36, 1); }
+.vdg:hover img, .vdg:focus-visible img { transform: scale(1.04); }
+.vdg:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.vdg--0 { grid-column: 1 / -1; }
+.vdg--1 { grid-column: 1 / span 5; margin-top: var(--s-7); }
+.vdg--2 { grid-column: 6 / span 7; }
+.vdg--3 { grid-column: 1 / span 7; }
+.vdg--4 { grid-column: 8 / span 5; margin-top: var(--s-7); }
+.vdgal__note { grid-column: 1 / -1; margin: var(--s-2) 0 0; font-size: var(--t-14); color: var(--ink-2); }
+.vdrail { position: sticky; top: calc(var(--bar-h) + var(--s-5)); display: grid; gap: var(--s-3); padding: var(--s-5); border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.vdrail .boat__brand { margin: 0; }
+.vdrail__h { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--t-h3); line-height: 1.12; }
+.vdrail__price { margin: 0; font-size: var(--t-price); font-weight: 600; }
+.vdfigs { margin: var(--s-2) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
+.vdfigs dt { font-size: var(--t-14); color: var(--ink-2); }
+.vdfigs dd { margin: 2px 0 0; font-family: var(--serif); font-size: 1.625rem; line-height: 1.15; color: var(--navy); }
+.vdrail__power { margin: 0 0 var(--s-2); font-size: var(--t-16); line-height: 1.5; color: var(--ink-2); }
+.vdrail__go { width: 100%; min-height: 48px; }
+.vdrail .btn--solid { background: var(--navy); }
+.vdrail .btn--solid:hover { background: var(--accent); }
+.vdrail__all { justify-self: start; font-size: var(--t-16); }
+
+.vdabout { padding-block: var(--s-8) var(--s-9); }
+.vdabout__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+.vdabout__lead { display: grid; gap: var(--s-4); }
+.vdabout__lead .h2 { margin-bottom: var(--s-3); }
+.vdabout__lead p { margin: 0; max-width: 62ch; font-size: var(--t-18); line-height: 1.7; color: var(--ink-2); }
+.vdabout__lists { display: grid; gap: var(--s-7); }
+.vdabout__lists h3 { margin: 0 0 var(--s-3); font-size: var(--t-18); font-weight: 600; color: var(--navy); }
+.vdabout__lists ul, .spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.vdabout__lists li, .spec li { position: relative; padding-left: var(--s-4); font-size: var(--t-16); line-height: 1.5; color: var(--ink-2); }
+.vdabout__lists li::before, .spec li::before { content: ""; position: absolute; left: 0; top: .68em; width: 6px; height: 1px; background: var(--navy); }
+
+.vdquote { display: grid; gap: var(--s-3); max-width: 30em !important; font-family: var(--serif); }
+.vdquote p { margin: 0; }
+.vdquote__k { font-family: var(--sans); font-size: var(--t-16); font-weight: 600; }
+.chap__line--para.vdquote { font-size: clamp(1.375rem, 1.05rem + 1vw, 2.125rem); line-height: 1.28; }
+
+.vdspecs { padding-block: var(--s-9); }
+.vdspecs .h2 { margin-bottom: var(--s-7); }
+.vdspecs__grid { columns: 2; column-gap: var(--s-6); }
+.spec { break-inside: avoid; margin-bottom: var(--s-3); padding-inline: var(--s-5); border: 1px solid var(--line); border-radius: 10px; }
+.spec summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 60px; font-size: var(--t-18); font-weight: 600; color: var(--navy); cursor: pointer; list-style: none; transition: color .2s var(--ease); }
+.spec summary::-webkit-details-marker { display: none; }
+.spec summary:hover { color: var(--accent); }
+.spec summary .ico { transition: transform .3s var(--ease); }
+.spec[open] summary .ico { transform: rotate(180deg); }
+.spec > dl, .spec > ul { margin: 0 0 var(--s-5); }
+.spec dl { display: grid; gap: var(--s-2); }
+.spec dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-3); font-size: var(--t-16); line-height: 1.45; }
+.spec dt { color: var(--ink-2); }
+.spec dd { margin: 0; color: var(--navy); }
+.vdlegal { margin: var(--s-6) 0 0; max-width: 92ch; font-size: var(--t-14); line-height: 1.6; color: var(--ink-2); }
+.vdmore { padding-block: var(--s-9); }
+.vdmore .boats { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-6); }
+
+/* the photos, full size: one at a time, on deep navy */
+.lb { width: 100vw; height: 900px; height: 900px; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #041825; color: var(--white); overflow: hidden; }
+.lb::backdrop { background: #041825; }
+.lb[open] { display: grid; place-items: center; }
+.lb__img { max-width: min(100vw, 1800px); max-height: 900px; max-height: 900px; width: auto; height: auto; object-fit: contain; }
+.lb__count { position: absolute; left: var(--s-5); top: var(--s-4); margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--t-16); font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.lb__btn { position: absolute; display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 0 var(--s-4); border: 0; border-radius: 999px; background: rgba(255, 255, 255, .14); color: var(--white); font-size: var(--t-16); font-weight: 600; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .2s var(--ease), color .2s var(--ease); }
+.lb__btn:hover, .lb__btn:focus-visible { background: var(--white); color: var(--navy); }
+.lb__close { right: var(--s-5); top: var(--s-4); }
+.lb__prev { left: var(--s-5); top: 50%; margin-top: -26px; padding: 0; }
+.lb__next { right: var(--s-5); top: 50%; margin-top: -26px; padding: 0; }
+
+@media (max-width: 1100px) {
+  .vdmain__grid { grid-template-columns: minmax(0, 1fr); }
+  .vdrail { position: static; order: -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vdrail > :not(.vdrail__go) { grid-column: 1 / -1; }
+  .vdfigs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vdabout__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .vdmore .boats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .vhero--boat .vhero__copy { padding-bottom: calc(126px + var(--s-3)); }
+  .vdtop__row { display: grid; gap: var(--s-3); }
+  .vdtop__buy { justify-items: start; }
+  .vdtop .vhero__cta .btn { padding-inline: var(--s-5); }
+  .vdmain { padding-block: var(--s-6) var(--s-7); }
+  .vdrail { padding: var(--s-4); }
+  .vdfigs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vdg, .vdg--1, .vdg--2, .vdg--3, .vdg--4 { grid-column: 1 / -1; margin-top: 0; }
+  .vdgal { gap: var(--s-3); }
+  .vdabout, .vdspecs, .vdmore { padding-block: var(--s-7); }
+  .vdspecs__grid { columns: 1; }
+  .vdmore .boats { grid-template-columns: minmax(0, 1fr); }
+  .spec { padding-inline: var(--s-4); }
+  .lb__prev, .lb__next { top: auto; bottom: var(--s-4); margin: 0; }
+  .lb__prev { left: var(--s-4); } .lb__next { right: var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) { .vhero--boat { height: auto; } .vhero--boat + .panel { margin-top: 0; } .vdg img, .spec summary .ico { transition: none; } }
+
+/* boat first screen: the name on one line where it fits, clear of the boat; a lighter shade on the phone so the boat is seen; the broker's words on a deeper ground */
+.vdtop__row { flex-wrap: nowrap; }
+.vdtop__row > :first-child { min-width: 0; }
+.vdtop__buy { flex: none; }
+.vdtop__h { max-width: none; font-size: clamp(2.25rem, 1.2rem + 2.9vw, 4.5rem); }
+.vhero--boat .vhero__pin::after { background: linear-gradient(to bottom, rgba(3, 26, 44, .6) 0, rgba(3, 26, 44, .12) 22%, rgba(3, 26, 44, 0) 36%), linear-gradient(to top, rgba(3, 26, 44, .88) 0, rgba(3, 26, 44, .72) 30%, rgba(3, 26, 44, .5) 46%, rgba(3, 26, 44, 0) 64%); }
+.chap:has(.vdquote) .chap__frame::after { background: linear-gradient(to top, rgba(3, 26, 44, .86) 0, rgba(3, 26, 44, .72) 55%, rgba(3, 26, 44, .3) 100%); }
+@media (max-width: 720px) {
+  .vdtop__row { flex-wrap: wrap; }
+  .vdtop__h { font-size: clamp(2rem, 9vw, 2.625rem); }
+  .vhero--boat .vhero__film { height: 62%; object-position: 50% 50%; }
+  .vhero--boat .vhero__pin { background: #06202F; }
+  .vhero--boat .vhero__pin::after { background: linear-gradient(to bottom, rgba(3, 26, 44, .55) 0, rgba(3, 26, 44, 0) 18%), linear-gradient(to top, #06202F 0, #06202F 38%, rgba(6, 32, 47, 0) 62%); }
+  .vdrail { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* specifications: two fixed columns; a card opens and closes softly (js animates the height); the title keeps a quiet focus, no box after a click */
+.vdspecs__grid { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-6); align-items: start; }
+.vdspecs__col { display: grid; gap: var(--s-3); min-width: 0; }
+.spec { margin-bottom: 0; overflow: hidden; transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.spec:hover { border-color: var(--line-2); }
+.spec[open] { box-shadow: 0 18px 36px -30px rgba(6, 40, 67, .4); }
+.spec summary { border-radius: 8px; outline: none; }
+.spec summary:focus { outline: none; }
+.spec summary:focus-visible { outline: none; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.spec summary .ico { transition: transform .55s cubic-bezier(.22, .61, .36, 1); }
+@media (max-width: 720px) { .vdspecs__grid { grid-template-columns: minmax(0, 1fr); } }
+.spec.is-closing summary .ico { transform: none; }
+
+/* boat first screen: arrows at the sides move through the photos, one at a time */
+.harrow { position: absolute; z-index: 2; top: 42%; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-top: -28px; padding: 0; border: 0; border-radius: 50%; background: rgba(3, 26, 44, .34); color: var(--white); cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s var(--ease), color .25s var(--ease), transform .35s cubic-bezier(.22, .61, .36, 1); }
+.harrow[hidden] { display: none; }
+.harrow .ico { width: 24px; height: 24px; }
+.harrow--prev { left: var(--edge); }
+.harrow--next { right: var(--edge); }
+.harrow:hover { background: var(--white); color: var(--navy); }
+.harrow--prev:hover { transform: translateX(-3px); }
+.harrow--next:hover { transform: translateX(3px); }
+.harrow:focus { outline: none; }
+.harrow:focus-visible { outline: none; background: var(--white); color: var(--navy); box-shadow: 0 0 0 3px rgba(255, 255, 255, .5); }
+@media (max-width: 720px) {
+  .harrow { top: 31%; width: 48px; height: 48px; margin-top: -24px; }
+  .harrow--prev { left: var(--s-3); }
+  .harrow--next { right: var(--s-3); }
+}
+@media (prefers-reduced-motion: reduce) { .harrow { transition: none; } .harrow:hover { transform: none; } }
+
+/* boat first screen: the way down to the details */
+.vdtop__more { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; margin-top: var(--s-1); font-size: var(--t-16); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color .25s var(--ease); }
+.vdtop__more .ico { transition: transform .35s cubic-bezier(.22, .61, .36, 1); }
+.vdtop__more:hover { text-decoration-color: currentColor; }
+.vdtop__more:hover .ico { transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .vdtop__more .ico { transition: none; } .vdtop__more:hover .ico { transform: none; } }
+.vdabout__lead p.vdlegal { margin-top: var(--s-5); font-size: var(--t-14); line-height: 1.6; }
+
+/* ── phone polish ── */
+@media (max-width: 720px) {
+  /* boat first screen: the whole boat under the bar, its words on the deep ground below */
+  .vhero--boat .vhero__film { height: calc(var(--bar-h) + 66.67vw); object-position: 50% 50%; }
+  .vhero--boat .vhero__pin::after { background: linear-gradient(to bottom, rgba(3, 26, 44, .5) 0, rgba(3, 26, 44, 0) var(--bar-h)), linear-gradient(to top, #06202F 0, #06202F calc(100% - var(--bar-h) - 66.67vw), rgba(6, 32, 47, 0) calc(100% - var(--bar-h) - 40vw)); }
+  .harrow { top: calc(var(--bar-h) + 33.33vw); background: rgba(3, 26, 44, .42); }
+  .vdtop .crumbs a { min-height: 44px; }
+
+  /* more boats: a swipe, not a long column */
+  .vdmore .boats { display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) var(--s-3); scrollbar-width: none; }
+  .vdmore .boats::-webkit-scrollbar { display: none; }
+  .vdmore .boat { flex: none; width: 82vw; scroll-snap-align: center; }
+
+  /* sold: two to a row, and every card ends on its button */
+  .inv--list .boats:has(.boat--sold) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .inv .boat--sold { display: flex; flex-direction: column; padding: var(--s-1) var(--s-1) var(--s-3); }
+  .inv .boat--sold > :not(.boat__img) { margin-inline: var(--s-2); }
+  .inv .boat--sold .boat__brand { margin-top: var(--s-3); font-size: var(--t-14); }
+  .inv .boat--sold .boat__name { margin-top: var(--s-1); font-size: var(--t-16); line-height: 1.25; }
+  .inv .boat--sold .boat__row { margin-top: auto; padding-top: var(--s-2); justify-content: flex-start; }
+  .inv .boat--sold .boat__price { font-size: var(--t-16); }
+  .inv .boat--sold .boat__enq { align-self: stretch; margin-top: var(--s-2); min-height: 44px; padding-inline: var(--s-1); font-size: var(--t-14); }
+  .boat__plate { padding: var(--s-3); font-family: var(--sans); font-size: var(--t-16); font-weight: 600; line-height: 1.25; }
+  .boat--sold .tag { left: var(--s-1); top: var(--s-1); }
+
+  /* other brands: two to a row */
+  .others__grid, .others__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); }
+  .other { gap: var(--s-2); }
+  .other__name { font-family: var(--sans); font-size: var(--t-16); font-weight: 600; line-height: 1.3; color: var(--navy); }
+  .others { padding-block: var(--s-8); }
+
+  .lhero .crumbs a { min-height: 44px; }
+  .cmap__credit a { display: inline-flex; align-items: center; min-height: 32px; }
+}
+@media (max-width: 720px) { .boat__name a { display: inline-block; padding-block: 9px; margin-block: -9px; } }
+
+/* the phone footer's surf needs its room here too */
+@media (max-width: 720px) { .foot__panel { padding-bottom: 100vw; } }
+
+/* See details: the brands rail's glass circle at the foot of the first screen, in the middle; the words and the buttons stand above it at any height. It leads to the next screen, its panel just under the header */
+.vdgo { position: absolute; z-index: 2; left: 50%; bottom: calc(var(--pin-gap) + var(--s-5)); display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; color: var(--navy); text-decoration: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .44) 55%, rgba(255, 255, 255, .5) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.08); backdrop-filter: blur(24px) saturate(165%) brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -28px rgba(2, 40, 48, .6);
+  transition: background-color .25s var(--ease); }
+.vdgo:hover { background: var(--white); }
+.vdgo .ico { width: 26px; height: 26px; transition: transform .35s cubic-bezier(.22, .61, .36, 1); }
+.vdgo:hover .ico { transform: translateY(3px); }
+.vhero--boat .vhero__copy { padding-bottom: calc(64px + var(--s-5) * 2); }
+@media (max-height: 640px) and (min-width: 721px) {
+  .vdtop__h { font-size: clamp(2rem, 1rem + 2.4vw, 3rem); }
+  .vdtop__loc { margin-top: var(--s-1); }
+}
+@media (max-width: 720px) {
+  .vdgo { bottom: calc(var(--pin-gap) + var(--s-4)); }
+  .vhero--boat .vhero__copy { padding-bottom: calc(64px + var(--s-4) * 2); }
+}
+@media (prefers-reduced-motion: reduce) { .vdgo .ico { transition: none; } .vdgo:hover .ico { transform: none; } }
+
+/* the film moves through bright frames: the shade holds the whole paragraph, whatever passes behind it */
+.chap:has(.abpara) .chap__frame::after { background: linear-gradient(to top, rgba(3, 26, 44, .9) 0, rgba(3, 26, 44, .74) 44%, rgba(3, 26, 44, 0) 78%); }
+@media (max-width: 720px) { .chap:has(.abpara) .chap__frame::after { background: linear-gradient(to top, rgba(3, 26, 44, .92) 0, rgba(3, 26, 44, .76) 60%, rgba(3, 26, 44, 0) 86%); } }
+/* the inventory's dropdowns: the field keeps its look, the list is the header's Brands panel (10 Nov 2026) */
+.dsel { position: relative; display: inline-flex; }
+.isearch .dsel { display: flex; width: 100%; }
+.dsel__native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.dsel__btn { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 44px; padding: 0 var(--s-3);
+  border: 0; border-bottom: 1px solid var(--line-2); background: transparent; font: inherit; font-size: var(--t-16); font-weight: 400; color: var(--navy); text-align: left; cursor: pointer;
+  transition: border-color .2s var(--ease); }
+.dsel__btn:hover, .dsel.is-open .dsel__btn { border-bottom-color: var(--navy); }
+.dsel__btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.dsel__val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dsel.is-open .ico--chev { transform: rotate(180deg); }
+.dsel__list { list-style: none; margin: 0; padding: var(--s-2); position: absolute; z-index: 30; top: calc(100% + var(--s-2)); left: 0; min-width: max(100%, 260px);
+  background: rgba(255, 255, 255, .97); border-radius: 10px; box-shadow: 0 18px 40px -18px rgba(2, 30, 45, .45); color: var(--navy);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s; }
+.dsel--end .dsel__list { left: auto; right: 0; }
+.dsel.is-open .dsel__list { opacity: 1; visibility: visible; transform: none; }
+.dsel__list li { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: 6px; font-size: var(--t-16); font-weight: 500; white-space: nowrap; cursor: pointer; outline: none; }
+.dsel__list li:hover, .dsel__list li:focus { background: var(--mist); }
+.dsel__list li[aria-selected="true"] { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .dsel__list, .dsel__btn, .dsel .ico--chev { transition: none; } }
+
+</style>
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script src="assets/js/marine_inner.js?v=34" defer></script>
+<script src="assets/js/marine_inquire.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" data-hdr data-tone="water">
+  <div class="hdr__bar">
+    <a class="hdr__cell hdr__tel" href="tel:+18332906284" aria-label="Call 833-290-6284"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.2-2 1.3a12 12 0 0 0 6 6l1.3-2 4.2 1.4v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z"/></svg><span class="hdr__tel-num">833-290-6284</span></a>
+    <a class="hdr__logo" href="index_blue_v2.html" aria-label="Prestige Marine, home"><span class="hdr__mark" aria-hidden="true"></span></a>
+    <div class="hdr__end">
+      <a class="hdr__cell hdr__inv" href="inventory.html">Inventory</a>
+      <button class="hdr__cell hdr__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="hdr__burger" aria-hidden="true"><i></i><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="hdr__nav" aria-label="Main">
+    <div class="hdr__drop">
+      <button class="hdr__droptgl" type="button" aria-expanded="false" aria-controls="drop-brands">Brands <svg class="ico ico--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="hdr__droplist" id="drop-brands">
+        <li><a href="brand-tecnomar.html">Tecnomar for Lamborghini 63</a></li>
+        <li><a href="brand-iguana.html">Iguana Yachts</a></li>
+        <li><a href="brand-vandutch.html">VanDutch Yachts</a></li>
+        <li><a href="brand-midnight.html">Midnight Express</a></li>
+      </ul>
+    </div>
+    <a href="inventory.html">Inventory</a>
+    <a href="sold.html">Sold</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</header>
+
+<div class="menu" id="menu" hidden data-menu data-lenis-prevent>
+  <nav class="menu__inner" aria-label="Menu">
+    <p class="menu__label">Brands</p>
+    <ul class="menu__list menu__list--big">
+        <li><a href="brand-tecnomar.html">Tecnomar for Lamborghini 63</a></li>
+        <li><a href="brand-iguana.html">Iguana Yachts</a></li>
+        <li><a href="brand-vandutch.html">VanDutch Yachts</a></li>
+        <li><a href="brand-midnight.html">Midnight Express</a></li>
+    </ul>
+    <ul class="menu__list">
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="sold.html">Sold</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="menu__end">
+      <p class="menu__foot"><a href="tel:+18332906284">833-290-6284</a><br>15050 Biscayne Blvd, North Miami Beach, FL 33181</p>
+      <ul class="social" aria-label="Prestige Marine on social media">
+        <li><a class="btn btn--ghost social__a" href="https://www.facebook.com/PrestigeMarineMiami" rel="noopener" aria-label="Prestige Marine on Facebook"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h3l.5-3.5H14V8.4c0-1 .3-1.8 1.8-1.8h1.8V3.5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.7v3.5h2.9V21z"/></svg></a></li>
+        <li><a class="btn btn--ghost social__a" href="https://www.instagram.com/prestigemarine/" rel="noopener" aria-label="Prestige Marine on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main id="main" data-main>
+  <section class="vhero vhero--boat" id="top" aria-labelledby="h1" data-vhero>
+    <div class="vhero__pin">
+      <video class="vhero__film" muted playsinline preload="none" poster="assets/img/boats/2027-vandutch-56-film.webp" aria-label="2027 VanDutch 56, under way" loop data-film-loop data-from="0" data-to="9999">
+        <source media="(max-width: 720px)" data-src="assets/video/boat-2027-vandutch-56-m.mp4" type="video/mp4">
+        <source data-src="assets/video/boat-2027-vandutch-56.mp4" type="video/mp4">
+      </video>
+      <button class="harrow harrow--prev" type="button" aria-label="Previous photo" data-hero-prev hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="harrow harrow--next" type="button" aria-label="Next photo" data-hero-next hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <a class="vdgo" href="#photos" aria-label="See details" data-vd-go><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      <div class="vhero__copy wrap vdtop" data-vhero-copy>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index_blue_v2.html">Home</a><span aria-hidden="true">/</span><a href="inventory.html">Inventory</a><span aria-hidden="true">/</span><span aria-current="page">2027 VanDutch 56</span></nav>
+        <div class="vdtop__row">
+          <div>
+            <span class="tag vdtop__tag tag--new">New</span>
+            <h1 class="vdtop__h" id="h1"><span class="num">2027</span> VanDutch 56</h1>
+            <p class="vdtop__loc">Miami, Florida</p>
+          </div>
+          <div class="vdtop__buy">
+            <p class="vdtop__price num">Request price</p>
+            <div class="vhero__cta">
+              <a class="btn btn--solid" href="#contact">Inquire</a>
+              <a class="btn btn--ghost" href="tel:+13059685051">305-968-5051</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vdmain panel" id="photos" aria-label="Photos and summary">
+    <div class="wrap vdmain__grid">
+      <div class="vdgal">
+        <button class="vdg vdg--0" type="button" data-lb-open="0" aria-label="Open photo 1 of 20"><img src="assets/img/boats/2027-vandutch-56-00.webp" loading="eager" alt="2027 VanDutch 56, photo 1"></button>
+        <button class="vdg vdg--1" type="button" data-lb-open="1" aria-label="Open photo 2 of 20"><img src="assets/img/boats/2027-vandutch-56-01.webp" loading="eager" alt="2027 VanDutch 56, photo 2"></button>
+        <button class="vdg vdg--2" type="button" data-lb-open="2" aria-label="Open photo 3 of 20"><img src="assets/img/boats/2027-vandutch-56-02.webp" loading="lazy" alt="2027 VanDutch 56, photo 3"></button>
+        <button class="vdg vdg--3" type="button" data-lb-open="3" aria-label="Open photo 4 of 20"><img src="assets/img/boats/2027-vandutch-56-03.webp" loading="lazy" alt="2027 VanDutch 56, photo 4"></button>
+        <button class="vdg vdg--4" type="button" data-lb-open="4" aria-label="Open photo 5 of 20"><img src="assets/img/boats/2027-vandutch-56-04.webp" loading="lazy" alt="2027 VanDutch 56, photo 5"></button>
+        <button class="vdg vdg--0" type="button" data-lb-open="5" aria-label="Open photo 6 of 20"><img src="assets/img/boats/2027-vandutch-56-05.webp" loading="lazy" alt="2027 VanDutch 56, photo 6"></button>
+        <button class="vdg vdg--1" type="button" data-lb-open="6" aria-label="Open photo 7 of 20"><img src="assets/img/boats/2027-vandutch-56-06.webp" loading="lazy" alt="2027 VanDutch 56, photo 7"></button>
+        <button class="vdg vdg--2" type="button" data-lb-open="7" aria-label="Open photo 8 of 20"><img src="assets/img/boats/2027-vandutch-56-07.webp" loading="lazy" alt="2027 VanDutch 56, photo 8"></button>
+        <button class="vdg vdg--3" type="button" data-lb-open="8" aria-label="Open photo 9 of 20"><img src="assets/img/boats/2027-vandutch-56-08.webp" loading="lazy" alt="2027 VanDutch 56, photo 9"></button>
+        <button class="vdg vdg--4" type="button" data-lb-open="9" aria-label="Open photo 10 of 20"><img src="assets/img/boats/2027-vandutch-56-09.webp" loading="lazy" alt="2027 VanDutch 56, photo 10"></button>
+        <button class="vdg vdg--0" type="button" data-lb-open="10" aria-label="Open photo 11 of 20"><img src="assets/img/boats/2027-vandutch-56-10.webp" loading="lazy" alt="2027 VanDutch 56, photo 11"></button>
+        <button class="vdg vdg--1" type="button" data-lb-open="11" aria-label="Open photo 12 of 20"><img src="assets/img/boats/2027-vandutch-56-11.webp" loading="lazy" alt="2027 VanDutch 56, photo 12"></button>
+        <button class="vdg vdg--2" type="button" data-lb-open="12" aria-label="Open photo 13 of 20"><img src="assets/img/boats/2027-vandutch-56-12.webp" loading="lazy" alt="2027 VanDutch 56, photo 13"></button>
+        <button class="vdg vdg--3" type="button" data-lb-open="13" aria-label="Open photo 14 of 20"><img src="assets/img/boats/2027-vandutch-56-13.webp" loading="lazy" alt="2027 VanDutch 56, photo 14"></button>
+        <button class="vdg vdg--4" type="button" data-lb-open="14" aria-label="Open photo 15 of 20"><img src="assets/img/boats/2027-vandutch-56-14.webp" loading="lazy" alt="2027 VanDutch 56, photo 15"></button>
+        <button class="vdg vdg--0" type="button" data-lb-open="15" aria-label="Open photo 16 of 20"><img src="assets/img/boats/2027-vandutch-56-15.webp" loading="lazy" alt="2027 VanDutch 56, photo 16"></button>
+        <button class="vdg vdg--1" type="button" data-lb-open="16" aria-label="Open photo 17 of 20"><img src="assets/img/boats/2027-vandutch-56-16.webp" loading="lazy" alt="2027 VanDutch 56, photo 17"></button>
+        <button class="vdg vdg--2" type="button" data-lb-open="17" aria-label="Open photo 18 of 20"><img src="assets/img/boats/2027-vandutch-56-17.webp" loading="lazy" alt="2027 VanDutch 56, photo 18"></button>
+        <button class="vdg vdg--3" type="button" data-lb-open="18" aria-label="Open photo 19 of 20"><img src="assets/img/boats/2027-vandutch-56-18.webp" loading="lazy" alt="2027 VanDutch 56, photo 19"></button>
+        <button class="vdg vdg--4" type="button" data-lb-open="19" aria-label="Open photo 20 of 20"><img src="assets/img/boats/2027-vandutch-56-19.webp" loading="lazy" alt="2027 VanDutch 56, photo 20"></button>
+        <p class="vdgal__note">Photos are not of the actual boat.</p>
+      </div>
+      <aside class="vdrail" aria-label="Summary">
+        <p class="boat__brand">VanDutch</p>
+        <h2 class="vdrail__h"><span class="num">2027</span> VanDutch 56</h2>
+        <p class="vdrail__price num">Request price</p>
+        <dl class="vdfigs">
+          <div><dt>Length</dt><dd class="num">56 ft</dd></div>
+          <div><dt>Beam</dt><dd class="num">14′8″</dd></div>
+          <div><dt>Draft</dt><dd class="num">4 ft</dd></div>
+          <div><dt>Cabins</dt><dd class="num">2</dd></div>
+        </dl>
+        <p class="vdrail__power">Twin Volvo IPS D11-950</p>
+        <a class="btn btn--solid vdrail__go" href="#contact">Inquire</a>
+        <a class="btn btn--line vdrail__go" href="tel:+13059685051">Call Kevin Fishman</a>
+        <button class="link-btn vdrail__all" type="button" data-lb-open="0">View all 20 photos</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="vdabout panel" id="details" aria-labelledby="details-h">
+    <div class="wrap vdabout__grid">
+      <div class="vdabout__lead">
+        <h2 class="h2" id="details-h">About this boat</h2>
+        <p>New VanDutch 56 recently completed at the factory and ready for delivery to the U.S.</p>
+        <p>The lines are essential, almost minimalist, but the boat is rich in content. Starting from the build quality (made in Italy) to the comfort on deck and below deck, not forgetting the performance. As always, each owner has plenty of scope for customization, starting with the range of fabrics and colors, both for the cushions, for example, and for the hull itself.</p>
+        <p>The boats strength is, of course, the deck. This area focuses on comfort and liveability in a versatile way. The backrests of the aft sundeck allow you to make the most of this area and are adjustable to relax even on shorter cruises. The L-shaped sofas in the cockpit overlook a central table and provide an ideal space for breakfast, lunch and dinner on board.</p>
+        <p class="vdlegal">The Company offers the details of this vessel in good faith but cannot guarantee or warrant the accuracy of this information nor warrant the condition of the vessel. A buyer should instruct his agents, or his surveyors, to investigate such details as the buyer desires validated. This vessel is offered subject to prior sale, price change, or withdrawal without notice.</p>
+      </div>
+      <div class="vdabout__lists">
+        <div><h3>This boat</h3><ul><li>Twin Volvo IPS D11-950 engines</li><li>Joystick Control</li><li>Quick 19 Gyro Stabilizer</li><li>Hard Top Package</li><li>Generator</li><li>A/C</li><li>Hydraulic Swim Platform</li><li>White Hull</li><li>and more!</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vdspecs panel" id="specs" aria-labelledby="specs-h">
+    <div class="wrap">
+      <h2 class="h2" id="specs-h">Specifications</h2>
+      <div class="vdspecs__grid">
+        <div class="vdspecs__col">
+        <details class="spec" open><summary>Dimensions<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><dl><div><dt>Length</dt><dd>56 ft</dd></div><div><dt>Length overall</dt><dd>56 ft</dd></div><div><dt>Beam</dt><dd>14′8″</dd></div><div><dt>Max draft</dt><dd>4 ft</dd></div><div><dt>Bridge clearance</dt><dd>9′6″</dd></div><div><dt>Dry weight</dt><dd>49,400 lb</dd></div><div><dt>Cabins</dt><dd>2</dd></div><div><dt>Heads</dt><dd>1</dd></div></dl></details>
+        </div>
+        <div class="vdspecs__col">
+        <details class="spec" open><summary>Engines<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><dl><div><dt>Make</dt><dd>Volvo Penta</dd></div><div><dt>Model</dt><dd>D11, IPS 950</dd></div><div><dt>Fuel</dt><dd>Diesel</dd></div><div><dt>Drive</dt><dd>Pod</dd></div></dl></details>
+        <details class="spec"><summary>Tanks<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><dl><div><dt>Fuel</dt><dd>634 gal</dd></div><div><dt>Water</dt><dd>103 gal</dd></div></dl></details>
+        <details class="spec"><summary>Other<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><dl><div><dt>Stock number</dt><dd>VD56</dd></div></dl></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inv vdmore panel" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 class="h2" id="more-h">Similar boats</h2></div>
+        <div class="sec-head__aside"><a class="btn btn--line" href="inventory.html">View all inventory</a></div>
+      </div>
+      <ol class="boats">
+          <li class="boat rise" data-brand="VanDutch" data-year="2023" data-price="1129000" data-len="48.0">
+            <a class="boat__img" href="boat-2023-vandutch-48-brix.html" aria-label="2023 VanDutch 48 BRIX, listing">
+              <img class="boat__plan" src="assets/img/slip-vd48-plan.webp" width="960" height="640" loading="lazy" alt="2023 VanDutch 48 BRIX from above, Nardo Grey hull">
+              <img class="boat__side" data-src="assets/img/slip-vd48-side.webp" width="960" height="640" alt="" aria-hidden="true">
+              
+            </a>
+            <p class="boat__brand">VanDutch · <span class="num">2023</span></p>
+            <h3 class="boat__name"><a href="boat-2023-vandutch-48-brix.html">VanDutch 48</a> <span class="boat__nick">BRIX</span></h3>
+            <p class="boat__paint">Custom Audi Nardo Grey</p>
+            <div class="boat__row"><p class="boat__price num">$1,129,000</p></div>
+            <dl class="boat__spec">
+              <div><dt>Hours</dt><dd class="num">180</dd></div>
+              <div><dt>Power</dt><dd>2 × Volvo Penta D11, 725 hp</dd></div>
+              <div><dt>Length × beam</dt><dd class="num">48′ × 13′2″</dd></div>
+            </dl>
+            <a class="btn btn--line boat__enq" href="boat-2023-vandutch-48-brix.html" aria-label="2023 VanDutch 48 BRIX, full particulars">View full particulars</a>
+          </li>
+          <li class="boat rise" data-brand="VanDutch" data-year="2027" data-price="0" data-len="48.0">
+            <a class="boat__img" href="boat-2027-vandutch-48.html" aria-label="2027 VanDutch 48, listing">
+              <img class="boat__plan" src="assets/img/slip-vd48f-plan.webp" width="960" height="640" loading="lazy" alt="2027 VanDutch 48">
+              <img class="boat__side" data-src="assets/img/slip-vd48f-side.webp" width="960" height="640" alt="" aria-hidden="true">
+              <span class="tag tag--new">New</span>
+            </a>
+            <p class="boat__brand">VanDutch · <span class="num">2027</span></p>
+            <h3 class="boat__name"><a href="boat-2027-vandutch-48.html">VanDutch 48</a></h3>
+            <p class="boat__paint">Miami, Florida</p>
+            <div class="boat__row"><p class="boat__price num">Request price</p></div>
+            <dl class="boat__spec">
+              <div><dt>Hours</dt><dd class="num">New</dd></div>
+              <div><dt>Power</dt><dd>Volvo Penta D11</dd></div>
+              <div><dt>Length × beam</dt><dd class="num">48′ × 13′2″</dd></div>
+            </dl>
+            <a class="btn btn--line boat__enq" href="boat-2027-vandutch-48.html" aria-label="2027 VanDutch 48, full particulars">View full particulars</a>
+          </li>
+          <li class="boat rise" data-brand="VanDutch" data-year="2021" data-price="698500" data-len="40.92">
+            <a class="boat__img" href="boat-2021-vandutch-40-2.html" aria-label="2021 VanDutch 40.2, listing">
+              <img class="boat__plan" src="assets/img/slip-vd402-plan.webp" width="960" height="640" loading="lazy" alt="2021 VanDutch 40.2 from above on green water">
+              <img class="boat__side" data-src="assets/img/slip-vd402-side.webp" width="960" height="640" alt="" aria-hidden="true">
+              
+            </a>
+            <p class="boat__brand">VanDutch · <span class="num">2021</span></p>
+            <h3 class="boat__name"><a href="boat-2021-vandutch-40-2.html">VanDutch 40.2</a></h3>
+            <p class="boat__paint">Super Jet Black hull, Pagani Silver bootstripe</p>
+            <div class="boat__row"><p class="boat__price num">$698,500</p></div>
+            <dl class="boat__spec">
+              <div><dt>Hours</dt><dd class="num">Under 140</dd></div>
+              <div><dt>Power</dt><dd>2 × Volvo Penta D6, 440 hp</dd></div>
+              <div><dt>Length × beam</dt><dd class="num">40′11″ × 11′5″</dd></div>
+            </dl>
+            <a class="btn btn--line boat__enq" href="boat-2021-vandutch-40-2.html" aria-label="2021 VanDutch 40.2, full particulars">View full particulars</a>
+          </li>
+          <li class="boat rise" data-brand="Midnight Express" data-year="2026" data-price="2500000" data-len="52.0">
+            <a class="boat__img" href="boat-2026-midnight-express-52-vitesse.html" aria-label="2026 Midnight Express 52 Vitesse, listing">
+              <img class="boat__plan" src="assets/img/slip-me52-plan.webp" width="960" height="640" loading="lazy" alt="2026 Midnight Express 52 Vitesse running, seen from high above">
+              <img class="boat__side" data-src="assets/img/slip-me52-side.webp" width="960" height="640" alt="" aria-hidden="true">
+              <span class="tag tag--available-now">Available now</span>
+            </a>
+            <p class="boat__brand">Midnight Express · <span class="num">2026</span></p>
+            <h3 class="boat__name"><a href="boat-2026-midnight-express-52-vitesse.html">Midnight Express 52 Vitesse</a></h3>
+            <p class="boat__paint">Lamborghini Grigio Lynx, camel seating</p>
+            <div class="boat__row"><p class="boat__price num">$2,500,000</p></div>
+            <dl class="boat__spec">
+              <div><dt>Hours</dt><dd class="num">Not listed</dd></div>
+              <div><dt>Power</dt><dd>Mercury Racing 500R outboards</dd></div>
+              <div><dt>Length × beam</dt><dd class="num">52′ × 13′8″</dd></div>
+            </dl>
+            <a class="btn btn--line boat__enq" href="boat-2026-midnight-express-52-vitesse.html" aria-label="2026 Midnight Express 52 Vitesse, full particulars">View full particulars</a>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact panel" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div class="contact__info">
+        <p class="eyebrow eyebrow--ink">2027 VanDutch 56</p>
+        <h2 class="h2" id="contact-h">Talk to Kevin Fishman</h2>
+        <p class="contact__tel"><a href="tel:+13059685051">305-968-5051</a></p>
+        <p>Prestige Marine<br>15050 Biscayne Blvd<br>North Miami Beach, FL 33181</p>
+        <ul class="social" aria-label="Prestige Marine on social media">
+          <li><a class="btn btn--line social__a" href="https://www.facebook.com/PrestigeMarineMiami" rel="noopener" aria-label="Prestige Marine on Facebook"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h3l.5-3.5H14V8.4c0-1 .3-1.8 1.8-1.8h1.8V3.5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7.7v3.5h2.9V21z"/></svg></a></li>
+          <li><a class="btn btn--line social__a" href="https://www.instagram.com/prestigemarine/" rel="noopener" aria-label="Prestige Marine on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a></li>
+        </ul>
+        <p class="contact__note">Sea trials and viewings by appointment at Marina Palms, North Miami Beach.</p>
+      </div>
+      <form class="form" data-form novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="field__err" id="e-name" hidden></p></div>
+        <div class="field field--half"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone"><p class="field__err" id="e-phone" hidden></p></div>
+        <div class="field field--half"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="field__err" id="e-email" hidden></p></div>
+        <div class="field field--select"><label for="f-interest">I'm interested in</label>
+          <select id="f-interest" name="interest">
+            <option>2027 VanDutch 56</option>
+            <option>2023 VanDutch 48</option>
+            <option>2027 VanDutch 48</option>
+            <option>2021 VanDutch 40.2</option>
+            <option>2026 Midnight Express 52 Vitesse</option>
+            <option>2022 Tecnomar Lamborghini 63</option>
+            <option>2026 Tecnomar Lamborghini 63</option>
+            <option>2012 Wallytender 43</option>
+            <option>2026 Riva El-Iseo</option>
+            <option>Brokerage: selling my boat</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <button class="btn btn--solid form__send" type="submit">Send</button>
+        <p class="form__done" data-form-done hidden tabindex="-1">Thank you. A Prestige Marine advisor will call you shortly.</p>
+      </form>
+    </div>
+  </section>
+
+  <nav class="pbar" aria-label="This boat" data-pbar>
+    <a class="pbar__name" href="#top">VanDutch 56</a>
+    <a class="pbar__link" href="#photos" data-pbar-link>Photos</a>
+    <a class="pbar__link" href="#details" data-pbar-link>Details</a>
+    <a class="pbar__link" href="#specs" data-pbar-link>Specs</a>
+    <a class="pbar__go" href="#contact">Inquire</a>
+  </nav>
+
+  <dialog class="lb" data-lb aria-label="Photos of the 2027 VanDutch 56">
+    <img class="lb__img" alt="" data-lb-img>
+    <p class="lb__count num" data-lb-count aria-live="polite"></p>
+    <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Close photos">Close</button>
+    <button class="lb__btn lb__prev" type="button" data-lb-prev aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="lb__btn lb__next" type="button" data-lb-next aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+</main>
+
+<footer class="foot" aria-labelledby="foot-h">
+  <video class="foot__surf" muted loop playsinline preload="none" poster="assets/img/gen-surf2-poster.jpg" aria-hidden="true" data-surf>
+    <source media="(max-width: 720px)" data-src="assets/video/gen-surf2-m.mp4" type="video/mp4">
+    <source data-src="assets/video/gen-surf2.mp4" type="video/mp4">
+  </video>
+  <div class="foot__panel">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <div class="foot__id">
+          <h2 class="foot__name" id="foot-h"><span class="foot__mark" aria-hidden="true"></span><span class="sr-only">Prestige Marine</span></h2>
+        </div>
+        <a class="btn btn--line foot__cta" href="inventory.html">View inventory</a>
+      </div>
+      <nav class="foot__col" aria-label="Brands">
+        <p class="foot__k">Brands</p>
+        <a href="brand-tecnomar.html">Tecnomar for Lamborghini 63</a>
+        <a href="brand-iguana.html">Iguana Yachts</a>
+        <a href="brand-vandutch.html">VanDutch Yachts</a>
+        <a href="brand-midnight.html">Midnight Express</a>
+      </nav>
+      <nav class="foot__col" aria-label="Boats">
+        <p class="foot__k">Boats</p>
+        <a href="inventory.html">Inventory</a>
+        <a href="sold.html">Sold</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="foot__col">
+        <p class="foot__k">Visit</p>
+        <a href="tel:+18332906284">833-290-6284</a>
+        <p>15050 Biscayne Blvd<br>North Miami Beach, FL 33181</p>
+        <a href="https://www.facebook.com/PrestigeMarineMiami" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/prestigemarine/" rel="noopener">Instagram</a>
+      </div>
+      <div class="foot__bar">
+        <p class="foot__meta">Copyright 2026<span aria-hidden="true">|</span><a href="sitemap.html">Sitemap</a><span aria-hidden="true">|</span><a href="privacy.html">Your Privacy Choices</a></p>
+        <p class="foot__div">A Division of the Prestige Imports Family</p>
+        <p class="foot__powered">Powered by All Auto Network</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="film" data-film-box aria-label="Film">
+  <button class="film__close" type="button" data-film-close aria-label="Close film">Close</button>
+  <video class="film__video" controls playsinline data-film-video></video>
+</dialog>
+</body>
+</html>

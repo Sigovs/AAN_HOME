@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prestige Marine, case study | All Auto Network</title>
+<title>Prestige Marine, case study (C) | All Auto Network</title>
 <meta name="robots" content="noindex">
-<!-- CASE PAGE, Prestige Marine, take 2 (2026-12-18). Take 1 (a boat sailing the page over small framed films) scored 3/10 and is gone.
+<!-- VARIANT B (2026-12-20): the review's seven changes plus no pills, for Alex to compare with prestige-marine.html:
+     buyer's order (stock, inventory, search, the boat page with Inquire), zoom only on the hero and the boat page, larger work,
+     phone recordings on a phone, the hero phone on the hull, two captions shown together, Pantone in the close beside the palette.
+     CASE PAGE, Prestige Marine, take 2 (2026-12-18). Take 1 (a boat sailing the page over small framed films) scored 3/10 and is gone.
      Idea: your scroll drives the site. Each chapter is a large recording of the real site, floating on Prestige Marine's own
      live sea, and the scroll is its playhead: the boats switch, the plate arrives, the brand page runs, Inquire slides in.
      Films recorded frame by frame from the site's review build (Playwright, fake clock, the site's own Lenis). -->
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=26">
+<link rel="stylesheet" href="../services/services.css?v=27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&family=Playfair+Display:wght@400..600&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
-<link rel="stylesheet" href="../fx/mobile-chrome.css?v=20">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=23">
 <link rel="preload" as="image" href="media/case/prestige-marine/gen-azure-topdown-poster.jpg">
 <style>
 :root { --navy: #062843; --serif: 'Playfair Display', Georgia, serif; --sans: 'Archivo', system-ui, sans-serif;
@@ -28,7 +31,6 @@ html:has(.pm), html .pm-body { height: auto !important; overflow: visible !impor
 body.pm-body { background: #0c8796; }
 @media (min-width: 992px) {
   .pm-body .mast { position: fixed; }
-  .pm-body .mast::before { content: ""; position: absolute; inset: 0 0 -40px 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,11,13,.86), rgba(11,11,13,.55) 55%, rgba(11,11,13,0)); }
   .pm-body .mast-row { position: relative; }
 }
 .pm-sea { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; background: #14b0be url(media/case/prestige-marine/gen-azure-topdown-poster.jpg) center / cover; }
@@ -39,7 +41,7 @@ body.pm-body { background: #0c8796; }
 .pm a { color: inherit; }
 .pm :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 /* the site's own surfaces: ice (frost + blur + hairline) and the chip; small words never sit on bare water */
-.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: rgba(233, 246, 255, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .6); font: 500 15px/1 var(--sans); letter-spacing: .02em; }
+.chip { display: inline-flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: 6px; background: rgba(233, 246, 255, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .6); font: 500 15px/1 var(--sans); letter-spacing: .02em; }
 .big { font: 400 clamp(44px, 4.6vw, 80px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0; text-shadow: 0 0 30px rgba(233, 246, 255, .55), 0 0 3px rgba(233, 246, 255, .4); }
 
 /* ---------- opening ---------- */
@@ -49,7 +51,7 @@ body.pm-body { background: #0c8796; }
 /* ---------- a chapter: the recording held on the water, the scroll as its playhead ---------- */
 .ch { position: relative; height: calc(100svh + var(--len, 400vh)); }
 .ch-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 380px);
-  column-gap: clamp(24px, 3vw, 48px); align-content: center; align-items: stretch; padding: var(--top) var(--gut) 40px; box-sizing: border-box; }
+  column-gap: clamp(24px, 3vw, 48px); align-content: center; align-items: stretch; padding: var(--top) var(--gut) var(--s-7); box-sizing: border-box; }
 .ch-film { position: relative; justify-self: end; width: min(100%, calc((100svh - var(--top) - 96px) * var(--ar, 1.6))); }
 .ch-frame { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: var(--ar, 1.6); background: #0b5d6c;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
@@ -57,9 +59,9 @@ body.pm-body { background: #0c8796; }
 .ch--phone .ch-frame { border-radius: 40px; box-shadow: 0 0 0 8px #081a26, 0 0 0 9px rgba(255,255,255,.35), 0 30px 60px -26px rgba(0, 32, 48, .6); }
 .ch--phone .ch-film { justify-self: center; }
 /* the words stand on the frame's lines: chip on its top edge, caption on its bottom edge */
-.ch-txt { display: grid; gap: 18px; grid-template-rows: auto auto 1fr; align-content: start; padding-bottom: 0; box-sizing: border-box; }
+.ch-txt { display: grid; gap: var(--s-4); grid-template-rows: auto auto 1fr; align-content: start; padding-bottom: 0; box-sizing: border-box; }
 .ch-txt .ch-cap { align-self: end; }
-.ch-cap { position: relative; padding: 22px 24px; min-height: 6em; }
+.ch-cap { position: relative; padding: var(--s-5) var(--s-5); min-height: 6em; }
 .ch-cap p { position: absolute; left: 24px; right: 24px; top: 22px; margin: 0; font-size: 17px; line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .ch-cap p { transition-duration: .22s, .3s; }
 .ch-cap p.on { opacity: 1; transform: none; transition-duration: .45s, .55s; transition-delay: .2s; }
@@ -80,26 +82,27 @@ body.pm-body { background: #0c8796; }
 /* ---------- closing ---------- */
 .ch-ph { display: none; }
 /* nothing crosses the menu: a chapter fades out under the header's line (the zoom films open below it) */
-.ch-stage, .coty-stage { --hl: calc(var(--top) - var(--st, 0px));   /* the header's line in the stage's own box (--st: the stage's top on screen) */
+.ch-stage { --hl: calc(var(--top) - var(--st, 0px));   /* the header's line in the stage's own box (--st: the stage's top on screen) */
   -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--hl) - 30px), #000 calc(var(--hl) + 8px));
   mask-image: linear-gradient(to bottom, transparent calc(var(--hl) - 30px), #000 calc(var(--hl) + 8px)); }
-html.rm .ch-stage, html.rm .coty-stage { -webkit-mask-image: none; mask-image: none; }
+html.rm .ch-stage { -webkit-mask-image: none; mask-image: none; }
 @media (prefers-reduced-motion: reduce) { .ch-ph-body { animation: none; } }
 /* no cards (Alex, 2026-12-19): plain words on the water, every label a pill like the hero's "Case study" chip */
 .pm-close { padding: 10vh var(--gut) 14vh; }
 .pm-close .chip { color: var(--navy); }
-.pm-kit { display: grid; gap: 40px; }
-.pm-type { display: grid; align-content: space-between; gap: 36px; }
-.pm-faces { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pm-kit { display: grid; gap: var(--s-7); }
+.pm-type { display: grid; align-content: space-between; gap: var(--s-6); }
+.pm-faces { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
 .pm-faces figure { margin: 0; }
-.pm-faces .aa { display: block; font-size: 88px; line-height: .9; margin-bottom: 18px; }
-.pm-faces figcaption { display: grid; justify-items: start; gap: 12px; font: 500 16px/1.45 var(--sans); }
+.pm-faces .aa { display: block; font-size: 88px; line-height: .9; margin-bottom: var(--s-4); }
+.pm-faces figcaption { display: grid; justify-items: start; gap: var(--s-3); font: 500 16px/1.45 var(--sans); }
 .pm-pal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
-.pm-pal li { background: var(--c); color: var(--on, #fff); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; }
+.pm-pal li { background: var(--c); color: var(--on, #fff); padding: var(--s-4); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--s-3); }
 .pm-pal b { font: 400 26px/1.1 var(--serif); }
-.pm-spec { margin: 64px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(6, 40, 67, .2); display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-.pm-spec div { display: grid; justify-items: start; align-content: start; gap: 12px; }
-.pm-spec dd { margin: 0; font: 500 17px/1.5 var(--sans); max-width: 40ch; }
+.pm-spec { margin: var(--s-8) 0 0; padding: var(--s-6) 0 0; border-top: 1px solid rgba(6, 40, 67, .2); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); }
+.pm-spec div { display: grid; justify-items: start; align-content: start; gap: var(--s-3); }
+.pm-spec dd { margin: 0; font: 500 16px/27px var(--sans); max-width: 40ch; }
+.pm-spec dt { font: 300 14px/1.25 var(--sans); }   /* the facts set like the chapters: label as 01 / Hero, value as the lede */
 html[data-sea] .pm-close { color: #fff; }
 html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 
@@ -110,24 +113,24 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   background: linear-gradient(to top, rgba(4, 16, 26, .8), rgba(4, 16, 26, .62) calc(var(--foot-h, 72px)), rgba(4, 16, 26, .22) calc(var(--foot-h, 72px) + 120px), rgba(4, 16, 26, 0)); }
 .pm-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
 .pm-shore video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
 .pm-next { display: inline-block; text-decoration: none; color: var(--navy); }
-.pm-next small { display: block; font: 600 14px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.pm-next small { display: block; font: 300 14px/1.25 var(--sans); margin-bottom: var(--s-4); }
 .pm-next b { font: 400 clamp(34px, 4vw, 64px)/1 var(--serif); letter-spacing: -.015em; }
 .pm-next b span { display: inline-block; transition: transform .5s var(--ease); }
 .pm-next:hover b span { transform: translateX(14px); }
-.pm-back { display: inline-flex; align-items: center; height: 48px; margin-top: 0; padding: 0 20px; border: 1px solid var(--navy); border-radius: 6px; text-decoration: none; font: 600 15px/1 var(--sans); color: var(--navy); }
+.pm-back { display: inline-flex; align-items: center; height: 48px; margin-top: 0; padding: 0 var(--s-5); border: 1px solid var(--navy); border-radius: 6px; text-decoration: none; font: 600 15px/1 var(--sans); color: var(--navy); }
 .pm-back:hover { background: var(--navy); color: #fff; }
 
 @media (max-width: 1023px) {
   .ch-txt { padding-bottom: 0; grid-template-rows: none; }
   :root { --top: 84px; }
-  .ch-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; row-gap: 18px; padding-bottom: 24px; }
+  .ch-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; row-gap: var(--s-4); padding-bottom: var(--s-5); }
   .ch-film { justify-self: center; width: min(100%, calc((100svh - var(--top) - 330px) * var(--ar, 1.6))); }
-  .ch-txt { gap: 12px; }
+  .ch-txt { gap: var(--s-3); }
   .ch-txt .big { font-size: clamp(30px, 7.4vw, 44px); }
   .ch-txt .pm-name { font-size: clamp(40px, 11vw, 60px); }
-  .ch-cap { min-height: 7.4em; padding: 16px 18px; }
+  .ch-cap { min-height: 7.4em; padding: var(--s-4) var(--s-4); }
   .ch-cap p { left: 18px; right: 18px; top: 16px; font-size: 16px; }
   .ch--phone .ch-film { width: min(78%, calc((100svh - var(--top) - 300px) * var(--ar))); }
   .ch--phone .ch-stage, .ch--flip .ch-stage { grid-template-columns: 1fr; }
@@ -140,7 +143,7 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 }
 @media (max-width: 600px) {
   .pm-shore::after { height: calc(var(--foot-h, 72px) + 200px); background: linear-gradient(to top, rgba(4, 16, 26, .9), rgba(4, 16, 26, .8) calc(var(--foot-h, 72px)), rgba(4, 16, 26, 0)); }
-  .pm-spec { grid-template-columns: 1fr; gap: 28px; }
+  .pm-spec { grid-template-columns: 1fr; gap: var(--s-6); }
   .pm-pal { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
   .pm-pal li { min-height: 150px; }
   .pm-faces .aa { font-size: 72px; }
@@ -151,23 +154,28 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
    the service page's own container (.wrap: 1210, 1390 past 1440), words on the left, the work on the right, the chapter
    rail at the right edge; every chapter's work starts on the same top line, and its caption ends on the work's foot ---------- */
 @media (min-width: 1024px) {
-  :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1210px); --line-top: calc(var(--top) + 6vh); }
-  .ch-stage { width: var(--wrapw); margin-inline: auto; padding: var(--top) 72px var(--top) 0; grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); grid-template-rows: auto;
-    column-gap: clamp(48px, 6vw, 100px); align-content: center; align-items: start; }
+  :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1210px); --line-top: calc(var(--top) + 6vh);
+    /* B: the words take a narrower column and the rail moves out into the margin, so the work grows (877 px at 1440, 1034 at 1920) */
+    --colw: clamp(260px, 19.5vw, 300px); --cgap: clamp(40px, 3.6vw, 56px); --rg: 72px;
+    --fwork: min(calc(var(--wrapw) - var(--rg) - var(--colw) - var(--cgap)), calc((100svh - 2 * var(--top)) * 1.6)); }
+  @media (min-width: 1280px) { :root { --rg: 0px; } }
+  .ch-stage { width: 100%; margin-inline: 0; padding: var(--top) calc((100% - var(--wrapw)) / 2 + var(--rg)) var(--top) calc((100% - var(--wrapw)) / 2); grid-template-columns: var(--colw) minmax(0, 1fr); grid-template-rows: auto;
+    column-gap: var(--cgap); align-content: center; align-items: start; }
   .ch-txt .ch-cap { align-self: end; }
   .ch-txt { order: -1; align-self: stretch; grid-template-rows: auto auto 1fr; height: 0; min-height: 100%; }
-  .ch-txt > .big { font-size: clamp(40px, 3.6vw, 60px); }
-  .ch-txt .pm-name { font-size: clamp(52px, 4.8vw, 84px); }
-  .ch-film, .ch--flip .ch-film { justify-self: stretch; width: 100%; }
-  .ch--flip .ch-stage { grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); }
+  .ch-txt > .big { font-size: clamp(36px, 3.2vw, 54px); }
+  .ch-txt .pm-name { font-size: clamp(48px, 4.4vw, 76px); }
+  .ch-film, .ch--flip .ch-film { justify-self: start; width: var(--fwork); }
+  .ch--rev .ch-film { justify-self: end; }
+  .ch--flip .ch-stage { grid-template-columns: var(--colw) minmax(0, 1fr); }
   .ch--flip .ch-txt { order: -1; }
   /* chapters alternate: words | work, then work | words */
-  .ch--rev .ch-stage { grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 375px); }
+  .ch--rev .ch-stage { grid-template-columns: minmax(0, 1fr) var(--colw); }
   .ch--rev .ch-txt { order: 1; }
   /* the phone stands in the work's column, from the top line down to the foot of the screen's room */
-  .ch--phone .ch-stage { grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); }
+  .ch--phone .ch-stage { grid-template-columns: var(--colw) minmax(0, 1fr); }
   /* the phone stands on the same top and foot lines as the landscape frames (their height = media column / 1.6) */
-  .ch--phone .ch-film { justify-self: center; width: calc((var(--wrapw) - 72px - clamp(300px, 26vw, 375px) - clamp(48px, 6vw, 100px)) / 1.6 * var(--ar)); }
+  .ch--phone .ch-film { justify-self: center; width: calc(var(--fwork) / 1.6 * var(--ar)); }
   .ch--phone .ch-txt--l, .ch--phone .ch-txt--r { grid-column: 1; grid-row: 1; justify-self: stretch; text-align: left; max-width: none; }
   .ch--phone .ch-txt--l { align-content: start; }
   .ch--phone .ch-txt--l .chip { justify-self: start !important; }
@@ -175,14 +183,11 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   .ch--phone .ch-txt > .big { font-size: clamp(40px, 3.6vw, 60px); }
   .pm-close, .pm-shore .in { width: var(--wrapw); margin-inline: auto; padding-left: 0; padding-right: 0; }
   /* the kit keeps the chapters' columns and lines: title on the top line, the typefaces on the foot line, the palette in a frame's size */
-  .pm-close { box-sizing: border-box; padding-right: 72px; }
-  .pm-kit { grid-template-columns: clamp(300px, 26vw, 375px) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 100px); }
-  .pm-type .big { font-size: clamp(40px, 3.6vw, 60px); }
-  .pm-spec { grid-template-columns: clamp(300px, 26vw, 375px) clamp(48px, 6vw, 100px) repeat(3, minmax(0, 1fr)); column-gap: 0; }
-  .pm-spec div:nth-child(1), .pm-spec div:nth-child(5) { grid-column: 1; }
-  .pm-spec div:nth-child(2) { grid-column: 3; } .pm-spec div:nth-child(3) { grid-column: 4; } .pm-spec div:nth-child(4) { grid-column: 5; }
-  .pm-spec div:nth-child(6) { grid-column: 3 / span 3; } .pm-spec div:nth-child(6) dd { max-width: none; }
-  .pm-spec div:nth-child(1), .pm-spec div:nth-child(5), .pm-spec div:nth-child(2), .pm-spec div:nth-child(3) { padding-right: 24px; }
+  .pm-close { box-sizing: border-box; padding-right: var(--rg); }
+  .pm-kit { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); }
+  .pm-type .big { font-size: clamp(36px, 3.2vw, 54px); }
+  /* every fact in its own cell of one even grid, nothing spans into a neighbour's column (Alex: "Pages ... pereehal v chuzhuju") */
+  .pm-spec { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-7); row-gap: var(--s-7); }
   @media (min-width: 1441px) { :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1390px); } }
   /* reduced motion: the words take their own height (every caption shows), the stage starts below the header */
   html.rm .ch .ch-txt { height: auto; min-height: 0; grid-template-rows: auto; }
@@ -190,20 +195,20 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   html.rm .ch .ch-stage { padding-top: calc(var(--top) + 32px); }
   /* the hero's phone (Alex, 2026-12-19: "dobav' mobile version, floating"): the same home on a phone, floating over the frame's
      lower left corner; it rises in as the recording settles into its frame, then breathes */
-  .ch-ph { display: block; position: absolute; z-index: 3; pointer-events: none; width: 26cqw; left: -7cqw;
-    bottom: calc(-1 * min(26cqw * 856 / 402 * .45, (100svh - 62.5cqw) / 2 - 28px)); aspect-ratio: 402 / 856; border-radius: 12% / 5.6%; }
+  .ch-ph { display: block; position: absolute; z-index: 3; pointer-events: none; width: 16cqw; right: 37cqw;
+    bottom: calc(-1 * min(17.2cqw, (100svh - 62.5cqw) / 2 - 20px)); aspect-ratio: 402 / 856; border-radius: 12% / 5.6%; }
   .ch-ph-body { position: absolute; inset: 0; border-radius: inherit; background: #081a26;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, .35), 0 40px 60px -30px rgba(0, 20, 32, .7); animation: ph-float 7s ease-in-out infinite alternate; transform-origin: 50% 60%; }
   .ch-ph video { position: absolute; inset: 1.1% 2.2%; width: 95.6%; height: 97.8%; border-radius: 10.3% / 4.6%; object-fit: cover; display: block; background: #0c3a4c; }
   @keyframes ph-float { from { transform: translate3d(0, -7px, 0) rotate(-.6deg); } to { transform: translate3d(0, 7px, 0) rotate(.6deg); } }
   /* the rail, as on the service pages: which chapter, of how many */
-  .pm-rail { position: fixed; z-index: 4; top: 50%; right: calc((100vw - var(--wrapw)) / 2); transform: translateY(-50%); display: grid; justify-items: center; gap: 10px; color: var(--navy); transition: opacity .5s; }
+  .pm-rail { position: fixed; z-index: 4; top: 50%; right: calc((100vw - var(--wrapw)) / 2 + var(--rg) - 72px + 14px); transform: translateY(-50%); display: grid; justify-items: center; gap: var(--s-3); color: var(--navy); transition: opacity .5s; }
   .pm-rail[hidden] { display: grid; opacity: 0; pointer-events: none; }
   .pm-rail:not([hidden]) { opacity: calc(1 - var(--rh, 0)); }
   .pm-rail button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 6px; }
   .pm-rail button:hover { background: rgba(233, 246, 255, .5); }
   .pm-rail b { font: 600 40px/1 'Big Shoulders Display', var(--sans); letter-spacing: .01em; text-shadow: 0 0 18px rgba(233, 246, 255, .6); }
-  .pm-rail small { font: 500 14px/1 var(--sans); padding-top: 8px; border-top: 1px solid rgba(6, 40, 67, .4); }
+  .pm-rail small { font: 500 14px/1 var(--sans); padding-top: var(--s-2); border-top: 1px solid rgba(6, 40, 67, .4); }
   .pm-rail i { display: block; width: 2px; height: 110px; background: rgba(6, 40, 67, .22); position: relative; }
   .pm-rail i::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: calc(var(--rp, 0) * 100%); background: var(--navy); }
 }
@@ -235,35 +240,9 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 @media (max-width: 1023px) { .dv-film { aspect-ratio: 1 / .78; } .dv-desk { height: 58cqw; width: 84cqw; margin: -29cqw 0 0 -42cqw; } }
 @media (prefers-reduced-motion: reduce) { .dv-body { animation: none; } .dv { transition: none; } }
 
-/* ---------- the brands: four full-screen plates, each the brand's own film from the site; each plate slides over the last ---------- */
-.pm-brands { position: relative; }
-/* the stop: a plate holds while its words leave upward, then the next plate slides over it */
-.pm-brands { height: calc(100svh + 4 * 100svh); }
-.bp-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.pm-brands .bp { position: absolute; inset: 0; height: auto; }
-.bp video { will-change: transform; }
-html.rm .pm-brands { height: auto; } html.rm .bp-stage { position: static; height: auto; overflow: visible; } html.rm .pm-brands .bp { position: relative; height: 100svh; }
 /* the zoom chapters: the work first, large; the scroll sets it into its frame and brings the words; a cover chapter opens full bleed */
 .ch--zoom .ch-film { z-index: 2; transform-origin: 50% 50%; }
 .ch { overflow-x: clip; }
-.bp-in > * { will-change: transform, opacity; }
-.bp { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #fff; background: #062843; }
-.bp video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.bp::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
-.bp-in { position: absolute; z-index: 1; inset: 0; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; padding: calc(var(--top) + 24px) 0 clamp(40px, 8vh, 88px);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 32px; }
-.bp-kick { grid-column: 1; grid-row: 1; margin: 0; display: flex; gap: 18px; align-items: baseline; font: 500 15px/1.3 var(--sans); letter-spacing: .02em; }
-.bp-kick span:first-child { text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
-.bp-kick span + span { opacity: .8; }
-.bp-no { grid-column: 2; grid-row: 1; margin: 0; font: 500 14px/1 var(--sans); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
-.bp-main { grid-column: 1; grid-row: 3; align-self: end; max-width: 720px; }
-.bp-mark--stack { height: 76px !important; max-width: none !important; margin-bottom: 22px !important; }
-@media (max-width: 1023px) { .bp-mark--stack { height: 60px !important; } }
-.bp-mark { display: block; height: 26px; width: auto; max-width: 240px; object-fit: contain; object-position: left center; filter: brightness(0) invert(1); margin-bottom: 26px; }
-.bp-name { margin: 0 0 18px; font: 400 clamp(52px, 6.4vw, 112px)/.98 var(--serif); letter-spacing: -.015em; }
-.bp-line { margin: 0; max-width: 44ch; font: 400 17px/1.55 var(--sans); }
-@media (max-width: 1023px) { .bp-in { grid-template-columns: 1fr; } .bp-no { grid-column: 1; grid-row: 1; justify-self: end; } .bp-kick span + span { display: none; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 1024px) { .ch--devs .ch-stage { grid-template-columns: minmax(0, 1fr); } .ch--devs .dv-film { grid-column: 1; } }
@@ -290,10 +269,10 @@ html.js-in .ch:not(.in) .ch-txt > .chip, html.js-in .ch:not(.in) .ch-cap, html.j
 html.js-in .ch--intro:not(.in) .ch-film { transform: translateY(120px) scale(.9); }
 /* reduced motion: no playhead; each film is a still you can start with a click, every line of its caption shown */
 html.rm .ch { height: auto; }
-html.rm .ch-stage { position: relative; height: auto; padding-top: 60px; padding-bottom: 60px; }
+html.rm .ch-stage { position: relative; height: auto; padding-top: var(--s-8); padding-bottom: var(--s-8); }
 html.rm .ch-film { width: min(100%, 980px); }
 html.rm .ch--phone .ch-film { width: min(78%, 340px); }
-html.rm .ch-cap { min-height: 0; display: grid; gap: 10px; }
+html.rm .ch-cap { min-height: 0; display: grid; gap: var(--s-3); }
 html.rm .ch-cap p { position: static; opacity: 1; transform: none; }
 
 /* ---------- scroll-led motion: every layer of a chapter moves on its own with the scroll (number, work, chip, words, caption) ---------- */
@@ -316,6 +295,8 @@ html.rm .ch-cap p { position: static; }
 /* the sea, ?sea=2 / ?sea=3: a little darker and richer; the words turn light on it */
 html[data-sea="2"] .pm-sea { filter: brightness(.68) saturate(1.4) contrast(1.06); }
 html[data-sea="3"] .pm-sea { filter: brightness(.56) saturate(1.55) contrast(1.1); }
+/* with WebGL the shader darkens the water itself, so the wakes stay white (a filter on the canvas greyed them) */
+html[data-sea] .pm-sea.gl-tone { filter: none; }
 html[data-sea="2"] body.pm-body { background: #096a78; } html[data-sea="3"] body.pm-body { background: #06505c; }
 html[data-sea] .pm .big, html[data-sea] .ch-cap, html[data-sea] .pm-rail { color: #fff; }
 html[data-sea] .pm .big { text-shadow: none; }
@@ -325,114 +306,15 @@ html[data-sea] .pm-rail small { border-top-color: rgba(242, 251, 255, .5); }
 html[data-sea] .pm-rail i { background: rgba(242, 251, 255, .3); } html[data-sea] .pm-rail i::after { background: #f2fbff; }
 html[data-sea] .pm-rail button:hover { background: rgba(2, 30, 48, .25); }
 
-/* ---------- Pantone Color of the Year 2027: a Pantone chip falls onto the sea, rings the water and floats ---------- */
-.pm-coty { position: relative; z-index: 2; height: calc(100svh + 90vh); color: #fff; }
-.coty-stage { position: sticky; top: 0; height: 100svh; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; box-sizing: border-box; padding: var(--top) 72px 40px 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 100px); align-items: center; }
-.coty-txt { display: grid; gap: 22px; justify-items: start; max-width: 520px; }
-.coty-txt .big { color: #fff; text-shadow: none; }
-.coty-txt .chip { color: var(--navy); }
-.coty-line { margin: 0; font: 500 18px/1.5 var(--sans); max-width: 34ch; }
-.coty-pond { position: relative; height: 100%; display: grid; place-items: center; clip-path: inset(0 -100vw -100vh -100vw); }   /* the chip falls in from under the header line, never across the menu */
-.coty-card { width: clamp(180px, 17vw, 250px); background: #fff; color: #111; border-radius: 4px; padding: 10px 10px 18px; box-sizing: border-box;
-  display: grid; gap: 2px; font: 400 15px/1.25 var(--sans); box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; }
-.coty-chip { display: block; aspect-ratio: 1 / 1.05; background: #85ced1; border-radius: 2px; margin-bottom: 12px; }
-.coty-card b { font: 800 16px/1 var(--sans); letter-spacing: .02em; margin-bottom: 4px; }
-@media (max-width: 1023px) {
-  .coty-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: calc(var(--top) + 12px) var(--gut) 32px; row-gap: 12px; align-items: start; }
-  .coty-card { width: 150px; } .coty-line { font-size: 16px; }
-}
-html.rm .pm-coty { height: auto; } html.rm .coty-stage { position: relative; height: auto; min-height: 100svh; }
-html.rm .coty-card { transform: rotate(6deg); }
 
 
 
-/* the brands as an orbit slider (Alex's 21st.dev reference, 2026-12-18): a thin ring over the film carries three words and a dot;
-   each new brand opens out of the dot as a growing circle, the ring fills as the brand's time runs down (2 s; Alex, 2026-12-19: "interval koroche"), the words swap by line */
-.bp-stage.orb .bp { z-index: 3; background: transparent; pointer-events: none; visibility: hidden; }
-.bp-stage.orb .bp.on, .bp-stage.orb .bp.go { visibility: visible; }
-.bp-stage.orb .bp::after { display: none; }
-.bp-media { position: absolute; inset: 0; z-index: 0; background: #062843; }
-.bp-layer { position: absolute; inset: 0; overflow: hidden; }
-.bp-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.bp-stage.orb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
-.bp-fixed { z-index: 3; pointer-events: none; color: #fff; }
-.bp-orbit { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.bp-orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.bp-tags { position: absolute; left: 0; top: 0; }
-.bp-tag { position: absolute; left: 0; top: 0; margin-top: -.5em; font: 500 clamp(14px, 1.2vw, 17px)/1 var(--sans); white-space: nowrap; color: #fff; }
-.bp-tag.in-ring span { display: block; transform: translateX(-100%); }
-.bp-clip { clip-path: inset(-.2em -2em); }
-.bp-w { display: inline-block; padding: .1em 0; clip-path: inset(0 -.3em); }
-.bp-w > span { display: inline-block; }
-.bp-nav { align-items: center; gap: 12px; }
-.bp-reel { position: relative; width: 152px; height: 56px; margin-right: 8px; }
-.bp-thumb { position: absolute; left: 0; top: 0; width: 44px; height: 56px; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #062843;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); transition: translate .9s cubic-bezier(.76, 0, .24, 1), opacity .9s cubic-bezier(.76, 0, .24, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
-.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bp-thumb:hover { scale: 1.06; }
-.bp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.bp-stage .bp-btn { width: 48px; height: 48px; border: 0; background: rgba(255, 255, 255, .15); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff;
-  transition: background-color .5s cubic-bezier(.19, 1, .22, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
-.bp-stage .bp-btn:hover { background: rgba(255, 255, 255, .3); color: #fff; border: 0; }
-.bp-btn:active { scale: .94; }
-.bp-btn svg { width: 18px; height: 18px; }
-@media (max-width: 639px) { .bp-reel { display: none; } }
-@media (max-width: 1023px) { .bp-main .bp-no { justify-self: auto; text-align: left; } }
-html.rm .bp-orbit, html.rm .bp-reel { display: none; }
 
-/* brand arrows and drag: they move the scroll, so the change and its stop stay one thing */
-.bp-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
-.bp-stage:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
-@media (pointer: fine) { .bp-stage { cursor: grab; } .bp-stage.drag { cursor: grabbing; } }
-.bp-nav { position: absolute; z-index: 3; right: calc((100vw - var(--wrapw, calc(100vw - 48px))) / 2); bottom: clamp(40px, 8vh, 88px); display: flex; gap: 12px; }
-.bp-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: transparent; color: #fff; cursor: pointer;
-  transition: background-color .3s, border-color .3s, color .3s, opacity .3s; }
-.bp-btn svg { width: 16px; height: 16px; }
-.bp-btn:hover { background: #fff; border-color: #fff; color: #062843; }
-.bp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.bp-btn[aria-disabled="true"] { opacity: .3; pointer-events: none; }
-@media (max-width: 1023px) { .bp-nav { right: var(--gut, 20px); bottom: 24px; } }
-html.rm .bp-nav { display: none; }
-
-/* the brand slider, after Alex's reference: counter over the title, thumbnails and frosted arrows bottom right, a thin ring
-   with the brand names on its arc and a dot that travels to the brand on screen */
-.bp-main .bp-no { margin: 0 0 18px; font: 500 15px/1 var(--sans); letter-spacing: .04em; }
-.bp-nav { align-items: center; gap: 14px; }
-
-/* the brands in a frame (Alex, 2026-12-19: "razmerom kak i drugie, po centru, ves' slider", then "po bol'she", the creative
-   director's rule): the peak between the framed chapters takes the whole container (1210, 1390 past 1440) at the films' own 16:9,
-   centred on the screen like the chapters; its words sit inside it on one inset, the ring on the frame's centre */
 @media (min-width: 1024px) {
-  .pm-brands { --fh: min(calc(var(--wrapw) * 9 / 16), calc(100svh - 208px)); --fw: calc(var(--fh) * 16 / 9); }
-  .bp-stage { width: var(--fw); height: var(--fh); top: calc(50svh - var(--fh) / 2); margin-inline: auto; border-radius: 10px; container-type: size;
-    background: #062843; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
-  .bp-stage:focus-visible { box-shadow: 0 0 0 2px #fff, 0 26px 50px -30px rgba(0, 32, 48, .55); }
-  .bp-in { --in: clamp(40px, calc(8.9cqw - 43.6px), 80px); width: auto; padding: var(--in); column-gap: 32px; }
-  .bp-kick { gap: 14px; font-size: 14px; }
-  .bp-main { max-width: 46cqw; }
-  /* the title stays left of the ring: its column ends 32 px before the ring's left tangent */
-  .bp-name { max-width: calc(var(--ring-l, 50cqw) - 32px - var(--in)); margin-bottom: 22px; font-size: min(calc(clamp(40px, 3.6vw, 60px) * 1.25), 13cqh); }
-  @container (max-height: 480px) { .bp-mark, .bp-line { display: none; } }
-  .bp-main .bp-no { margin-bottom: 18px; font-size: 14px; }
-  .bp-mark { height: 24px; margin-bottom: 22px; }
-  .bp-mark--stack { height: 60px !important; margin-bottom: 18px !important; }
-  .bp-line { max-width: 42ch; font-size: 17px; line-height: 1.5; }
-  .bp-nav { --in: clamp(40px, calc(8.9cqw - 43.6px), 80px); right: var(--in); bottom: var(--in); gap: 12px; }
-  .bp-reel { margin-right: 4px; }
-  .bp-stage .bp-btn { width: 48px; height: 48px; }
-  .bp-tag { font-size: 16px; }
-  @container (max-width: 760px) { .bp-reel { display: none; } }
-  @container (max-width: 600px) { .bp-kick span + span, .bp-line { display: none; } .bp-orbit { visibility: hidden; } }
-  /* the ring's words read on any film: the frame darkens softly towards its right edge (a shade on the film, no glow on the words) */
-  .bp-stage.orb::after { background: radial-gradient(34cqw 36cqh at var(--tx, 70%) var(--ty, 40%), rgba(3, 18, 30, .74), rgba(3, 18, 30, .3) 55%, rgba(3, 18, 30, 0)),
-    linear-gradient(to left, rgba(3, 18, 30, .5), rgba(3, 18, 30, 0) 45%),
-    linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
   /* 07 as a tall strip (Alex: "pokazat' srazu 2-3 ekrana po dline", kept as THE 07 on 2026-12-19): the Inventory page as one 1440 x 2700 strip in
      a frame of the chapters' width; it arrives with its top on the frames' top line, the stage pins and the scroll carries the frame
      up until its foot sits on the frames' foot line, the words held beside it */
-  html.ch7-tall .ch--tall { --fw7: calc(var(--wrapw) - 72px - clamp(300px, 26vw, 375px) - clamp(48px, 6vw, 100px)); --fh7: calc(var(--fw7) / 1.6);
+  html.ch7-tall .ch--tall { --fw7: var(--fwork); --fh7: calc(var(--fw7) / 1.6);
     --th7: calc(var(--fw7) * 2024 / 1080); --len: calc(var(--th7) - var(--fh7)) !important; }
   html.ch7-tall .ch--tall .ch-stage { align-content: start; align-items: start;
     /* the strip goes under a soft edge just below the header, so the header's white words never sit on the white page */
@@ -441,13 +323,214 @@ html.rm .bp-nav { display: none; }
   html.ch7-tall .ch--tall .ch-film { margin-top: calc((100svh - var(--fh7)) / 2 - var(--top)); }
   html.ch7-tall .ch--tall .ch-frame { aspect-ratio: 1080 / 2024; }
   html.ch7-tall .ch--tall .ch-txt { align-self: start; height: var(--fh7); min-height: 0; margin-top: calc((100svh - var(--fh7)) / 2 - var(--top)); }
-  /* reduced motion: the four plates one under the other, each in its own frame */
-  html.rm .bp-stage { width: auto; height: auto; container-type: normal; border-radius: 0; background: none; box-shadow: none; }
-  html.rm .pm-brands .bp { width: var(--fw); height: var(--fh); margin: 0 auto 8svh; border-radius: 10px; container-type: size;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
 }
+html.rm .ch--strip .ch-stage { min-height: 100svh; box-sizing: border-box; }
+/* ===== variant B ===== */
+/* no pills (the art director): every label is plain small type, tracked capitals, on the water */
+.chip { display: inline-block; padding: 0; background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  font: 300 14px/1.25 var(--sans); letter-spacing: 0; text-transform: none; color: inherit; }   /* every label set like the chapters' (01 / Hero) */
+.pm-close .chip, .coty-txt .chip { color: inherit; }
+html[data-sea] .pm .chip { color: #fff; }
+html[data-sea] .pm .pm-pal .chip { color: var(--on, #fff); }
+.pm-faces figcaption .chip { letter-spacing: .1em; }
+/* captions: at most two to a chapter, both on screen, the one that matches the film lit */
+.ch-cap, html.rm .ch-cap { min-height: 0 !important; display: grid; gap: var(--s-4); align-content: end; }
+.ch-cap p, .ch-cap p.on, html.rm .ch-cap p { position: static; transform: none; opacity: .42; transition: opacity .6s var(--ease); transition-delay: 0s; }
+.ch-cap p.on, html.rm .ch-cap p { opacity: 1; }
+/* Pantone in the close: the year's colour lands on the site's palette */
+.pm-coty2 { display: grid; gap: var(--s-6); margin-top: var(--s-8); color: #fff; }
+.coty-txt { display: block; }   /* the words set like every chapter: 01 / Hero label, the title, the lede */
+.coty-pond { position: relative; min-height: 240px; }
+/* the card (Alex's reference, 2026-12-21): a white card with soft corners and a window in it; through the window the sea itself,
+   seen in Aqua Splash. The white is the window's own spread shadow, clipped by the card, so the hole is a real hole */
+.coty-card { --win: 14px; position: absolute; left: 50%; top: 0; margin-left: -120px; width: 240px; color: #14202a; border-radius: 28px; overflow: hidden;
+  padding: var(--win) var(--win) 0; box-sizing: border-box; display: grid; font: 400 14px/1.4 var(--sans);
+  box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; z-index: 2; }
+.coty-chip { display: block; aspect-ratio: 1 / .9; border-radius: 17px; background: rgba(133, 206, 209, .8); box-shadow: 0 0 0 400px #fff; }
+.coty-card b { position: relative; font: 500 22px/1.2 var(--sans); letter-spacing: -.01em; padding: var(--s-4) var(--s-2) var(--s-1); }
+.coty-card span { position: relative; color: #5d6b76; padding: 0 var(--s-2) var(--s-5); }
+@media (min-width: 1024px) {
+  .pm-coty2 { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); margin-top: var(--s-8); }
+  /* the card falls in just under the palette's foot, below its first band */
+  .coty-pond { min-height: calc(clamp(220px, 18vw, 300px) * 1.05 + 120px); }
+  .coty-card { left: 4%; margin-left: 0; top: 0; width: clamp(220px, 18vw, 300px); }
+}
+html.rm .coty-card { transform: rotate(6deg); }
+@media (max-width: 1023px) { .ch-cap p { font-size: 16px; } }
+/* ===== one frame for every section (B, 2026-12-21) ===== */
+@media (min-width: 1024px) {
+  :root { --rg: 0px;
+    --F: min(var(--wrapw), 100vw - 144px, (100svh - 2 * var(--top)) * 1.6 + var(--colw) + var(--cgap));
+    --fwork: calc(var(--F) - var(--colw) - var(--cgap)); --FH: calc(var(--fwork) / 1.6); }
+  .ch-stage { padding: var(--top) calc((100% - var(--F)) / 2) var(--top) calc((100% - var(--F)) / 2); }
+  .pm-close, .pm-shore .in { width: var(--F); padding-right: 0; }
+  .pm-rail { right: calc((100vw - var(--F)) / 2 - 58px); }
+  /* the hero phone stands on the frame's foot line, never below it */
+  .ch-ph { bottom: 0; }
+}
+/* ===== C: the hero, set from Alex's Figma frame "prestige portfolio hero" (1920 x 1080, 2026-12-21) =====
+   One unit --u = one Figma pixel: the whole group scales with the screen, the heights in the frame are kept as shares of the
+   screen (the logo's top at 27.7%, each bow where it stands in the frame); the hulls run past the foot and sail up whole on scroll. */
+.c-hero { --u: min(100vw / 1920, 100svh / 1080); position: relative; z-index: 1; color: #fff;
+  height: 98svh; }   /* PIN STOP (0.25 screen, all at rest), then room for the three to leave one by one: none of them is on screen when section 2 comes up (Alex) */
+.c-name { position: absolute; left: 50%; top: 25svh; transform: translateX(-50%); margin: 0; line-height: 0; text-align: center; }   /* Figma: logo top 270 / 1080 */
+.c-name-h { margin: 0; line-height: 0; }
+/* "Case Study" under the name (Figma, 2026-12-21): Archivo Light 14, centred, white at 44%, 12 px under the logo */
+.c-cs { margin: calc(12 * var(--u)) 0 0; font: 300 14px/17.5px var(--sans); color: rgba(255, 255, 255, .9); animation: c-in .8s ease 1.05s both; }
+@media (prefers-reduced-motion: reduce) { .c-cs { animation: none; } }
+html.rm .c-cs { animation: none; }
+.ch-logo { display: block; width: max(150px, calc(243 * var(--u))); height: auto; overflow: visible; }
+.ch-logo-m { font: 300 9.6px/1 var(--sans); }
+/* INTRO, the name (art director, 2026-12-21): the script opens left to right, the way it is written, rising 10 px; then MARINE's tracking
+   closes in from the centre out. No blur, no shadow, no glow. First motion at 0 ms. */
+@keyframes c-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes c-rise { from { transform: translateY(10px); } to { transform: none; } }
+@keyframes c-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes c-track { from { transform: translateX(var(--dx)); opacity: 0; } to { transform: none; opacity: 1; } }
+.ch-logo { animation: c-wipe 1.1s cubic-bezier(.65,0,.35,1) both, c-rise 1.1s cubic-bezier(.2,.7,.2,1) both, c-in .25s linear both; }
+.ch-logo-m text { animation: c-track .8s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; }
+.ch-logo-m text:nth-child(1) { --dx: -21px; animation-delay: .68s; } .ch-logo-m text:nth-child(2) { --dx: -12.6px; animation-delay: .64s; }
+.ch-logo-m text:nth-child(3) { --dx: -4.2px; animation-delay: .6s; } .ch-logo-m text:nth-child(4) { --dx: 4.2px; animation-delay: .6s; }
+.ch-logo-m text:nth-child(5) { --dx: 12.6px; animation-delay: .64s; } .ch-logo-m text:nth-child(6) { --dx: 21px; animation-delay: .68s; }
+@media (prefers-reduced-motion: reduce) { .ch-logo, .ch-logo-m text { animation: none; } }
+html.rm .ch-logo, html.rm .ch-logo-m text { animation: none; }
+.c-boats { position: absolute; inset: 0; }
+/* each hull: its own width in frame pixels, natural proportions; centre offset from the screen's middle; bow line in svh;
+   the tilt it has in the frame, and a slow rock around it */
+.c-boat { position: absolute; display: block; width: calc(var(--w) * var(--u));
+  left: calc(50% + (var(--x) - var(--w) / 2) * var(--u)); top: var(--y); transform: rotate(var(--r));
+  transform-origin: 50% 50%; animation: c-rock var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+.c-boat img { display: block; width: 100%; height: auto; }
+.c-hull { position: relative; }
+/* under each hull, its shadow on the sea floor (Alex, 2026-12-21: from above there is no reflection, only the shadow): the hull's
+   own outline thrown down-right by the sun, deep-water teal rather than black, its edge an even soft penumbra (a displacement ripple was tried: the edge went lumpy) */
+.c-shade { position: absolute; left: 0; top: 0; pointer-events: none;
+  transform: translate(calc(46 * var(--u)), calc(10 * var(--u)));
+  filter: brightness(0) blur(calc(6 * var(--u))); opacity: .36; }
+.c-boat--vd { --v: .1;  --w: 204;   --x: -317; --y: 62.9svh; --r: 1.45deg;  --t: 5.3s; --d: -3.1s; }
+.c-boat--tc { --v: .2;  --w: 327.4; --x: 3.4;  --y: 44svh;   --r: -2.71deg; --t: 5.9s; --d: -.4s; }
+.c-boat--me { --v: .15; --w: 252;   --x: 341;  --y: 53.1svh; --r: 1.83deg;  --t: 6.4s; --d: -1.3s; }
+@keyframes c-rock { from { transform: translateY(-5px) rotate(calc(var(--r) - 1.1deg)); } to { transform: translateY(5px) rotate(calc(var(--r) + 1.1deg)); } }
+/* a portrait screen: the group (910 frame px wide) fills the width instead of shrinking with the height */
+@media (max-aspect-ratio: 1/1) { .c-hero { --u: calc(100vw / 1150); height: 190svh; } }
+@media (prefers-reduced-motion: reduce) { .c-boat { animation: none; } }
+html.rm .c-boat { animation: none; }
 
-
+/* ===== C: section 2, from Alex's Figma frame "prestige section 2" (1920 x 1080, 2026-12-21) =====
+   the words on the left, the site's own hero recording on the right in a frame (radius 10, soft shadow); the box is the brands'
+   frame (--F), content in the vertical centre; it lies over the hero, so the film covers the Tecnomar's stern as in the frame */
+/* PIN STOP: the section arrives, holds for 70vh of scroll, then the next one comes up (Alex: "pin stop na kazhdoj sekcii") */
+.c-s2 { position: relative; z-index: 2; height: calc(100svh + 190vh); color: #fff; }   /* PIN: 70vh assembly, 60vh HOLD, 60vh soft leaving (all on the pin, nothing abrupt) */
+.c-s2-in { position: sticky; top: 0; height: 100svh; align-content: center; width: var(--F, var(--wrapw)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: var(--s-6); }
+.c-s2-txt { display: grid; grid-template-rows: auto auto 1fr auto; padding-right: var(--s-5); }
+.c-s2-kick { font: 300 14px/1.25 var(--sans); margin: 0 0 var(--s-6); }
+.c-s2-t { font: 600 clamp(36px, 2.6vw, 50px)/1.2 'Abril Display', var(--serif); letter-spacing: -.026em; margin: 0 0 var(--s-1); }
+.c-s2-lede { font: 500 16px/27px var(--sans); margin: 0; max-width: 423px; }
+.c-s2-film { position: relative; aspect-ratio: 1440 / 900;   /* the recording's own ratio: nothing of the site is cut (the Figma 919x548 cut the logo) */ border-radius: 10px; overflow: hidden; box-shadow: 0 4px 45px rgba(0, 0, 0, .25); background: #0b5a66; }
+.c-s2-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* entrance: the frame rises out of the water, the words come in from the column's side, the caption last */
+.c-s2 .c-s2-film, .c-s2 .c-s2-txt > * { transition: transform 1.1s var(--ease), opacity .9s ease; }
+.c-s2:not(.in) .c-s2-film { transform: translateY(60px); opacity: 0; }
+.c-s2:not(.in) .c-s2-txt > * { transform: translateX(-28px); opacity: 0; }
+.c-s2 .c-s2-txt > :nth-child(2) { transition-delay: .08s; } .c-s2 .c-s2-txt > :nth-child(3) { transition-delay: .16s; } .c-s2 .c-s2-txt > :nth-child(4) { transition-delay: .32s; }
+/* scroll-scrubbed entrance (Alex: "pojavlenie elementov ... animated, on scroll"): the script owns transform / opacity / clip */
+.c-s2.scrub .c-s2-film, .c-s2.scrub .c-s2-txt > *, .c-s2.scrub .w { transition: none !important; }
+.c-s2-t .w { display: inline-block; will-change: transform; }
+@media (max-width: 1023px) {
+  .c-s2 { padding: var(--s-9) 0 var(--s-8); height: auto; }
+  .c-s2-in { position: static; height: auto; }
+  .c-s2-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
+  .c-s2-txt { padding-right: 0; grid-template-rows: none; }
+}
+@media (prefers-reduced-motion: reduce) { .c-s2 .c-s2-film, .c-s2 .c-s2-txt > * { transition: none; transform: none !important; } .c-s2:not(.in) .c-s2-film, .c-s2:not(.in) .c-s2-txt > :not(.c-s2-cap) { opacity: 1; } .c-s2:not(.in) .c-s2-cap { opacity: .4; } }
+/* no dark gradient behind the header: the menu sits straight on the sea (Alex, 2026-12-21: "gradient nenuzhen s verhu na headere") */
+.pm-body .mast::before { content: none !important; }
+/* ===== C section 3 (Figma "prestige section 3"): the WHOLE Inventory page, live, in a frame as tall as the page (no scrolling inside:
+   Alex, "stranicu inventory celikom bez scrolla vnutri"); the page's own scroll carries it past; the words hold on the right.
+   The frame starts on section 2's top line. */
+.c-s3 { --gap: 28px; --W: var(--F, var(--wrapw)); --top2: calc((100svh - (var(--W) - var(--gap)) * 919 / 1362 / 1.6) / 2);
+  --fw3: calc((var(--W) - var(--gap)) * 913 / 1356); position: relative; z-index: 2; color: #fff; padding: var(--top2) 0 var(--top2); }
+.c-s3-in { width: var(--W); margin-inline: auto; display: grid; grid-template-columns: var(--fw3) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+.c-s3-frame { position: relative; height: var(--fh, 300vh); border-radius: 10px; overflow: hidden; background: #f4f6f7; box-shadow: 0 4px 45px rgba(0, 0, 0, .25); }
+/* laid out at a desktop 1440 (390 on a phone) and scaled into the frame */
+.c-s3-site { pointer-events: none; position: absolute;   /* a picture of the page: nothing in it is clickable (Alex) */ left: 0; top: 0; width: 1440px; height: var(--dh, 6000px); border: 0; transform: scale(var(--sc, .55)); transform-origin: 0 0; }
+.c-s3-txt { position: sticky; top: var(--top2); max-width: 443px; }
+.c-s3-txt .c-s2-t .w { display: inline-block; }
+@media (max-width: 1023px) {
+  .c-s3 { padding: var(--s-8) 0 var(--s-8); }
+  .c-s3-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
+  .c-s3-txt { position: static; order: -1; }
+}
+/* ===== C chapters 03-07 in the format of 01 / 02 (Alex, 2026-12-21: "text format i animaciju ... v shahmatnom porjadke"):
+   words | work, then work | words; each pins, assembles element by element, holds, leaves softly (one script for all, below). */
+.c-sec { position: relative; z-index: 2; height: calc(100svh + 190vh); color: #fff; }
+.c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; width: var(--F, var(--wrapw)); margin-inline: auto; display: grid;
+  grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: var(--s-6); }
+.c-sec--rev .c-sec-in { grid-template-columns: minmax(0, 919fr) minmax(0, 443fr); }
+/* the next chapter starts to gather the moment the one before has faded: no screen of empty sea between them (Alex: "gromadnij gap") */
+@media (min-width: 1024px) { .c-sec + .c-sec { margin-top: -100svh; } }
+.c-sec--rev .c-sec-txt { order: 2; }
+.c-sec-txt { align-self: start; padding-right: var(--s-5); }
+.c-sec--rev .c-sec-txt { padding: 0 0 0 0; }
+.c-sec-work { position: relative; aspect-ratio: 1440 / 900; }
+/* 06: four phone screens in a row, bare, in the box of a recording */
+/* 06, the phone strip from B (Alex, 2026-12-21: "Phone section sdelaj kak B"): bare screens, the centre one largest, the scroll runs the
+   strip sideways, each page holds in the centre, only that one plays. The chapter is longer by 350vh for its seven stops. */
+.c-sec--strip { height: calc(100svh + 540vh); }
+/* words slide in and out sideways and the strip's far screens run past the edge: the chapters clip at their own sides, so the page
+   never scrolls sideways (overflow-x: clip keeps the pins working, unlike hidden) */
+.c-s2, .c-s3, .c-sec { overflow-x: clip; }
+/* 07 brand pages: gather 70vh, a screen of scroll for each of the four brands, leave 60vh */
+.c-sec--brands { height: calc(100svh + 530vh); }
+.cb-films { overflow: hidden; }
+.cb-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.cb-film + .cb-film { clip-path: inset(100% 0 0 0); }   /* each next film waits below the frame's foot and fills it upward */
+.cb-marks { list-style: none; margin: var(--s-5) 0 var(--s-5); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 423px; justify-items: start; }   /* one column, one mark over the other (Alex) */
+.cb-mark { max-width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; opacity: .4; transition: opacity .5s ease; }
+.cb-mark img { display: block; height: 22px; width: auto; max-width: min(100%, 168px); object-fit: contain; object-position: left center; filter: brightness(0) invert(1); }   /* every mark white on the water, one colour */
+.cb-mark--stack img { height: 40px; }
+.cb-mark.on, .cb-mark:hover { opacity: 1; }
+.cb-mark:focus-visible { outline: 1px solid rgba(255, 255, 255, .8); outline-offset: 4px; }
+.cb-ledes { display: grid; }
+.cb-ledes > .cb-lede { grid-area: 1 / 1; }
+.cb-ledes > .cb-lede + .cb-lede { opacity: 0; }
+/* phone: the same stops, pinned; the film takes what height the words leave under the header */
+@media (max-width: 1023px) {
+  .c-sec.c-sec--brands { height: calc(100svh + 300vh); padding: 0; }
+  .c-sec.c-sec--brands .c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: var(--s-8); box-sizing: border-box; row-gap: var(--s-5); }
+  .c-sec--brands .c-s2-kick { margin-bottom: var(--s-4); }
+  .c-sec--brands .cb-marks { margin: var(--s-4) 0 var(--s-3); }
+  .cb-films { aspect-ratio: auto; height: clamp(180px, calc(100svh - 540px), 420px); }
+}   /* seven pages, about half a screen of scroll each */
+.sp-track { --lab: 46px; background: none !important; box-shadow: none !important; overflow: visible !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent);
+          mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent); }
+.sp { position: absolute; left: 0; bottom: var(--lab); padding: 0; margin: 0; border: 0; background: none; color: #fff; cursor: pointer;
+  transform-origin: 50% 100%; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
+.sp-scr { position: absolute; inset: 0; border-radius: 9% / 4.2%; overflow: hidden; background: #0c3a4c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 40px 70px -34px rgba(0, 20, 34, .75); }
+.sp-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.sp-scr::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); pointer-events: none; }
+.sp-lab { position: absolute; left: 50%; top: calc(100% + 18px); transform: translateX(-50%); white-space: nowrap;
+  font: 300 14px/1.25 var(--sans); opacity: 0; transition: opacity .45s ease; }   /* set like the chapter labels (01 / Hero) */
+.sp.on .sp-lab { opacity: 1; }
+.sp:focus-visible { outline: none; }
+.sp:focus-visible .sp-scr { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 0 3px #fff; }
+@media (max-width: 1023px) { .c-sec--strip { height: auto; } .sp-track { aspect-ratio: auto; height: 600px; margin-inline: -24px; } }
+/* 07: the type and the palette, in the box of a recording */
+.c-kit { display: grid; grid-template-rows: auto 1fr; gap: var(--s-4); }
+.c-faces { display: flex; gap: var(--s-7); font-size: clamp(64px, 6vw, 112px); line-height: 1; color: #fff; }
+.c-pal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 45px rgba(0, 0, 0, .25); }
+.c-pal li { background: var(--c); color: var(--on, #fff); padding: var(--s-5); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); font: 500 16px/1.3 var(--sans); }
+.c-pal li span { font: 300 14px/1.3 var(--sans); opacity: .8; }
+@media (max-width: 1023px) {
+  .c-sec { height: auto; padding: var(--s-8) 0 var(--s-7); }
+  .c-sec-in, .c-sec--rev .c-sec-in { position: static; height: auto; width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
+  .c-sec--rev .c-sec-txt { order: 0; }
+  .c-sec-txt { padding: 0; }
+  .c-kit { aspect-ratio: auto; }
+  .c-pal { min-height: 220px; grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 </head>
 <body class="pf-body pm-body">
@@ -483,240 +566,185 @@ html.rm .bp-nav { display: none; }
 <main class="pm" id="service">
 
 
-  <section class="ch ch--intro ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="pm-name">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video class="ch-loop" data-src="media/case/prestige-marine/hero-loop.mp4" poster="media/case/prestige-marine/hero-loop.webp" muted loop playsinline preload="auto" width="1440" height="900" aria-label="The home page hero, recorded from the site: the pointer picks each boat in turn"></video></div>
-        <div class="ch-ph"><div class="ch-ph-body"><video data-src="media/case/prestige-marine/dev-phone-home.mp4" poster="media/case/prestige-marine/dev-phone-home.webp" muted loop playsinline preload="none" width="480" height="1040" aria-label="The same home page on a phone: a tap on each boat in turn"></video></div></div>
+  <!-- C (2026-12-21, Alex): the hero is the client's own sea, her name on top and three of her boats rocking at the foot, their bows
+       up and their sterns below the screen's edge. Hulls from the Marine build (VD and ME: photographers' pixels, alpha only; the Tecnomar
+       63 is the site's own GENERATED top view, no real one exists), drawn to one scale by their length (40.92 / 52 / 63 ft, as on the site). -->
+  <section class="c-hero" aria-labelledby="pm-name">
+    <div class="c-name"><h1 class="c-name-h" id="pm-name"><svg class="ch-logo" viewBox="-1 -1 139 64" role="img" aria-label="Prestige Marine"><path d="M46.4499 4.90297C47.4506 4.90263 47.5989 5.26438 47.9265 6.12971C47.4803 7.47246 45.8439 8.90657 44.8882 10.0145L31.3736 25.4736L23.2128 34.7717C21.9636 36.2133 20.7457 37.6914 19.4953 39.1325C19.3079 39.3485 19.0696 39.4313 18.8055 39.5381C18.0744 39.5145 17.6739 38.8854 17.3708 38.3134C17.4486 36.8993 18.2861 36.4331 19.1789 35.4155L21.5562 32.6968L29.9342 23.2372C35.0893 17.4075 40.1859 11.5318 45.3629 5.72159C45.7783 5.25544 45.8477 5.1367 46.4499 4.90297Z" fill="currentColor"/>
+<path d="M80.8068 26.4028C79.9622 26.7766 78.9435 27.0964 78.1316 27.4142C76.934 27.8831 71.6383 30.194 71.6642 31.4198C72.6604 31.9842 75.8682 29.9802 76.6978 30.7261C78.2436 32.1149 74.9225 33.2666 74.0117 33.7598C73.1159 34.2449 66.3646 38.264 67.956 39.4286C68.871 39.5967 70.6039 38.7537 71.4471 38.3564C77.1129 35.6856 82.1362 32.1922 86.7013 27.9038C88.85 25.885 90.8253 23.5204 93.4691 22.1965C96.3416 20.6766 97.5576 23.0917 94.8593 24.2399C94.1061 24.4868 93.4848 24.6385 92.9126 25.2054C91.5068 26.5864 90.613 30.1407 89.8947 32.0458C89.3123 33.5908 88.8814 34.6536 88.1625 36.1663L87.9658 36.5183C86.6713 38.5746 85.1275 40.831 82.4113 40.9185C81.5715 40.9456 80.7412 40.6892 80.126 40.0905C79.0145 39.0079 79.3033 37.1247 80.4258 36.1582C80.9864 35.6921 83.8268 33.2899 84.5034 34.0706C84.5983 34.3817 84.5519 34.5288 84.4952 34.8543C84.0473 35.1834 81.0888 37.4657 81.9464 38.1131C82.3014 38.1662 82.8155 38.0575 83.1132 37.8988C86.4248 36.1302 88.8405 30.3757 90.0838 27.1229C87.283 29.344 84.7656 31.9844 81.8364 34.0414C81.2151 34.4778 80.3814 34.8069 79.7498 35.2468C77.3034 36.952 74.7423 38.4443 72.0814 39.7862C70.5615 40.5547 66.3185 42.4945 65.0429 40.2106C64.6769 39.5552 65.0333 38.5944 65.2916 37.9159C63.9815 38.7304 61.8919 40.3041 60.1872 39.9096C59.1891 39.6786 59.109 37.8244 59.4482 37.0362C60.5842 34.3967 63.5675 31.702 66.1167 30.4637C65.932 30.4856 65.7645 30.5234 65.5878 30.5809C64.4669 30.9462 63.3489 30.9762 62.1847 31.0058C61.0921 31.7867 55.7261 37.043 54.4343 35.6286C54.2346 35.032 54.7716 34.7382 55.2146 34.4775C56.6824 33.6137 58.041 32.5522 59.3611 31.4795C60.0169 30.9467 60.7079 30.1924 61.3989 29.7466C61.4378 29.2006 61.4606 28.5479 61.7669 28.0554C63.1489 25.8321 65.3575 23.7626 67.8625 22.8893C68.0277 22.8275 68.4497 22.7984 68.5958 22.9343C69.2929 23.5848 68.5541 24.4526 68.1486 24.8587C67.1455 25.863 66.1205 26.4389 65.0649 27.3385C64.7404 27.615 64.3938 28.1714 64.1596 28.5143C66.1195 28.1006 67.2507 27.9738 69.0055 26.8541C69.5858 26.5961 70.3936 26.0188 70.7623 26.8605C71.2689 28.018 69.7538 28.7677 69.0758 29.6053C67.0957 32.0519 63.202 34.9947 62.1208 37.989C64.7044 36.6113 67.207 35.0469 69.7197 33.5454C69.9197 33.4257 70.1894 33.3013 70.4011 33.1913C70.5069 33.15 70.9159 32.9141 71.0388 32.847C70.6838 32.8226 70.2925 32.7685 69.9368 32.7272C69.2007 32.3272 68.5528 31.9654 68.8757 30.9888C69.6575 28.6229 72.4515 27.2625 74.5101 26.169C75.2441 25.7791 76.0211 25.5729 76.7968 25.143C77.4263 25.0394 78.2538 24.6064 78.9994 24.4575C79.5184 24.2777 80.4374 24.0337 80.987 23.9816C82.9023 23.8003 84.5847 23.3542 84.9144 25.7502C84.8776 25.8454 84.7594 26.1347 84.7123 26.2019C84.1531 26.9982 81.9252 28.0519 81.0342 28.2585C79.8632 27.9105 80.1028 27.1002 80.8068 26.4028Z" fill="currentColor"/>
+<path d="M2.51801 12.175C3.30099 11.1353 4.79785 10.0542 5.89531 9.34283C13.6648 4.30647 23.7795 1.8305 32.8875 0.597107C34.7215 0.359072 36.5641 0.192487 38.4111 0.0977464C46.6708 -0.355006 59.7851 0.639701 66.5359 5.74523C68.6846 7.37046 70.0113 9.50779 70.3663 12.1745C70.6975 14.6643 69.7293 17.0653 68.2326 19.0107C65.5689 22.4726 61.3304 24.4552 57.2721 25.7972C56.2741 26.1272 55.1811 26.2372 54.2121 26.6407C54.1054 26.6738 53.8478 26.7443 53.7652 26.7948C48.8773 27.6241 44.4835 28.3183 39.5219 28.1076C37.306 28.0136 35.7014 28.3052 33.6395 27.2043C33.5796 27.1074 33.523 27.0084 33.4699 26.9076C33.2663 26.5119 33.4064 25.8531 33.8711 25.8997C36.103 26.1238 38.3743 26.2738 40.6215 26.2517C43.6426 26.2219 46.6657 26.0931 49.6505 25.6191C51.0808 25.3919 52.5004 24.985 53.9053 24.6518C56.626 24.0293 59.6298 23.1119 62.0259 21.6447C63.7547 20.5862 66.1895 18.4482 66.878 16.5008C67.6448 14.3331 67.4071 12.193 66.482 10.1385C65.8203 8.59959 64.027 6.97654 62.6109 6.11353C57.2601 2.62982 48.202 1.97817 41.939 1.96746C41.3066 1.96638 40.5448 1.87182 39.9579 1.88103C39.0194 1.89578 37.9548 1.94281 37.0134 2.00315C33.4883 2.24726 29.9853 2.74375 26.5312 3.4888C20.1789 4.82957 13.2252 6.92219 7.77271 10.5216C7.12098 10.9519 6.48387 11.6283 5.81631 12.2074C4.34593 13.4827 2.72202 15.4954 3.05069 17.5888C3.09373 17.863 3.46453 18.7654 3.74297 18.9269C4.2619 19.1303 6.00579 18.5678 6.29863 19.2416C6.48128 19.9845 5.66412 20.6271 5.10812 20.8306C3.20975 21.5257 0.905934 20.5709 0.201774 18.6459C-0.483289 16.7732 0.687086 14.0316 2.04501 12.6994L2.51801 12.175Z" fill="currentColor"/>
+<path d="M117.763 24.7466C118.982 24.5632 120.255 24.276 121.334 25.0794C121.354 25.0941 121.373 25.1089 121.393 25.124C122.611 26.5476 121.804 27.2879 120.639 28.3743C119.971 28.9963 117.66 30.2247 116.874 29.5004C115.902 27.9164 119.068 27.6108 119.727 26.3786L119.688 26.2619C118.83 25.9458 114.836 28.0818 114.065 28.6451C113.476 29.0269 112.13 29.8569 111.701 30.3161C109.822 31.601 106.01 34.5284 105.369 36.9005C105.33 37.0435 105.365 37.0865 105.411 37.2168C106.911 38.0548 114.798 30.8485 117.929 30.8036L118.538 31.1202C119.115 32.1128 118.934 32.7044 118.219 33.6192C116.842 35.3785 115.252 36.9771 113.868 38.7274C113.358 39.4235 112.657 39.9544 112.094 40.6028C107.812 45.5312 103.263 50.228 99.0735 55.2365C98.7799 55.5874 98.2644 55.9471 98.0493 56.3218C98.6638 56.3353 99.6163 54.9552 100.191 55.5798C100.766 56.2037 100.038 56.8718 99.5207 57.2103C97.3966 58.5996 95.3789 60.0844 93.392 61.6649C92.8048 62.1322 92.1685 61.7767 91.8203 61.2039C91.2679 60.1487 92.6976 59.1331 93.2411 58.3965C95.112 55.8616 97.3242 53.6502 99.3931 51.2994L105.626 44.2797C107.837 41.7926 110.049 39.2627 112.301 36.8138C112.953 36.1041 113.567 35.4569 114.181 34.7033C114.509 34.381 114.937 33.9938 115.175 33.614L115.141 33.5604C114.798 33.7068 114.362 34.0871 114.01 34.3308C113.59 34.5462 112.647 35.2589 112.187 35.5631C110.099 36.9451 107.869 38.3846 105.42 39.0235C104.224 39.3356 103.555 39.1497 102.555 38.5377C102.527 38.4852 102.5 38.4324 102.474 38.3792C102.062 37.5384 102.209 37.0912 102.488 36.2696C101.534 36.9061 100.603 37.58 99.6068 38.1539C98.6495 38.7051 97.1317 39.5389 95.9818 39.2132C95.691 39.1306 95.4479 38.9674 95.3066 38.6942C95.0444 38.1847 95.1762 37.4428 95.3475 36.9255C96.1997 34.3459 100.849 29.5863 102.912 27.6243C103.379 27.1802 103.912 26.5243 104.485 26.246C104.773 26.1062 105.133 26.0454 105.438 26.1648C105.628 26.2389 105.789 26.3785 105.869 26.5678C106.022 26.9257 105.925 27.3688 105.727 27.6899C105.319 28.35 104.573 29.0118 104.041 29.5843C102.168 31.5981 98.7704 34.8665 97.7687 37.2906C99.2504 36.4967 100.664 35.7819 102.076 34.8412C102.836 34.3801 103.694 34.0429 104.304 33.3708C107.389 29.9682 110.981 26.9978 115.358 25.4287C115.973 25.2081 117.105 24.7632 117.763 24.7466Z" fill="currentColor"/>
+<path d="M113.119 9.27461C114.299 9.24095 114.185 10.3568 113.707 11.0478C112.691 12.5163 111.032 13.6818 110.103 15.2044C113.035 14.9088 116.256 15.1854 119.224 15.0434C119.845 15.0136 121.004 15.1355 121.648 15.1917C122.356 15.3214 125.916 14.9061 124.868 16.5426C124.564 17.018 121.544 16.8133 120.883 16.825C116.813 16.8968 112.676 16.6697 108.615 16.9341C107.056 18.4599 105.644 20.3582 104.257 22.0472C101.757 25.0917 99.1728 28.0837 96.7045 31.1522C95.4523 32.7088 94.069 34.4106 92.9847 36.0729C93.0537 36.1429 93.3719 36.4548 93.3609 36.5353C93.1848 37.8639 91.2641 39.5974 90.0726 40.0247C88.9576 39.7112 87.9799 39.2136 88.5678 37.8871C89.7756 35.8447 91.2313 33.895 92.7922 32.1165C92.9676 31.9165 93.1383 31.699 93.3063 31.4917L99.7648 23.6217L103.032 19.6863C103.745 18.8145 104.621 17.5795 105.463 16.8865C101.784 16.6595 97.9035 16.9791 94.1946 16.6752C92.1121 16.5046 89.6889 16.8959 87.6405 16.4336C87.0233 16.2943 87.2097 14.9032 88.014 15.0104C88.8375 14.9668 89.7715 14.9662 90.6523 14.9659L95.7466 15.0064C96.8998 15.0244 98.1145 14.9596 99.2466 14.9999C101.492 15.0796 103.659 14.983 105.899 15.2061C107.226 15.3382 107.739 14.1445 108.537 13.412C109.634 12.4058 111.642 9.51503 113.119 9.27461Z" fill="currentColor"/>
+<path d="M122.331 32.8471C121.199 32.7644 120.086 32.5657 120.166 31.1636C120.221 30.2142 120.919 29.3915 121.627 28.8179C124.604 26.4106 128.38 24.7899 132.112 23.9925C133.053 23.7976 134.265 23.83 135.185 23.8865C136.201 24.5431 136.546 25.494 135.822 26.5054C135.3 26.9365 132.931 28.2934 132.186 28.202C132.155 28.1983 131.968 28.1787 131.92 28.1751C131.432 27.9214 131.496 27.4614 131.493 26.9899C131.718 26.7823 132.006 26.5516 132.243 26.3505C129.117 27.611 125.594 28.6179 123.11 31.0097C122.985 31.129 122.894 31.2117 122.835 31.3758L122.891 31.4447C124.07 31.6882 125.867 30.8805 127.014 30.5035C128.277 30.0881 128.836 31.6254 127.979 32.3532C127.381 32.861 126.607 33.016 125.928 33.3752C124.245 34.2719 122.793 35.2653 121.266 36.4244C120.927 36.6824 117.966 38.8379 119.352 39.3667C120.103 39.6536 122.23 38.6215 123.048 38.2285C125.228 37.1811 127.417 35.8238 129.49 34.5678C130.525 33.9468 131.593 33.1712 132.704 32.763C132.936 32.8056 132.851 32.7614 133.02 32.938C133.166 33.3759 133.046 33.6889 132.897 34.1025C132.54 34.3901 131.832 34.7749 131.391 35.0506C130.463 35.6308 129.499 36.3318 128.541 36.8694C125.357 38.5881 121.339 41.6885 117.557 41.1814C116.225 41.003 116.065 39.2692 116.438 38.2451C117.323 35.8122 120.166 34.0256 122.331 32.8471Z" fill="currentColor"/>
+<path d="M110.267 19.6642C110.74 19.8452 110.973 20.6994 111.078 21.1412C110.736 22.3174 110.064 22.9845 108.831 23.0561C108.191 22.8588 108.151 22.351 107.961 21.7614C108.234 20.6044 109.051 19.7799 110.267 19.6642Z" fill="currentColor"/>
+<path d="M114.01 34.3308C114.362 34.0871 114.798 33.7068 115.141 33.5605L115.175 33.614C114.937 33.9939 114.509 34.3811 114.181 34.7034L114.01 34.3308Z" fill="currentColor"/>
+<path d="M69.937 32.7272C70.2927 32.7685 70.684 32.8226 71.039 32.847C70.9161 32.9141 70.5071 33.15 70.4013 33.1913C70.1869 32.983 70.0319 32.9747 69.937 32.7272Z" fill="currentColor"/>
+<path d="M65.0422 27.56L65.2425 27.5473C65.4235 27.6534 65.4823 27.6493 65.5767 27.8157C65.3468 27.923 65.2241 27.7166 65.0422 27.56Z" fill="#040204"/><g class="ch-logo-m" fill="currentColor" text-anchor="middle"><text x="13.0" y="53.3">M</text><text x="37.0" y="53.3">A</text><text x="61.0" y="53.3">R</text><text x="85.0" y="53.3">I</text><text x="109.0" y="53.3">N</text><text x="133.0" y="53.3">E</text></g></svg></h1><p class="c-cs">Case Study</p></div>
+    <div class="c-boats">
+      <div class="c-boat c-boat--vd"><img class="c-shade" src="media/case/prestige-marine/hulls/vd402-hull.webp" width="268" height="927" alt="" aria-hidden="true"><img class="c-hull" src="media/case/prestige-marine/hulls/vd402-hull.webp" width="268" height="927" alt="The 2021 VanDutch 40.2 from directly above"></div>
+      <div class="c-boat c-boat--tc"><img class="c-shade" src="media/case/prestige-marine/hulls/gen-tecnomar63-top.webp" width="750" height="2499" alt="" aria-hidden="true"><img class="c-hull" src="media/case/prestige-marine/hulls/gen-tecnomar63-top.webp" width="750" height="2499" alt="A Tecnomar for Lamborghini 63 in Giallo yellow from directly above (generated artwork, as on the site)"></div>
+      <div class="c-boat c-boat--me"><img class="c-shade" src="media/case/prestige-marine/hulls/me52-hull.webp" width="324" height="1236" alt="" aria-hidden="true"><img class="c-hull" src="media/case/prestige-marine/hulls/me52-hull.webp" width="324" height="1236" alt="The 2026 Midnight Express 52 Vitesse from directly above"></div>
+    </div>
+  </section>
+
+
+  <section class="c-s2" aria-labelledby="c-s2-t">
+    <div class="c-s2-in">
+      <div class="c-s2-txt">
+        <p class="c-s2-kick">01 / Hero</p>
+        <h2 class="c-s2-t" id="c-s2-t">Prestige Marine</h2>
+        <p class="c-s2-lede">The Miami boat dealer of the Prestige Imports family. The home page opens on a live sea.</p>
       </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">Case study · Prestige Imports</span>
-        <h1 class="big pm-name" id="pm-name">Prestige Marine</h1>
-        <div class="ch-cap">
-          <p data-t="0">The Miami boat dealer of the Prestige Imports family. The home page opens on a live sea.</p>
-          <p data-t=".25">Pick your wake: the boat you choose sails in from below, while the last one leaves off the top.</p>
-          <p data-t=".5">Each boat brings her own line. "Miami-built, family-owned." "Essential lines, refined power."</p>
-          <p data-t=".75">The pointer rings the water, and now and then a school of fish passes under the surface.</p>
-        </div>
+      <div class="c-s2-film"><video data-src="media/case/prestige-marine/hero-loop.mp4" poster="media/case/prestige-marine/hero-loop.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Prestige Marine home page, recorded from the site: a pick of each brand in turn, the boat sails in on the live sea"></video></div>
+    </div>
+  </section>
+
+  <section class="c-s3" aria-labelledby="c-s3-t">
+    <div class="c-s3-in">
+      <div class="c-s3-frame" role="img" aria-label="The Prestige Marine Inventory page, whole: the film band, the search, the eight boats in stock, the boats sold, the form and the surf footer"><iframe class="c-s3-site" scrolling="no" inert aria-hidden="true" data-src="media/case/prestige-marine/site-inventory.html" title="The Prestige Marine Inventory page" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="c-s3-txt">
+        <p class="c-s2-kick">02 / Inventory</p>
+        <h2 class="c-s2-t" id="c-s3-t">In stock now</h2>
+        <p class="c-s2-lede">Every boat in stock in one row: the price, the hours, the power, length and beam.</p>
       </div>
     </div>
   </section>
 
-  <section class="pm-coty" aria-labelledby="pm-coty">
-    <div class="coty-stage">
+
+
+
+  <script>
+  /* on a desktop screen the Inventory is one tall strip carried up by the scroll; below 1024 every chapter that has a phone
+     recording shows it, in a phone, instead of a desktop recording shrunk to the width of a phone */
+  (function () {
+    if (innerWidth >= 1024) { var inv = document.getElementById('ch-inv'); if (inv) { document.documentElement.classList.add('ch7-tall'); inv.classList.add('ch--tall'); } return; }
+    [].slice.call(document.querySelectorAll('.ch video[data-ph]')).forEach(function (v) {
+      var s = v.closest('.ch'); s.classList.add('ch--phone'); s.style.setProperty('--ar', '0.4615');
+      v.dataset.src = v.dataset.ph; v.poster = v.dataset.phPoster; v.width = 480; v.height = 1040; v.loop = true;
+      delete v.dataset.src2; v.setAttribute('aria-label', v.dataset.phLabel);
+    });
+  })();
+  </script>
+
+
+
+
+
+
+
+
+
+  <section class="c-sec" aria-labelledby="c-search-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">03 / Search</p>
+        <h2 class="c-s2-t" id="c-search-t">Nine boats to one.</h2>
+        <p class="c-s2-lede">Pick VanDutch from the site&#8217;s own list and nine boats close to four. Pull the shortest length up to 53 ft and one is left: the VanDutch 56.</p>
+      </div>
+      <div class="c-sec-work c-s2-film"><video data-src="media/case/prestige-marine/rec-search.mp4" poster="media/case/prestige-marine/rec-search.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Inventory search, recorded from the site: VanDutch picked from the list, the length pulled up to 53 ft, one boat left"></video></div>
+    </div>
+  </section>
+  <section class="c-s3" aria-labelledby="c-boat-t">
+    <div class="c-s3-in">
+      <div class="c-s3-frame" role="img" aria-label="The VanDutch 56 page on the Prestige Marine site, whole: her hero, the summary card with Inquire, the photographs, About this boat, the specifications, similar boats, the form and the surf footer"><iframe class="c-s3-site" scrolling="no" inert aria-hidden="true" data-src="media/case/prestige-marine/site-vd56.html" title="The VanDutch 56 page" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="c-s3-txt">
+        <p class="c-s2-kick">04 / Boat detail page</p>
+        <h2 class="c-s2-t" id="c-boat-t">The VanDutch 56.</h2>
+        <p class="c-s2-lede">The boat first, in her own film: her name, price on request, Inquire and the phone.</p>
+      </div>
+    </div>
+  </section>
+  <section class="c-sec" aria-labelledby="c-inquire-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">05 / Inquire</p>
+        <h2 class="c-s2-t" id="c-inquire-t">Inquire, the boat already chosen.</h2>
+        <p class="c-s2-lede">Inquire slides a panel in from the right, half the screen, and the boat is already chosen.</p>
+      </div>
+      <div class="c-sec-work c-s2-film"><video data-src="media/case/prestige-marine/scrub-inquire.mp4" poster="media/case/prestige-marine/inquire.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="Inquire on the VanDutch 56 page, recorded from the site: the panel slides in from the right with the boat already chosen"></video></div>
+    </div>
+  </section>
+  <section class="c-sec c-sec--rev c-sec--strip" aria-labelledby="c-phone-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">06 / Phone</p>
+        <h2 class="c-s2-t" id="c-phone-t">On a phone.</h2>
+        <p class="c-s2-lede">Every page of the site, each recorded on a phone.</p>
+      </div>
+      <div class="c-sec-work sp-track" role="group" aria-label="Every page of the site on a phone">
+        <button class="sp" type="button" data-i="0" aria-label="The home page on a phone: a tap on each boat in turn"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-home.mp4" poster="media/case/prestige-marine/dev-phone-home.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Home</span></button>
+        <button class="sp" type="button" data-i="1" aria-label="The inventory on a phone: the search, then every boat in stock"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-inv.mp4" poster="media/case/prestige-marine/dev-phone-inv.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Inventory</span></button>
+        <button class="sp" type="button" data-i="2" aria-label="The VanDutch 56 page on a phone"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-boat.mp4" poster="media/case/prestige-marine/dev-phone-boat.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Boat detail page</span></button>
+        <button class="sp" type="button" data-i="3" aria-label="The Midnight Express brand page on a phone, its own film first"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-brand.mp4" poster="media/case/prestige-marine/dev-phone-brand.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Brand page</span></button>
+        <button class="sp" type="button" data-i="4" aria-label="The Sold page on a phone: every boat sold, top to footer"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-sold.mp4" poster="media/case/prestige-marine/dev-phone-sold.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Sold</span></button>
+        <button class="sp" type="button" data-i="5" aria-label="The About page on a phone: Land, Air and now Sea, the story and the brands"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-about.mp4" poster="media/case/prestige-marine/dev-phone-about.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">About</span></button>
+        <button class="sp" type="button" data-i="6" aria-label="The Contact page on a phone: the map, the phone, the hours and the form"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-contact.mp4" poster="media/case/prestige-marine/dev-phone-contact.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Contact</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07, the brand pages (art director, approved by Alex 2026-12-21: "da delaj 07"): a chapter in the page's grammar, not a widget.
+       Each brand's own film in the shared frame, nothing over it; the marks are the only control; the scroll alone changes the brand -->
+  <section class="c-sec c-sec--brands" aria-labelledby="c-brands-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">07 / Brand pages</p>
+        <h2 class="c-s2-t" id="c-brands-t">Each brand, its own film.</h2>
+        <ul class="cb-marks" aria-label="The brands">
+          <li><button class="cb-mark" type="button" data-i="0" aria-label="Midnight Express"><img src="media/case/prestige-marine/logos/midnight.svg" alt=""></button></li>
+          <li><button class="cb-mark" type="button" data-i="1" aria-label="Tecnomar for Lamborghini 63"><img src="media/case/prestige-marine/logos/tecnomar-w.svg" alt=""></button></li>
+          <li><button class="cb-mark" type="button" data-i="2" aria-label="VanDutch"><img src="media/case/prestige-marine/logos/vandutch.svg" alt=""></button></li>
+          <li><button class="cb-mark cb-mark--stack" type="button" data-i="3" aria-label="Iguana Yachts"><img src="media/case/prestige-marine/logos/iguana.png" alt=""></button></li>
+        </ul>
+        <div class="cb-ledes" aria-live="polite">
+          <p class="c-s2-lede cb-lede" data-i="0">High performance center console boats built in Miami, Florida, from 34&#8217; to 60&#8217;. Family owned and operated.</p>
+          <p class="c-s2-lede cb-lede" data-i="1">Conceived in synergy between Automobili Lamborghini and The Italian Sea Group. Twin MAN V12, 2000 HP each.</p>
+          <p class="c-s2-lede cb-lede" data-i="2">Essential lines, refined power, uncompromising luxury. From the compact VanDutch 32 to the VanDutch 75, built by Cantiere del Pardo in Italy.</p>
+          <p class="c-s2-lede cb-lede" data-i="3">French luxury amphibious boats. From land to sea in seconds.</p>
+        </div>
+      </div>
+      <div class="c-sec-work c-s2-film cb-films">
+        <video class="cb-film" data-i="0" data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-label="Midnight Express: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="1" data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-label="Tecnomar for Lamborghini 63: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="2" data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-label="VanDutch: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="3" data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-label="Iguana Yachts: the opening film of its brand page on the site"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-sec c-sec--rev" aria-labelledby="c-kit-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">08 / Brand kit</p>
+        <h2 class="c-s2-t" id="c-kit-t">Navy on azure.</h2>
+        <p class="c-s2-lede">Playfair Display for headlines and boat names. Inter Tight for everything read or pressed.</p>
+      </div>
+      <div class="c-sec-work c-kit"><div class="c-faces" aria-hidden="true"><span style="font-family:'Playfair Display',serif">Aa</span><span style="font-family:'Inter Tight',sans-serif;font-weight:600">Aa</span></div><ul class="c-pal" aria-label="The site's colours"><li style="--c:#062843"><b>Navy</b><span>#062843</span></li><li style="--c:#557A95"><b>Accent</b><span>#557A95</span></li><li style="--c:#E9F6FF;--on:#062843"><b>Mist</b><span>#E9F6FF</span></li><li style="--c:#087A8A"><b>Deep</b><span>#087A8A</span></li></ul></div>
+    </div>
+  </section>
+
+  <section class="pm-close" aria-labelledby="pm-close">
+    <div class="pm-coty2">
       <div class="coty-txt">
-        <span class="chip">Pantone Color of the Year 2027</span>
-        <h2 class="big" id="pm-coty">Aqua Splash.</h2>
-        <p class="coty-line">PANTONE 14-4812, a refreshing blue-green hue, announced on December 1, 2026.</p>
+        <p class="c-s2-kick">Pantone Color of the Year 2027</p>
+        <h3 class="c-s2-t" id="pm-coty">Aqua Splash.</h3>
+        <p class="c-s2-lede">PANTONE 14-4812, a refreshing blue-green hue, announced on December 1, 2026.</p>
       </div>
       <div class="coty-pond">
         <div class="coty-card" aria-hidden="true">
           <i class="coty-chip"></i>
-          <b>PANTONE&#174;</b>
-          <span>14-4812</span>
-          <span>Aqua Splash</span>
+          <b>Aqua Splash</b>
+          <span>PANTONE&#174; 14-4812</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="pm-brands" aria-label="The brands">
-   <div class="bp-stage" tabindex="0" aria-roledescription="carousel" aria-label="The brands, swipe or use the arrows">
-    <div class="bp-orbit" aria-hidden="true"></div>
-    <div class="bp-nav">
-      <div class="bp-reel"></div>
-      <button type="button" class="bp-btn" data-d="-1" aria-label="Previous brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="bp-btn" data-d="1" aria-label="Next brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <article class="bp" data-tags="Center consoles|Miami, Florida|34&#8217; to 60&#8217;" aria-labelledby="bp-1">
-      <video data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-      <p class="bp-kick"><span>The brands</span></p>
-        <div class="bp-main">
-          <p class="bp-no">01 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/midnight.svg" alt="Midnight Express">
-          <h2 class="bp-name" id="bp-1">Midnight Express</h2>
-          <p class="bp-line">High performance center console boats built in Miami, Florida, from 34&#8217; to 60&#8217;. Family owned and operated.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="Lamborghini 63|Twin MAN V12|2000 HP each" aria-labelledby="bp-0">
-      <video data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">02 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/tecnomar-w.svg" alt="Tecnomar">
-          <h2 class="bp-name" id="bp-0">Tecnomar</h2>
-          <p class="bp-line">Conceived in synergy between Automobili Lamborghini and The Italian Sea Group. Twin MAN V12, 2000 HP each.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="VanDutch 32 to 75|Cantiere del Pardo|Italy" aria-labelledby="bp-2">
-      <video data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">03 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/vandutch.svg" alt="VanDutch">
-          <h2 class="bp-name" id="bp-2">VanDutch</h2>
-          <p class="bp-line">Essential lines, refined power, uncompromising luxury. From the compact VanDutch 32 to the VanDutch 75, built by Cantiere del Pardo in Italy.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="Amphibious|French|Land to sea" aria-labelledby="bp-3">
-      <video data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">04 / 04</p>
-          <img class="bp-mark bp-mark--stack" src="media/case/prestige-marine/logos/iguana.png" alt="Iguana Yachts">
-          <h2 class="bp-name" id="bp-3">Iguana Yachts</h2>
-          <p class="bp-line">French luxury amphibious boats. From land to sea in seconds.</p>
-        </div>
-      </div>
-    </article>
-   </div>
-  </section>
-
-  <section class="ch ch--rev ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-stock">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-stock.mp4" poster="media/case/prestige-marine/rec-stock.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The In stock now row on the home page, recorded from the site: the pointer rests on each boat and walks the row"></video></div>
-      </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">02 · In stock now</span>
-        <h2 class="big" id="ch-stock">In stock now.</h2>
-        <div class="ch-cap">
-          <p data-t="0">Every boat in stock in one row: the price, the hours, the power, length and beam.</p>
-          <p data-t=".3">Point at a boat and she turns: the photo from above gives way to her side view.</p>
-          <p data-t=".62">The arrow walks the row a boat at a time; View all inventory opens the full list.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch-search">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-search.mp4" poster="media/case/prestige-marine/rec-search.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The inventory search, recorded from the site: VanDutch picked, the length pulled up until only the VanDutch 56 is left, then her page opens"></video></div>
-      </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">03 · Search</span>
-        <h2 class="big" id="ch-search">Nine boats to one.</h2>
-        <div class="ch-cap">
-          <p data-t="0">Year, make, length and price on one line, under the film band.</p>
-          <p data-t=".24">Pick VanDutch from the site&#8217;s own list and nine boats close to four.</p>
-          <p data-t=".42">Pull the shortest length up to 53 ft and one is left: the VanDutch 56.</p>
-          <p data-t=".78">One click, and her page opens on her own film.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch ch--rev ch--zoom ch--cover" style="--len:150vh; --ar:1.6" aria-labelledby="ch-vdp">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-vdp.mp4" poster="media/case/prestige-marine/rec-vdp.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The VanDutch 56 boat page, recorded from the site from top to footer: her own film first, then the photos, the specifications, the similar boats and the form"></video></div>
-      </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">04 · Boat page</span>
-        <h2 class="big" id="ch-vdp">The VanDutch 56.</h2>
-        <div class="ch-cap">
-          <p data-t="0">The boat first, in her own film: her name, price on request, Inquire and the phone.</p>
-          <p data-t=".15">The photos pass a card that stays: length, beam, draft, cabins, Inquire, and Kevin Fishman&#8217;s number.</p>
-          <p data-t=".5">A bar keeps Photos, Details, Specs and Inquire one click away, down to the similar boats.</p>
-          <p data-t=".8">At the foot, Kevin Fishman by name, and the form already set to this boat.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch ch--flip ch--zoom" style="--len:150vh; --ar:1.6" aria-labelledby="ch4">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video data-src="media/case/prestige-marine/scrub-inquire.mp4" poster="media/case/prestige-marine/inquire.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Inquire panel on the VanDutch 56 page, the boat already chosen"></video></div>
-      </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">05 · Inquire</span>
-        <h2 class="big" id="ch4">Inquire, the boat already chosen.</h2>
-        <div class="ch-cap">
-          <p data-t="0">On a boat's page, Inquire slides a panel in from the right, half the screen, the page frosted behind it.</p>
-          <p data-t=".5">The fields step in after it, and the boat is already chosen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch ch--devs" style="--len:150vh; --ar:1.78" aria-labelledby="ch6">
-    <h2 class="sr-only" id="ch6">06 · Tablet and phone: four screens of the site</h2>
-    <div class="ch-stage">
-      <div class="ch-film dv-film">
-        <div class="dv-desk">
-          <div class="dv dv--tab" style="left:0;top:16%;--z:0px;--bob:7.2s;--ph:-3s;z-index:1"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-tablet.mp4" poster="media/case/prestige-marine/dev-tablet.webp" muted loop playsinline preload="none" width="1180" height="820" aria-label="The home page on a tablet: the pointer picks each boat in turn"></video></div></div>
-          <div class="dv dv--ph" style="left:40%;top:-2%;--z:90px;--bob:6s;--ph:0s;z-index:2"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-inv.mp4" poster="media/case/prestige-marine/dev-phone-inv.webp" muted loop playsinline preload="none" width="480" height="1040" aria-label="The inventory on a phone: the search, then every boat in stock"></video></div></div>
-          <div class="dv dv--ph" style="left:54%;top:20%;--z:170px;--bob:6.6s;--ph:-4s;z-index:4"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-boat.mp4" poster="media/case/prestige-marine/dev-phone-boat.webp" muted loop playsinline preload="none" width="480" height="1040" aria-label="A boat page on a phone, the VanDutch 56, her own film first"></video></div></div>
-          <div class="dv dv--ph" style="left:68%;top:4%;--z:120px;--bob:5.6s;--ph:-2s;z-index:3"><div class="dv-body"><video data-src="media/case/prestige-marine/dev-phone-brand.mp4" poster="media/case/prestige-marine/dev-phone-brand.webp" muted loop playsinline preload="none" width="480" height="1040" aria-label="The Midnight Express brand page on a phone, its own film first"></video></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch ch--rev" style="--len:0vh; --ar:1.6" aria-labelledby="ch3">
-    <div class="ch-stage">
-      <div class="ch-film">
-        <div class="ch-frame"><video data-src="media/case/prestige-marine/rec-pages.mp4" poster="media/case/prestige-marine/rec-pages.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Tecnomar for Lamborghini 63 brand page, then the Inventory and About pages, recorded from the site"></video></div>
-      </div>
-      <div class="ch-txt">
-        <span class="chip" style="justify-self:start">07 · The other pages</span>
-        <h2 class="big" id="ch3">Brand, Inventory, About.</h2>
-        <div class="ch-cap">
-          <p data-t="0">A brand page: the brand's own film first, under the brand's own mark.</p>
-          <p data-t=".13">Then the boat, and full-screen chapters whose words drive in, hold, and leave upward.</p>
-          <p data-t=".3">Views in stepped groups, the boats in stock, the other brands.</p>
-          <p data-t=".48">Inventory: the film is a band half the screen high, the filters under it, and the boats right after.</p>
-          <p data-t=".72">About: the client's own words, one paragraph to a section, down to the surf footer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <script>
-  /* 07 is the Inventory as one tall strip on a desktop screen (Alex, 2026-12-19: "ostavim dlinnyj variant kak osnovnoj");
-     a phone keeps the three pages in the ordinary frame */
-  (function () {
-    if (innerWidth < 1024) return;
-    var s = document.currentScript.previousElementSibling, v = s.querySelector('video'), M = 'media/case/prestige-marine/';
-    document.documentElement.classList.add('ch7-tall'); s.classList.add('ch--tall');
-    v.dataset.src = M + 'rec-inventory-tall.mp4'; v.poster = M + 'rec-inventory-tall.webp'; v.width = 1080; v.height = 2024;
-    v.setAttribute('aria-label', 'The Inventory page as one tall strip, recorded from the site: the film band, the search, the nine boats in stock, the boats sold, the form and the surf footer');
-    s.querySelector('.chip').textContent = '07 \u00b7 Inventory';
-    s.querySelector('.big').textContent = 'Nine boats, one page.';
-    s.querySelector('.ch-cap').innerHTML = '<p data-t="0">The film is a band half the screen high, the filters under it, and the boats right after.</p>' +
-      '<p data-t=".12">Nine boats in stock, four to a row, each with her price, hours, power and length.</p>' +
-      '<p data-t=".42">Below them, the boats already sold, then the form and the surf footer.</p>';
-  })();
-  </script>
-
-  <section class="pm-close" aria-labelledby="pm-close">
-    <div class="pm-kit">
-      <div class="pm-type">
-        <h2 class="big" id="pm-close">Navy on azure.</h2>
-        <div class="pm-faces">
-          <figure><span class="aa" style="font-family:'Playfair Display',serif" aria-hidden="true">Aa</span><figcaption><span class="chip">Playfair Display</span>Headlines and boat names.</figcaption></figure>
-          <figure><span class="aa" style="font-family:'Inter Tight',sans-serif;font-weight:600" aria-hidden="true">Aa</span><figcaption><span class="chip">Inter Tight</span>Everything read or pressed.</figcaption></figure>
-        </div>
-      </div>
-      <ul class="pm-pal" aria-label="The site's colours">
-        <li style="--c:#062843"><b>Navy</b><span class="chip">#062843</span></li>
-        <li style="--c:#557A95"><b>Accent</b><span class="chip">#557A95</span></li>
-        <li style="--c:#E9F6FF;--on:#062843"><b>Mist</b><span class="chip">#E9F6FF</span></li>
-        <li style="--c:#087A8A"><b>Deep</b><span class="chip">#087A8A</span></li>
-      </ul>
     </div>
     <dl class="pm-spec">
-      <div><dt class="chip">Client</dt><dd>Prestige Imports (Prestige Marine)</dd></div>
-      <div><dt class="chip">Location</dt><dd>North Miami Beach, FL</dd></div>
-      <div><dt class="chip">Category</dt><dd>Boat dealer site (Prestige Imports division)</dd></div>
-      <div><dt class="chip">Status</dt><dd>Client approved, 2026</dd></div>
-      <div><dt class="chip">Brands</dt><dd>Tecnomar for Lamborghini 63, Midnight Express, VanDutch, Iguana Yachts</dd></div>
-      <div><dt class="chip">Pages</dt><dd>Home, 4 brand pages, Inventory, Sold, 9 boat pages, About, Contact</dd></div>
+      <div><dt>Client</dt><dd>Prestige Imports (Prestige Marine)</dd></div>
+      <div><dt>Location</dt><dd>North Miami Beach, FL</dd></div>
+      <div><dt>Category</dt><dd>Boat dealer site (Prestige Imports division)</dd></div>
+      <div><dt>Status</dt><dd>Client approved, 2026</dd></div>
+      <div><dt>Brands</dt><dd>Tecnomar for Lamborghini 63, Midnight Express, VanDutch, Iguana Yachts</dd></div>
+      <div><dt>Pages</dt><dd>Home, 4 brand pages, Inventory, Sold, 9 boat pages, About, Contact</dd></div>
     </dl>
   </section>
 </main>
@@ -770,20 +798,23 @@ html.rm .bp-nav { display: none; }
      its caption follows the moment on screen */
   var PLAY = CH.filter(function (c) { return c.v && !c.devs; });
   PLAY.forEach(function (c) {
-    c.tcaps = [].slice.call(c.el.querySelectorAll('.ch-cap p[data-t]')); c.last = -1;
+    c.tcaps = [].slice.call(c.el.querySelectorAll('.ch-cap p[data-t]')); c.last = -1; c.part = 0; c.v.__pl = c;
+    if (c.v.dataset.src2) { c.list = [c.v.dataset.src, c.v.dataset.src2]; c.v.loop = false;
+      c.v.addEventListener('ended', function () { c.part = (c.part + 1) % 2; c.v.src = c.list[c.part]; c.v.play().catch(function () {}); }); }
     if (c.intro && !RM) { c.v.src = c.v.dataset.src; c.v.play().catch(function () {}); }
     // the hero's phone plays while the hero is on screen (desktop only: on a phone it is not shown)
     var phv = c.intro && !RM && innerWidth >= 1024 && c.el.querySelector('.ch-ph video');
     if (phv) { phv.src = phv.dataset.src; new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) phv.play().catch(function () {}); else phv.pause(); }); }).observe(phv); }
     new IntersectionObserver(function (es) { es.forEach(function (e) {
       if (RM) return;
-      if (e.isIntersecting) { if (!c.v.getAttribute('src')) c.v.src = c.v.dataset.src; c.v.play().catch(function () {}); } else c.v.pause();
+      if (e.isIntersecting) { if (!c.v.getAttribute('src')) c.v.src = c.list ? c.list[c.part] : c.v.dataset.src; c.v.play().catch(function () {}); } else c.v.pause();
     }); }, { rootMargin: '10% 0px' }).observe(c.el);
   });
   (function capTick() {
     PLAY.forEach(function (c) {
       var d = c.v.duration || 0, k = 0;
-      if (d) c.tcaps.forEach(function (p, i) { if (c.v.currentTime / d >= parseFloat(p.dataset.t)) k = i; });
+      if (c.list) k = c.part;
+      else if (d) c.tcaps.forEach(function (p, i) { if (c.v.currentTime / d >= parseFloat(p.dataset.t)) k = i; });
       if (k !== c.last) { c.tcaps.forEach(function (p, i) { p.classList.toggle('on', i === k); }); c.last = k; }
     });
     requestAnimationFrame(capTick);
@@ -856,7 +887,7 @@ html.rm .bp-nav { display: none; }
   if (RM) CH.forEach(function (c) {
     if (!c.v || c.devs) return;
     c.v.loop = true; c.v.style.cursor = 'pointer'; c.v.tabIndex = 0;
-    var flip = function () { if (!c.v.src) c.v.src = c.v.dataset.src; if (c.v.paused) c.v.play().catch(function () {}); else c.v.pause(); };
+    var flip = function () { if (!c.v.getAttribute('src')) c.v.src = c.v.dataset.src; if (c.v.paused) c.v.play().catch(function () {}); else c.v.pause(); };
     c.v.addEventListener('click', flip);
     c.v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   });
@@ -939,28 +970,32 @@ html.rm .bp-nav { display: none; }
         c.stage.style.setProperty('--st', Math.min(0, r.bottom - vh).toFixed(1) + 'px');   // the sticky stage's top on screen
         if (c.zoom) {
           if (!c.B) return;
-          var span = Math.max(1, r.height - vh), p = clamp(-r.top / span, 0, 1), q = ease2(p / 0.5), u = 1 - q;
-          var sc = 1 + (c.B.s - 1) * u;
+          var span = Math.max(1, r.height - vh), p = clamp(-r.top / span, 0, 1), cv = c.cover && !mob(), q = cv ? ease2((p - 0.1) / 0.45) : ease2(p / 0.5), u = 1 - q;
+          var rv = cv ? ease(1 - r.top / vh) : 1, rin = cv ? Math.max(0, r.top) : 0;
+          if (cv) { if (c.pt != null && c.pt >= vh * 0.97 && r.top < vh * 0.97) { var pl = c.vid.__pl; if (pl && pl.list && pl.part) { pl.part = 0; c.vid.src = pl.list[0]; } try { c.vid.currentTime = 0; } catch (er) {} } c.pt = r.top; }
+          var sc = (1 + (c.B.s - 1) * u) * (1 + 0.16 * (1 - rv));
           // leaving: the stage scrolls off, and every layer parts at its own speed (Alex: "ujezd po otdel'nosti, a ne celikom")
           var xo = ease(clamp((vh - r.bottom) / vh, 0, 1)), lag = 1 - xo;
-          if (!c.intro || started) c.film.style.transform = 'translate3d(' + (c.B.dx * u).toFixed(1) + 'px,' + (c.B.dy * u + xo * vh * 0.06).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+          if (!c.intro || started) c.film.style.transform = 'translate3d(' + (c.B.dx * u).toFixed(1) + 'px,' + (c.B.dy * u + xo * vh * 0.06 - rin).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+          if (cv) c.film.style.opacity = (0.2 + 0.8 * rv).toFixed(3);
           c.frame.style.borderRadius = (10 * (c.cover ? q : 1) / sc).toFixed(2) + 'px';
           if (c.scrim) c.scrim.style.opacity = u.toFixed(3);
           if (r.top < vh * 0.5 && r.bottom > vh * 0.5) rh = Math.max(rh, clamp(u * 1.6, 0, 1));
           if (c.num) { c.num.style.opacity = win(q, 0.6, 0.4).toFixed(3); c.num.style.transform = 'translate(-50%,-50%) translate3d(0,' + ((1 - win(q, 0.5, 0.5)) * 160).toFixed(1) + 'px,0)'; }
           var zs = mob() ? 0 : (side || -1);
           // leaving is straight up, never sideways: each lower line lags a little more than the one above, so they part and never overlap
-          put(c.chip, win(q, 0.3, 0.35), zs * 120, xo * vh * 0.06, clamp(1 - xo * 1.5, 0, 1));
-          c.words.forEach(function (w, j) { put(w, win(q, 0.38 + j * 0.07, 0.35), zs * 160, xo * vh * 0.14, clamp(1 - xo * 1.1, 0, 1)); });   // the title leaves as one line
-          put(c.cap, win(q, 0.62, 0.35), zs * 120, xo * vh * 0.3, clamp(1 - xo * 1.8, 0, 1));
+          var w0 = cv ? 0.64 : 0.3, wj = cv ? 0.68 : 0.38, wc = cv ? 0.78 : 0.62, wd = cv ? 0.2 : 0.35, wq = cv ? 0.04 : 0.07;
+          put(c.chip, win(q, w0, wd), zs * 120, xo * vh * 0.06, clamp(1 - xo * 1.5, 0, 1));
+          c.words.forEach(function (w, j) { put(w, win(q, wj + j * wq, wd), zs * 160, xo * vh * 0.14, clamp(1 - xo * 1.1, 0, 1)); });   // the title leaves as one line
+          put(c.cap, win(q, wc, wd), zs * 120, xo * vh * 0.3, clamp(1 - xo * 1.8, 0, 1));
           // the phone swims in from under the screen's foot, turned a little, and lands on its corner in the same moment the frame lands
           if (c.ph) { var pa = clamp((q - 0.08) / 0.92, 0, 1); pa = pa * pa * (3 - 2 * pa);
-            c.ph.style.transform = 'translate3d(' + (-(1 - pa) * 70 - xo * 40).toFixed(1) + 'px,' + ((1 - pa) * vh * 0.75 - xo * vh * 0.5).toFixed(1) + 'px,0) rotate(' + (-(1 - pa) * 10 - xo * 7).toFixed(2) + 'deg)';
+            c.ph.style.transform = 'translate3d(' + ((1 - pa) * 70).toFixed(1) + 'px,' + ((1 - pa) * vh * 0.75 - xo * vh * 0.5).toFixed(1) + 'px,0) rotate(' + ((1 - pa) * 10).toFixed(2) + 'deg)';
             c.ph.style.opacity = win(q, 0.06, 0.2).toFixed(3); }
           if (c.cue) c.cue.style.opacity = clamp(1 - p * 8, 0, 1).toFixed(3);
           return;
         }
-        var e = clamp((vh - r.top) / vh, 0, 1.2), x = clamp(-r.top / vh, 0, 1);
+        var e = clamp((vh - r.top) / vh, 0, 1.2), x = clamp((vh - r.bottom) / vh, 0, 1);
         if (c.tall) {   // the tall strip: the frame moves up with the scroll through the pin, the words hold beside it
           var len = Math.max(1, r.height - vh), pt = clamp(-r.top / len, 0, 1);
           c.film.style.transform = 'translate3d(0,' + (-pt * len).toFixed(1) + 'px,0)'; c.film.style.opacity = '1';
@@ -991,8 +1026,15 @@ html.rm .bp-nav { display: none; }
       I.frame.style.opacity = '0';
       var arrive = function () {
         if (started) return; started = true; I.frame.style.opacity = '';
-        I.frame.animate([{ transform: 'translateY(80px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
-        I.vid.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1400, delay: 200, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+        // the site surfaces from the sea: a thin line of it draws out from the centre like a horizon, opens to the full frame while
+        // the picture settles from a closer look, and the water rings at the line's two ends
+        I.frame.animate([{ clipPath: 'inset(calc(50% - 1px) 50% calc(50% - 1px) 50%)', easing: 'cubic-bezier(.7,0,.25,1)' },
+          { clipPath: 'inset(calc(50% - 1px) 0% calc(50% - 1px) 0%)', offset: .34, easing: 'cubic-bezier(.75,0,.12,1)' },
+          { clipPath: 'inset(0% 0% 0% 0%)' }], { duration: 2100, fill: 'backwards' });
+        I.vid.animate([{ transform: 'scale(1.28)' }, { transform: 'scale(1.28)', offset: .3 }, { transform: 'none' }], { duration: 2700, easing: 'cubic-bezier(.3,.5,.1,1)' });
+        var fr = I.frame.getBoundingClientRect(), ly = fr.top + fr.height / 2 + scrollY;
+        setTimeout(function () { if (window.__seaRing) { window.__seaRing(fr.left, ly, 1.5); window.__seaRing(fr.right, ly, 1.5); } }, 700);
+        setTimeout(function () { if (window.__seaRing) { window.__seaRing(fr.left + 40, ly + 30, .8); window.__seaRing(fr.right - 40, ly - 30, .8); } }, 1050);
       };
       if (I.vid.readyState >= 3) arrive(); else I.vid.addEventListener('canplay', arrive, { once: true });
       setTimeout(arrive, 3000);
@@ -1000,192 +1042,29 @@ html.rm .bp-nav { display: none; }
   }
 
 
-  /* ---------- Colour of the Year: the chip falls with the scroll, lands, rings the water, then floats on the swell ---------- */
+  /* ---------- Colour of the Year, in the close: the chip falls onto the palette as its row comes up, rings the water, floats ---------- */
   (function () {
-    var sec = document.querySelector('.pm-coty'); if (!sec || RM) return;
-    var stg = sec.querySelector('.coty-stage'), card = sec.querySelector('.coty-card'), parts = [].slice.call(sec.querySelectorAll('.coty-txt > *')), landed = false;
+    var row = document.querySelector('.pm-coty2'); if (!row || RM) return;
+    var card = row.querySelector('.coty-card'), parts = [].slice.call(row.querySelectorAll('.coty-txt > *')), landed = false;
     var ez = function (x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
-    parts.forEach(function (x) { x.style.opacity = '0'; });
     (function tick() {
-      var vh = innerHeight, r = sec.getBoundingClientRect();
+      var vh = innerHeight, r = row.getBoundingClientRect();
       if (r.bottom > -vh * 0.2 && r.top < vh * 1.2) {
-        var p = Math.max(0, Math.min(1, -r.top / (r.height - vh))), e = Math.max(0, Math.min(1, 1 - r.top / vh)), t = performance.now() / 1000;
-        var span = r.height - vh, fall = Math.max(0, Math.min(1, (vh * 1.15 - r.top) / (vh * 1.15 + span * 0.25))), y, rot, sc = 1;
-        if (fall < 1) { y = -(vh * 0.85) * (1 - fall * fall); rot = -28 + 34 * fall; if (landed && fall < 0.8) landed = false; }
+        var f = Math.max(0, Math.min(1, (vh * 0.98 - r.top) / (vh * 0.42))), t = performance.now() / 1000, y, rot, sc = 1;
+        if (f < 1) { y = -(vh * 0.7) * (1 - f * f); rot = -28 + 34 * f; if (landed && f < 0.8) landed = false; }
         else {
-          var since = Math.max(0, p - 0.3);
-          y = Math.sin(t * 1.5) * 5 + Math.exp(-since * 14) * 14; rot = 6 + Math.sin(t * 1.1) * 2.2; sc = 1 - Math.exp(-since * 14) * 0.04;
-          if (!landed) { landed = true; var b = card.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.7 + scrollY;
+          if (!landed) { landed = true; card.dataset.t = t; var b = card.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.7 + scrollY;
             if (window.__seaRing) { window.__seaRing(cx, cy, 1.6); setTimeout(function () { window.__seaRing(cx - 30, cy + 10, 0.9); }, 260); setTimeout(function () { window.__seaRing(cx + 36, cy - 6, 0.7); }, 520); } }
+          var since = t - parseFloat(card.dataset.t || t);
+          y = Math.sin(t * 1.5) * 5 + Math.exp(-since * 4) * 14; rot = 6 + Math.sin(t * 1.1) * 2.2; sc = 1 - Math.exp(-since * 4) * 0.04;
         }
-        stg.style.setProperty('--st', Math.min(0, r.bottom - vh).toFixed(1) + 'px');
         card.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
-        card.style.opacity = fall === 0 ? '0' : '1';
-        parts.forEach(function (x, j) { var a = ez((e - 0.25 - j * 0.1) / 0.4); x.style.opacity = a.toFixed(3);   // the words come in with the scene, the chip falls after
-          x.style.transform = 'translate3d(' + ((1 - a) * (innerWidth < 1024 ? -24 : -110)).toFixed(1) + 'px,' + ((1 - a) * 20).toFixed(1) + 'px,0)'; });
+        card.style.opacity = f === 0 ? '0' : '1';
+        parts.forEach(function (x, j) { var a = ez((f * 1.4 - j * 0.15) / 0.6); x.style.opacity = a.toFixed(3);
+          x.style.transform = 'translate3d(0,' + ((1 - a) * 24).toFixed(1) + 'px,0)'; });
       }
       requestAnimationFrame(tick);
     })();
-  })();
-
-  /* ---------- the brands: one held screen, the plates change sideways. Each plate's words leave upward, then the next plate opens
-     from the right edge with its film travelling in against it, while the one under it drifts left and dims ---------- */
-  var BPS = [].slice.call(document.querySelectorAll('.bp')).map(function (el) {
-    var m = el.querySelector('.bp-main');
-    return { el: el, v: el.querySelector('video'), parts: [m.querySelector('.bp-mark'), m.querySelector('.bp-name'), m.querySelector('.bp-line')],
-      side: [el.querySelector('.bp-kick'), el.querySelector('.bp-no')] };
-  });
-  var BW = document.querySelector('.pm-brands');
-  function feed(v, on) {
-    if (on) { if (!v.getAttribute('src')) v.src = innerWidth < 700 && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.paused) v.play().catch(function () {}); }
-    else if (!v.paused) v.pause();
-  }
-  /* the brands as an orbit slider: each brand is one screen of scroll (the pin stop); the change itself plays in time, out of the
-     ring's dot; arrows, swipes, keys, the reel and the ring's count all move the scroll to the brand's screen */
-  if (BW && !RM) (function orbit() {
-    var st = BW.querySelector('.bp-stage'), n = BPS.length, vh = innerHeight;
-    var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', DUR = 1200, INT = 2000, DOT = -32, STEP = 17;
-    st.classList.add('orb');
-    // the films go into one layer under everything, each in its own frame so the circle can open it
-    var media = document.createElement('div'); media.className = 'bp-media'; st.insertBefore(media, st.firstChild);
-    BPS.forEach(function (b) { var l = document.createElement('div'); l.className = 'bp-layer'; l.appendChild(b.v); media.appendChild(l); b.layer = l; });
-    // "The brands" heading stays put while the plates change under it
-    var kick = BW.querySelector('.bp-kick');
-    if (kick) { var fx = document.createElement('div'); fx.className = 'bp-in bp-fixed'; fx.appendChild(kick); st.appendChild(fx); }
-    // the words: each line in its own clip, the title word by word
-    BPS.forEach(function (b) {
-      var m = b.el.querySelector('.bp-main'), name = m.querySelector('.bp-name');
-      name.innerHTML = name.textContent.trim().split(/\s+/).map(function (w) { return '<span class="bp-w"><span>' + w + '</span></span>'; }).join(' ');
-      var wrap = function (el) { var c = document.createElement('div'); c.className = 'bp-clip'; el.parentNode.insertBefore(c, el); c.appendChild(el); return el; };
-      b.lines = [[wrap(m.querySelector('.bp-no')), 0], [wrap(m.querySelector('.bp-mark')), 30]];
-      [].slice.call(name.querySelectorAll('.bp-w > span')).forEach(function (w, k) { b.lines.push([w, 60 + k * 55]); });
-      b.lines.push([wrap(m.querySelector('.bp-line')), 120]);
-      b.tags = (b.el.dataset.tags || '').split('|');
-      b.thumb = b.v.getAttribute('poster');
-    });
-    // the orbit
-    var orb = st.querySelector('.bp-orbit');
-    orb.innerHTML = '<svg><circle class="o-base" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/><circle class="o-fill" fill="none" stroke="#fff" stroke-width="1.5"/>' +
-      '<circle class="o-pulse" r="5" fill="none" stroke="#fff" stroke-width="1" opacity="0"/><circle class="o-dot" r="5" fill="#fff"/><line class="o-ray" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg><div class="bp-tags"></div>';
-    var base = orb.querySelector('.o-base'), fill = orb.querySelector('.o-fill'), pulse = orb.querySelector('.o-pulse'), dotc = orb.querySelector('.o-dot'), ray = orb.querySelector('.o-ray'), tagBox = orb.querySelector('.bp-tags');
-    var G = {}, LEN = 0;
-    var LR = function () { return G.inring ? G.r - 14 : G.r + 18; };
-    var tf = function (a) { return 'rotate(' + a + 'deg) translateX(' + LR() + 'px) rotate(' + (-a) + 'deg)'; };
-    function place(t, k) { t.style.transform = tf(DOT + k * STEP); t.classList.toggle('in-ring', !!G.inring); }
-    function fit() {
-      var w = st.clientWidth, h = st.clientHeight; vh = innerHeight;
-      // full screen (phone, tablet) or the desktop frame; the ring's words sit inside it when there is no room outside
-      G = w < 640 ? { cx: w * 0.5, cy: h * 0.4, r: w * 0.4, w: w, h: h, phone: true }
-        : h < vh - 1 ? { cx: w * (w < 1100 ? 0.58 : 0.5), cy: h * 0.5, r: h * 0.28, w: w, h: h, phone: false }
-        : { cx: w * 0.64, cy: h * 0.5, r: Math.min(w, h) * 0.34, w: w, h: h, phone: false };
-      G.inring = G.phone || w < 600;
-      // for the CSS: the title's column ends before the ring; the shade sits under the ring's words
-      st.style.setProperty('--ring-l', (G.cx - G.r) + 'px');
-      st.style.setProperty('--tx', (G.cx + G.r + 70) + 'px'); st.style.setProperty('--ty', (G.cy - G.r * 0.4) + 'px');
-      var a = DOT * Math.PI / 180; G.x = G.cx + Math.cos(a) * G.r; G.y = G.cy + Math.sin(a) * G.r; LEN = 2 * Math.PI * G.r;
-      [base, fill].forEach(function (c) { c.setAttribute('cx', G.cx); c.setAttribute('cy', G.cy); c.setAttribute('r', G.r); });
-      fill.setAttribute('transform', 'rotate(' + DOT + ' ' + G.cx + ' ' + G.cy + ')'); fill.style.strokeDasharray = LEN;
-      [pulse, dotc].forEach(function (c) { c.setAttribute('cx', G.x); c.setAttribute('cy', G.y); });
-      ray.setAttribute('x1', G.x); ray.setAttribute('y1', G.y); ray.setAttribute('x2', G.x + 60); ray.setAttribute('y2', G.y - 60);
-      tagBox.style.left = G.cx + 'px'; tagBox.style.top = G.cy + 'px';
-      [].slice.call(tagBox.children).forEach(function (t) { place(t, +t.dataset.slot); });
-    }
-    function tagsOf(i) {
-      return BPS[i].tags.map(function (txt, k) { var t = document.createElement('div'); t.className = 'bp-tag'; t.dataset.slot = k; t.innerHTML = '<span>' + txt + '</span>'; place(t, k); return t; });
-    }
-    // the reel: the next three, small; the one showing leaves at the front, a new one joins at the back
-    var reel = st.querySelector('.bp-reel'), btns = [].slice.call(st.querySelectorAll('.bp-btn'));
-    var thumbs = BPS.map(function (b, i) {
-      var t = document.createElement('button'); t.type = 'button'; t.className = 'bp-thumb'; t.setAttribute('aria-label', 'Go to ' + (b.parts[0] ? b.parts[0].alt : ''));
-      t.innerHTML = '<img alt="" src="' + b.thumb + '">'; t.addEventListener('click', function () { go(i); }); reel.appendChild(t); return t;
-    });
-    function reelTo(c) {
-      thumbs.forEach(function (t, i) { var k = (i - c + n) % n; t.style.translate = ((k - 1) * 54) + 'px 0'; t.style.opacity = k === 0 ? 0 : 0.85; t.style.pointerEvents = k === 0 ? 'none' : ''; t.tabIndex = k === 0 ? -1 : 0; });
-      btns[0].setAttribute('aria-disabled', c === 0 ? 'true' : 'false'); btns[1].setAttribute('aria-disabled', c === n - 1 ? 'true' : 'false');
-    }
-    // state
-    var y0 = function () { return BW.getBoundingClientRect().top + scrollY; };
-    var zone = function () { return clamp(Math.floor((scrollY - y0()) / vh), 0, n - 1); };
-    var cur = zone(), want = cur, busy = false, prog = false, t0 = 0, ly = scrollY, entered = false;
-    fit(); addEventListener('resize', fit);
-    BPS.forEach(function (b, i) { b.layer.style.clipPath = i === cur ? '' : 'circle(0px at 0px 0px)'; b.layer.style.zIndex = i === cur ? 2 : 1; b.el.classList.toggle('on', i === cur); });
-    tagsOf(cur).forEach(function (t) { tagBox.appendChild(t); });
-    reelTo(cur);
-    function words(b, dir, out) {
-      b.lines.forEach(function (L) {
-        var k = out ? ['translateY(0)', 'translateY(' + (-dir * 135) + '%)'] : ['translateY(' + (dir * 135) + '%)', 'translateY(0)'];
-        L[0].getAnimations().forEach(function (a) { a.cancel(); });
-        L[0].animate({ transform: k }, { duration: 1000, easing: EASE, delay: L[1] + (out ? 0 : 120), fill: 'both' });
-      });
-    }
-    function show(next) {
-      if (busy || next === cur) return;
-      busy = true;
-      var dir = next > cur ? 1 : -1, a = BPS[cur], b = BPS[next];
-      feed(b.v, true);
-      var reach = Math.hypot(Math.max(G.x, G.w - G.x), Math.max(G.y, G.h - G.y)) + 4;
-      b.layer.style.zIndex = 2; a.layer.style.zIndex = 1;
-      pulse.animate({ r: ['5px', '34px'], opacity: [0.7, 0] }, { duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      b.layer.animate({ clipPath: ['circle(0px at ' + G.x + 'px ' + G.y + 'px)', 'circle(' + reach + 'px at ' + G.x + 'px ' + G.y + 'px)'] }, { duration: DUR, easing: EASE, fill: 'forwards' })
-        .onfinish = function () {
-          b.layer.style.clipPath = ''; b.layer.getAnimations().forEach(function (x) { x.cancel(); });
-          a.layer.style.clipPath = 'circle(0px at 0px 0px)'; a.v.getAnimations().forEach(function (x) { x.cancel(); }); feed(a.v, false);
-          a.el.classList.remove('go'); busy = false;
-          if (want !== cur) show(want);
-        };
-      b.v.animate({ transform: ['scale(1.18)', 'scale(1)'] }, { duration: DUR, easing: EASE });
-      a.v.animate({ transform: ['scale(1)', 'scale(1.06)'], filter: ['brightness(1)', 'brightness(0.55)'] }, { duration: DUR, easing: EASE, fill: 'forwards' });
-      // the words: the old leave in the direction of travel as the new arrive
-      a.el.classList.remove('on'); a.el.classList.add('go'); b.el.classList.add('on');
-      words(a, dir, true); words(b, dir, false);
-      // the ring's words: the old three travel on round the ring and fade, the new three follow them in
-      [].slice.call(tagBox.children).forEach(function (t) {
-        var ang = DOT + (+t.dataset.slot) * STEP;
-        t.animate({ transform: [tf(ang), tf(ang + dir * 70)], opacity: [1, 0] }, { duration: DUR * 0.9, easing: EASE, fill: 'forwards' }).onfinish = function () { t.remove(); };
-      });
-      tagsOf(next).forEach(function (t) {
-        var k = +t.dataset.slot, ang = DOT + k * STEP; tagBox.appendChild(t);
-        t.animate({ transform: [tf(ang - dir * 70), tf(ang)], opacity: [0, 1] }, { duration: DUR * 0.9, easing: EASE, fill: 'backwards', delay: DUR * 0.12 + k * 60 });
-      });
-      cur = next; reelTo(cur);
-      // the ring: the old fill fades, the new count starts once the reveal is under way
-      fill.animate({ opacity: [1, 0, 0, 1] , offset: [0, 0.27, 0.5, 0.6] }, { duration: DUR });
-      t0 = performance.now() + DUR * 0.6;
-    }
-    // every way round moves the page's scroll to the brand's screen, so the change and its stop stay one thing
-    function go(i) {
-      i = clamp(i, 0, n - 1); if (i === cur && i === want) return;
-      want = i; prog = true; show(i);
-      var y = y0() + (i + 0.5) * vh, done = function () { prog = false; };
-      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1, force: true, onComplete: done }); else scrollTo({ top: y, behavior: 'smooth' });
-      setTimeout(done, 1700);
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { go(cur + +b.dataset.d); }); });
-    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-    var sx = null;
-    st.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) sx = { x: e.clientX, y: e.clientY }; });
-    addEventListener('pointerup', function (e) {
-      if (!sx) return; var dx = e.clientX - sx.x;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sx.y)) go(cur + (dx < 0 ? 1 : -1));
-      sx = null;
-    });
-    (function tick(now) {
-      var r = BW.getBoundingClientRect(), near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
-      if (near) {
-        feed(BPS[cur].v, true);
-        if (!entered && r.top < vh * 0.35) { entered = true; words(BPS[cur], 1, false); }
-        if (!prog) { var z = zone(); if (z !== want) { want = z; show(z); } }
-      } else BPS.forEach(function (b) { feed(b.v, false); });
-      // the count runs only while the screen holds still on a brand
-      var pinned = r.top <= 1 && r.bottom >= vh - 1, still = Math.abs(scrollY - ly) < 0.5;
-      ly = scrollY;
-      // a keyboard user inside the slider stops the count (WCAG 2.2.2)
-      if ((!pinned || !still || prog || cur >= n - 1 || document.hidden || st.matches(':focus-within')) && !busy) t0 = now;
-      var q = clamp((now - t0) / INT, 0, 1);
-      fill.style.strokeDashoffset = (LEN * (1 - q)).toFixed(2);
-      if (q >= 1 && !busy) go(cur + 1);
-      requestAnimationFrame(tick);
-    })(performance.now());
   })();
 
   /* ---------- 02: the device scene plays on its own while on screen, follows the pointer, and the device under it comes forward ---------- */
@@ -1212,7 +1091,8 @@ html.rm .bp-nav { display: none; }
   function capFit() { document.querySelectorAll('.ch-cap').forEach(function (c) {
     var m = 0; c.querySelectorAll('p').forEach(function (p) { m = Math.max(m, p.offsetHeight); });
     var cs = getComputedStyle(c); c.style.minHeight = Math.ceil(m + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px'; }); }
-  capFit(); addEventListener('resize', capFit); if (document.fonts) document.fonts.ready.then(capFit);
+
+
 
   /* ---------- the chapter rail ---------- */
   var rail = document.querySelector('.pm-rail'), railN = rail.querySelector('b'), railK = -1;
@@ -1327,7 +1207,7 @@ html.rm .bp-nav { display: none; }
     var fs = [
 'precision highp float;',
 'uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; uniform vec2 uCenter; uniform vec2 uTile; uniform float uTime; uniform float uScroll;',
-'uniform vec4 uRip[10]; uniform sampler2D uFish; uniform float uFishOn; uniform float uReady;',
+'uniform vec4 uRip[10]; uniform sampler2D uFish; uniform float uFishOn; uniform float uReady; uniform vec4 uBoat[3]; uniform vec4 uBoatD[3]; uniform vec3 uTone;',
 'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
 'float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }',
 'float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*n(p); p = p*2.03 + 17.1; a *= .5; } return s; }',
@@ -1355,6 +1235,14 @@ html.rm .bp-nav { display: none; }
 '      + (texture2D(uFish, fp + fr * .7).a + texture2D(uFish, fp - fr * .7).a + texture2D(uFish, fp + fr * vec2(.7, -.7)).a + texture2D(uFish, fp + fr * vec2(-.7, .7)).a) * .08;',
 '    col = mix(col, vec3(.012, .17, .215), fm * .66); }',
 '  col += hi * 1.7 * vec3(.85, 1., 1.) * uReady; col += sh * .08;',
+/* the sea's tone (?sea=2/3), as the CSS filter did: brightness, saturate, contrast, on the water only, before the wakes */
+'  col *= uTone.x; float gy = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(gy), col, uTone.y); col = (col - .5) * uTone.z + .5;',
+/* the hero boats' wakes, the Marine site's own trail (marine_blue.js): white churn from the stern, widening and dying away behind */
+'  for (int i = 0; i < 3; i++){ vec4 B = uBoat[i]; if (B.w < .01) continue; vec2 f = uBoatD[i].xy; float len = B.z;',
+'    vec2 qq = p - (B.xy - f * len * .47); float a = dot(qq, -f); float b = dot(qq, vec2(-f.y, f.x));',
+'    if (a > 0.){ float trail = exp(-pow(b / (len * .08 + a * .09), 2.)) * exp(-a / (len * 1.4));',
+'      float churn = .55 + .45 * fbm(vec2(a * .05 - uTime * 2.2, b * .08));',
+'      col = mix(col, vec3(.94, 1., 1.), clamp(trail * 1.25 * churn * B.w, 0., .92)); } }',
 '  gl_FragColor = vec4(col, 1.);',
 '}'].join('\n');
     var mk = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
@@ -1366,7 +1254,7 @@ html.rm .bp-nav { display: none; }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uTex', 'uRes', 'uDpr', 'uCenter', 'uTile', 'uTime', 'uScroll', 'uRip', 'uFish', 'uFishOn', 'uReady'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    var U = {}; ['uTex', 'uRes', 'uDpr', 'uCenter', 'uTile', 'uTime', 'uScroll', 'uRip', 'uFish', 'uFishOn', 'uReady', 'uBoat', 'uBoatD', 'uTone'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
     var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -1383,6 +1271,8 @@ html.rm .bp-nav { display: none; }
       video.addEventListener('playing', function () { srcW = video.videoWidth; srcH = video.videoHeight; ready = 2; fit(); dirty = true; });
       video.addEventListener('seeked', function () { dirty = true; });
     }
+    var sm = document.documentElement.getAttribute('data-sea'), tone = sm === '3' ? [.56, 1.55, 1.1] : sm === '2' ? [.68, 1.4, 1.06] : [1, 1, 1];
+    canvas.classList.add('gl-tone');
     function fit() { var s = Math.max(W / srcW, H / srcH); tile = [srcW * s, srcH * s]; }
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, phone.matches ? 2 : 1.5);
@@ -1397,6 +1287,8 @@ html.rm .bp-nav { display: none; }
       gl.uniform2f(U.uCenter, tile[0] / 2, tile[1] / 2 + s.scroll);
       gl.uniform2f(U.uTile, tile[0], tile[1]); gl.uniform1f(U.uTime, s.now / 1000); gl.uniform1f(U.uScroll, s.scroll);
       gl.uniform4fv(U.uRip, rip);
+      gl.uniform3fv(U.uTone, tone);
+      gl.uniform4fv(U.uBoat, s.boats || new Float32Array(12)); gl.uniform4fv(U.uBoatD, s.boatD || new Float32Array(12));
       gl.uniform1i(U.uFish, 1); gl.uniform1f(U.uFishOn, s.fish ? s.fishSoft : 0);
       if (s.fish) {
         gl.activeTexture(gl.TEXTURE1);
@@ -1424,7 +1316,7 @@ html.rm .bp-nav { display: none; }
   addEventListener('pointerdown', function (e) { if (!RM) ring(e.clientX, e.clientY + scrollY, 1); }, { passive: true });
   addEventListener('resize', function () { if (sea) sea.resize(); if (RM) paint(); });
 
-  function paint() { if (sea && shore.getBoundingClientRect().top > 0) sea.draw({ now: performance.now(), scroll: scrollY, ripples: [], fish: null, fishSoft: 0 }); }
+  function paint() { if (sea && shore.getBoundingClientRect().top > 0) { if (window.boatWakes) boatWakes(); sea.draw({ now: performance.now(), scroll: scrollY, ripples: [], fish: null, fishSoft: 0, boats: window.__boats, boatD: window.__boatD }); } }
   var fT = performance.now(), lastY = scrollY, wakeT = 0;
   // the frame rides the sea: while the page moves, its corners cut rings into the water, harder the faster you go
   function wake(now) {
@@ -1434,23 +1326,289 @@ html.rm .bp-nav { display: none; }
     var s = clamp(Math.abs(v) / 28, 0.18, 0.7);
     CH.forEach(function (c) {
       var r = c.el.getBoundingClientRect(); if (r.top > 0 || r.bottom < innerHeight) return;
-      var boxes = [c.frame || c.el.querySelector('.ch-film')];
+      var boxes = [c.frame || c.el.querySelector('.ch-film') || c.el.querySelector('.sp.on')].filter(Boolean);
       boxes.forEach(function (b) { var q = b.getBoundingClientRect(), y = (v > 0 ? q.bottom : q.top) + scrollY;
         ring(q.left, y, s); ring(q.right, y, s * 0.8); });
+    });
+  }
+  // the hero boats under way: each leaves the site's wake, always a little (they cruise), harder while the page scrolls
+  var HB = [].slice.call(document.querySelectorAll('.c-boat')).slice(0, 3),
+      boats = new Float32Array(12), boatD = new Float32Array(12);
+  window.__boats = boats; window.__boatD = boatD; window.boatWakes = function () { boatWakes(); };
+  function boatWakes() {
+    HB.forEach(function (el, i) {
+      var r = el.getBoundingClientRect(), len = el.offsetHeight, m = getComputedStyle(el).transform, ang = 0;
+      var cy0 = r.top + r.height / 2; el._v = (el._v || 0) + (Math.abs(cy0 - (el._cy == null ? cy0 : el._cy)) - (el._v || 0)) * 0.12; el._cy = cy0;
+      var k = Math.min(window.__wakeCap || 1.25, Math.max(0.55, el._v / 8));
+      if (m && m !== 'none') { var v = m.slice(m.indexOf('(') + 1, -1).split(','); ang = Math.atan2(+v[1], +v[0]); }
+      ang += (el._yaw || 0) * Math.PI / 180;   // the heading the hero script gives it (rotate), on top of the rock
+      var cy = cy0, on = Math.min(1, Math.max(0, (cy + len * 2.5) / (len * 1.5)));   // the trail thins out as the hull leaves the top
+      boats.set([r.left + r.width / 2, cy, len, k * on], i * 4); boatD.set([Math.sin(ang), -Math.cos(ang), 0, 0], i * 4);
     });
   }
   function frame(now) {
     var dt = Math.min(0.05, (now - fT) / 1000); fT = now;
     CH.forEach(step);
     wake(now);
-    if (sea && shore.getBoundingClientRect().top > 0) sea.draw({ now: now, scroll: scrollY, ripples: ripples, fish: stepSchool(now, dt), fishSoft: school.soft });
+    boatWakes();
+    if (sea && shore.getBoundingClientRect().top > 0) sea.draw({ now: now, scroll: scrollY, ripples: ripples, fish: stepSchool(now, dt), fishSoft: school.soft, boats: boats, boatD: boatD });
     requestAnimationFrame(frame);
   }
   if (RM) { addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true }); setTimeout(paint, 60); }
   else requestAnimationFrame(frame);
 })();
 </script>
-<script src="../fx/mobile-chrome.js?v=4" defer></script>
+<script>
+/* C hero: the boats come and go ONE BY ONE, never as a group (Alex). Intro: on load they sail in from below the screen, one after
+   another, and come to rest in their places. Scroll: each holds its place on the screen until its turn, then sails off the top under its
+   own power, gathering way; order Tecnomar, Midnight, VanDutch. The rock keeps running (it owns transform; this owns translate);
+   the wake is drawn by the sea shader from each hull's own speed. Reduced motion: no intro, they ride with the page. */
+(function () { var hero = document.querySelector('.c-hero'); if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var by = function (c) { return hero.querySelector('.c-boat--' + c); };
+  var order = [by('tc'), by('me'), by('vd')].filter(Boolean);
+  // INTRO (art director, 2026-12-21): each boat comes in under way, holds its speed and throttles back late, then its own bow wave
+  // carries it a touch forward and lets it settle; the bow wave runs on as rings. Tecnomar, Midnight, VanDutch, each its own speed.
+  var plan = [{ st: 0, dur: 1900, D: .58 }, { st: 400, dur: 1750, D: .49 }, { st: 800, dur: 1600, D: .39 }];
+  var bez = function (x1, y1, x2, y2) { return function (x) { var lo = 0, hi = 1, t = x;   // cubic-bezier, solved by bisection
+    for (var i = 0; i < 24; i++) { t = (lo + hi) / 2; var cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t; if (cx < x) lo = t; else hi = t; }
+    return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t; }; };
+  var P = bez(.22, .61, .24, 1), t0 = Infinity, rung = [];
+  var go = function () { if (t0 === Infinity) t0 = performance.now(); };
+  var tcImg = order[0] && order[0].querySelector('.c-hull'); if (tcImg && tcImg.decode) tcImg.decode().then(go, go); else go(); setTimeout(go, 300);
+  window.__wakeCap = 1.6;                                    // a full wake on the way in
+  function surge(t) { if (t <= 0) return 0; if (t < 300) return Math.sin(t / 300 * Math.PI / 2);   // forward on its own wave, then settle
+    if (t < 900) return 1 - (1 - Math.cos(Math.PI * (t - 300) / 600)) / 2; return 0; }
+  function intro_(el, i, now, H) {
+    var q = plan[i], t = now - t0 - q.st; if (t0 === Infinity || t < 0) return q.D * H;
+    if (t < q.dur) return q.D * H * (1 - P(t / q.dur));
+    if (!rung[i]) { rung[i] = 1; var r = el.getBoundingClientRect(), x = r.left + r.width / 2, w = r.width;   // arrival: the bow wave runs on
+      if (window.__seaRing) { window.__seaRing(x, r.top + scrollY, .9);
+        setTimeout(function () { var m = el.getBoundingClientRect(), y = (m.top + Math.min(m.bottom, innerHeight)) / 2 + scrollY;
+          window.__seaRing(x - w * .55, y, .5); window.__seaRing(x + w * .55, y, .5); }, 120); } }
+    return -0.012 * H * surge(t - q.dur);
+  }
+  var capT = 0;
+  var logo = hero.querySelector('.c-name');
+  // HEADING (Alex, 2026-12-21): at rest, no way on, each lies carelessly across the water and wanders a little; when its turn comes
+  // it starts to turn its bow up a moment before it moves and straightens slowly while it gathers way. The intro brings them in
+  // straight, under way; once stopped they swing off to their careless lie.
+  var CARE = [-7, 9, -5], WAN = [[1.6, 11000, 0], [1.9, 13500, 2.1], [1.4, 9200, 4.2]];
+  var R0 = order.map(function (el) { return parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0; });
+  var sm = function (x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  (function tick(now) {
+    var y = Math.max(0, scrollY), H = innerHeight;
+    if (logo) logo.style.translate = '0 ' + Math.min(y, 0.25 * H).toFixed(1) + 'px';   // the name holds through the pin stop, then leaves with the page
+    if (y < hero.offsetHeight + H) order.forEach(function (el, i) {
+      var intro = intro_(el, i, now, H);
+      var s = (0.25 + i * 0.2) * H, d = Math.max(0, y - s);   // its turn to leave, after the pin stop (0.25 H, all at rest)
+      var off = 3 * d * d / (d + 0.12 * H);       // gathers way, then runs at ~4x the page
+      var q = plan[i], lie = t0 === Infinity ? 0 : sm((now - t0 - q.st - q.dur + 300) / 2800);   // swings off once stopped
+      var w = WAN[i], wan = w[0] * Math.sin(now / w[1] * 2 * Math.PI + w[2]);
+      var u = sm((y - s + 0.06 * H) / (0.34 * H));                     // its turn: bow comes up, slowly, as it gathers way
+      var straight = -R0[i], rest = straight + (CARE[i] + wan - straight) * lie;
+      el._yaw = rest + (straight - rest) * u;
+      el.style.rotate = el._yaw.toFixed(2) + 'deg';
+      var dx = 5 * Math.sin(now / (w[1] * 1.3) * 2 * Math.PI + w[2] + 1) * lie * (1 - u);   // a little drift sideways, no way on
+      el.style.translate = dx.toFixed(1) + 'px ' + (y - off + intro).toFixed(1) + 'px';   // y holds it on the screen until its turn
+    });
+    var end = t0 + 3300;                                        // settled; the wake's ceiling eases back to cruising over 0.8 s
+    if (now > end) window.__wakeCap = Math.max(1.25, 1.6 - .35 * Math.min(1, (now - end) / 800));
+    requestAnimationFrame(tick);
+  })(performance.now());
+})();
+</script>
+<script>
+/* C section 2: the entrance once, and the recording plays only while it is on screen (reduced motion: the poster stays) */
+(function () { var s = document.querySelector('.c-s2'); if (!s) return; var v = s.querySelector('video');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.isIntersecting && e.intersectionRatio > .15) s.classList.add('in');
+    if (rm) return;
+    if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause();
+  }); }, { threshold: [0, .15, .3] }).observe(s);
+})();
+</script>
+<script>
+/* C 01 and 03-07, one choreography (Alex, 2026-12-21): ON the pin stop the work floats up from low on the screen on its own, then each
+   line of words slides in from its own side one after another; it holds; then, still pinned, the words drift up and dissolve one by one
+   and the work rises a little and dissolves; only then does the section let go. Phone: no pin, it assembles as it comes up.
+   Reduced motion: everything in place. Recordings play only on screen. */
+(function () {
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secs = [].slice.call(document.querySelectorAll('.c-s2, .c-sec'));
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { [].slice.call(e.target.querySelectorAll('video')).filter(function (v) { return !v.closest('.sp, .cb-films'); }).forEach(function (v) {
+    if (rm) { return; } if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause(); }); }); }, { rootMargin: '30% 0px' });
+  secs.forEach(function (s) { io.observe(s); });
+  if (rm) { secs.forEach(function (s) { s.classList.add('in'); }); return; }
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+  var seg = function (p, a, b) { return eo(cl((p - a) / (b - a))); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var items = secs.map(function (s) { s.classList.add('in', 'scrub');
+    return { s: s, work: s.querySelector('.c-s2-film, .c-sec-work'), parts: [].slice.call(s.querySelectorAll('.c-s2-kick, .c-s2-t, .c-s2-lede:not(.cb-lede), .cb-marks, .cb-ledes')),
+      side: s.classList.contains('c-sec--rev') ? 1 : -1, last: null }; });
+  (function tick() {
+    var H = innerHeight, wide = innerWidth >= 1024;
+    items.forEach(function (it) {
+      var r = it.s.getBoundingClientRect(), key = Math.round(r.top) + ':' + H;
+      if (key === it.last || r.top > H * 1.2 || r.bottom < -H * .2) return; it.last = key;
+      var p = wide ? cl(-r.top / (H * .7)) : cl((H * .9 - r.top) / (H * .7));
+      var q = wide ? cl((-r.top - (r.height - H * 1.6)) / (H * .6)) : 0;   // the last 60vh of the pin, whatever its length
+      var f = seg(p, 0, .75), qf = sm((q - .25) / .75);
+      it.work.style.transform = 'translateY(' + ((1 - f) * H * .45 - qf * 100).toFixed(1) + 'px)';
+      it.work.style.opacity = (cl(f * 1.6) * (1 - qf)).toFixed(3);
+      // leaving is the entrance run backwards (Alex): straight back to the side it came from, no rise, the last in going first
+      var n = it.parts.length;
+      var st = n > 3 ? .1 : .14;   // four parts (07) step closer, so the last one still lands
+      it.parts.forEach(function (el, i) { var e = seg(p, .3 + i * st, .75 + i * st), x = sm((q - (n - 1 - i) * .12) / .55);
+        el.style.transform = 'translateX(' + (((1 - e) + x) * 80 * it.side).toFixed(1) + 'px)';
+        el.style.opacity = (e * (1 - x)).toFixed(3); });
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+<script>
+/* C section 3: the Inventory page live and WHOLE: the frame is as tall as the page (the copy has its vh fixed to a 900 px window, see
+   _build_inv.py), nothing scrolls inside; the wheel over it moves this page. Entrance by the scroll; the frame is cut at the menu's line
+   as it passes under it. Reduced motion: no entrance. */
+[].forEach.call(document.querySelectorAll('.c-s3'), function (s) {   // 02 Inventory and 04 Boat page, each a whole page
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 1024px)');
+  var frame = s.querySelector('.c-s3-frame'), site = s.querySelector('.c-s3-site'), txt = s.querySelector('.c-s3-txt');
+  var kick = txt.querySelector('.c-s2-kick'), t = txt.querySelector('.c-s2-t'), lede = txt.querySelector('.c-s2-lede'), dh = 0;
+  function size() { var w = wide.matches ? 1440 : 390, sc = frame.clientWidth / w; site.style.width = w + 'px';
+    var d = site.contentDocument; if (d && d.documentElement) { site.style.height = '900px'; dh = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); }
+    if (dh) { s.style.setProperty('--dh', dh + 'px'); site.style.height = ''; }
+    frame.style.setProperty('--sc', sc.toFixed(5)); frame.style.setProperty('--fh', ((dh || 5000) * sc).toFixed(1) + 'px'); }
+  site.addEventListener('load', function () { var d = site.contentDocument; size();
+    if (!d) return;
+    if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(d.body);
+    setTimeout(size, 1500); setTimeout(size, 4000); });
+  addEventListener('resize', size);
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !site.getAttribute('src')) site.src = site.dataset.src; }); }, { rootMargin: '100% 0px' }).observe(s);
+  var mast = document.querySelector('.mast-row') || document.querySelector('.mast');
+  var words = [];
+  if (!rm) { t.innerHTML = t.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' '); words = [].slice.call(t.querySelectorAll('.w')); }
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+  var seg = function (p, a, b) { return eo(cl((p - a) / (b - a))); };
+  (function tick() {
+    var r = s.getBoundingClientRect(), H = innerHeight;
+    if (r.top < H * 1.2 && r.bottom > -H * .2) {
+      // the frame simply scrolls away up, under the menu: no cut, no fade (Alex, 2026-12-21: "prosto uhodila, bez gradientov")
+      if (!rm) {
+        var p = cl((H - r.top) / (H * .95)), f = seg(p, .05, .8);
+        frame.style.transform = 'translateY(' + ((1 - f) * 140).toFixed(1) + 'px)'; frame.style.opacity = cl(f * 2.5).toFixed(3);
+        // as the frame's end passes, the words go back the way they came (Alex: "ne uezzhaet v storonu"): sideways, to the right,
+        // the last in going first, the title as one line
+        var o = cl((H * 1.22 - r.bottom) / (H * .5))   /* done while the words still hold their line, before the column lets go */, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+        var out = function (j) { return sm((o - j * .12) / .55); };
+        var put = function (el, a, b, x) { var e = seg(p, a, b); el.style.transform = 'translateX(' + (((1 - e) * 48) + x * 80).toFixed(1) + 'px)'; el.style.opacity = (e * (1 - x)).toFixed(3); };
+        put(kick, .25, .65, out(2)); var xt = out(1); words.forEach(function (w, i) { put(w, .32 + i * .08, .72 + i * .08, xt); }); put(lede, .5, .9, out(0));
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+});
+</script>
+<script>
+/* C 06, the phone strip (from B): the scroll runs it sideways through the hold of the pin; each page holds in the centre before the next
+   slides over; only the centre one plays; a click on a side screen scrolls to its stop. Phone: it runs as the chapter passes.
+   Reduced motion: four posters in a row, a click plays one. */
+(function () {
+  var S = document.querySelector('.c-sec--strip'); if (!S) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var track = S.querySelector('.sp-track'), its = [].slice.call(S.querySelectorAll('.sp')), vids = its.map(function (b) { return b.querySelector('video'); }), N = its.length;
+  var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); }, sm = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  var H = 0, W = 0, cx = 0, act = -1, f = 0;
+  function size() { var lab = parseFloat(getComputedStyle(track).getPropertyValue('--lab')) || 46;
+    H = track.clientHeight - lab; W = H * 480 / 1040; cx = track.clientWidth / 2;
+    its.forEach(function (b) { b.style.width = W.toFixed(1) + 'px'; b.style.height = H.toFixed(1) + 'px'; b.style.left = (cx - W / 2).toFixed(1) + 'px'; }); lay(f); }
+  function setAct(k) { if (k === act) return; act = k;
+    vids.forEach(function (v, i) { if (i === k) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause(); });   // no jump back to the start
+    its.forEach(function (b, i) { b.classList.toggle('on', i === k); b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
+  // every curve is smooth through the centre and between the stops (Alex: "ochen' grubo, net mjagkosti"): no |d|, no min()
+  var sa = function (d) { return Math.sqrt(d * d + 0.09) - 0.3; };                       // a soft |d|
+  var X = function (d) { var a = Math.abs(d), g = 0.56 * a + 0.652 * (1 - Math.exp(-1.1 * a)); return (d < 0 ? -g : g) * W; };
+  var Sc = function (d) { return 0.42 + 0.58 * Math.exp(-0.42 * sa(d) * sa(d) - 0.12 * sa(d)); };
+  function lay(f) { its.forEach(function (b, i) { var d = i - f;
+    b.style.transform = 'translate3d(' + X(d).toFixed(1) + 'px,0,0) scale(' + Sc(d).toFixed(4) + ')';
+    b.style.opacity = clamp(1 - 0.3 * sa(d), 0, 1).toFixed(3); b.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
+    b.tabIndex = Math.abs(d) < 2.5 ? 0 : -1; }); }
+  size(); addEventListener('resize', size);
+  var wide = function () { return innerWidth >= 1024; };
+  function stopY(i) { var top = S.getBoundingClientRect().top + scrollY, vh = innerHeight, span = S.offsetHeight - vh - vh * 1.3;
+    return top + vh * .7 + span * (0.1 + 0.8 * i / (N - 1)); }
+  its.forEach(function (b, i) { b.addEventListener('click', function () {
+    if (RM || !wide()) { f = i; lay(f); setAct(i); return; }
+    if (i === act) { var v = vids[i]; if (v.paused) v.play().catch(function () {}); else v.pause(); return; }
+    if (window.__lenis) window.__lenis.scrollTo(stopY(i), { duration: 1.2 }); else window.scrollTo({ top: stopY(i), behavior: 'smooth' }); }); });
+  if (RM) { lay(0); return; }
+  var fs = 0, lastT = 0;
+  (function tick(now) {
+    var r = S.getBoundingClientRect(), vh = innerHeight, dt = Math.min(0.05, ((now || 0) - lastT) / 1000) || 0.016; lastT = now || 0;
+    if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) { if (act !== -1) { vids.forEach(function (v) { v.pause(); }); act = -1; its.forEach(function (b) { b.classList.remove('on'); }); } }
+    else {
+      // desktop: the hold of the pin, between the 70vh assembly and the 60vh leaving; a short lead-in and lead-out, each page holds
+      var p = wide() ? clamp((-r.top - vh * .7) / Math.max(1, r.height - vh * 2.3), 0, 1) : clamp((vh * .7 - r.top) / Math.max(1, r.height), 0, 1);
+      // each page holds a short moment, the change spreads over most of the step on a soft curve, and the strip follows the scroll
+      // through a damper so a wheel's steps never reach the screens
+      var g = clamp((p - 0.06) / 0.88, 0, 1) * (N - 1), k0 = Math.min(N - 2, Math.floor(g)), t = g - k0;
+      var u = clamp((t - 0.12) / 0.76, 0, 1); f = k0 + u * u * u * (u * (u * 6 - 15) + 10);
+      fs += (f - fs) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(f - fs) < 0.0005) fs = f;
+      lay(fs);
+      var on = wide() ? (-r.top > vh * .45 && -r.top < r.height - vh * 1.3) : (r.top < vh * .6 && r.bottom > vh * .4);
+      setAct(on ? Math.round(fs) : -1);
+    }
+    requestAnimationFrame(tick);
+  })(performance.now());
+})();
+</script>
+<script>
+/* C 07, the brand pages: on the pin, one screen of scroll per brand. Each brand holds for the first 40% of its screen, then the next
+   film fills the frame from its foot up, the lede leaves upward as one line and the next rises in, its mark lights. Nothing changes
+   unless the visitor scrolls; a mark scrolls to its brand. Only the films on screen play. Reduced motion: a mark swaps at once. */
+(function () {
+  var S = document.querySelector('.c-sec--brands'); if (!S) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var films = [].slice.call(S.querySelectorAll('.cb-film')), marks = [].slice.call(S.querySelectorAll('.cb-mark')), ledes = [].slice.call(S.querySelectorAll('.cb-lede')), N = films.length;
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var wide = function () { return innerWidth >= 1024; };
+  function src(v) { if (!v.getAttribute('src')) v.src = wide() ? v.dataset.src : (v.dataset.srcM || v.dataset.src); }
+  function paint(f) {
+    films.forEach(function (v, i) { if (i) { var c = cl(f - (i - 1)); v.style.clipPath = 'inset(' + ((1 - c) * 100).toFixed(2) + '% 0 0 0)'; } });
+    ledes.forEach(function (l, j) { var d = f - j, a, y;
+      if (d >= 0) { a = 1 - sm(d / 0.45); y = -sm(d / 0.45) * 22; } else { a = sm((d + 0.55) / 0.45); y = (1 - a) * 22; }
+      l.style.opacity = a.toFixed(3); l.style.transform = 'translateY(' + y.toFixed(1) + 'px)'; l.style.visibility = a > 0.01 ? '' : 'hidden'; });
+    var k = Math.min(N - 1, Math.round(f));
+    marks.forEach(function (m, j) { m.classList.toggle('on', j === k); m.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+  }
+  var playing = [];
+  function play(on, f) { films.forEach(function (v, i) { var want = on && Math.abs(i - f) < 1.01;
+    if (want) { src(v); if (v.paused) v.play().catch(function () {}); } else if (!v.paused) v.pause(); }); }
+  function stopY(i) { var top = S.getBoundingClientRect().top + scrollY, vh = innerHeight;
+    if (!wide()) return top + (S.offsetHeight - vh) * (i + 0.2) / N;
+    return top + vh * .7 + (S.offsetHeight - vh * 2.3) * (i + 0.2) / N; }
+  var fRM = 0;
+  marks.forEach(function (m, i) { m.addEventListener('click', function () {
+    if (RM) { fRM = i; paint(i); play(true, i); return; }
+    if (window.__lenis) window.__lenis.scrollTo(stopY(i), { duration: 1.4 }); else window.scrollTo({ top: stopY(i), behavior: 'smooth' }); }); });
+  paint(0);
+  if (RM) { films.forEach(function (v) { src(v); }); return; }
+  var fs = 0, lastT = 0;
+  (function tick(now) {
+    var dt = Math.min(0.05, (now - lastT) / 1000) || 0.016; lastT = now;
+    var r = S.getBoundingClientRect(), vh = innerHeight, near = r.bottom > -vh * 0.2 && r.top < vh * 1.2;
+    if (near) {
+      var p = wide() ? cl((-r.top - vh * .7) / Math.max(1, r.height - vh * 2.3)) : cl(-r.top / Math.max(1, r.height - vh));
+      var g = p * N, i = Math.min(N - 1, Math.floor(g)), t = g - i;
+      var f = i < N - 1 ? i + sm((t - 0.4) / 0.6) : N - 1;           // each brand holds the first 40% of its screen
+      fs += (f - fs) * (1 - Math.exp(-dt * 5)); if (Math.abs(f - fs) < 0.0005) fs = f;
+      paint(fs);
+    }
+    play(near && r.top < vh * 0.9 && r.bottom > vh * 0.1, fs);
+    requestAnimationFrame(tick);
+  })(performance.now());
+})();
+</script>
+<script src="../fx/mobile-chrome.js?v=5" defer></script>
 <script>
 /* the footer's own height sets how far it sinks into the shore, so it lands on the surf at any width */
 (function () { var f = document.querySelector('.foot'), r = document.documentElement;

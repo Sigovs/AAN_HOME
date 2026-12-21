@@ -31,7 +31,7 @@ fer_html = ''
 for i, f in enumerate(FER):
     fer_html += ('<article class="pf2-fer-item"><a class="pf2-fig" href="%s" data-slug="%s"><figure><img alt="%s website" src="media/featured/%s.webp" width="1440" height="900"></figure></a>'
                  '<div class="pf2-fact"><p class="pf2-plate"><span class="pf2-no">%02d</span><span class="pf2-pname">%s</span></p><h3>%s</h3><p>%s</p>'
-                 '<a class="dx-go" href="%s" data-slug="%s"><span>View Project</span><i class="dx-ring">%s</i></a></div></article>') % (f[4], f[0], f[1], f[0], i + 1, f[2], f[1], f[3], f[4], f[0], CHEV)
+                 '<a class="dx-go" href="%s" data-slug="%s"><span>View Project</span><i class="dx-ring">%s</i></a></div></article>') % (f[4], f[0], f[1], f[0], i + 1, f[1], f[1], f[3], f[4], f[0], CHEV)
 
 # the project panel's data: one entry per project, in the page's order (own, the Ferrari four, then the archive)
 PD = {}

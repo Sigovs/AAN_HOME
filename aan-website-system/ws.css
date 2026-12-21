@@ -167,10 +167,10 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
 .ws-tag { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1); pointer-events: none; }
 .ws-lead { position: absolute; left: 0; bottom: 0; width: 80px; height: 80px; overflow: visible; }
 .ws-lead polyline { fill: none; stroke: var(--ws-tx); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 4; opacity: 0; transition: opacity .3s ease; }
-.ws-plate { position: absolute; left: 86px; top: -84px; display: grid; justify-items: start; gap: 7px; margin: 0; white-space: nowrap; opacity: 0; translate: 0 6px; transition: opacity .3s ease .25s, translate .4s cubic-bezier(.3, .8, .3, 1) .25s; }
+.ws-plate { position: absolute; left: 86px; top: -84px; display: grid; justify-items: start; gap: var(--s-2); margin: 0; white-space: nowrap; opacity: 0; translate: 0 6px; transition: opacity .3s ease .25s, translate .4s cubic-bezier(.3, .8, .3, 1) .25s; }
 .ws-plate small { color: var(--ws-tx-2); font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; }
 .ws-plate small b { color: var(--ws-tx); font-weight: 400; }
-.ws-pill { padding: 6px 10px 5px; border-radius: 3px; background: var(--ws-tx); color: var(--ws-ground); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.ws-pill { padding: var(--s-2) var(--s-3) var(--s-1); border-radius: 3px; background: var(--ws-tx); color: var(--ws-ground); font: 700 14px/1 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
 /* the line starts at the car with a small open ring */
 .ws-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 1px solid var(--ws-tx); border-radius: 50%; opacity: 0; transition: opacity .2s ease; }
 .is-tagged .ws-dot, .is-tagged .ws-lead polyline { opacity: 0.9; }
@@ -181,9 +181,9 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
 /* scene 2: over each car a small triangle with its ID lights up, one after another, from the lead car outwards */
 .ws-marks { position: absolute; left: 0; top: 0; }
 .ws-tick, .ws-cell { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1); pointer-events: none; }
-.ws-tick { display: grid; justify-items: center; gap: 6px; width: 0; translate: 0 -100%; }
+.ws-tick { display: grid; justify-items: center; gap: var(--s-2); width: 0; translate: 0 -100%; }
 .ws-tick::before { content: ""; order: 2; width: 18px; height: 14px; background: var(--ws-tx); filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8)); clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: 0; translate: 0 -6px; transition: opacity .2s ease, translate .3s cubic-bezier(.3, .9, .3, 1); }
-.ws-tick b { order: 1; padding: 5px 7px 4px; border-radius: 3px; background: rgba(10, 10, 12, 0.82); color: #f2efe8; font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.12em; white-space: nowrap; opacity: 0; transition: opacity .2s ease .1s; }
+.ws-tick b { order: 1; padding: var(--s-1) var(--s-2) var(--s-1); border-radius: 3px; background: rgba(10, 10, 12, 0.82); color: #f2efe8; font: 400 14px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: 0.12em; white-space: nowrap; opacity: 0; transition: opacity .2s ease .1s; }
 .ws-tick.is-on::before { opacity: 1; translate: 0 0; }
 .ws-tick.is-on b { opacity: 1; }
 .is-table .ws-tick { opacity: 0; }
@@ -195,14 +195,14 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
 
 /* scene 3: each bay a cell of the table, its number and status set flush left; the status as a pill: filled when
    available, outlined when pending, struck when sold. The words carry the meaning, not a colour */
-.ws-cell { display: grid; gap: 7px; justify-items: start; margin: 0; color: var(--ws-tx); opacity: 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .25s ease; white-space: nowrap; }
+.ws-cell { display: grid; gap: var(--s-2); justify-items: start; margin: 0; color: var(--ws-tx); opacity: 0; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .25s ease; white-space: nowrap; }
 .ws-cell b { color: var(--ws-tx-2); font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; }
 /* the status as plain words in the table's one face: white when available, grey when pending, grey and struck when
    sold. No pills: the only filled block is the hovered row's, and the plate's */
-.ws-cell span { padding: 4px 0 3px; font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ws-tx); transition: background-color .25s ease, color .25s ease, padding .25s ease; }
+.ws-cell span { padding: var(--s-1) 0 3px; font: 500 14px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ws-tx); transition: background-color .25s ease, color .25s ease, padding .25s ease; }
 .ws-cell .is-pending { color: var(--ws-tx-2); }
 .ws-cell .is-sold { color: var(--ws-tx-2); text-decoration: line-through; text-decoration-thickness: 1px; }
-.ws-cell.is-hot span { padding: 4px 7px 3px; background: #fff; color: #000; text-decoration: none; }
+.ws-cell.is-hot span { padding: var(--s-1) var(--s-2) 3px; background: #fff; color: #000; text-decoration: none; }
 .is-table .ws-cell { opacity: 1; transition: transform 1.6s cubic-bezier(.62, 0, .22, 1), opacity .4s ease calc(1.5s + var(--i) * 40ms); }
 .ws-cell.is-lead b { color: var(--ws-tx); }
 .ws-cell.is-lead b::before { content: "\25B2  "; color: var(--gold); }
@@ -227,7 +227,7 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
 /* one structure for both plates: three equal columns, a small grey caption over a large value; the marked cell (by
    inversion) always on the right; one full-width line below */
 .ws-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #fff; border-bottom: 1px solid #fff; }
-.ws-cells > span { display: grid; align-content: space-between; gap: 8px; box-sizing: border-box; height: 80px; padding: 10px 12px 11px; background: #000; overflow: hidden; }      /* one fixed height in both states: nothing jumps */
+.ws-cells > span { display: grid; align-content: space-between; gap: var(--s-2); box-sizing: border-box; height: 80px; padding: var(--s-3) var(--s-3) var(--s-3); background: #000; overflow: hidden; }      /* one fixed height in both states: nothing jumps */
 .ws-cells em { color: rgba(255, 255, 255, 0.64); font-style: normal; }
 .ws-cells b { font: 500 28px/0.9 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
 .ws-cells strong { font-weight: 500; line-height: 1.15; }
@@ -237,7 +237,7 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
 .ws-cells .ws-st.is-pending em { color: rgba(255, 255, 255, 0.64); }
 .ws-cells .ws-st.is-sold { background: #000; color: rgba(255, 255, 255, 0.64); }
 .ws-cells .ws-st.is-sold strong { text-decoration: line-through; }
-.ws-vin { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center; box-sizing: border-box; height: 38px; padding: 0 12px; }
+.ws-vin { display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--s-3); align-items: center; box-sizing: border-box; height: 38px; padding: 0 var(--s-3); }
 .ws-vin em { color: rgba(255, 255, 255, 0.64); font-style: normal; }
 .ws-vin code { font: inherit; letter-spacing: 0.1em; }
 .is-table .ws-sum.is-hidden { opacity: 0; transition: opacity .35s ease 0s; }
@@ -278,7 +278,7 @@ html:not([data-v2]) .ws-baylit { background: rgba(47, 155, 255, 0.16); box-shado
    marked one (Available / Status) first, inverted ink with a yellow bar; the rest of the plate as before ---------- */
 html:not([data-v2]) .ws-sum, html:not([data-v2]) .ws-card { border-color: #111; background: #fbfaf7; color: #111; }
 html:not([data-v2]) .ws-cells { grid-template-columns: 1fr; background: #111; border-bottom-color: #111; }
-html:not([data-v2]) .ws-cells > span { height: 80px; padding: 14px 20px 14px; background: #fbfaf7; }
+html:not([data-v2]) .ws-cells > span { height: 80px; padding: var(--s-4) var(--s-5) var(--s-4); background: #fbfaf7; }
 html:not([data-v2]) .ws-cells em, html:not([data-v2]) .ws-vin em { color: #5d5b56; }
 html:not([data-v2]) .ws-cells b, html:not([data-v2]) .ws-cells strong { font: 600 24px/1 'Zalando Sans Expanded', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 html:not([data-v2]) .ws-cells strong { font-size: 16px; line-height: 1.15; }
@@ -286,23 +286,23 @@ html:not([data-v2]) .ws-cells .ws-st { order: -1; position: relative; background
 html:not([data-v2]) .ws-cells .ws-st::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
 html:not([data-v2]) .ws-cells .ws-st em { color: rgba(251, 250, 247, 0.7); }
 html:not([data-v2]) .ws-cells .ws-st.is-pending, html:not([data-v2]) .ws-cells .ws-st.is-sold { background: #111; color: #fbfaf7; }
-html:not([data-v2]) .ws-vin { grid-template-columns: 1fr; grid-template-rows: auto auto 48px; row-gap: 8px; height: auto; padding: 14px 20px 0; }
+html:not([data-v2]) .ws-vin { grid-template-columns: 1fr; grid-template-rows: auto auto 48px; row-gap: var(--s-2); height: auto; padding: var(--s-4) var(--s-5) 0; }
 html:not([data-v2]) .ws-vin code { font: 500 16px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.04em; }
-html:not([data-v2]) .ws-vin em:last-child { align-self: center; margin: 0 -20px; padding: 0 20px; border-top: 1px solid #111; line-height: 47px; }
+html:not([data-v2]) .ws-vin em:last-child { align-self: center; margin: 0 -20px; padding: 0 var(--s-5); border-top: 1px solid #111; line-height: 47px; }
 html:not([data-v2]) .ws-sum .ws-vin code { font: 600 24px/1 'Zalando Sans Expanded', system-ui, sans-serif; }
 
 /* ---------- the plate, version 3: a departure board. Separate black tiles in a row, the night ground showing
    between them, no hairlines; the marked tile first, its value in yellow; 'Sample data' under the board ---------- */
 html[data-v3] .ws-sum, html[data-v3] .ws-card { display: flex; gap: 2px; border: 0; background: none; overflow: visible; }
 html[data-v3] .ws-cells, html[data-v3] .ws-sum-t { display: flex; gap: 2px; background: none; border: 0; }
-html[data-v3] .ws-cells > span, html[data-v3] .ws-vin { height: 96px; padding: 12px 16px; background: #000; }
+html[data-v3] .ws-cells > span, html[data-v3] .ws-vin { height: 96px; padding: var(--s-3) var(--s-4); background: #000; }
 html[data-v3] .ws-cells > span { width: 132px; }
 html[data-v3] .ws-cells .ws-st { order: -1; width: 140px; background: #000; color: #fff; }
 html[data-v3] .ws-cells .ws-st em { color: rgba(255, 255, 255, 0.64); }
 html[data-v3] .ws-cells .ws-st b, html[data-v3] .ws-cells .ws-st strong { color: var(--gold); text-decoration: none; }
 html[data-v3] .ws-cells > span:first-child { width: 180px; }      /* the same tile widths in both states */
 html[data-v3] .ws-cell span { font: 600 16px/1 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.03em; }
-html[data-v3] .ws-cell.is-hot span { padding: 4px 4px 3px; }      /* the narrow bays of the nose-up lot: the version's condensed face */
+html[data-v3] .ws-cell.is-hot span { padding: var(--s-1) var(--s-1) 3px; }      /* the narrow bays of the nose-up lot: the version's condensed face */
 html[data-v3] .ws-cells b, html[data-v3] .ws-cells strong, html[data-v3] .ws-sum .ws-vin code { font: 600 24px/1 'Big Shoulders Display', 'Zalando Sans Expanded', system-ui, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
 html[data-v3] .ws-vin { position: relative; display: grid; grid-template-columns: 1fr; align-content: space-between; width: 200px; }
 html[data-v3] .ws-card .ws-vin code { font: 500 16px/1 'Roboto Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
@@ -310,7 +310,7 @@ html[data-v3] .ws-vin em:last-child { position: absolute; right: 0; top: calc(10
 
 /* COMPACT (Alex, 2026-12-17: "etot blok s ciframi bolee kompaktnyj"): the count and the bay ticket in v2 narrower (v3's departure board keeps its own)
    (ws.js: 480 px at most), the cells lower, the figures smaller; captions stay at 14 px */
-html[data-v2]:not([data-v3]) .ws-cells > span { height: 58px; gap: 4px; padding: 8px 10px 9px; }
+html[data-v2]:not([data-v3]) .ws-cells > span { height: 58px; gap: var(--s-1); padding: var(--s-2) var(--s-3) var(--s-2); }
 html[data-v2]:not([data-v3]) .ws-cells b { font-size: 21px; }
 html[data-v2]:not([data-v3]) .ws-cells strong { line-height: 1.05; }
-html[data-v2]:not([data-v3]) .ws-vin { height: 30px; padding: 0 10px; column-gap: 10px; }
+html[data-v2]:not([data-v3]) .ws-vin { height: 30px; padding: 0 var(--s-3); column-gap: var(--s-3); }
