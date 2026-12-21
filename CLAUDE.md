@@ -270,4 +270,25 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   (bare screens, centre largest, scroll runs it sideways, holds per page, only the centre plays). The hero phone must never cover the
   active pill or the boat ("perekryli aktiv"): it sits in the empty water under the buttons. A wide screen cut the zoomed hero film:
   .ch-stage's mask clips to its box, so the stage spans the full width (content box unchanged).
+  ONE FRAME (Alex, 2026-12-21, angry, "povtorjajushchajasja oshibka ... vsegda est' vylezajushchie bloki"): every section sits in the
+  box of THE BRANDS, the same left, right, top and foot lines at ANY window size. B: --F (width) / --FH (height) in _build_b.py; the
+  brands stage, the chapters (words + work), the close and the shore all use them; the rail sits in a 72 px margin outside; the hero
+  phone stands on the foot line. Before showing, measure every section's edges at 1280x720, 1366x768, 1440x900, 1512x860, 1728x1000, 1920x1080.
+  Version switch (2026-12-21): quiet A / B in the bottom right corner of the case page (.pm-vs, list V in prestige-marine.html,
+  B inherits it through _build_b.py; keeps ?sea). NEXT: a "FINALE" version from Alex's own idea (add it to V). Once the finale is
+  Alex then: the new one is called C, not "finale" (prestige-marine-c.html, hand-edited copy of B, in the switch), built SECTION BY
+  SECTION from the hero down. When C is done, A and B are deleted.
+  DONE (Alex, 2026-12-21: "udaljaj A, B ... delaj C osnovnoj"): A, B, _build_b*.py and the A/B/C switch deleted; C is now
+  portfolio/prestige-marine.html, the one case page. 02 Inventory and 04 Boat page are whole site pages in tall frames (copies built by
+  portfolio/_build_inv.py; rebuild when the Marine site changes); 06 is the phone strip from B; every chapter's words leave sideways,
+  back the way they came; the boats lie carelessly at rest and straighten slowly as they get under way.
+  C hero (2026-12-21): the same sea as A/B; Prestige Marine logo centred on top (the vector "Prestige" script from prestige_logo.svg
+  + MARINE set in Archivo 300, since the only Marine logo file is a 222 px PNG); three hulls centred at the foot (VD 40.2, ME 52,
+  Iguana; one scale by length), only their bow halves on screen on arrival ("snizu na polovinu"), rocking out of step; scroll brings them up whole.
+  C hero motion (2026-12-21): the boats come and go ONE BY ONE, never as a group ("po odnoj, po otdel'nosti"): on load they sail in from
+  below one after another (Tecnomar, Midnight, VanDutch); on scroll each holds until its turn, then sails off the top under its own power,
+  each WITH THE SITE'S WAKE ("so sledom kak na website": marine_blue.js trail ported into C's sea shader, per hull, from its own speed).
+  No boat or stern may show on section 2. Seabed shadow only, no reflections. PIN STOP ON EVERY SECTION (hero: all at rest for 0.25
+  screen; section 2 holds 70vh). LENIS ON EVERY PAGE of the site: built in fx/mobile-chrome.js (loaded by every page), skipped under
+  reduced motion and while html/body is overflow hidden; a page that builds its own keeps it.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

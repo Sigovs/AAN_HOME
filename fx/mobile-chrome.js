@@ -28,3 +28,23 @@
     label();
   }
 })();
+
+/* LENIS ON EVERY PAGE (Alex's standing rule: "LENIS dobav' po vsemu sajtu"). Loaded from here because every page loads this file.
+   A page that builds its own (the Prestige Marine case pages) keeps it. Not under reduced motion. anchors on; nested scrollers
+   (panels, lists) keep their own wheel; while a menu or panel locks the page (overflow hidden on html/body) Lenis leaves the wheel alone. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var me = document.currentScript && document.currentScript.src, base = me ? me.replace(/mobile-chrome\.js.*$/, '') : 'fx/';
+  var locked = function () { var h = getComputedStyle(document.documentElement).overflowY, b = getComputedStyle(document.body).overflowY; return h === 'hidden' || b === 'hidden'; };
+  function start() {
+    if (window.__lenis || !window.Lenis) return;
+    window.__lenis = new Lenis({ anchors: true, autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, allowNestedScroll: true,
+      virtualScroll: function () { return !locked(); } });
+  }
+  function go() {
+    if (window.__lenis || document.documentElement.classList.contains('lenis')) return;
+    if (window.Lenis) return start();
+    var s = document.createElement('script'); s.src = base + 'lenis.min.js?v=1'; s.onload = start; document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else setTimeout(go, 0);
+})();

@@ -150,3 +150,9 @@ body.home footer:not(.foot) .footer-main a { color: rgba(255, 255, 255, 0.58) !i
    the same place. */
 html { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Lenis, on every page (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
