@@ -238,4 +238,36 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Hero film re-recorded: under CDP virtual time the site's WebGL sea froze (rVFC never fires, seeks never finish), so the recording
   feeds the shader the sea video's own frames (texImage2D patched, frames served via route fulfil, 25 fps mapped to 30); boat entry
   slowed to 0.45x (WAAPI playbackRate on the hull), the pointer picks a pill every 4 s; loop 16 s = two water periods.
+  2026-12-19: the boat in chapters 03-06 is the VanDutch 56, the one boat page with a FILM in its hero (Alex: "lodku VDP s video
+  na hero"; added to the Marine site for this: boats.json "film", brand-vd-56 footage). Search now ends by opening her page; VDP,
+  Inquire and the phone are her page. The brand slider sits in a FRAME the size of the chapters' recordings, centred (Alex:
+  "razmerom kak i drugie, po centru, ves' slider"); then "po bol'she": the creative director's rule, the whole container at the
+  films' 16:9 (1210 x 681 at 1440), centred, one inner inset, ring on the frame's centre; desktop only, the phone keeps it full screen.
+  07 is now the Inventory as ONE TALL STRIP (Alex: "2-3 ekrana po dline", "ostavim kak osnovnoj"): window kept at 1440x900 so the
+  site's vh stays true, 2700 px captured below it (captureBeyondViewport), the strip travels the page inside; the frame arrives on
+  the frames' top line, the pin carries it up to the foot line, the words hold. Only pages without pinned sections can be shown
+  this way (brand page and About come out empty). Every clip must be H.264 High yuv420p (rec-pages was 4:4:4, Safari can't play it).
+  Close of the page (Alex, 2026-12-19: "my ih vrode vezde ubrali", "ispol'zuj pills"): NO ice cards anywhere; words plain on the water,
+  every label a pill (the hero's .chip). Kit in the chapters' columns: title + the two "Aa" on the left, the palette as one frame of four
+  bands on the right, facts below a hairline. Hero (Alex: "dobav' mobile version, floating"): the phone home (dev-phone-home.mp4, 16 s,
+  a tap per pill every 4 s) floats over the frame's lower left corner; it swims up from under the screen, turned, and lands with the frame
+  (one motion with the settle); thin bezel ("okantovku potonshe"); desktop only. Leaving, the hero's layers part (phone fastest, frame, words lag and fade),
+  never the whole stage as one block ("ujezd po otdel'nosti"). The exit is STRAIGHT UP, never sideways ("ujezd ne v bok, eto ploho ochen'"):
+  layers part (chip, title, caption, film, phone), but a TITLE leaves as one line (scattered words read as broken type).
+  Review by art + creative directors and a senior front-end (2026-12-19, both directors 6.5/10). Applied: Pantone slogan line and the brand
+  kicker's second phrase cut; headlines without the "every boat" formula (In stock now. / Nine boats to one. / The VanDutch 56. / Inquire,
+  the boat already chosen. / Nine boats, one page.); no dead sea screens (06 devices arrive as it comes in and part as it leaves, --len 150vh;
+  Pantone words come with the scene); nothing crosses the menu (stages fade under the header line, tied to the screen via --st); 04 cover
+  fills BELOW the header; reduced-motion desktop fixed; phone films 480x1040 (21.7 -> 9.8 MB); dead CSS removed. Open for Alex: order
+  (07 after 02, Pantone into the close), zoom only on hero + 04, 05 into 04, larger settled frames, phone recordings on the phone. Brand slider timer now 2 s ("interval koroche"; was 3 s). Recording note: the
+  Marine sea is WebGL; launch Chromium on the GPU (--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist): SwiftShader gives 2 fps.
+  Variant B for comparison (Alex, 2026-12-20: "sdelaj otdel'noj stranicej posmotrim"): portfolio/prestige-marine-b.html, built from
+  the main page by portfolio/_build_b.py (+ _build_b_strip06.py), with all seven review changes and no pills (labels as plain tracked capitals). Not linked from
+  the portfolio yet; the main page is unchanged until Alex picks.
+  B notes (Alex, 2026-12-20): the hero's and 05's entrances were "ochen' slaboje"; 06 (device desk) "slaboje, ochen', peredelaj sovsem".
+  Now: hero = a thin horizon line of the site draws out on the sea, rings at its ends, opens to the full frame; 05 = the boat's film waits
+  fixed and the chapter's edge uncovers it, holds full screen, then sets, words after the frame (never covered by it); 06 = P6 phone strip
+  (bare screens, centre largest, scroll runs it sideways, holds per page, only the centre plays). The hero phone must never cover the
+  active pill or the boat ("perekryli aktiv"): it sits in the empty water under the buttons. A wide screen cut the zoomed hero film:
+  .ch-stage's mask clips to its box, so the stage spans the full width (content box unchanged).
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
