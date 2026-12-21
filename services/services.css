@@ -45,7 +45,7 @@ h1, p { margin: 0; }
 .plate { display: inline-flex; align-items: center; justify-content: center; height: 44px; color: #fff; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 .plate--line { width: 48px; border: 1px solid var(--line); }
 .plate--line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
-.plate--blue { gap: 10px; padding: 0 24px; background: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.plate--blue { gap: 10px; padding: 0 24px; background: var(--blue); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
 .plate--blue:hover { background: #fff; color: var(--blue); }
 .burger { display: none; }
 

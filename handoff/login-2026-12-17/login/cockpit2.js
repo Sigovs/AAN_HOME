@@ -359,6 +359,9 @@
     var od = [lx * P * 1.0 + seat.x - bx, ly * P * 0.6 + seat.y - by + breath], sd = 1 + Math.abs(lean.x) * 0.009;
     var op = [lx * P * 2.8, ly * P * 1.5], sp = 1.12;
     var ay = lean.x * 1.3, ax = -lean.y * 0.9, az = rockR + lean.x * 0.25, rs = ZOOM;
+    // a wide desktop (past 16:9) fits the photo by its WIDTH, so the zoom-out would open dark bands at both sides with a
+    // visible edge: the photo is never narrower than the screen
+    rs = Math.max(rs, box.w / (1672 * Math.max(box.w / 1672, box.h / 941)));
     // THE PHONE (portrait): the photo fills the height, a touch over-scanned (a zoom-out would open dark bands above and
     // below), the helmet is brought to the middle and lifted into the upper half, above the form; no lift patches there
     var PORT = box.w < box.h * 0.9;

@@ -152,7 +152,7 @@ footer .footer-main p, footer .footer-main a { font-size: 14px; }
   }
   header .navigation-login .login-btn::before { background: #004994; }
   header .navigation-login .login-btn svg { display: block; margin: 0 10px 0 0; }
-  header .navigation-login .login-btn span { width: auto; font-size: inherit; letter-spacing: inherit; margin-right: -0.12em; }
+  header .navigation-login .login-btn span { width: auto; font-size: inherit; letter-spacing: 0; margin-right: 0; }
   header .navigation-login .login-btn:hover,
   header .navigation-login .login-btn:focus-visible { color: #004994; }
   header .navigation-login .login-btn:hover::before,
