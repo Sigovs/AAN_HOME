@@ -531,6 +531,46 @@ html.rm .c-boat { animation: none; }
   .c-kit { aspect-ratio: auto; }
   .c-pal { min-height: 220px; grid-template-columns: repeat(2, 1fr); }
 }
+/* ===== the tablet insert between 07 and 08 (art director, approved by Alex 2026-12-21: "delaj"): no number, no words column.
+   The About page recorded on a landscape tablet (1180 x 820), flat and frontal, over the page's own film blurred down to the sea.
+   Desktop: the tablet's body is exactly the brands' frame height, so it stands on the same top and foot lines; one label under
+   its left edge. Enter: the film is already there and the section's edge uncovers it; the tablet rises in (.94 -> 1) and lands,
+   its recording starts, the label comes last. Pin stop. Leave straight up: label, tablet, then the film with the section's edge. */
+.c-tab { position: relative; z-index: 3; height: calc(100svh + 210vh); overflow: clip; color: #fff; pointer-events: none;
+  --bz: clamp(8px, .8vw, 14px); }
+.c-tab-in { position: sticky; top: 0; height: 100svh; }
+.c-tab-bg { position: absolute; inset: 0; background: #06505c url(media/case/prestige-marine/about-blur.webp) center / cover; will-change: transform; }
+.c-tab-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the stage fades under the header's line, like every other stage: nothing crosses the menu */
+.c-tab-box { position: absolute; inset: 0; display: grid; place-items: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--top) - 24px), #000 var(--top));
+          mask-image: linear-gradient(to bottom, transparent calc(var(--top) - 24px), #000 var(--top)); }
+.c-tab-stage { position: relative; }
+/* the body: a thin bezel the colour of the hero phone's, its hairline edge, no shadow */
+.c-tab-dev { position: relative; box-sizing: border-box; padding: var(--bz); border-radius: calc(var(--bz) * 2.4); background: #081a26;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); transform-origin: 50% 100%; will-change: transform, opacity; }
+.c-tab-scr { position: relative; aspect-ratio: 1180 / 820; border-radius: calc(var(--bz) * 1.3); overflow: hidden; background: #0c3a4c; }
+.c-tab-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-tab-lab { position: absolute; left: 0; margin: 0; white-space: nowrap; will-change: transform, opacity; }
+@media (min-width: 1024px) {
+  .c-tab { margin-top: -60svh; }            /* its edge starts to come up as the brands start to leave */
+  .c-tab + .c-sec { margin-top: -70svh; }   /* 08 gathers while the film's edge is still going up: no screen of film alone */
+  /* the body's height is the brands' frame height: (--F less the column gap) x 919 / 1362, at 1440 / 900 */
+  .c-tab-dev { --tabH: calc((var(--F) - var(--s-6)) * 919 / 1362 / 1.6); height: var(--tabH);
+    width: calc((var(--tabH) - 2 * var(--bz)) * 1180 / 820 + 2 * var(--bz)); }
+  .c-tab-lab { top: calc(100% + var(--s-4)); }
+}
+@media (max-width: 1023px) {
+  .c-tab { height: calc(100svh + 130vh); }
+  .c-tab-bg { background-image: url(media/case/prestige-marine/about-blur-m.webp); }
+  .c-tab-dev { width: calc(100vw - 48px); }
+  .c-tab-lab { bottom: calc(100% + var(--s-4)); }
+}
+/* reduced motion: one still screen, the blurred poster, the tablet on the About intro poster, the label in place */
+html.rm .c-tab { height: 100svh; margin-top: 0; }
+html.rm .c-tab + .c-sec { margin-top: 0; }
+html.rm .c-tab-in { position: relative; }
+html.rm .c-tab-bg video { display: none; }
 </style>
 </head>
 <body class="pf-body pm-body">
@@ -708,6 +748,20 @@ html.rm .c-boat { animation: none; }
         <video class="cb-film" data-i="1" data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-label="Tecnomar for Lamborghini 63: the opening film of its brand page on the site"></video>
         <video class="cb-film" data-i="2" data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-label="VanDutch: the opening film of its brand page on the site"></video>
         <video class="cb-film" data-i="3" data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-label="Iguana Yachts: the opening film of its brand page on the site"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- the tablet insert (art director, approved by Alex 2026-12-21), unnumbered: the About page recorded on a landscape tablet,
+       over the About film itself, blurred and darkened to the sea (about-blur*.mp4, made from the site's about-hero-cut) -->
+  <section class="c-tab" aria-label="The About page on a tablet">
+    <div class="c-tab-in">
+      <div class="c-tab-bg" aria-hidden="true"><video data-src="media/case/prestige-marine/about-blur.mp4" data-src-m="media/case/prestige-marine/about-blur-m.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
+      <div class="c-tab-box">
+        <div class="c-tab-stage">
+          <div class="c-tab-dev"><div class="c-tab-scr"><video data-src="media/case/prestige-marine/tab-about.mp4" poster="media/case/prestige-marine/tab-about-0.webp" muted loop playsinline preload="none" width="1180" height="820" aria-label="The About page on a tablet, recorded from the site: Land, Air and now Sea over the film, then How Prestige Marine began and A division of Prestige Imports"></video></div></div>
+          <p class="c-s2-kick c-tab-lab">About</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1606,6 +1660,55 @@ html.rm .c-boat { animation: none; }
     play(near && r.top < vh * 0.9 && r.bottom > vh * 0.1, fs);
     requestAnimationFrame(tick);
   })(performance.now());
+})();
+</script>
+<script>
+/* the tablet insert: the blurred film waits fixed while the section's edge comes up over it; on the pin the tablet rises from below
+   (scale .94 -> 1) and lands on the frame lines, its recording starts once it has landed, the label comes last; it holds; then, still
+   pinned, the label leaves upward, then the tablet; once the pin lets go the film leaves with the section's edge, its picture drifting
+   up at half the page's speed. Straight up, never sideways. Reduced motion: one still screen, nothing plays. */
+(function () {
+  var S = document.querySelector('.c-tab'); if (!S) return;
+  var RM = document.documentElement.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bg = S.querySelector('.c-tab-bg'), bgv = bg.querySelector('video'), dev = S.querySelector('.c-tab-dev'), lab = S.querySelector('.c-tab-lab'),
+      tv = S.querySelector('.c-tab-scr video');
+  if (RM) { tv.poster = 'media/case/prestige-marine/tab-about.webp'; return; }   // the still: the intro with its film open, the headline set
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, eo = function (x) { return 1 - Math.pow(1 - cl(x), 3); },
+      sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var wide = function () { return innerWidth >= 1024; };
+  var near = false, landed = false, started = false;
+  new IntersectionObserver(function (es) { es.forEach(function (e) { near = e.isIntersecting;
+    if (near && !bgv.getAttribute('src')) bgv.src = wide() ? bgv.dataset.src : bgv.dataset.srcM;
+    if (near && !tv.getAttribute('src')) { tv.src = tv.dataset.src; tv.preload = 'auto'; } }); }, { rootMargin: '100% 0px' }).observe(S);
+  var last = '';
+  (function tick() {
+    var r = S.getBoundingClientRect(), H = innerHeight, w = wide();
+    var on = r.top < H && r.bottom > 0;
+    if (on) {
+      var key = Math.round(r.top) + ':' + H + ':' + innerWidth;
+      if (key !== last) { last = key;
+        var t = -r.top, len = r.height - H;                       // t: scroll into the pin; len: the pin's length
+        var IN = H * (w ? .6 : .5), OUT = H * (w ? .5 : .3);       // the rise, and the leaving inside the pin
+        // the film: held on the screen while the edge comes up (before the pin); after the pin it drifts up at half the page's speed
+        var by = t < 0 ? t : (t > len ? (t - len) * .5 : 0);
+        bg.style.transform = 'translate3d(0,' + by.toFixed(1) + 'px,0)';
+        // the tablet rises in from below and lands; then, late in the pin, it rises a little and dissolves under the header's line
+        var e = eo((t + H * .25) / (IN + H * .25)), q = cl((t - (len - OUT)) / OUT), x2 = sm((q - .2) / .8);   // it starts up as the edge settles
+        dev.style.transform = 'translate3d(0,' + ((1 - e) * H * .42 - x2 * H * .12).toFixed(1) + 'px,0) scale(' + (.94 + .06 * e).toFixed(4) + ')';
+        dev.style.opacity = (cl(e * 1.8) * (1 - x2)).toFixed(3);
+        // the label last in, first out
+        var l = eo((t - IN * .85) / (IN * .45)), x1 = sm(q / .5);
+        lab.style.transform = 'translate3d(0,' + ((1 - l) * 16 - x1 * 32).toFixed(1) + 'px,0)';
+        lab.style.opacity = (l * (1 - x1)).toFixed(3);
+        landed = e > .995 && x2 < .5;
+      }
+    } else if (landed) landed = false;
+    // its recording starts once it has landed, from the top the first time; it rests while the tablet is away
+    if (landed) { if (tv.paused && tv.getAttribute('src')) { if (!started) { started = true; try { tv.currentTime = 0; } catch (err) {} } tv.play().catch(function () {}); } }
+    else if (!tv.paused) tv.pause();
+    if (on && near) { if (bgv.paused && bgv.getAttribute('src')) bgv.play().catch(function () {}); } else if (!bgv.paused) bgv.pause();
+    requestAnimationFrame(tick);
+  })();
 })();
 </script>
 <script src="../fx/mobile-chrome.js?v=5" defer></script>
