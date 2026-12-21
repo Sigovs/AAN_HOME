@@ -101,7 +101,8 @@ html.rm .ch-stage { -webkit-mask-image: none; mask-image: none; }
 .pm-pal b { font: 400 26px/1.1 var(--serif); }
 .pm-spec { margin: 64px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(6, 40, 67, .2); display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
 .pm-spec div { display: grid; justify-items: start; align-content: start; gap: 12px; }
-.pm-spec dd { margin: 0; font: 500 17px/1.5 var(--sans); max-width: 40ch; }
+.pm-spec dd { margin: 0; font: 500 16px/27px var(--sans); max-width: 40ch; }
+.pm-spec dt { font: 300 14px/1.25 var(--sans); }   /* the facts set like the chapters: label as 01 / Hero, value as the lede */
 html[data-sea] .pm-close { color: #fff; }
 html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 
@@ -114,7 +115,7 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 .pm-shore video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .pm-next { display: inline-block; text-decoration: none; color: var(--navy); }
-.pm-next small { display: block; font: 600 14px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.pm-next small { display: block; font: 300 14px/1.25 var(--sans); margin-bottom: 16px; }
 .pm-next b { font: 400 clamp(34px, 4vw, 64px)/1 var(--serif); letter-spacing: -.015em; }
 .pm-next b span { display: inline-block; transition: transform .5s var(--ease); }
 .pm-next:hover b span { transform: translateX(14px); }
@@ -185,11 +186,8 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   .pm-close { box-sizing: border-box; padding-right: var(--rg); }
   .pm-kit { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); }
   .pm-type .big { font-size: clamp(36px, 3.2vw, 54px); }
-  .pm-spec { grid-template-columns: var(--colw) var(--cgap) repeat(3, minmax(0, 1fr)); column-gap: 0; }
-  .pm-spec div:nth-child(1), .pm-spec div:nth-child(5) { grid-column: 1; }
-  .pm-spec div:nth-child(2) { grid-column: 3; } .pm-spec div:nth-child(3) { grid-column: 4; } .pm-spec div:nth-child(4) { grid-column: 5; }
-  .pm-spec div:nth-child(6) { grid-column: 3 / span 3; } .pm-spec div:nth-child(6) dd { max-width: none; }
-  .pm-spec div:nth-child(1), .pm-spec div:nth-child(5), .pm-spec div:nth-child(2), .pm-spec div:nth-child(3) { padding-right: 24px; }
+  /* every fact in its own cell of one even grid, nothing spans into a neighbour's column (Alex: "Pages ... pereehal v chuzhuju") */
+  .pm-spec { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; row-gap: 40px; }
   @media (min-width: 1441px) { :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1390px); } }
   /* reduced motion: the words take their own height (every caption shows), the stage starts below the header */
   html.rm .ch .ch-txt { height: auto; min-height: 0; grid-template-rows: auto; }
@@ -261,7 +259,7 @@ html.rm .pm-brands { height: auto; } html.rm .bp-stage { position: static; heigh
 .bp-in { position: absolute; z-index: 1; inset: 0; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; padding: calc(var(--top) + 24px) 0 clamp(40px, 8vh, 88px);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 32px; }
 .bp-kick { grid-column: 1; grid-row: 1; margin: 0; display: flex; gap: 18px; align-items: baseline; font: 500 15px/1.3 var(--sans); letter-spacing: .02em; }
-.bp-kick span:first-child { text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
+.bp-kick span:first-child { font-size: 14px; }
 .bp-kick span + span { opacity: .8; }
 .bp-no { grid-column: 2; grid-row: 1; margin: 0; font: 500 14px/1 var(--sans); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
 .bp-main { grid-column: 1; grid-row: 3; align-self: end; max-width: 720px; }
@@ -440,7 +438,7 @@ html.rm .ch--strip .ch-stage { min-height: 100svh; box-sizing: border-box; }
 /* ===== variant B ===== */
 /* no pills (the art director): every label is plain small type, tracked capitals, on the water */
 .chip { display: inline-block; padding: 0; background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
-  font: 600 14px/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: inherit; }
+  font: 300 14px/1.25 var(--sans); letter-spacing: 0; text-transform: none; color: inherit; }   /* every label set like the chapters' (01 / Hero) */
 .pm-close .chip, .coty-txt .chip { color: inherit; }
 html[data-sea] .pm .chip { color: #fff; }
 html[data-sea] .pm .pm-pal .chip { color: var(--on, #fff); }
@@ -451,19 +449,21 @@ html[data-sea] .pm .pm-pal .chip { color: var(--on, #fff); }
 .ch-cap p.on, html.rm .ch-cap p { opacity: 1; }
 /* Pantone in the close: the year's colour lands on the site's palette */
 .pm-coty2 { display: grid; gap: 28px; margin-top: 56px; color: #fff; }
-.coty-txt { display: grid; gap: 18px; justify-items: start; align-content: start; }
-.coty-txt .big { color: #fff; text-shadow: none; font-size: clamp(36px, 3.2vw, 54px); }
-.coty-line { margin: 0; font: 500 18px/1.5 var(--sans); max-width: 34ch; }
+.coty-txt { display: block; }   /* the words set like every chapter: 01 / Hero label, the title, the lede */
 .coty-pond { position: relative; min-height: 240px; }
-.coty-card { position: absolute; left: 50%; top: 0; margin-left: -75px; width: 150px; background: #fff; color: #111; border-radius: 4px; padding: 10px 10px 18px; box-sizing: border-box;
-  display: grid; gap: 2px; font: 400 15px/1.25 var(--sans); box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; z-index: 2; }
-.coty-chip { display: block; aspect-ratio: 1 / 1.05; background: #85ced1; border-radius: 2px; margin-bottom: 12px; }
-.coty-card b { font: 800 16px/1 var(--sans); letter-spacing: .02em; margin-bottom: 4px; }
+/* the card (Alex's reference, 2026-12-21): a white card with soft corners and a window in it; through the window the sea itself,
+   seen in Aqua Splash. The white is the window's own spread shadow, clipped by the card, so the hole is a real hole */
+.coty-card { --win: 14px; position: absolute; left: 50%; top: 0; margin-left: -120px; width: 240px; color: #14202a; border-radius: 28px; overflow: hidden;
+  padding: var(--win) var(--win) 0; box-sizing: border-box; display: grid; font: 400 14px/1.4 var(--sans);
+  box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; z-index: 2; }
+.coty-chip { display: block; aspect-ratio: 1 / .9; border-radius: 17px; background: rgba(133, 206, 209, .8); box-shadow: 0 0 0 400px #fff; }
+.coty-card b { position: relative; font: 500 22px/1.2 var(--sans); letter-spacing: -.01em; padding: 18px 8px 4px; }
+.coty-card span { position: relative; color: #5d6b76; padding: 0 8px 22px; }
 @media (min-width: 1024px) {
   .pm-coty2 { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); margin-top: 72px; }
   /* the card falls in just under the palette's foot, below its first band */
-  .coty-pond { min-height: calc(clamp(170px, 14vw, 220px) * 1.05 + 96px); }
-  .coty-card { left: 4%; margin-left: 0; top: 0; width: clamp(170px, 14vw, 220px); }
+  .coty-pond { min-height: calc(clamp(220px, 18vw, 300px) * 1.05 + 120px); }
+  .coty-card { left: 4%; margin-left: 0; top: 0; width: clamp(220px, 18vw, 300px); }
 }
 html.rm .coty-card { transform: rotate(6deg); }
 @media (max-width: 1023px) { .ch-cap p { font-size: 16px; } }
@@ -487,7 +487,7 @@ html.rm .coty-card { transform: rotate(6deg); }
 .c-name { position: absolute; left: 50%; top: 25svh; transform: translateX(-50%); margin: 0; line-height: 0; text-align: center; }   /* Figma: logo top 270 / 1080 */
 .c-name-h { margin: 0; line-height: 0; }
 /* "Case Study" under the name (Figma, 2026-12-21): Archivo Light 14, centred, white at 44%, 12 px under the logo */
-.c-cs { margin: calc(12 * var(--u)) 0 0; font: 300 14px/17.5px var(--sans); color: rgba(255, 255, 255, .44); animation: c-in .8s ease 1.05s both; }
+.c-cs { margin: calc(12 * var(--u)) 0 0; font: 300 14px/17.5px var(--sans); color: rgba(255, 255, 255, .9); animation: c-in .8s ease 1.05s both; }
 @media (prefers-reduced-motion: reduce) { .c-cs { animation: none; } }
 html.rm .c-cs { animation: none; }
 .ch-logo { display: block; width: max(150px, calc(243 * var(--u))); height: auto; overflow: visible; }
@@ -586,8 +586,33 @@ html.rm .c-boat { animation: none; }
 .c-sec-work { position: relative; aspect-ratio: 1440 / 900; }
 /* 06: four phone screens in a row, bare, in the box of a recording */
 /* 06, the phone strip from B (Alex, 2026-12-21: "Phone section sdelaj kak B"): bare screens, the centre one largest, the scroll runs the
-   strip sideways, each page holds in the centre, only that one plays. The chapter is longer by 150vh for the four stops. */
-.c-sec--strip { height: calc(100svh + 340vh); }
+   strip sideways, each page holds in the centre, only that one plays. The chapter is longer by 350vh for its seven stops. */
+.c-sec--strip { height: calc(100svh + 540vh); }
+/* words slide in and out sideways and the strip's far screens run past the edge: the chapters clip at their own sides, so the page
+   never scrolls sideways (overflow-x: clip keeps the pins working, unlike hidden) */
+.c-s2, .c-s3, .c-sec { overflow-x: clip; }
+/* 07 brand pages: gather 70vh, a screen of scroll for each of the four brands, leave 60vh */
+.c-sec--brands { height: calc(100svh + 530vh); }
+.cb-films { overflow: hidden; }
+.cb-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.cb-film + .cb-film { clip-path: inset(100% 0 0 0); }   /* each next film waits below the frame's foot and fills it upward */
+.cb-marks { list-style: none; margin: 26px 0 20px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 423px; justify-items: start; }   /* one column, one mark over the other (Alex) */
+.cb-mark { max-width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; opacity: .4; transition: opacity .5s ease; }
+.cb-mark img { display: block; height: 22px; width: auto; max-width: min(100%, 168px); object-fit: contain; object-position: left center; filter: brightness(0) invert(1); }   /* every mark white on the water, one colour */
+.cb-mark--stack img { height: 40px; }
+.cb-mark.on, .cb-mark:hover { opacity: 1; }
+.cb-mark:focus-visible { outline: 1px solid rgba(255, 255, 255, .8); outline-offset: 4px; }
+.cb-ledes { display: grid; }
+.cb-ledes > .cb-lede { grid-area: 1 / 1; }
+.cb-ledes > .cb-lede + .cb-lede { opacity: 0; }
+/* phone: the same stops, pinned; the film takes what height the words leave under the header */
+@media (max-width: 1023px) {
+  .c-sec.c-sec--brands { height: calc(100svh + 300vh); padding: 0; }
+  .c-sec.c-sec--brands .c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: 64px; box-sizing: border-box; row-gap: 20px; }
+  .c-sec--brands .c-s2-kick { margin-bottom: 14px; }
+  .c-sec--brands .cb-marks { margin: 14px 0 10px; }
+  .cb-films { aspect-ratio: auto; height: clamp(180px, calc(100svh - 540px), 420px); }
+}   /* seven pages, about half a screen of scroll each */
 .sp-track { --lab: 46px; background: none !important; box-shadow: none !important; overflow: visible !important;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent);
           mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent); }
@@ -598,7 +623,7 @@ html.rm .c-boat { animation: none; }
 .sp-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 .sp-scr::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); pointer-events: none; }
 .sp-lab { position: absolute; left: 50%; top: calc(100% + 18px); transform: translateX(-50%); white-space: nowrap;
-  font: 600 14px/1.25 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: opacity .45s ease; }
+  font: 300 14px/1.25 var(--sans); opacity: 0; transition: opacity .45s ease; }   /* set like the chapter labels (01 / Hero) */
 .sp.on .sp-lab { opacity: 1; }
 .sp:focus-visible { outline: none; }
 .sp:focus-visible .sp-scr { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 0 3px #fff; }
@@ -734,9 +759,9 @@ html.rm .c-boat { animation: none; }
     <div class="c-s3-in">
       <div class="c-s3-frame" role="img" aria-label="The VanDutch 56 page on the Prestige Marine site, whole: her hero, the summary card with Inquire, the photographs, About this boat, the specifications, similar boats, the form and the surf footer"><iframe class="c-s3-site" scrolling="no" inert aria-hidden="true" data-src="media/case/prestige-marine/site-vd56.html" title="The VanDutch 56 page" loading="lazy" tabindex="-1"></iframe></div>
       <div class="c-s3-txt">
-        <p class="c-s2-kick">04 / Boat page</p>
+        <p class="c-s2-kick">04 / Boat detail page</p>
         <h2 class="c-s2-t" id="c-boat-t">The VanDutch 56.</h2>
-        <p class="c-s2-lede">The boat first: her name, price on request, Inquire and the phone.</p>
+        <p class="c-s2-lede">The boat first, in her own film: her name, price on request, Inquire and the phone.</p>
       </div>
     </div>
   </section>
@@ -755,78 +780,53 @@ html.rm .c-boat { animation: none; }
       <div class="c-sec-txt">
         <p class="c-s2-kick">06 / Phone</p>
         <h2 class="c-s2-t" id="c-phone-t">On a phone.</h2>
-        <p class="c-s2-lede">The home, a brand, the inventory and a boat, each recorded on a phone.</p>
+        <p class="c-s2-lede">Every page of the site, each recorded on a phone.</p>
       </div>
-      <div class="c-sec-work sp-track" role="group" aria-label="Four pages of the site on a phone">
+      <div class="c-sec-work sp-track" role="group" aria-label="Every page of the site on a phone">
         <button class="sp" type="button" data-i="0" aria-label="The home page on a phone: a tap on each boat in turn"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-home.mp4" poster="media/case/prestige-marine/dev-phone-home.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Home</span></button>
-        <button class="sp" type="button" data-i="1" aria-label="The Midnight Express brand page on a phone, its own film first"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-brand.mp4" poster="media/case/prestige-marine/dev-phone-brand.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Midnight Express</span></button>
-        <button class="sp" type="button" data-i="2" aria-label="The inventory on a phone: the search, then every boat in stock"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-inv.mp4" poster="media/case/prestige-marine/dev-phone-inv.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Inventory</span></button>
-        <button class="sp" type="button" data-i="3" aria-label="The VanDutch 56 page on a phone, her own film first"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-boat.mp4" poster="media/case/prestige-marine/dev-phone-boat.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">VanDutch 56</span></button>
+        <button class="sp" type="button" data-i="1" aria-label="The inventory on a phone: the search, then every boat in stock"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-inv.mp4" poster="media/case/prestige-marine/dev-phone-inv.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Inventory</span></button>
+        <button class="sp" type="button" data-i="2" aria-label="The VanDutch 56 page on a phone"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-boat.mp4" poster="media/case/prestige-marine/dev-phone-boat.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Boat detail page</span></button>
+        <button class="sp" type="button" data-i="3" aria-label="The Midnight Express brand page on a phone, its own film first"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-brand.mp4" poster="media/case/prestige-marine/dev-phone-brand.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Brand page</span></button>
+        <button class="sp" type="button" data-i="4" aria-label="The Sold page on a phone: every boat sold, top to footer"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-sold.mp4" poster="media/case/prestige-marine/dev-phone-sold.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Sold</span></button>
+        <button class="sp" type="button" data-i="5" aria-label="The About page on a phone: Land, Air and now Sea, the story and the brands"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-about.mp4" poster="media/case/prestige-marine/dev-phone-about.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">About</span></button>
+        <button class="sp" type="button" data-i="6" aria-label="The Contact page on a phone: the map, the phone, the hours and the form"><span class="sp-scr"><video data-src="media/case/prestige-marine/dev-phone-contact.mp4" poster="media/case/prestige-marine/dev-phone-contact.webp" muted loop playsinline preload="none" width="480" height="1040" aria-hidden="true"></video></span><span class="sp-lab">Contact</span></button>
       </div>
     </div>
   </section>
 
-  <!-- the brands, moved down for now (Alex, 2026-12-21: "eto poka uberi s varianta C, pusti kuda-to vniz poka") -->
-  <section class="pm-brands" aria-label="The brands">
-   <div class="bp-stage" tabindex="0" aria-roledescription="carousel" aria-label="The brands, swipe or use the arrows">
-    <div class="bp-orbit" aria-hidden="true"></div>
-    <div class="bp-nav">
-      <div class="bp-reel"></div>
-      <button type="button" class="bp-btn" data-d="-1" aria-label="Previous brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="bp-btn" data-d="1" aria-label="Next brand"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <article class="bp" data-tags="Center consoles|Miami, Florida|34&#8217; to 60&#8217;" aria-labelledby="bp-1">
-      <video data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-      <p class="bp-kick"><span>The brands</span></p>
-        <div class="bp-main">
-          <p class="bp-no">01 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/midnight.svg" alt="Midnight Express">
-          <h2 class="bp-name" id="bp-1">Midnight Express</h2>
-          <p class="bp-line">High performance center console boats built in Miami, Florida, from 34&#8217; to 60&#8217;. Family owned and operated.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="Lamborghini 63|Twin MAN V12|2000 HP each" aria-labelledby="bp-0">
-      <video data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">02 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/tecnomar-w.svg" alt="Tecnomar">
-          <h2 class="bp-name" id="bp-0">Tecnomar</h2>
-          <p class="bp-line">Conceived in synergy between Automobili Lamborghini and The Italian Sea Group. Twin MAN V12, 2000 HP each.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="VanDutch 32 to 75|Cantiere del Pardo|Italy" aria-labelledby="bp-2">
-      <video data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">03 / 04</p>
-          <img class="bp-mark" src="media/case/prestige-marine/logos/vandutch.svg" alt="VanDutch">
-          <h2 class="bp-name" id="bp-2">VanDutch</h2>
-          <p class="bp-line">Essential lines, refined power, uncompromising luxury. From the compact VanDutch 32 to the VanDutch 75, built by Cantiere del Pardo in Italy.</p>
-        </div>
-      </div>
-    </article>
-    <article class="bp" data-tags="Amphibious|French|Land to sea" aria-labelledby="bp-3">
-      <video data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="bp-in">
-        <div class="bp-main">
-          <p class="bp-no">04 / 04</p>
-          <img class="bp-mark bp-mark--stack" src="media/case/prestige-marine/logos/iguana.png" alt="Iguana Yachts">
-          <h2 class="bp-name" id="bp-3">Iguana Yachts</h2>
-          <p class="bp-line">French luxury amphibious boats. From land to sea in seconds.</p>
-        </div>
-      </div>
-    </article>
-   </div>
-  </section>
-
-  <section class="c-sec" aria-labelledby="c-kit-t">
+  <!-- 07, the brand pages (art director, approved by Alex 2026-12-21: "da delaj 07"): a chapter in the page's grammar, not a widget.
+       Each brand's own film in the shared frame, nothing over it; the marks are the only control; the scroll alone changes the brand -->
+  <section class="c-sec c-sec--brands" aria-labelledby="c-brands-t">
     <div class="c-sec-in">
       <div class="c-sec-txt">
-        <p class="c-s2-kick">07 / Brand kit</p>
+        <p class="c-s2-kick">07 / Brand pages</p>
+        <h2 class="c-s2-t" id="c-brands-t">Each brand, its own film.</h2>
+        <ul class="cb-marks" aria-label="The brands">
+          <li><button class="cb-mark" type="button" data-i="0" aria-label="Midnight Express"><img src="media/case/prestige-marine/logos/midnight.svg" alt=""></button></li>
+          <li><button class="cb-mark" type="button" data-i="1" aria-label="Tecnomar for Lamborghini 63"><img src="media/case/prestige-marine/logos/tecnomar-w.svg" alt=""></button></li>
+          <li><button class="cb-mark" type="button" data-i="2" aria-label="VanDutch"><img src="media/case/prestige-marine/logos/vandutch.svg" alt=""></button></li>
+          <li><button class="cb-mark cb-mark--stack" type="button" data-i="3" aria-label="Iguana Yachts"><img src="media/case/prestige-marine/logos/iguana.png" alt=""></button></li>
+        </ul>
+        <div class="cb-ledes" aria-live="polite">
+          <p class="c-s2-lede cb-lede" data-i="0">High performance center console boats built in Miami, Florida, from 34&#8217; to 60&#8217;. Family owned and operated.</p>
+          <p class="c-s2-lede cb-lede" data-i="1">Conceived in synergy between Automobili Lamborghini and The Italian Sea Group. Twin MAN V12, 2000 HP each.</p>
+          <p class="c-s2-lede cb-lede" data-i="2">Essential lines, refined power, uncompromising luxury. From the compact VanDutch 32 to the VanDutch 75, built by Cantiere del Pardo in Italy.</p>
+          <p class="c-s2-lede cb-lede" data-i="3">French luxury amphibious boats. From land to sea in seconds.</p>
+        </div>
+      </div>
+      <div class="c-sec-work c-s2-film cb-films">
+        <video class="cb-film" data-i="0" data-src="media/case/prestige-marine/brand-mn-hero.mp4" data-src-m="media/case/prestige-marine/brand-mn-hero-m.mp4" poster="media/case/prestige-marine/brand-mn-hero.webp" muted loop playsinline preload="none" aria-label="Midnight Express: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="1" data-src="media/case/prestige-marine/brand-tc-hero.mp4" data-src-m="media/case/prestige-marine/brand-tc-hero-m.mp4" poster="media/case/prestige-marine/brand-tc-hero.webp" muted loop playsinline preload="none" aria-label="Tecnomar for Lamborghini 63: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="2" data-src="media/case/prestige-marine/brand-vd-56.mp4" data-src-m="media/case/prestige-marine/brand-vd-56-m.mp4" poster="media/case/prestige-marine/brand-vd-56.webp" muted loop playsinline preload="none" aria-label="VanDutch: the opening film of its brand page on the site"></video>
+        <video class="cb-film" data-i="3" data-src="media/case/prestige-marine/brand-ig-hero.mp4" data-src-m="media/case/prestige-marine/brand-ig-hero-m.mp4" poster="media/case/prestige-marine/brand-ig-hero.webp" muted loop playsinline preload="none" aria-label="Iguana Yachts: the opening film of its brand page on the site"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-sec c-sec--rev" aria-labelledby="c-kit-t">
+    <div class="c-sec-in">
+      <div class="c-sec-txt">
+        <p class="c-s2-kick">08 / Brand kit</p>
         <h2 class="c-s2-t" id="c-kit-t">Navy on azure.</h2>
         <p class="c-s2-lede">Playfair Display for headlines and boat names. Inter Tight for everything read or pressed.</p>
       </div>
@@ -837,26 +837,25 @@ html.rm .c-boat { animation: none; }
   <section class="pm-close" aria-labelledby="pm-close">
     <div class="pm-coty2">
       <div class="coty-txt">
-        <span class="chip">Pantone Color of the Year 2027</span>
-        <h3 class="big" id="pm-coty">Aqua Splash.</h3>
-        <p class="coty-line">PANTONE 14-4812, a refreshing blue-green hue, announced on December 1, 2026.</p>
+        <p class="c-s2-kick">Pantone Color of the Year 2027</p>
+        <h3 class="c-s2-t" id="pm-coty">Aqua Splash.</h3>
+        <p class="c-s2-lede">PANTONE 14-4812, a refreshing blue-green hue, announced on December 1, 2026.</p>
       </div>
       <div class="coty-pond">
         <div class="coty-card" aria-hidden="true">
           <i class="coty-chip"></i>
-          <b>PANTONE&#174;</b>
-          <span>14-4812</span>
-          <span>Aqua Splash</span>
+          <b>Aqua Splash</b>
+          <span>PANTONE&#174; 14-4812</span>
         </div>
       </div>
     </div>
     <dl class="pm-spec">
-      <div><dt class="chip">Client</dt><dd>Prestige Imports (Prestige Marine)</dd></div>
-      <div><dt class="chip">Location</dt><dd>North Miami Beach, FL</dd></div>
-      <div><dt class="chip">Category</dt><dd>Boat dealer site (Prestige Imports division)</dd></div>
-      <div><dt class="chip">Status</dt><dd>Client approved, 2026</dd></div>
-      <div><dt class="chip">Brands</dt><dd>Tecnomar for Lamborghini 63, Midnight Express, VanDutch, Iguana Yachts</dd></div>
-      <div><dt class="chip">Pages</dt><dd>Home, 4 brand pages, Inventory, Sold, 9 boat pages, About, Contact</dd></div>
+      <div><dt>Client</dt><dd>Prestige Imports (Prestige Marine)</dd></div>
+      <div><dt>Location</dt><dd>North Miami Beach, FL</dd></div>
+      <div><dt>Category</dt><dd>Boat dealer site (Prestige Imports division)</dd></div>
+      <div><dt>Status</dt><dd>Client approved, 2026</dd></div>
+      <div><dt>Brands</dt><dd>Tecnomar for Lamborghini 63, Midnight Express, VanDutch, Iguana Yachts</dd></div>
+      <div><dt>Pages</dt><dd>Home, 4 brand pages, Inventory, Sold, 9 boat pages, About, Contact</dd></div>
     </dl>
   </section>
 </main>
@@ -1708,14 +1707,14 @@ html.rm .c-boat { animation: none; }
 (function () {
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secs = [].slice.call(document.querySelectorAll('.c-s2, .c-sec'));
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { [].slice.call(e.target.querySelectorAll('video')).filter(function (v) { return !v.closest('.sp'); }).forEach(function (v) {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { [].slice.call(e.target.querySelectorAll('video')).filter(function (v) { return !v.closest('.sp, .cb-films'); }).forEach(function (v) {
     if (rm) { return; } if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause(); }); }); }, { rootMargin: '30% 0px' });
   secs.forEach(function (s) { io.observe(s); });
   if (rm) { secs.forEach(function (s) { s.classList.add('in'); }); return; }
   var cl = function (x) { return Math.max(0, Math.min(1, x)); }, eo = function (x) { return 1 - Math.pow(1 - x, 3); };
   var seg = function (p, a, b) { return eo(cl((p - a) / (b - a))); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
   var items = secs.map(function (s) { s.classList.add('in', 'scrub');
-    return { s: s, work: s.querySelector('.c-s2-film, .c-sec-work'), parts: [].slice.call(s.querySelectorAll('.c-s2-kick, .c-s2-t, .c-s2-lede')),
+    return { s: s, work: s.querySelector('.c-s2-film, .c-sec-work'), parts: [].slice.call(s.querySelectorAll('.c-s2-kick, .c-s2-t, .c-s2-lede:not(.cb-lede), .cb-marks, .cb-ledes')),
       side: s.classList.contains('c-sec--rev') ? 1 : -1, last: null }; });
   (function tick() {
     var H = innerHeight, wide = innerWidth >= 1024;
@@ -1729,7 +1728,8 @@ html.rm .c-boat { animation: none; }
       it.work.style.opacity = (cl(f * 1.6) * (1 - qf)).toFixed(3);
       // leaving is the entrance run backwards (Alex): straight back to the side it came from, no rise, the last in going first
       var n = it.parts.length;
-      it.parts.forEach(function (el, i) { var e = seg(p, .3 + i * .14, .75 + i * .14), x = sm((q - (n - 1 - i) * .12) / .55);
+      var st = n > 3 ? .1 : .14;   // four parts (07) step closer, so the last one still lands
+      it.parts.forEach(function (el, i) { var e = seg(p, .3 + i * st, .75 + i * st), x = sm((q - (n - 1 - i) * .12) / .55);
         el.style.transform = 'translateX(' + (((1 - e) + x) * 80 * it.side).toFixed(1) + 'px)';
         el.style.opacity = (e * (1 - x)).toFixed(3); });
     });
@@ -1793,13 +1793,15 @@ html.rm .c-boat { animation: none; }
     H = track.clientHeight - lab; W = H * 480 / 1040; cx = track.clientWidth / 2;
     its.forEach(function (b) { b.style.width = W.toFixed(1) + 'px'; b.style.height = H.toFixed(1) + 'px'; b.style.left = (cx - W / 2).toFixed(1) + 'px'; }); lay(f); }
   function setAct(k) { if (k === act) return; act = k;
-    vids.forEach(function (v, i) { if (i === k) { if (!v.getAttribute('src')) v.src = v.dataset.src; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); } else v.pause(); });
+    vids.forEach(function (v, i) { if (i === k) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause(); });   // no jump back to the start
     its.forEach(function (b, i) { b.classList.toggle('on', i === k); b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
-  var X = function (d) { var a = Math.abs(d), m = Math.min(a, 2), x = m - 0.145 * m * m + 0.14 * m + (a - m) * 0.56; return (d < 0 ? -x : x) * W; };
-  var Sc = function (d) { return Math.max(0.42, 1 - 0.29 * Math.abs(d)); };
+  // every curve is smooth through the centre and between the stops (Alex: "ochen' grubo, net mjagkosti"): no |d|, no min()
+  var sa = function (d) { return Math.sqrt(d * d + 0.09) - 0.3; };                       // a soft |d|
+  var X = function (d) { var a = Math.abs(d), g = 0.56 * a + 0.652 * (1 - Math.exp(-1.1 * a)); return (d < 0 ? -g : g) * W; };
+  var Sc = function (d) { return 0.42 + 0.58 * Math.exp(-0.42 * sa(d) * sa(d) - 0.12 * sa(d)); };
   function lay(f) { its.forEach(function (b, i) { var d = i - f;
     b.style.transform = 'translate3d(' + X(d).toFixed(1) + 'px,0,0) scale(' + Sc(d).toFixed(4) + ')';
-    b.style.opacity = clamp(1 - 0.32 * Math.abs(d), 0, 1).toFixed(3); b.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
+    b.style.opacity = clamp(1 - 0.3 * sa(d), 0, 1).toFixed(3); b.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
     b.tabIndex = Math.abs(d) < 2.5 ? 0 : -1; }); }
   size(); addEventListener('resize', size);
   var wide = function () { return innerWidth >= 1024; };
@@ -1810,19 +1812,71 @@ html.rm .c-boat { animation: none; }
     if (i === act) { var v = vids[i]; if (v.paused) v.play().catch(function () {}); else v.pause(); return; }
     if (window.__lenis) window.__lenis.scrollTo(stopY(i), { duration: 1.2 }); else window.scrollTo({ top: stopY(i), behavior: 'smooth' }); }); });
   if (RM) { lay(0); return; }
-  (function tick() {
-    var r = S.getBoundingClientRect(), vh = innerHeight;
+  var fs = 0, lastT = 0;
+  (function tick(now) {
+    var r = S.getBoundingClientRect(), vh = innerHeight, dt = Math.min(0.05, ((now || 0) - lastT) / 1000) || 0.016; lastT = now || 0;
     if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) { if (act !== -1) { vids.forEach(function (v) { v.pause(); }); act = -1; its.forEach(function (b) { b.classList.remove('on'); }); } }
     else {
       // desktop: the hold of the pin, between the 70vh assembly and the 60vh leaving; a short lead-in and lead-out, each page holds
       var p = wide() ? clamp((-r.top - vh * .7) / Math.max(1, r.height - vh * 2.3), 0, 1) : clamp((vh * .7 - r.top) / Math.max(1, r.height), 0, 1);
-      var g = clamp((p - 0.1) / 0.8, 0, 1) * (N - 1), k0 = Math.min(N - 2, Math.floor(g)), t = g - k0;
-      f = k0 + sm((t - 0.3) / 0.4); lay(f);
+      // each page holds a short moment, the change spreads over most of the step on a soft curve, and the strip follows the scroll
+      // through a damper so a wheel's steps never reach the screens
+      var g = clamp((p - 0.06) / 0.88, 0, 1) * (N - 1), k0 = Math.min(N - 2, Math.floor(g)), t = g - k0;
+      var u = clamp((t - 0.12) / 0.76, 0, 1); f = k0 + u * u * u * (u * (u * 6 - 15) + 10);
+      fs += (f - fs) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(f - fs) < 0.0005) fs = f;
+      lay(fs);
       var on = wide() ? (-r.top > vh * .45 && -r.top < r.height - vh * 1.3) : (r.top < vh * .6 && r.bottom > vh * .4);
-      setAct(on ? Math.round(f) : -1);
+      setAct(on ? Math.round(fs) : -1);
     }
     requestAnimationFrame(tick);
-  })();
+  })(performance.now());
+})();
+</script>
+<script>
+/* C 07, the brand pages: on the pin, one screen of scroll per brand. Each brand holds for the first 40% of its screen, then the next
+   film fills the frame from its foot up, the lede leaves upward as one line and the next rises in, its mark lights. Nothing changes
+   unless the visitor scrolls; a mark scrolls to its brand. Only the films on screen play. Reduced motion: a mark swaps at once. */
+(function () {
+  var S = document.querySelector('.c-sec--brands'); if (!S) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var films = [].slice.call(S.querySelectorAll('.cb-film')), marks = [].slice.call(S.querySelectorAll('.cb-mark')), ledes = [].slice.call(S.querySelectorAll('.cb-lede')), N = films.length;
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  var wide = function () { return innerWidth >= 1024; };
+  function src(v) { if (!v.getAttribute('src')) v.src = wide() ? v.dataset.src : (v.dataset.srcM || v.dataset.src); }
+  function paint(f) {
+    films.forEach(function (v, i) { if (i) { var c = cl(f - (i - 1)); v.style.clipPath = 'inset(' + ((1 - c) * 100).toFixed(2) + '% 0 0 0)'; } });
+    ledes.forEach(function (l, j) { var d = f - j, a, y;
+      if (d >= 0) { a = 1 - sm(d / 0.45); y = -sm(d / 0.45) * 22; } else { a = sm((d + 0.55) / 0.45); y = (1 - a) * 22; }
+      l.style.opacity = a.toFixed(3); l.style.transform = 'translateY(' + y.toFixed(1) + 'px)'; l.style.visibility = a > 0.01 ? '' : 'hidden'; });
+    var k = Math.min(N - 1, Math.round(f));
+    marks.forEach(function (m, j) { m.classList.toggle('on', j === k); m.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+  }
+  var playing = [];
+  function play(on, f) { films.forEach(function (v, i) { var want = on && Math.abs(i - f) < 1.01;
+    if (want) { src(v); if (v.paused) v.play().catch(function () {}); } else if (!v.paused) v.pause(); }); }
+  function stopY(i) { var top = S.getBoundingClientRect().top + scrollY, vh = innerHeight;
+    if (!wide()) return top + (S.offsetHeight - vh) * (i + 0.2) / N;
+    return top + vh * .7 + (S.offsetHeight - vh * 2.3) * (i + 0.2) / N; }
+  var fRM = 0;
+  marks.forEach(function (m, i) { m.addEventListener('click', function () {
+    if (RM) { fRM = i; paint(i); play(true, i); return; }
+    if (window.__lenis) window.__lenis.scrollTo(stopY(i), { duration: 1.4 }); else window.scrollTo({ top: stopY(i), behavior: 'smooth' }); }); });
+  paint(0);
+  if (RM) { films.forEach(function (v) { src(v); }); return; }
+  var fs = 0, lastT = 0;
+  (function tick(now) {
+    var dt = Math.min(0.05, (now - lastT) / 1000) || 0.016; lastT = now;
+    var r = S.getBoundingClientRect(), vh = innerHeight, near = r.bottom > -vh * 0.2 && r.top < vh * 1.2;
+    if (near) {
+      var p = wide() ? cl((-r.top - vh * .7) / Math.max(1, r.height - vh * 2.3)) : cl(-r.top / Math.max(1, r.height - vh));
+      var g = p * N, i = Math.min(N - 1, Math.floor(g)), t = g - i;
+      var f = i < N - 1 ? i + sm((t - 0.4) / 0.6) : N - 1;           // each brand holds the first 40% of its screen
+      fs += (f - fs) * (1 - Math.exp(-dt * 5)); if (Math.abs(f - fs) < 0.0005) fs = f;
+      paint(fs);
+    }
+    play(near && r.top < vh * 0.9 && r.bottom > vh * 0.1, fs);
+    requestAnimationFrame(tick);
+  })(performance.now());
 })();
 </script>
 <script src="../fx/mobile-chrome.js?v=5" defer></script>

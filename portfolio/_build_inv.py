@@ -15,10 +15,10 @@ def px(m): return f'{float(m.group(1)) * H / 100:g}px'
 
 # a page shown whole in a frame as tall as itself has no scroll of its own, so its scroll-driven entrances stall half way (the
 # hero copy, Similar boats, Talk): the copy runs in its own reduced-motion mode, where everything stands in place, and the surf
-# in its footer is started by hand
+# in its footer and the film on its first screen are started by hand
 STILL = '''<script>(function () { var mm = window.matchMedia.bind(window), no = function () {};
   window.matchMedia = function (q) { return /prefers-reduced-motion:\\s*reduce/.test(q) ? { matches: true, media: q, onchange: null, addListener: no, removeListener: no, addEventListener: no, removeEventListener: no } : mm(q); };
-  addEventListener('load', function () { document.querySelectorAll('video[data-surf]').forEach(function (v) {
+  addEventListener('load', function () { document.querySelectorAll('video[data-surf], video[data-film-loop]').forEach(function (v) {
     v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.load(); v.play().catch(no); }); });
 })();</script>'''
 

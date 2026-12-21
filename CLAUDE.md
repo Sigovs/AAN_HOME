@@ -282,6 +282,12 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   portfolio/prestige-marine.html, the one case page. 02 Inventory and 04 Boat page are whole site pages in tall frames (copies built by
   portfolio/_build_inv.py; rebuild when the Marine site changes); 06 is the phone strip from B; every chapter's words leave sideways,
   back the way they came; the boats lie carelessly at rest and straighten slowly as they get under way.
+  Later the same day, scored 8/10 ("good"): 04 shows the VanDutch 56 page whole WITH her film in the hero (put on the Marine site
+  itself, boats.json "film"); 06 strip holds all seven pages (Home, Inventory, Boat detail page, Brand page, Sold, About, Contact),
+  damped so the wheel's steps never reach the screens; the brands slider became chapter 07 / Brand pages (art director: the brand's
+  own film in the shared frame, nothing over it, the four marks stacked in one column as the only control, the scroll alone changes
+  the brand, the next film fills from the foot up); Kit is 08. No tracked capitals anywhere: every label is set like "01 / Hero".
+  Pantone card after Alex's reference: white card, soft corners, a window through which the sea shows in Aqua Splash.
   C hero (2026-12-21): the same sea as A/B; Prestige Marine logo centred on top (the vector "Prestige" script from prestige_logo.svg
   + MARINE set in Archivo 300, since the only Marine logo file is a 222 px PNG); three hulls centred at the foot (VD 40.2, ME 52,
   Iguana; one scale by length), only their bow halves on screen on arrival ("snizu na polovinu"), rocking out of step; scroll brings them up whole.

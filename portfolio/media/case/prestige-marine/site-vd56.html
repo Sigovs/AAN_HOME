@@ -4,7 +4,7 @@
 <base href="https://sigovs.github.io/PRESTIGE-_MARINE/site/">
 <!-- AAN case page copy, built by portfolio/_build_inv.py: boat-2027-vandutch-56.html whole, vh fixed at a 900 px window. --><script>(function () { var mm = window.matchMedia.bind(window), no = function () {};
   window.matchMedia = function (q) { return /prefers-reduced-motion:\s*reduce/.test(q) ? { matches: true, media: q, onchange: null, addListener: no, removeListener: no, addEventListener: no, removeEventListener: no } : mm(q); };
-  addEventListener('load', function () { document.querySelectorAll('video[data-surf]').forEach(function (v) {
+  addEventListener('load', function () { document.querySelectorAll('video[data-surf], video[data-film-loop]').forEach(function (v) {
     v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.load(); v.play().catch(no); }); });
 })();</script>
 <meta charset="utf-8">
@@ -1726,7 +1726,10 @@ main > .panel { overflow-x: clip; }
 <main id="main" data-main>
   <section class="vhero vhero--boat" id="top" aria-labelledby="h1" data-vhero>
     <div class="vhero__pin">
-      <img class="vhero__film" src="assets/img/boats/2027-vandutch-56-00.webp" alt="2027 VanDutch 56" fetchpriority="high" data-hero-img>
+      <video class="vhero__film" muted playsinline preload="none" poster="assets/img/boats/2027-vandutch-56-film.webp" aria-label="2027 VanDutch 56, under way" loop data-film-loop data-from="0" data-to="9999">
+        <source media="(max-width: 720px)" data-src="assets/video/boat-2027-vandutch-56-m.mp4" type="video/mp4">
+        <source data-src="assets/video/boat-2027-vandutch-56.mp4" type="video/mp4">
+      </video>
       <button class="harrow harrow--prev" type="button" aria-label="Previous photo" data-hero-prev hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <button class="harrow harrow--next" type="button" aria-label="Next photo" data-hero-next hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <a class="vdgo" href="#photos" aria-label="See details" data-vd-go><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
