@@ -56,7 +56,7 @@
 }
 .sx-band-r { position: absolute; right: 20px; top: 100%; display: grid; }
 .sx-band-r em {
-  grid-area: 1 / 1; justify-self: end; padding: 9px 14px 9px 16px; background: var(--band); color: var(--band-on);
+  grid-area: 1 / 1; justify-self: end; padding: var(--s-2) var(--s-4) var(--s-2) var(--s-4); background: var(--band); color: var(--band-on);
   font-style: normal; font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: 0.3em; text-transform: uppercase; white-space: nowrap;
   clip-path: inset(0 0 0 100%); transition: clip-path .7s var(--soft);
 }
@@ -80,10 +80,10 @@
 
 /* the race readout, top left inside the road: the place you hold. Small while the race runs; when it is won
    it grows into the result, with the kind of search beside it */
-.sx-pos { position: absolute; left: calc(var(--wl) + 20px); top: calc(var(--wt) + 20px); display: none; margin: 0; align-items: center; gap: 14px; color: #fff; transform-origin: 0 0; transform: scale(0.6); transition: transform .7s var(--soft), opacity .3s ease; }
+.sx-pos { position: absolute; left: calc(var(--wl) + 20px); top: calc(var(--wt) + 20px); display: none; margin: 0; align-items: center; gap: var(--s-4); color: #fff; transform-origin: 0 0; transform: scale(0.6); transition: transform .7s var(--soft), opacity .3s ease; }
 .sx-pos b { font-size: min(5.6vw, 10.5vh); font-weight: 900; line-height: 0.8; letter-spacing: -0.02em; color: #edb000; font-variant-numeric: tabular-nums; }
 .sx-pos span { display: grid; opacity: 0; transition: opacity .3s ease; }
-.sx-pos em { grid-area: 1 / 1; visibility: hidden; padding-left: 14px; border-left: 2px solid #edb000; font-style: normal; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
+.sx-pos em { grid-area: 1 / 1; visibility: hidden; padding-left: var(--s-4); border-left: 2px solid #edb000; font-style: normal; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; }
 .dx[data-scene="0"] .sx-pos em:nth-child(1), .dx[data-scene="1"] .sx-pos em:nth-child(2), .dx[data-scene="2"] .sx-pos em:nth-child(3) { visibility: visible; }
 /* on the old screen the result is drawn in the screen's own dots (grid.js); this print version steps aside */
 .sx-win.has-grid ~ .sx-pos { display: flex; opacity: 0 !important; pointer-events: none; }
@@ -97,22 +97,22 @@
 .sx-stage:not(.is-won) .sx-pos { opacity: 0; }
 
 /* held up behind a car: the one thing the race asks of you, said only when it is needed */
-.sx-hint { position: absolute; left: calc(var(--wl) + var(--ww) / 2); top: calc(var(--wt) + var(--wh) - var(--hud) - 18px); transform: translate(-50%, -100%); display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; background: #edb000; color: #141416; font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .25s ease; }
+.sx-hint { position: absolute; left: calc(var(--wl) + var(--ww) / 2); top: calc(var(--wt) + var(--wh) - var(--hud) - 18px); transform: translate(-50%, -100%); display: flex; align-items: center; gap: var(--s-3); margin: 0; padding: var(--s-3) var(--s-4); background: #edb000; color: #141416; font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .25s ease; }
 .sx-hint i { font-style: normal; letter-spacing: 0; }
 .sx-hint.is-on { opacity: 1; }
 @media (max-width: 991px), (prefers-reduced-motion: reduce) { .sx-hint { display: none; } }
 @media (max-width: 991px), (prefers-reduced-motion: reduce) { .sx-pos { transition: none; } }
 /* v1's wide face: the kind of search always stands under the place */
-html:not([data-v2]) .sx-pos { flex-direction: column; align-items: flex-start; gap: 12px; }
+html:not([data-v2]) .sx-pos { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
 html:not([data-v2]) .sx-pos em { padding-left: 0; border-left: 0; letter-spacing: 0.2em; }
 /* a narrower road: the kind of search stands under the place, so it never reaches the road's edge */
-@media (min-width: 992px) and (max-width: 1599px) { .sx-pos { flex-direction: column; align-items: flex-start; gap: 12px; } .sx-pos em { padding-left: 0; border-left: 0; letter-spacing: 0.2em; } }
-@media (max-width: 991px) { .sx-pos { flex-direction: column; align-items: flex-start; gap: 10px; left: calc(var(--wl) + 14px); top: calc(var(--wt) + 14px); } .sx-pos b { font-size: 48px; } .sx-pos em { padding-left: 0; border-left: 0; font-size: 12px; letter-spacing: 0.16em; } }
+@media (min-width: 992px) and (max-width: 1599px) { .sx-pos { flex-direction: column; align-items: flex-start; gap: var(--s-3); } .sx-pos em { padding-left: 0; border-left: 0; letter-spacing: 0.2em; } }
+@media (max-width: 991px) { .sx-pos { flex-direction: column; align-items: flex-start; gap: var(--s-3); left: calc(var(--wl) + 14px); top: calc(var(--wt) + 14px); } .sx-pos b { font-size: 48px; } .sx-pos em { padding-left: 0; border-left: 0; font-size: 12px; letter-spacing: 0.16em; } }
 
 /* small type on the portrait's right edge, and the honest note that the picture is a stand-in */
 .sx-side { position: absolute; left: calc(var(--wl) + var(--ww) + 34px); top: var(--wt); margin: 0; writing-mode: vertical-rl; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.3em; text-transform: uppercase; white-space: nowrap; color: var(--fg); }
-.sx-side b { margin: 8px 0; font-weight: 500; color: var(--acc); }
-.sx-mark { position: absolute; left: calc(var(--wl) + 12px); top: calc(var(--wt) + var(--wh) - 30px); margin: 0; padding: 5px 8px; background: #141416; color: #edb000; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; }
+.sx-side b { margin: var(--s-2) 0; font-weight: 500; color: var(--acc); }
+.sx-mark { position: absolute; left: calc(var(--wl) + 12px); top: calc(var(--wt) + var(--wh) - 30px); margin: 0; padding: var(--s-1) var(--s-2); background: #141416; color: #edb000; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; }
 
 /* the headline is longer than on service 01: a step smaller, so it keeps clear of the figure */
 .dx.sx h1 { font-size: clamp(30px, min(2.5vw, 5.2vh), 46px); }
@@ -151,7 +151,7 @@ html[data-sx-var="plain"] .sx-win.has-grid { border-radius: 2px; box-shadow: 0 0
   html[data-sx-var="plain"] .sx-side { display: none; }
   html[data-sx-var="plain"] .dx.sx .dx-facts { margin-top: clamp(22px, 3.8vh, 40px); }
   html[data-sx-var="plain"] .dx.sx .dx-facts h2 { letter-spacing: 0.05em; }
-  html[data-sx-var="plain"] .dx.sx .dx-facts p { margin-top: 12px; max-width: 21.4em; font-size: 17px; line-height: 1.6; color: #fff !important; }
+  html[data-sx-var="plain"] .dx.sx .dx-facts p { margin-top: var(--s-3); max-width: 21.4em; font-size: 17px; line-height: 1.6; color: #fff !important; }
   html[data-sx-var="plain"] .dx.sx .dx-go { margin-top: clamp(20px, 3.8vh, 42px); }
 }
 @media (max-width: 991px) { html[data-sx-var="plain"] .dx.sx .dx-facts p { font-size: 17px; line-height: 1.6; color: #fff !important; } }
@@ -240,4 +240,4 @@ html[data-v2] .sx-body .logo img { content: url(../fonts-new/logo-v2-reverse.svg
 }
 /* the phone header floats over the page now (fx/mobile-chrome.css): the arcade screen starts under it, so its readout
    ("P01 / ORGANIC POSITION") is never covered */
-@media (max-width: 991px) { main.dx.sx { padding-top: 64px; } }
+@media (max-width: 991px) { main.dx.sx { padding-top: var(--s-8); } }

@@ -1,0 +1,130 @@
+/* All Auto Network, v2: THE DESIGN SYSTEM. Approved by Alex on 2026-12-21 (design-system/PROPOSAL.md, from the
+   inventory in design-system/INVENTORY.md). Loaded on every page through fx/mobile-chrome.css; the tokens are
+   defined for every version, the rules below apply to v2 only (html[data-v2]:not([data-v3])).
+   New pages take their type, buttons and spacing from here. Layout stays free (the portfolio's featured cases
+   especially); what is fixed is the type roles, the controls and the spacing scale. */
+
+:root {
+  /* faces */
+  --font-display: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif;
+  --font-text: 'Archivo', system-ui, sans-serif;
+
+  /* type roles: size / line-height / weight. Tracking is 0 everywhere (Alex, 2026-12-21: "razrjadku ja ne hochu poka") */
+  --t-h1: clamp(54px, min(6vw, 10.6vh), 116px);   /* page title, Big Shoulders 300 + 900, caps */
+  --t-h1-lh: .88;
+  --t-h2: clamp(40px, 4vw, 72px);                 /* section title */
+  --t-h2-lh: .9;
+  --t-accent: clamp(20px, min(1.9vw, 3.4vh), 34px); /* "Which is yours?", Big Shoulders 400, caps */
+  --t-accent-w: 400;
+  --t-cta: 20px;                                  /* View Portfolio, Get Proposal: Big Shoulders 700, caps */
+  --t-cta-w: 700;
+  --t-text: 16px;                                 /* reading text, Archivo 400 (500 over moving footage) */
+  --t-text-lh: 26px;
+  --t-small: 15px;                                /* lists, rows, the menu (menu at 500) */
+  --t-small-lh: 22px;
+  --t-label: 14px;                                /* labels: Archivo 500, sentence case, tabular figures */
+  --t-label-w: 500;
+  --t-label-lh: 1.25;
+  --t-foot: 14px;
+  --t-foot-lh: 20px;
+  --t-floor: 14px;                                /* nothing functional is set smaller */
+  --ls: 0;
+
+  /* spacing: one scale, 4 px base */
+  --s-1: 4px;     /* icon to text */
+  --s-2: 8px;     /* inside small controls */
+  --s-3: 12px;    /* label to value, menu items */
+  --s-4: 16px;    /* paragraph to paragraph */
+  --s-5: 24px;    /* inside a card; the page edge on a phone */
+  --s-6: 32px;    /* between items in a block */
+  --s-7: 48px;    /* between blocks */
+  --s-8: 64px;    /* a section on a phone */
+  --s-9: 96px;    /* a section on the desktop */
+  --s-10: 128px;  /* a large break between chapters */
+
+  /* text colours: three, on the dark grounds */
+  --tx: #fff;                               /* headings, labels that lead, controls */
+  --tx-read: rgba(255, 255, 255, 0.8);      /* reading text */
+  --tx-muted: rgba(255, 255, 255, 0.62);    /* the quiet line: names in plates and tags, captions, the footer */
+
+  /* lines: two, by role. The site has 15 white alphas today; the clean-up brings them onto these two */
+  --line-frame: rgba(255, 255, 255, 0.4);   /* the edge of a control: plates, line buttons, field underline (about 3.7:1) */
+  --line-rule: rgba(255, 255, 255, 0.16);   /* a quiet divider between rows and sections */
+
+  /* controls: all square */
+  --radius: 0;
+  --plate-h: 44px;     /* header plates: LOGIN (blue) and the phone (1 px line) */
+  --plate-blue: #004994;
+  --btn-h: 48px;       /* the line button: All work, the service switcher, filters */
+  --btn-pad: 20px;
+  --icon-btn: 44px;    /* arrows, close, show password */
+  --field-h: 48px;
+  --hit: 44px;         /* the smallest touch target */
+}
+@media (max-width: 991px) {
+  :root { --t-h1: clamp(44px, 13vw, 84px); --t-h2: 40px; }
+}
+
+/* ===================================================================================================== v2 only */
+
+/* buttons take the page's face, never the browser's Arial */
+html[data-v2]:not([data-v3]) button { font-family: inherit; }   /* the face only: some buttons hide their word at font-size 0 */
+
+/* NO TRACKING, anywhere. One switch: remove this block to bring the old values back. Negative tracking (optical
+   tightening of large display type) is not tracking and is restored just below. */
+html[data-v2]:not([data-v3]):not(#ds) body *, html[data-v2]:not([data-v3]):not(#ds) body *::before,
+html[data-v2]:not([data-v3]):not(#ds) body *::after { letter-spacing: 0 !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .cm-shout { letter-spacing: -0.01em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .sx-fig b { letter-spacing: -0.035em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .sx-pos b { letter-spacing: -0.02em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .dm-stamp b { letter-spacing: -0.01em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .dm-word, html[data-v2]:not([data-v3]):not(#ds) body .dm-lamp b { letter-spacing: -0.02em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .pd-word { letter-spacing: -.01em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .pm .big { letter-spacing: -.01em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .ch-txt .pm-name { letter-spacing: -.02em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .pm-next b { letter-spacing: -.015em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .coty-card b { letter-spacing: -.01em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .c-s2-t { letter-spacing: -.026em !important; }
+
+/* ---------- the roles, applied (v2) ---------- */
+/* H1: one size on every page. 03 Digital keeps its own until its headline is shortened (Alex to give the words). */
+html[data-v2="home"]:not([data-v3]):not(#ds) { --hf: var(--t-h1); }
+html[data-v2]:not([data-v3]):not(#ds) .stage h1 { font-size: var(--t-h1); line-height: var(--t-h1-lh); }
+html[data-v2]:not([data-v3]):not(#ds) .dx.sx h1 { font-size: var(--t-h1); }   /* 02 SEO had its own: 54 on the phone, 90 at most */
+
+/* the accent line: Big Shoulders 400, caps, one size */
+html[data-v2]:not([data-v3]):not(#ds) .lead, html[data-v2]:not([data-v3]):not(#ds) .lead span,
+html[data-v2]:not([data-v3]):not(#ds) .pf2-lead span { font-family: var(--font-display); font-size: var(--t-accent); font-weight: var(--t-accent-w); }
+html[data-v2="home"]:not([data-v3]):not(#ds) body .banner-section .banner-top .banner-top-hover p { font-size: var(--t-accent) !important; font-weight: var(--t-accent-w) !important; }
+html[data-v2]:not([data-v3]):not(#ds) .dx-ghost b sup i { font-family: var(--font-display); font-size: var(--t-accent); font-weight: var(--t-accent-w); }
+
+/* labels: Archivo 14 / 500, sentence case, tabular figures; nothing below 14 */
+html[data-v2]:not([data-v3]):not(#ds) :is(.dx-kicker-of, .dx-svc-name, .svc-close span, .svc-back span, .svc-menu li a small,
+  .pf2-kick .nm, .pf2-kick .no, .pf2-kick .no i, .pf2-pname, .c-cs, .c-s2-kick, .sp-lab, .c-pal span, .pm-spec dt, .pm-next small, .pm-rail small, .chip,
+  .pf2-tag .nm, .pf2-plate .pf2-pname, .sx-band-r em, .le-note-open span) {
+  font-family: var(--font-text); font-size: var(--t-label); font-weight: var(--t-label-w); line-height: var(--t-label-lh);
+  text-transform: none; font-variant-numeric: tabular-nums; }
+
+/* reading text: 16 / 26 (02 SEO was 17) */
+html[data-v2]:not([data-v3]):not(#ds) .dx.sx .dx-facts p { font-size: var(--t-text) !important; line-height: var(--t-text-lh) !important; }
+/* the footer: 14 / 20 on every width */
+html[data-v2]:not([data-v3]):not(#ds) .foot :is(p, a, span) { font-size: var(--t-foot); line-height: var(--t-foot-lh); }
+
+/* ---------- the controls (v2) ---------- */
+/* the header LOGIN is blue on every page (02 SEO had it in ink) */
+html[data-v2]:not([data-v3]):not(#ds) .mast .plate--blue:not([aria-current]) { background: var(--plate-blue); color: #fff; }
+/* square everywhere in AAN's own UI (Prestige Marine's All work and chapter arrows had 6 px) */
+html[data-v2]:not([data-v3]):not(#ds) :is(.pm-back, .pm-rail button) { border-radius: var(--radius); }
+
+/* the call to action is Big Shoulders 700 whether it is a link or a button (the login's button had Archivo) */
+html[data-v2]:not([data-v3]):not(#ds) button.dx-go { font-family: var(--font-display); font-weight: var(--t-cta-w); }
+/* the footer's quiet line */
+html[data-v2]:not([data-v3]):not(#ds) .foot p { color: var(--tx-muted); }
+/* the phone logo is a 44 px target */
+@media (max-width: 991px) { html[data-v2]:not([data-v3]):not(#ds) .mast .logo { display: flex; align-items: center; min-height: var(--hit); } }
+
+/* ---------- components (v2) ---------- */
+/* the plate: gold number + the company's name in the label role (portfolio cases, the project panel) */
+html[data-v2]:not([data-v3]) .pf2-plate { display: inline-flex; align-items: stretch; height: 32px; margin: 0 0 var(--s-4); border: 1px solid var(--line-frame); font: var(--t-label-w) var(--t-label)/1 var(--font-text); text-transform: none; }   /* the label role */
+html[data-v2]:not([data-v3]) .pf2-plate .pf2-no { display: flex; align-items: center; padding: 0 var(--s-2); background: var(--gold, #edb000); color: #141416; font: 800 17px/1 'Big Shoulders Display', 'Archivo', sans-serif; letter-spacing: 0; }
+html[data-v2]:not([data-v3]) .pf2-plate .pf2-pname { display: flex; align-items: center; padding: 0 var(--s-3); color: var(--tx-muted); }

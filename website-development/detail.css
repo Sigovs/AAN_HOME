@@ -6,7 +6,7 @@
 .dx-body { background: #070b16; }
 .dx {
   --px: 0px; --py: 0px;
-  --navy: #070b16; --glow: #2f6bff;
+  --navy: #070b16;
   position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: hidden;
   background: radial-gradient(78% 70% at 60% 46%, #10295e 0%, #0b1738 44%, var(--navy) 80%);
 }
@@ -74,8 +74,8 @@
 .dx-hud .c2 { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
 .dx-hud .c3 { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
 .dx-hud .c4 { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
-.dx-hud .r { position: absolute; display: flex; align-items: baseline; gap: 8px; margin: 0; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; }
-.dx-hud .r b { margin-right: 10px; font-weight: 700; letter-spacing: 0.06em; color: #fff; font-variant-numeric: tabular-nums; }
+.dx-hud .r { position: absolute; display: flex; align-items: baseline; gap: var(--s-2); margin: 0; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; }
+.dx-hud .r b { margin-right: var(--s-3); font-weight: 700; letter-spacing: 0.06em; color: #fff; font-variant-numeric: tabular-nums; }
 .dx-hud .r1 { right: 30px; bottom: 100%; margin-bottom: -6px; }
 .dx-hud .r1 b:last-child { margin-right: 0; }
 .dx-hud .r2 { right: 30px; top: 100%; margin-top: -6px; }
@@ -128,23 +128,23 @@
   position: absolute; left: 0; top: clamp(128px, 23vh, 250px); width: min(100%, 372px);
   transform: translate3d(calc(var(--px) * 0.45), calc(var(--py) * 0.45), 0);
 }
-.dx-kicker { display: flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }
+.dx-kicker { display: flex; align-items: baseline; gap: var(--s-3); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }
 .dx-kicker-num { color: var(--gold); font-weight: 900; letter-spacing: 0; font-size: 1.3em; }
-.dx h1 { margin-top: 10px; font-size: clamp(32px, min(3.5vw, 6.4vh), 62px); font-weight: 250; line-height: 1.04; letter-spacing: 0.03em; text-transform: uppercase; }
+.dx h1 { margin-top: var(--s-3); font-size: clamp(32px, min(3.5vw, 6.4vh), 62px); font-weight: 250; line-height: 1.04; letter-spacing: 0.03em; text-transform: uppercase; }
 .dx h1 .ln { display: block; white-space: nowrap; }
-.dx-go { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(16px, 3.4vh, 36px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.dx-go { display: inline-flex; align-items: center; gap: var(--s-4); margin-top: clamp(16px, 3.4vh, 36px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .dx-ring {
   position: relative; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22); color: var(--gold); transition: transform .5s var(--soft), border-color .4s ease;
+  border: 1px solid var(--line-frame); color: var(--gold); transition: transform .5s var(--soft), border-color .4s ease;
 }
 .dx-ring::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--gold); clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 100%); transition: transform .8s var(--soft); }
 .dx-go:hover .dx-ring { transform: scale(1.08); }
 .dx-go:hover .dx-ring::before { transform: rotate(180deg); }
-.dx-back { display: flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; margin-top: clamp(8px, 2vh, 22px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.dx-back { display: flex; width: fit-content; align-items: center; gap: var(--s-3); min-height: 44px; margin-top: clamp(8px, 2vh, 22px); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .dx-back .ico { transition: transform .45s var(--soft); }
 .dx-back:hover .ico { transform: translateX(-6px); }
 /* the kicker is the way to every service: "04 / 06 Name" and a small chevron; it reads as the label it was */
-.dx-svc-open { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; min-height: 44px; margin: -12px 0 -12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.dx-svc-open { display: inline-flex; align-items: baseline; gap: var(--s-3); white-space: nowrap; min-height: 44px; margin: -12px 0 -12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .dx-kicker-of { margin-left: -6px; opacity: 0.55; font-size: 0.86em; letter-spacing: 0.04em; }
 /* a narrow desktop: the kicker keeps one line and keeps clear of the picture: the count goes, the tracking tightens */
 @media (min-width: 992px) and (max-width: 1279px) { .dx-svc-open { letter-spacing: 0.07em; } .dx-kicker-of { display: none; } }
@@ -161,25 +161,25 @@
    Three treatments to compare, html[data-kick]: a tag (default: the number cell filled), b line (outline only),
    c solid (the whole plate filled). Without the script the kicker stays the plain line above */
 .dx-svc-open.is-plate { --k-line: color-mix(in srgb, currentColor 50%, transparent); align-items: stretch; gap: 0; height: 44px; margin: 0 0 clamp(16px, 3vh, 30px); border: 1px solid var(--k-line); letter-spacing: 0.14em; }
-.is-plate .dx-svc-no { display: flex; align-items: center; gap: 6px; padding: 0 13px 0 14px; background: var(--k-acc); color: var(--k-on); }
+.is-plate .dx-svc-no { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-3) 0 var(--s-4); background: var(--k-acc); color: var(--k-on); }
 .is-plate .dx-svc-no .dx-kicker-num { color: inherit !important; line-height: 1; }
 .is-plate .dx-kicker-of { display: inline; margin: 0; opacity: 0.72; }
-.is-plate .dx-svc-name { display: flex; align-items: center; padding: 0 16px; background: none; transition: background-color .3s ease; }
+.is-plate .dx-svc-name { display: flex; align-items: center; padding: 0 var(--s-4); background: none; transition: background-color .3s ease; }
 .is-plate .dx-svc-ring { align-self: stretch; width: 44px; height: auto; margin: 0; border: 0; border-left: 1px solid var(--k-line); border-radius: 0; color: var(--k-acc); opacity: 1; }
 .is-plate:hover .dx-svc-name, .is-plate:focus-visible .dx-svc-name { background-color: color-mix(in srgb, currentColor 9%, transparent); background-size: 0 0; }
 html[data-kick="b"] .is-plate .dx-svc-no { background: none; color: var(--k-acc); border-right: 1px solid var(--k-line); }
 html[data-kick="c"] .is-plate { border-color: var(--k-acc); background: var(--k-acc); color: var(--k-on); --k-line: color-mix(in srgb, var(--k-on) 30%, transparent); }
 html[data-kick="c"] .is-plate .dx-svc-no { background: none; border-right: 1px solid var(--k-line); }
 html[data-kick="c"] .is-plate .dx-svc-ring { color: var(--k-on); }
-@media (min-width: 992px) and (max-width: 1279px) { .is-plate .dx-kicker-of { display: none; } .is-plate .dx-svc-name { padding: 0 12px; } }
+@media (min-width: 992px) and (max-width: 1279px) { .is-plate .dx-kicker-of { display: none; } .is-plate .dx-svc-name { padding: 0 var(--s-3); } }
 /* a page may ask its plate to give way to its picture (.is-tight, set by its script) */
-.dx-svc-open.is-tight { letter-spacing: 0.08em; } .dx-svc-open.is-tight .dx-kicker-of { display: none; } .dx-svc-open.is-tight .dx-svc-name { padding: 0 12px; }
-.dx-svc-open.is-plate.is-wrap { height: auto; min-height: 44px; white-space: normal; text-align: left; } .dx-svc-open.is-wrap .dx-svc-name { padding: 8px 12px; line-height: 1.2; }
+.dx-svc-open.is-tight { letter-spacing: 0.08em; } .dx-svc-open.is-tight .dx-kicker-of { display: none; } .dx-svc-open.is-tight .dx-svc-name { padding: 0 var(--s-3); }
+.dx-svc-open.is-plate.is-wrap { height: auto; min-height: 44px; white-space: normal; text-align: left; } .dx-svc-open.is-wrap .dx-svc-name { padding: var(--s-2) var(--s-3); line-height: 1.2; }
 /* a phone: the plate keeps to the column; a long name wraps inside its cell and the plate grows */
 @media (max-width: 991px) {
   .dx-svc-open.is-plate { max-width: 100%; height: auto; min-height: 44px; white-space: normal; letter-spacing: 0.1em; text-align: left; }
   .is-plate .dx-kicker-of { display: none; }
-  .is-plate .dx-svc-name { padding: 10px 14px; line-height: 1.25; }
+  .is-plate .dx-svc-name { padding: var(--s-3) var(--s-4); line-height: 1.25; }
 }
 /* the drop handle, larger: a cell of its own at the end of the plate. Three grounds to compare, html[data-drop]:
    1 ink (default), 2 the page's accent (the plate then has two coloured ends), 3 the colour of the text */
@@ -195,28 +195,28 @@ html[data-kick="c"] .is-plate .dx-svc-ring { background: rgba(20, 20, 22, 0.88);
 .svc-menu { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; justify-content: center; background: rgba(12, 12, 14, 0.975); color: #f4f2ee; opacity: 0; transition: opacity .35s ease; }
 .svc-menu.is-open { opacity: 1; }
 .svc-menu[hidden] { display: none; }
-.svc-close { position: absolute; top: 28px; right: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: #f4f2ee; font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.svc-close { position: absolute; top: 28px; right: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; color: #f4f2ee; font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 /* the way back to the page of all services: small, top left, across from Close, as a chapter menu says "back";
    both stand on the edges of the six below */
-.svc-back { position: absolute; top: 28px; left: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 6px; color: rgba(244, 242, 238, 0.72); font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transition: color .25s ease; }
+.svc-back { position: absolute; top: 28px; left: calc(max(0px, (100% - 1680px) / 2) + var(--side, clamp(24px, 6vw, 120px))); display: flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-2); color: rgba(244, 242, 238, 0.72); font: 700 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transition: color .25s ease; }
 .svc-back:hover, .svc-back:focus-visible { color: #fff; }
 .svc-back .ico { transition: transform .4s var(--soft); }
 .svc-back:hover .ico, .svc-back:focus-visible .ico { transform: translateX(-5px); }
 /* the six across the screen */
 .svc-menu ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 44px); width: 100%; max-width: 1680px; margin: 0 auto; padding: 0 var(--side, clamp(24px, 6vw, 120px)); box-sizing: border-box; }
-.svc-menu ol a { display: block; padding: 16px 0 20px; border-top: 1px solid rgba(244, 242, 238, 0.22); color: rgba(244, 242, 238, 0.56); opacity: 0; transform: translateX(28px); transition: color .25s ease, border-color .25s ease, opacity .5s ease calc(var(--i) * 55ms), transform .7s var(--soft) calc(var(--i) * 55ms); }
+.svc-menu ol a { display: block; padding: var(--s-4) 0 var(--s-5); border-top: 1px solid rgba(244, 242, 238, 0.22); color: rgba(244, 242, 238, 0.56); opacity: 0; transform: translateX(28px); transition: color .25s ease, border-color .25s ease, opacity .5s ease calc(var(--i) * 55ms), transform .7s var(--soft) calc(var(--i) * 55ms); }
 .svc-menu.is-open ol a { opacity: 1; transform: none; }
-.svc-menu small { display: block; margin-bottom: 22px; font: 600 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; }
+.svc-menu small { display: block; margin-bottom: var(--s-5); font: 600 14px/1 Archivo, system-ui, sans-serif; letter-spacing: 0.14em; }
 .svc-menu ol a > span { display: block; font-size: clamp(16px, 1.32vw, 26px); font-weight: 250; line-height: 1.12; letter-spacing: 0.03em; text-transform: uppercase; }
 /* v2 and v3 carry the condensed display face of their headlines */
 html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif; font-weight: 300; font-size: clamp(24px, 2.35vw, 46px); line-height: 0.98; letter-spacing: 0.01em; }
 .svc-menu ol a[href]:hover, .svc-menu ol a[href]:focus-visible { color: #fff; border-top-color: #fff; }
-.svc-menu ol a[aria-current="page"] { color: #fff; border-top: 2px solid #fff; padding-top: 15px; }
+.svc-menu ol a[aria-current="page"] { color: #fff; border-top: 2px solid #fff; padding-top: var(--s-4); }
 .svc-menu ol a[data-off] { color: rgba(244, 242, 238, 0.24); cursor: default; }
 @media (max-width: 991px) {
-  .svc-menu { justify-content: flex-start; overflow-y: auto; padding: 104px 0 40px; }
+  .svc-menu { justify-content: flex-start; overflow-y: auto; padding: 104px 0 var(--s-7); }
   .svc-menu ol { grid-template-columns: 1fr; gap: 0; }
-  .svc-menu ol a { display: flex; align-items: baseline; gap: 18px; padding: 14px 0 16px; }
+  .svc-menu ol a { display: flex; align-items: baseline; gap: var(--s-4); padding: var(--s-4) 0 var(--s-4); }
   .svc-menu small { margin: 0; flex: 0 0 auto; }
   .svc-menu ol a > span, html[data-v2] .svc-menu ol a > span { font-size: 22px; } html[data-v2] .svc-menu ol a > span { font-size: 30px; } .svc-menu ol a > span br { display: none; }
 }
@@ -225,21 +225,20 @@ html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Arc
    gold rule, the scene's name, the sentence. The three share one cell; the tallest sets the height. */
 .dx-facts { display: grid; margin-top: clamp(18px, 3.4vh, 34px); }
 .dx-facts li {
-  grid-area: 1 / 1; position: relative; padding-top: 18px;
+  grid-area: 1 / 1; position: relative; padding-top: var(--s-4);
   opacity: 0; filter: blur(12px); transform: translateX(-18px); visibility: hidden;
   transition: opacity .35s ease, filter .6s ease, transform .8s var(--soft), visibility 0s .6s;
 }
-.dx-facts li::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--soft); }
+.dx-facts li::before { content: none; }   /* no rule over a heading or label (design system); the open fact reads by its own light */
 .dx-facts li.is-on { opacity: 1; filter: blur(0); transform: none; visibility: visible; transition-delay: .32s, .32s, .32s, 0s; }
-.dx-facts li.is-on::before { transform: scaleX(1); transition-delay: .5s; }
 .dx-facts h2 { margin: 0; font-size: clamp(18px, 1.45vw, 23px); font-weight: 800; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; color: #fff; }
-.dx-facts p { margin-top: 10px; max-width: 22.5em; font-size: clamp(15px, 1.1vw, 16.5px); font-weight: 300; line-height: 1.62; color: rgba(255, 255, 255, 0.86); text-wrap: pretty; }
+.dx-facts p { margin-top: var(--s-3); max-width: 22.5em; font-size: clamp(15px, 1.1vw, 16.5px); font-weight: 300; line-height: 1.62; color: rgba(255, 255, 255, 0.86); text-wrap: pretty; }
 
 /* the counter, and the transport */
-.dx-count { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.dx-num { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dx-count { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--s-3); }
+.dx-num { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
 .dx-num b { font-size: 24px; font-weight: 500; line-height: 1; letter-spacing: 0.02em; }
-.dx-num span { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.4); font-size: 14px; font-weight: 300; line-height: 1; color: rgba(255, 255, 255, 0.6); }
+.dx-num span { padding-top: var(--s-2); border-top: 1px solid var(--line-frame); font-size: 14px; font-weight: 300; line-height: 1; color: rgba(255, 255, 255, 0.6); }
 .dx-track { position: relative; width: 1px; height: clamp(60px, 13vh, 130px); background: rgba(255, 255, 255, 0.2); }
 .dx-track i { position: absolute; left: -1px; top: 0; width: 3px; height: 33.34%; background: var(--gold); transition: transform .9s var(--soft); }
 .dx[data-scene="1"] .dx-track i { transform: translateY(100%); }
@@ -282,23 +281,23 @@ html[data-v2] .svc-menu ol a > span { font-family: 'Big Shoulders Display', 'Arc
   .dx-floor { transform: perspective(900px) rotateX(74deg); }
   .dx-car { left: 50%; top: 52%; width: 112%; transform: translate(-50%, -50%); }
   .dx-car-in { --cx: 0% !important; --cy: 0% !important; --cs: 1 !important; }
-  .dx-board { padding: 8px 0 36px; }
+  .dx-board { padding: var(--s-2) 0 var(--s-6); }
   .dx-copy { position: static; width: auto; transform: none; }
   .dx h1 { font-size: clamp(30px, 8.4vw, 54px); }
   .dx h1 .ln { white-space: normal; }
-  .dx-facts { display: block; margin-top: 24px; }
+  .dx-facts { display: block; margin-top: var(--s-5); }
   .dx-facts li::before { display: none; }
-  .dx-facts li { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); opacity: 1; filter: none; transform: none; visibility: visible; }
+  .dx-facts li { padding: var(--s-4) 0; border-top: 1px solid var(--line-rule); opacity: 1; filter: none; transform: none; visibility: visible; }
   .dx-facts h2 { color: var(--gold); font-size: 18px; }
   .dx-facts p { max-width: 34em; font-size: 16px; }
 }
 /* a low window: the column starts higher so its last line keeps clear of the footer */
 @media (min-width: 992px) and (max-height: 800px) {
   .dx-copy { top: 108px; }
-  .dx-svc-open.is-plate { margin-bottom: 14px; }
+  .dx-svc-open.is-plate { margin-bottom: var(--s-4); }
   .dx-ghost { top: 120px; left: 40vw; }
-  .dx-facts { margin-top: 14px; }
-  .dx-go { margin-top: 12px; }
+  .dx-facts { margin-top: var(--s-4); }
+  .dx-go { margin-top: var(--s-3); }
   .dx-back { margin-top: 2px; }
 }
 

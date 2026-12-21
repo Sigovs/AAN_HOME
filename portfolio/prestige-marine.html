@@ -15,12 +15,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
-<link rel="stylesheet" href="../services/services.css?v=26">
+<link rel="stylesheet" href="../services/services.css?v=27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&family=Playfair+Display:wght@400..600&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
-<link rel="stylesheet" href="../fx/mobile-chrome.css?v=21">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=23">
 <link rel="preload" as="image" href="media/case/prestige-marine/gen-azure-topdown-poster.jpg">
 <style>
 :root { --navy: #062843; --serif: 'Playfair Display', Georgia, serif; --sans: 'Archivo', system-ui, sans-serif;
@@ -41,7 +41,7 @@ body.pm-body { background: #0c8796; }
 .pm a { color: inherit; }
 .pm :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 /* the site's own surfaces: ice (frost + blur + hairline) and the chip; small words never sit on bare water */
-.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: rgba(233, 246, 255, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .6); font: 500 15px/1 var(--sans); letter-spacing: .02em; }
+.chip { display: inline-flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: 6px; background: rgba(233, 246, 255, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .6); font: 500 15px/1 var(--sans); letter-spacing: .02em; }
 .big { font: 400 clamp(44px, 4.6vw, 80px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0; text-shadow: 0 0 30px rgba(233, 246, 255, .55), 0 0 3px rgba(233, 246, 255, .4); }
 
 /* ---------- opening ---------- */
@@ -51,7 +51,7 @@ body.pm-body { background: #0c8796; }
 /* ---------- a chapter: the recording held on the water, the scroll as its playhead ---------- */
 .ch { position: relative; height: calc(100svh + var(--len, 400vh)); }
 .ch-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 380px);
-  column-gap: clamp(24px, 3vw, 48px); align-content: center; align-items: stretch; padding: var(--top) var(--gut) 40px; box-sizing: border-box; }
+  column-gap: clamp(24px, 3vw, 48px); align-content: center; align-items: stretch; padding: var(--top) var(--gut) var(--s-7); box-sizing: border-box; }
 .ch-film { position: relative; justify-self: end; width: min(100%, calc((100svh - var(--top) - 96px) * var(--ar, 1.6))); }
 .ch-frame { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: var(--ar, 1.6); background: #0b5d6c;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
@@ -59,9 +59,9 @@ body.pm-body { background: #0c8796; }
 .ch--phone .ch-frame { border-radius: 40px; box-shadow: 0 0 0 8px #081a26, 0 0 0 9px rgba(255,255,255,.35), 0 30px 60px -26px rgba(0, 32, 48, .6); }
 .ch--phone .ch-film { justify-self: center; }
 /* the words stand on the frame's lines: chip on its top edge, caption on its bottom edge */
-.ch-txt { display: grid; gap: 18px; grid-template-rows: auto auto 1fr; align-content: start; padding-bottom: 0; box-sizing: border-box; }
+.ch-txt { display: grid; gap: var(--s-4); grid-template-rows: auto auto 1fr; align-content: start; padding-bottom: 0; box-sizing: border-box; }
 .ch-txt .ch-cap { align-self: end; }
-.ch-cap { position: relative; padding: 22px 24px; min-height: 6em; }
+.ch-cap { position: relative; padding: var(--s-5) var(--s-5); min-height: 6em; }
 .ch-cap p { position: absolute; left: 24px; right: 24px; top: 22px; margin: 0; font-size: 17px; line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .ch-cap p { transition-duration: .22s, .3s; }
 .ch-cap p.on { opacity: 1; transform: none; transition-duration: .45s, .55s; transition-delay: .2s; }
@@ -90,17 +90,17 @@ html.rm .ch-stage { -webkit-mask-image: none; mask-image: none; }
 /* no cards (Alex, 2026-12-19): plain words on the water, every label a pill like the hero's "Case study" chip */
 .pm-close { padding: 10vh var(--gut) 14vh; }
 .pm-close .chip { color: var(--navy); }
-.pm-kit { display: grid; gap: 40px; }
-.pm-type { display: grid; align-content: space-between; gap: 36px; }
-.pm-faces { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pm-kit { display: grid; gap: var(--s-7); }
+.pm-type { display: grid; align-content: space-between; gap: var(--s-6); }
+.pm-faces { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
 .pm-faces figure { margin: 0; }
-.pm-faces .aa { display: block; font-size: 88px; line-height: .9; margin-bottom: 18px; }
-.pm-faces figcaption { display: grid; justify-items: start; gap: 12px; font: 500 16px/1.45 var(--sans); }
+.pm-faces .aa { display: block; font-size: 88px; line-height: .9; margin-bottom: var(--s-4); }
+.pm-faces figcaption { display: grid; justify-items: start; gap: var(--s-3); font: 500 16px/1.45 var(--sans); }
 .pm-pal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
-.pm-pal li { background: var(--c); color: var(--on, #fff); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; }
+.pm-pal li { background: var(--c); color: var(--on, #fff); padding: var(--s-4); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--s-3); }
 .pm-pal b { font: 400 26px/1.1 var(--serif); }
-.pm-spec { margin: 64px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(6, 40, 67, .2); display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-.pm-spec div { display: grid; justify-items: start; align-content: start; gap: 12px; }
+.pm-spec { margin: var(--s-8) 0 0; padding: var(--s-6) 0 0; border-top: 1px solid rgba(6, 40, 67, .2); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-5); }
+.pm-spec div { display: grid; justify-items: start; align-content: start; gap: var(--s-3); }
 .pm-spec dd { margin: 0; font: 500 16px/27px var(--sans); max-width: 40ch; }
 .pm-spec dt { font: 300 14px/1.25 var(--sans); }   /* the facts set like the chapters: label as 01 / Hero, value as the lede */
 html[data-sea] .pm-close { color: #fff; }
@@ -113,24 +113,24 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   background: linear-gradient(to top, rgba(4, 16, 26, .8), rgba(4, 16, 26, .62) calc(var(--foot-h, 72px)), rgba(4, 16, 26, .22) calc(var(--foot-h, 72px) + 120px), rgba(4, 16, 26, 0)); }
 .pm-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
 .pm-shore video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pm-shore .in { position: relative; padding: clamp(150px, 22vh, 220px) var(--gut) 0; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
 .pm-next { display: inline-block; text-decoration: none; color: var(--navy); }
-.pm-next small { display: block; font: 300 14px/1.25 var(--sans); margin-bottom: 16px; }
+.pm-next small { display: block; font: 300 14px/1.25 var(--sans); margin-bottom: var(--s-4); }
 .pm-next b { font: 400 clamp(34px, 4vw, 64px)/1 var(--serif); letter-spacing: -.015em; }
 .pm-next b span { display: inline-block; transition: transform .5s var(--ease); }
 .pm-next:hover b span { transform: translateX(14px); }
-.pm-back { display: inline-flex; align-items: center; height: 48px; margin-top: 0; padding: 0 20px; border: 1px solid var(--navy); border-radius: 6px; text-decoration: none; font: 600 15px/1 var(--sans); color: var(--navy); }
+.pm-back { display: inline-flex; align-items: center; height: 48px; margin-top: 0; padding: 0 var(--s-5); border: 1px solid var(--navy); border-radius: 6px; text-decoration: none; font: 600 15px/1 var(--sans); color: var(--navy); }
 .pm-back:hover { background: var(--navy); color: #fff; }
 
 @media (max-width: 1023px) {
   .ch-txt { padding-bottom: 0; grid-template-rows: none; }
   :root { --top: 84px; }
-  .ch-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; row-gap: 18px; padding-bottom: 24px; }
+  .ch-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; row-gap: var(--s-4); padding-bottom: var(--s-5); }
   .ch-film { justify-self: center; width: min(100%, calc((100svh - var(--top) - 330px) * var(--ar, 1.6))); }
-  .ch-txt { gap: 12px; }
+  .ch-txt { gap: var(--s-3); }
   .ch-txt .big { font-size: clamp(30px, 7.4vw, 44px); }
   .ch-txt .pm-name { font-size: clamp(40px, 11vw, 60px); }
-  .ch-cap { min-height: 7.4em; padding: 16px 18px; }
+  .ch-cap { min-height: 7.4em; padding: var(--s-4) var(--s-4); }
   .ch-cap p { left: 18px; right: 18px; top: 16px; font-size: 16px; }
   .ch--phone .ch-film { width: min(78%, calc((100svh - var(--top) - 300px) * var(--ar))); }
   .ch--phone .ch-stage, .ch--flip .ch-stage { grid-template-columns: 1fr; }
@@ -143,7 +143,7 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 }
 @media (max-width: 600px) {
   .pm-shore::after { height: calc(var(--foot-h, 72px) + 200px); background: linear-gradient(to top, rgba(4, 16, 26, .9), rgba(4, 16, 26, .8) calc(var(--foot-h, 72px)), rgba(4, 16, 26, 0)); }
-  .pm-spec { grid-template-columns: 1fr; gap: 28px; }
+  .pm-spec { grid-template-columns: 1fr; gap: var(--s-6); }
   .pm-pal { grid-template-columns: 1fr 1fr; aspect-ratio: auto; }
   .pm-pal li { min-height: 150px; }
   .pm-faces .aa { font-size: 72px; }
@@ -187,7 +187,7 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   .pm-kit { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); }
   .pm-type .big { font-size: clamp(36px, 3.2vw, 54px); }
   /* every fact in its own cell of one even grid, nothing spans into a neighbour's column (Alex: "Pages ... pereehal v chuzhuju") */
-  .pm-spec { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; row-gap: 40px; }
+  .pm-spec { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-7); row-gap: var(--s-7); }
   @media (min-width: 1441px) { :root { --wrapw: min(100vw - 2 * var(--side, 48px), 1390px); } }
   /* reduced motion: the words take their own height (every caption shows), the stage starts below the header */
   html.rm .ch .ch-txt { height: auto; min-height: 0; grid-template-rows: auto; }
@@ -202,13 +202,13 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
   .ch-ph video { position: absolute; inset: 1.1% 2.2%; width: 95.6%; height: 97.8%; border-radius: 10.3% / 4.6%; object-fit: cover; display: block; background: #0c3a4c; }
   @keyframes ph-float { from { transform: translate3d(0, -7px, 0) rotate(-.6deg); } to { transform: translate3d(0, 7px, 0) rotate(.6deg); } }
   /* the rail, as on the service pages: which chapter, of how many */
-  .pm-rail { position: fixed; z-index: 4; top: 50%; right: calc((100vw - var(--wrapw)) / 2 + var(--rg) - 72px + 14px); transform: translateY(-50%); display: grid; justify-items: center; gap: 10px; color: var(--navy); transition: opacity .5s; }
+  .pm-rail { position: fixed; z-index: 4; top: 50%; right: calc((100vw - var(--wrapw)) / 2 + var(--rg) - 72px + 14px); transform: translateY(-50%); display: grid; justify-items: center; gap: var(--s-3); color: var(--navy); transition: opacity .5s; }
   .pm-rail[hidden] { display: grid; opacity: 0; pointer-events: none; }
   .pm-rail:not([hidden]) { opacity: calc(1 - var(--rh, 0)); }
   .pm-rail button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 6px; }
   .pm-rail button:hover { background: rgba(233, 246, 255, .5); }
   .pm-rail b { font: 600 40px/1 'Big Shoulders Display', var(--sans); letter-spacing: .01em; text-shadow: 0 0 18px rgba(233, 246, 255, .6); }
-  .pm-rail small { font: 500 14px/1 var(--sans); padding-top: 8px; border-top: 1px solid rgba(6, 40, 67, .4); }
+  .pm-rail small { font: 500 14px/1 var(--sans); padding-top: var(--s-2); border-top: 1px solid rgba(6, 40, 67, .4); }
   .pm-rail i { display: block; width: 2px; height: 110px; background: rgba(6, 40, 67, .22); position: relative; }
   .pm-rail i::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; height: calc(var(--rp, 0) * 100%); background: var(--navy); }
 }
@@ -269,10 +269,10 @@ html.js-in .ch:not(.in) .ch-txt > .chip, html.js-in .ch:not(.in) .ch-cap, html.j
 html.js-in .ch--intro:not(.in) .ch-film { transform: translateY(120px) scale(.9); }
 /* reduced motion: no playhead; each film is a still you can start with a click, every line of its caption shown */
 html.rm .ch { height: auto; }
-html.rm .ch-stage { position: relative; height: auto; padding-top: 60px; padding-bottom: 60px; }
+html.rm .ch-stage { position: relative; height: auto; padding-top: var(--s-8); padding-bottom: var(--s-8); }
 html.rm .ch-film { width: min(100%, 980px); }
 html.rm .ch--phone .ch-film { width: min(78%, 340px); }
-html.rm .ch-cap { min-height: 0; display: grid; gap: 10px; }
+html.rm .ch-cap { min-height: 0; display: grid; gap: var(--s-3); }
 html.rm .ch-cap p { position: static; opacity: 1; transform: none; }
 
 /* ---------- scroll-led motion: every layer of a chapter moves on its own with the scroll (number, work, chip, words, caption) ---------- */
@@ -334,11 +334,11 @@ html[data-sea] .pm .chip { color: #fff; }
 html[data-sea] .pm .pm-pal .chip { color: var(--on, #fff); }
 .pm-faces figcaption .chip { letter-spacing: .1em; }
 /* captions: at most two to a chapter, both on screen, the one that matches the film lit */
-.ch-cap, html.rm .ch-cap { min-height: 0 !important; display: grid; gap: 14px; align-content: end; }
+.ch-cap, html.rm .ch-cap { min-height: 0 !important; display: grid; gap: var(--s-4); align-content: end; }
 .ch-cap p, .ch-cap p.on, html.rm .ch-cap p { position: static; transform: none; opacity: .42; transition: opacity .6s var(--ease); transition-delay: 0s; }
 .ch-cap p.on, html.rm .ch-cap p { opacity: 1; }
 /* Pantone in the close: the year's colour lands on the site's palette */
-.pm-coty2 { display: grid; gap: 28px; margin-top: 56px; color: #fff; }
+.pm-coty2 { display: grid; gap: var(--s-6); margin-top: var(--s-8); color: #fff; }
 .coty-txt { display: block; }   /* the words set like every chapter: 01 / Hero label, the title, the lede */
 .coty-pond { position: relative; min-height: 240px; }
 /* the card (Alex's reference, 2026-12-21): a white card with soft corners and a window in it; through the window the sea itself,
@@ -347,10 +347,10 @@ html[data-sea] .pm .pm-pal .chip { color: var(--on, #fff); }
   padding: var(--win) var(--win) 0; box-sizing: border-box; display: grid; font: 400 14px/1.4 var(--sans);
   box-shadow: 0 30px 60px -24px rgba(0, 20, 32, .55); will-change: transform; transform-origin: 50% 60%; z-index: 2; }
 .coty-chip { display: block; aspect-ratio: 1 / .9; border-radius: 17px; background: rgba(133, 206, 209, .8); box-shadow: 0 0 0 400px #fff; }
-.coty-card b { position: relative; font: 500 22px/1.2 var(--sans); letter-spacing: -.01em; padding: 18px 8px 4px; }
-.coty-card span { position: relative; color: #5d6b76; padding: 0 8px 22px; }
+.coty-card b { position: relative; font: 500 22px/1.2 var(--sans); letter-spacing: -.01em; padding: var(--s-4) var(--s-2) var(--s-1); }
+.coty-card span { position: relative; color: #5d6b76; padding: 0 var(--s-2) var(--s-5); }
 @media (min-width: 1024px) {
-  .pm-coty2 { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); margin-top: 72px; }
+  .pm-coty2 { grid-template-columns: var(--colw) minmax(0, 1fr); column-gap: var(--cgap); margin-top: var(--s-8); }
   /* the card falls in just under the palette's foot, below its first band */
   .coty-pond { min-height: calc(clamp(220px, 18vw, 300px) * 1.05 + 120px); }
   .coty-card { left: 4%; margin-left: 0; top: 0; width: clamp(220px, 18vw, 300px); }
@@ -421,10 +421,10 @@ html.rm .c-boat { animation: none; }
    frame (--F), content in the vertical centre; it lies over the hero, so the film covers the Tecnomar's stern as in the frame */
 /* PIN STOP: the section arrives, holds for 70vh of scroll, then the next one comes up (Alex: "pin stop na kazhdoj sekcii") */
 .c-s2 { position: relative; z-index: 2; height: calc(100svh + 190vh); color: #fff; }   /* PIN: 70vh assembly, 60vh HOLD, 60vh soft leaving (all on the pin, nothing abrupt) */
-.c-s2-in { position: sticky; top: 0; height: 100svh; align-content: center; width: var(--F, var(--wrapw)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: 28px; }
-.c-s2-txt { display: grid; grid-template-rows: auto auto 1fr auto; padding-right: 20px; }
-.c-s2-kick { font: 300 14px/1.25 var(--sans); margin: 0 0 31px; }
-.c-s2-t { font: 600 clamp(36px, 2.6vw, 50px)/1.2 'Abril Display', var(--serif); letter-spacing: -.026em; margin: 0 0 4px; }
+.c-s2-in { position: sticky; top: 0; height: 100svh; align-content: center; width: var(--F, var(--wrapw)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: var(--s-6); }
+.c-s2-txt { display: grid; grid-template-rows: auto auto 1fr auto; padding-right: var(--s-5); }
+.c-s2-kick { font: 300 14px/1.25 var(--sans); margin: 0 0 var(--s-6); }
+.c-s2-t { font: 600 clamp(36px, 2.6vw, 50px)/1.2 'Abril Display', var(--serif); letter-spacing: -.026em; margin: 0 0 var(--s-1); }
 .c-s2-lede { font: 500 16px/27px var(--sans); margin: 0; max-width: 423px; }
 .c-s2-film { position: relative; aspect-ratio: 1440 / 900;   /* the recording's own ratio: nothing of the site is cut (the Figma 919x548 cut the logo) */ border-radius: 10px; overflow: hidden; box-shadow: 0 4px 45px rgba(0, 0, 0, .25); background: #0b5a66; }
 .c-s2-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -437,9 +437,9 @@ html.rm .c-boat { animation: none; }
 .c-s2.scrub .c-s2-film, .c-s2.scrub .c-s2-txt > *, .c-s2.scrub .w { transition: none !important; }
 .c-s2-t .w { display: inline-block; will-change: transform; }
 @media (max-width: 1023px) {
-  .c-s2 { padding: 96px 0 64px; height: auto; }
+  .c-s2 { padding: var(--s-9) 0 var(--s-8); height: auto; }
   .c-s2-in { position: static; height: auto; }
-  .c-s2-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: 28px; }
+  .c-s2-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
   .c-s2-txt { padding-right: 0; grid-template-rows: none; }
 }
 @media (prefers-reduced-motion: reduce) { .c-s2 .c-s2-film, .c-s2 .c-s2-txt > * { transition: none; transform: none !important; } .c-s2:not(.in) .c-s2-film, .c-s2:not(.in) .c-s2-txt > :not(.c-s2-cap) { opacity: 1; } .c-s2:not(.in) .c-s2-cap { opacity: .4; } }
@@ -457,20 +457,20 @@ html.rm .c-boat { animation: none; }
 .c-s3-txt { position: sticky; top: var(--top2); max-width: 443px; }
 .c-s3-txt .c-s2-t .w { display: inline-block; }
 @media (max-width: 1023px) {
-  .c-s3 { padding: 72px 0 64px; }
-  .c-s3-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: 28px; }
+  .c-s3 { padding: var(--s-8) 0 var(--s-8); }
+  .c-s3-in { width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
   .c-s3-txt { position: static; order: -1; }
 }
 /* ===== C chapters 03-07 in the format of 01 / 02 (Alex, 2026-12-21: "text format i animaciju ... v shahmatnom porjadke"):
    words | work, then work | words; each pins, assembles element by element, holds, leaves softly (one script for all, below). */
 .c-sec { position: relative; z-index: 2; height: calc(100svh + 190vh); color: #fff; }
 .c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; width: var(--F, var(--wrapw)); margin-inline: auto; display: grid;
-  grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: 28px; }
+  grid-template-columns: minmax(0, 443fr) minmax(0, 919fr); column-gap: var(--s-6); }
 .c-sec--rev .c-sec-in { grid-template-columns: minmax(0, 919fr) minmax(0, 443fr); }
 /* the next chapter starts to gather the moment the one before has faded: no screen of empty sea between them (Alex: "gromadnij gap") */
 @media (min-width: 1024px) { .c-sec + .c-sec { margin-top: -100svh; } }
 .c-sec--rev .c-sec-txt { order: 2; }
-.c-sec-txt { align-self: start; padding-right: 20px; }
+.c-sec-txt { align-self: start; padding-right: var(--s-5); }
 .c-sec--rev .c-sec-txt { padding: 0 0 0 0; }
 .c-sec-work { position: relative; aspect-ratio: 1440 / 900; }
 /* 06: four phone screens in a row, bare, in the box of a recording */
@@ -485,7 +485,7 @@ html.rm .c-boat { animation: none; }
 .cb-films { overflow: hidden; }
 .cb-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 .cb-film + .cb-film { clip-path: inset(100% 0 0 0); }   /* each next film waits below the frame's foot and fills it upward */
-.cb-marks { list-style: none; margin: 26px 0 20px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 423px; justify-items: start; }   /* one column, one mark over the other (Alex) */
+.cb-marks { list-style: none; margin: var(--s-5) 0 var(--s-5); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 423px; justify-items: start; }   /* one column, one mark over the other (Alex) */
 .cb-mark { max-width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; opacity: .4; transition: opacity .5s ease; }
 .cb-mark img { display: block; height: 22px; width: auto; max-width: min(100%, 168px); object-fit: contain; object-position: left center; filter: brightness(0) invert(1); }   /* every mark white on the water, one colour */
 .cb-mark--stack img { height: 40px; }
@@ -497,9 +497,9 @@ html.rm .c-boat { animation: none; }
 /* phone: the same stops, pinned; the film takes what height the words leave under the header */
 @media (max-width: 1023px) {
   .c-sec.c-sec--brands { height: calc(100svh + 300vh); padding: 0; }
-  .c-sec.c-sec--brands .c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: 64px; box-sizing: border-box; row-gap: 20px; }
-  .c-sec--brands .c-s2-kick { margin-bottom: 14px; }
-  .c-sec--brands .cb-marks { margin: 14px 0 10px; }
+  .c-sec.c-sec--brands .c-sec-in { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: var(--s-8); box-sizing: border-box; row-gap: var(--s-5); }
+  .c-sec--brands .c-s2-kick { margin-bottom: var(--s-4); }
+  .c-sec--brands .cb-marks { margin: var(--s-4) 0 var(--s-3); }
   .cb-films { aspect-ratio: auto; height: clamp(180px, calc(100svh - 540px), 420px); }
 }   /* seven pages, about half a screen of scroll each */
 .sp-track { --lab: 46px; background: none !important; box-shadow: none !important; overflow: visible !important;
@@ -518,14 +518,14 @@ html.rm .c-boat { animation: none; }
 .sp:focus-visible .sp-scr { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 0 3px #fff; }
 @media (max-width: 1023px) { .c-sec--strip { height: auto; } .sp-track { aspect-ratio: auto; height: 600px; margin-inline: -24px; } }
 /* 07: the type and the palette, in the box of a recording */
-.c-kit { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
-.c-faces { display: flex; gap: 40px; font-size: clamp(64px, 6vw, 112px); line-height: 1; color: #fff; }
+.c-kit { display: grid; grid-template-rows: auto 1fr; gap: var(--s-4); }
+.c-faces { display: flex; gap: var(--s-7); font-size: clamp(64px, 6vw, 112px); line-height: 1; color: #fff; }
 .c-pal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 45px rgba(0, 0, 0, .25); }
-.c-pal li { background: var(--c); color: var(--on, #fff); padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font: 500 16px/1.3 var(--sans); }
+.c-pal li { background: var(--c); color: var(--on, #fff); padding: var(--s-5); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); font: 500 16px/1.3 var(--sans); }
 .c-pal li span { font: 300 14px/1.3 var(--sans); opacity: .8; }
 @media (max-width: 1023px) {
-  .c-sec { height: auto; padding: 72px 0 40px; }
-  .c-sec-in, .c-sec--rev .c-sec-in { position: static; height: auto; width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: 28px; }
+  .c-sec { height: auto; padding: var(--s-8) 0 var(--s-7); }
+  .c-sec-in, .c-sec--rev .c-sec-in { position: static; height: auto; width: calc(100% - 48px); grid-template-columns: 1fr; row-gap: var(--s-6); }
   .c-sec--rev .c-sec-txt { order: 0; }
   .c-sec-txt { padding: 0; }
   .c-kit { aspect-ratio: auto; }
