@@ -297,6 +297,10 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   No boat or stern may show on section 2. Seabed shadow only, no reflections. PIN STOP ON EVERY SECTION (hero: all at rest for 0.25
   screen; section 2 holds 70vh). LENIS ON EVERY PAGE of the site: built in fx/mobile-chrome.js (loaded by every page), skipped under
   reduced motion and while html/body is overflow hidden; a page that builds its own keeps it.
+- **Ferrari Genuine Store case page (2026-12-21)**: a full case page like Prestige Marine but completely different; our layout,
+  Ferrari Sans allowed as the store's world. "NE ZABYVAJ, ETO FERRARI!!!": the bar is Ferrari's own digital work (calm, precise,
+  huge real photography, red as a decision); the marks are never distorted or used as a gimmick. The case shows the store
+  with no empty "supplied by Cauley" placeholders: missing parts photos are replaced with real, matching ones.
 - **DESIGN SYSTEM (Alex, 2026-12-21: approved; v2 is the main version)**: fx/tokens.css, loaded on every page through
   fx/mobile-chrome.css (tokens for all versions, the rules for v2 only). Every new page takes its type roles, controls
   and spacing from it; layout stays free (the portfolio's featured cases especially). Inventory and the approved
