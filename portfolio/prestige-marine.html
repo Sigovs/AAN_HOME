@@ -240,35 +240,9 @@ html[data-sea] .pm-spec { border-top-color: rgba(242, 251, 255, .3); }
 @media (max-width: 1023px) { .dv-film { aspect-ratio: 1 / .78; } .dv-desk { height: 58cqw; width: 84cqw; margin: -29cqw 0 0 -42cqw; } }
 @media (prefers-reduced-motion: reduce) { .dv-body { animation: none; } .dv { transition: none; } }
 
-/* ---------- the brands: four full-screen plates, each the brand's own film from the site; each plate slides over the last ---------- */
-.pm-brands { position: relative; }
-/* the stop: a plate holds while its words leave upward, then the next plate slides over it */
-.pm-brands { height: calc(100svh + 4 * 100svh); }
-.bp-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.pm-brands .bp { position: absolute; inset: 0; height: auto; }
-.bp video { will-change: transform; }
-html.rm .pm-brands { height: auto; } html.rm .bp-stage { position: static; height: auto; overflow: visible; } html.rm .pm-brands .bp { position: relative; height: 100svh; }
 /* the zoom chapters: the work first, large; the scroll sets it into its frame and brings the words; a cover chapter opens full bleed */
 .ch--zoom .ch-film { z-index: 2; transform-origin: 50% 50%; }
 .ch { overflow-x: clip; }
-.bp-in > * { will-change: transform, opacity; }
-.bp { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #fff; background: #062843; }
-.bp video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.bp::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
-.bp-in { position: absolute; z-index: 1; inset: 0; width: var(--wrapw, calc(100vw - 48px)); margin-inline: auto; padding: calc(var(--top) + 24px) 0 clamp(40px, 8vh, 88px);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 32px; }
-.bp-kick { grid-column: 1; grid-row: 1; margin: 0; display: flex; gap: 18px; align-items: baseline; font: 500 15px/1.3 var(--sans); letter-spacing: .02em; }
-.bp-kick span:first-child { font-size: 14px; }
-.bp-kick span + span { opacity: .8; }
-.bp-no { grid-column: 2; grid-row: 1; margin: 0; font: 500 14px/1 var(--sans); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
-.bp-main { grid-column: 1; grid-row: 3; align-self: end; max-width: 720px; }
-.bp-mark--stack { height: 76px !important; max-width: none !important; margin-bottom: 22px !important; }
-@media (max-width: 1023px) { .bp-mark--stack { height: 60px !important; } }
-.bp-mark { display: block; height: 26px; width: auto; max-width: 240px; object-fit: contain; object-position: left center; filter: brightness(0) invert(1); margin-bottom: 26px; }
-.bp-name { margin: 0 0 18px; font: 400 clamp(52px, 6.4vw, 112px)/.98 var(--serif); letter-spacing: -.015em; }
-.bp-line { margin: 0; max-width: 44ch; font: 400 17px/1.55 var(--sans); }
-@media (max-width: 1023px) { .bp-in { grid-template-columns: 1fr; } .bp-no { grid-column: 1; grid-row: 1; justify-self: end; } .bp-kick span + span { display: none; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 1024px) { .ch--devs .ch-stage { grid-template-columns: minmax(0, 1fr); } .ch--devs .dv-film { grid-column: 1; } }
@@ -335,88 +309,8 @@ html[data-sea] .pm-rail button:hover { background: rgba(2, 30, 48, .25); }
 
 
 
-/* the brands as an orbit slider (Alex's 21st.dev reference, 2026-12-18): a thin ring over the film carries three words and a dot;
-   each new brand opens out of the dot as a growing circle, the ring fills as the brand's time runs down (2 s; Alex, 2026-12-19: "interval koroche"), the words swap by line */
-.bp-stage.orb .bp { z-index: 3; background: transparent; pointer-events: none; visibility: hidden; }
-.bp-stage.orb .bp.on, .bp-stage.orb .bp.go { visibility: visible; }
-.bp-stage.orb .bp::after { display: none; }
-.bp-media { position: absolute; inset: 0; z-index: 0; background: #062843; }
-.bp-layer { position: absolute; inset: 0; overflow: hidden; }
-.bp-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.bp-stage.orb::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
-.bp-fixed { z-index: 3; pointer-events: none; color: #fff; }
-.bp-orbit { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.bp-orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.bp-tags { position: absolute; left: 0; top: 0; }
-.bp-tag { position: absolute; left: 0; top: 0; margin-top: -.5em; font: 500 clamp(14px, 1.2vw, 17px)/1 var(--sans); white-space: nowrap; color: #fff; }
-.bp-tag.in-ring span { display: block; transform: translateX(-100%); }
-.bp-clip { clip-path: inset(-.2em -2em); }
-.bp-w { display: inline-block; padding: .1em 0; clip-path: inset(0 -.3em); }
-.bp-w > span { display: inline-block; }
-.bp-nav { align-items: center; gap: 12px; }
-.bp-reel { position: relative; width: 152px; height: 56px; margin-right: 8px; }
-.bp-thumb { position: absolute; left: 0; top: 0; width: 44px; height: 56px; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #062843;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); transition: translate .9s cubic-bezier(.76, 0, .24, 1), opacity .9s cubic-bezier(.76, 0, .24, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
-.bp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bp-thumb:hover { scale: 1.06; }
-.bp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.bp-stage .bp-btn { width: 48px; height: 48px; border: 0; background: rgba(255, 255, 255, .15); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff;
-  transition: background-color .5s cubic-bezier(.19, 1, .22, 1), scale .5s cubic-bezier(.19, 1, .22, 1); }
-.bp-stage .bp-btn:hover { background: rgba(255, 255, 255, .3); color: #fff; border: 0; }
-.bp-btn:active { scale: .94; }
-.bp-btn svg { width: 18px; height: 18px; }
-@media (max-width: 639px) { .bp-reel { display: none; } }
-@media (max-width: 1023px) { .bp-main .bp-no { justify-self: auto; text-align: left; } }
-html.rm .bp-orbit, html.rm .bp-reel { display: none; }
 
-/* brand arrows and drag: they move the scroll, so the change and its stop stay one thing */
-.bp-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
-.bp-stage:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
-@media (pointer: fine) { .bp-stage { cursor: grab; } .bp-stage.drag { cursor: grabbing; } }
-.bp-nav { position: absolute; z-index: 3; right: calc((100vw - var(--wrapw, calc(100vw - 48px))) / 2); bottom: clamp(40px, 8vh, 88px); display: flex; gap: 12px; }
-.bp-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: transparent; color: #fff; cursor: pointer;
-  transition: background-color .3s, border-color .3s, color .3s, opacity .3s; }
-.bp-btn svg { width: 16px; height: 16px; }
-.bp-btn:hover { background: #fff; border-color: #fff; color: #062843; }
-.bp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.bp-btn[aria-disabled="true"] { opacity: .3; pointer-events: none; }
-@media (max-width: 1023px) { .bp-nav { right: var(--gut, 20px); bottom: 24px; } }
-html.rm .bp-nav { display: none; }
-
-/* the brand slider, after Alex's reference: counter over the title, thumbnails and frosted arrows bottom right, a thin ring
-   with the brand names on its arc and a dot that travels to the brand on screen */
-.bp-main .bp-no { margin: 0 0 18px; font: 500 15px/1 var(--sans); letter-spacing: .04em; }
-.bp-nav { align-items: center; gap: 14px; }
-
-/* the brands in a frame (Alex, 2026-12-19: "razmerom kak i drugie, po centru, ves' slider", then "po bol'she", the creative
-   director's rule): the peak between the framed chapters takes the whole container (1210, 1390 past 1440) at the films' own 16:9,
-   centred on the screen like the chapters; its words sit inside it on one inset, the ring on the frame's centre */
 @media (min-width: 1024px) {
-  .pm-brands { --fh: min(calc(var(--wrapw) * 9 / 16), calc(100svh - 208px)); --fw: calc(var(--fh) * 16 / 9); }
-  .bp-stage { width: var(--fw); height: var(--fh); top: calc(50svh - var(--fh) / 2); margin-inline: auto; border-radius: 10px; container-type: size;
-    background: #062843; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
-  .bp-stage:focus-visible { box-shadow: 0 0 0 2px #fff, 0 26px 50px -30px rgba(0, 32, 48, .55); }
-  .bp-in { --in: clamp(40px, calc(8.9cqw - 43.6px), 80px); width: auto; padding: var(--in); column-gap: 32px; }
-  .bp-kick { gap: 14px; font-size: 14px; }
-  .bp-main { max-width: 46cqw; }
-  /* the title stays left of the ring: its column ends 32 px before the ring's left tangent */
-  .bp-name { max-width: calc(var(--ring-l, 50cqw) - 32px - var(--in)); margin-bottom: 22px; font-size: min(calc(clamp(40px, 3.6vw, 60px) * 1.25), 13cqh); }
-  @container (max-height: 480px) { .bp-mark, .bp-line { display: none; } }
-  .bp-main .bp-no { margin-bottom: 18px; font-size: 14px; }
-  .bp-mark { height: 24px; margin-bottom: 22px; }
-  .bp-mark--stack { height: 60px !important; margin-bottom: 18px !important; }
-  .bp-line { max-width: 42ch; font-size: 17px; line-height: 1.5; }
-  .bp-nav { --in: clamp(40px, calc(8.9cqw - 43.6px), 80px); right: var(--in); bottom: var(--in); gap: 12px; }
-  .bp-reel { margin-right: 4px; }
-  .bp-stage .bp-btn { width: 48px; height: 48px; }
-  .bp-tag { font-size: 16px; }
-  @container (max-width: 760px) { .bp-reel { display: none; } }
-  @container (max-width: 600px) { .bp-kick span + span, .bp-line { display: none; } .bp-orbit { visibility: hidden; } }
-  /* the ring's words read on any film: the frame darkens softly towards its right edge (a shade on the film, no glow on the words) */
-  .bp-stage.orb::after { background: radial-gradient(34cqw 36cqh at var(--tx, 70%) var(--ty, 40%), rgba(3, 18, 30, .74), rgba(3, 18, 30, .3) 55%, rgba(3, 18, 30, 0)),
-    linear-gradient(to left, rgba(3, 18, 30, .5), rgba(3, 18, 30, 0) 45%),
-    linear-gradient(to top, rgba(3, 18, 30, .78), rgba(3, 18, 30, .2) 42%, rgba(3, 18, 30, 0) 62%), linear-gradient(to bottom, rgba(3, 18, 30, .45), rgba(3, 18, 30, 0) 24%); }
   /* 07 as a tall strip (Alex: "pokazat' srazu 2-3 ekrana po dline", kept as THE 07 on 2026-12-19): the Inventory page as one 1440 x 2700 strip in
      a frame of the chapters' width; it arrives with its top on the frames' top line, the stage pins and the scroll carries the frame
      up until its foot sits on the frames' foot line, the words held beside it */
@@ -429,10 +323,6 @@ html.rm .bp-nav { display: none; }
   html.ch7-tall .ch--tall .ch-film { margin-top: calc((100svh - var(--fh7)) / 2 - var(--top)); }
   html.ch7-tall .ch--tall .ch-frame { aspect-ratio: 1080 / 2024; }
   html.ch7-tall .ch--tall .ch-txt { align-self: start; height: var(--fh7); min-height: 0; margin-top: calc((100svh - var(--fh7)) / 2 - var(--top)); }
-  /* reduced motion: the four plates one under the other, each in its own frame */
-  html.rm .bp-stage { width: auto; height: auto; container-type: normal; border-radius: 0; background: none; box-shadow: none; }
-  html.rm .pm-brands .bp { width: var(--fw); height: var(--fh); margin: 0 auto 8svh; border-radius: 10px; container-type: size;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 26px 50px -30px rgba(0, 32, 48, .55); }
 }
 html.rm .ch--strip .ch-stage { min-height: 100svh; box-sizing: border-box; }
 /* ===== variant B ===== */
@@ -473,7 +363,6 @@ html.rm .coty-card { transform: rotate(6deg); }
     --F: min(var(--wrapw), 100vw - 144px, (100svh - 2 * var(--top)) * 1.6 + var(--colw) + var(--cgap));
     --fwork: calc(var(--F) - var(--colw) - var(--cgap)); --FH: calc(var(--fwork) / 1.6); }
   .ch-stage { padding: var(--top) calc((100% - var(--F)) / 2) var(--top) calc((100% - var(--F)) / 2); }
-  .pm-brands { --fw: var(--F); --fh: var(--FH); }
   .pm-close, .pm-shore .in { width: var(--F); padding-right: 0; }
   .pm-rail { right: calc((100vw - var(--F)) / 2 - 58px); }
   /* the hero phone stands on the frame's foot line, never below it */
@@ -1176,166 +1065,6 @@ html.rm .c-boat { animation: none; }
       }
       requestAnimationFrame(tick);
     })();
-  })();
-
-  /* ---------- the brands: one held screen, the plates change sideways. Each plate's words leave upward, then the next plate opens
-     from the right edge with its film travelling in against it, while the one under it drifts left and dims ---------- */
-  var BPS = [].slice.call(document.querySelectorAll('.bp')).map(function (el) {
-    var m = el.querySelector('.bp-main');
-    return { el: el, v: el.querySelector('video'), parts: [m.querySelector('.bp-mark'), m.querySelector('.bp-name'), m.querySelector('.bp-line')],
-      side: [el.querySelector('.bp-kick'), el.querySelector('.bp-no')] };
-  });
-  var BW = document.querySelector('.pm-brands');
-  function feed(v, on) {
-    if (on) { if (!v.getAttribute('src')) v.src = innerWidth < 700 && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.paused) v.play().catch(function () {}); }
-    else if (!v.paused) v.pause();
-  }
-  /* the brands as an orbit slider: each brand is one screen of scroll (the pin stop); the change itself plays in time, out of the
-     ring's dot; arrows, swipes, keys, the reel and the ring's count all move the scroll to the brand's screen */
-  if (BW && !RM) (function orbit() {
-    var st = BW.querySelector('.bp-stage'), n = BPS.length, vh = innerHeight;
-    var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)', DUR = 1200, INT = 2000, DOT = -32, STEP = 17;
-    st.classList.add('orb');
-    // the films go into one layer under everything, each in its own frame so the circle can open it
-    var media = document.createElement('div'); media.className = 'bp-media'; st.insertBefore(media, st.firstChild);
-    BPS.forEach(function (b) { var l = document.createElement('div'); l.className = 'bp-layer'; l.appendChild(b.v); media.appendChild(l); b.layer = l; });
-    // "The brands" heading stays put while the plates change under it
-    var kick = BW.querySelector('.bp-kick');
-    if (kick) { var fx = document.createElement('div'); fx.className = 'bp-in bp-fixed'; fx.appendChild(kick); st.appendChild(fx); }
-    // the words: each line in its own clip, the title word by word
-    BPS.forEach(function (b) {
-      var m = b.el.querySelector('.bp-main'), name = m.querySelector('.bp-name');
-      name.innerHTML = name.textContent.trim().split(/\s+/).map(function (w) { return '<span class="bp-w"><span>' + w + '</span></span>'; }).join(' ');
-      var wrap = function (el) { var c = document.createElement('div'); c.className = 'bp-clip'; el.parentNode.insertBefore(c, el); c.appendChild(el); return el; };
-      b.lines = [[wrap(m.querySelector('.bp-no')), 0], [wrap(m.querySelector('.bp-mark')), 30]];
-      [].slice.call(name.querySelectorAll('.bp-w > span')).forEach(function (w, k) { b.lines.push([w, 60 + k * 55]); });
-      b.lines.push([wrap(m.querySelector('.bp-line')), 120]);
-      b.tags = (b.el.dataset.tags || '').split('|');
-      b.thumb = b.v.getAttribute('poster');
-    });
-    // the orbit
-    var orb = st.querySelector('.bp-orbit');
-    orb.innerHTML = '<svg><circle class="o-base" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1"/><circle class="o-fill" fill="none" stroke="#fff" stroke-width="1.5"/>' +
-      '<circle class="o-pulse" r="5" fill="none" stroke="#fff" stroke-width="1" opacity="0"/><circle class="o-dot" r="5" fill="#fff"/><line class="o-ray" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg><div class="bp-tags"></div>';
-    var base = orb.querySelector('.o-base'), fill = orb.querySelector('.o-fill'), pulse = orb.querySelector('.o-pulse'), dotc = orb.querySelector('.o-dot'), ray = orb.querySelector('.o-ray'), tagBox = orb.querySelector('.bp-tags');
-    var G = {}, LEN = 0;
-    var LR = function () { return G.inring ? G.r - 14 : G.r + 18; };
-    var tf = function (a) { return 'rotate(' + a + 'deg) translateX(' + LR() + 'px) rotate(' + (-a) + 'deg)'; };
-    function place(t, k) { t.style.transform = tf(DOT + k * STEP); t.classList.toggle('in-ring', !!G.inring); }
-    function fit() {
-      var w = st.clientWidth, h = st.clientHeight; vh = innerHeight;
-      // full screen (phone, tablet) or the desktop frame; the ring's words sit inside it when there is no room outside
-      G = w < 640 ? { cx: w * 0.5, cy: h * 0.4, r: w * 0.4, w: w, h: h, phone: true }
-        : h < vh - 1 ? { cx: w * (w < 1100 ? 0.58 : 0.5), cy: h * 0.5, r: h * 0.28, w: w, h: h, phone: false }
-        : { cx: w * 0.64, cy: h * 0.5, r: Math.min(w, h) * 0.34, w: w, h: h, phone: false };
-      G.inring = G.phone || w < 600;
-      // for the CSS: the title's column ends before the ring; the shade sits under the ring's words
-      st.style.setProperty('--ring-l', (G.cx - G.r) + 'px');
-      st.style.setProperty('--tx', (G.cx + G.r + 70) + 'px'); st.style.setProperty('--ty', (G.cy - G.r * 0.4) + 'px');
-      var a = DOT * Math.PI / 180; G.x = G.cx + Math.cos(a) * G.r; G.y = G.cy + Math.sin(a) * G.r; LEN = 2 * Math.PI * G.r;
-      [base, fill].forEach(function (c) { c.setAttribute('cx', G.cx); c.setAttribute('cy', G.cy); c.setAttribute('r', G.r); });
-      fill.setAttribute('transform', 'rotate(' + DOT + ' ' + G.cx + ' ' + G.cy + ')'); fill.style.strokeDasharray = LEN;
-      [pulse, dotc].forEach(function (c) { c.setAttribute('cx', G.x); c.setAttribute('cy', G.y); });
-      ray.setAttribute('x1', G.x); ray.setAttribute('y1', G.y); ray.setAttribute('x2', G.x + 60); ray.setAttribute('y2', G.y - 60);
-      tagBox.style.left = G.cx + 'px'; tagBox.style.top = G.cy + 'px';
-      [].slice.call(tagBox.children).forEach(function (t) { place(t, +t.dataset.slot); });
-    }
-    function tagsOf(i) {
-      return BPS[i].tags.map(function (txt, k) { var t = document.createElement('div'); t.className = 'bp-tag'; t.dataset.slot = k; t.innerHTML = '<span>' + txt + '</span>'; place(t, k); return t; });
-    }
-    // the reel: the next three, small; the one showing leaves at the front, a new one joins at the back
-    var reel = st.querySelector('.bp-reel'), btns = [].slice.call(st.querySelectorAll('.bp-btn'));
-    var thumbs = BPS.map(function (b, i) {
-      var t = document.createElement('button'); t.type = 'button'; t.className = 'bp-thumb'; t.setAttribute('aria-label', 'Go to ' + (b.parts[0] ? b.parts[0].alt : ''));
-      t.innerHTML = '<img alt="" src="' + b.thumb + '">'; t.addEventListener('click', function () { go(i); }); reel.appendChild(t); return t;
-    });
-    function reelTo(c) {
-      thumbs.forEach(function (t, i) { var k = (i - c + n) % n; t.style.translate = ((k - 1) * 54) + 'px 0'; t.style.opacity = k === 0 ? 0 : 0.85; t.style.pointerEvents = k === 0 ? 'none' : ''; t.tabIndex = k === 0 ? -1 : 0; });
-      btns[0].setAttribute('aria-disabled', c === 0 ? 'true' : 'false'); btns[1].setAttribute('aria-disabled', c === n - 1 ? 'true' : 'false');
-    }
-    // state
-    var y0 = function () { return BW.getBoundingClientRect().top + scrollY; };
-    var zone = function () { return clamp(Math.floor((scrollY - y0()) / vh), 0, n - 1); };
-    var cur = zone(), want = cur, busy = false, prog = false, t0 = 0, ly = scrollY, entered = false;
-    fit(); addEventListener('resize', fit);
-    BPS.forEach(function (b, i) { b.layer.style.clipPath = i === cur ? '' : 'circle(0px at 0px 0px)'; b.layer.style.zIndex = i === cur ? 2 : 1; b.el.classList.toggle('on', i === cur); });
-    tagsOf(cur).forEach(function (t) { tagBox.appendChild(t); });
-    reelTo(cur);
-    function words(b, dir, out) {
-      b.lines.forEach(function (L) {
-        var k = out ? ['translateY(0)', 'translateY(' + (-dir * 135) + '%)'] : ['translateY(' + (dir * 135) + '%)', 'translateY(0)'];
-        L[0].getAnimations().forEach(function (a) { a.cancel(); });
-        L[0].animate({ transform: k }, { duration: 1000, easing: EASE, delay: L[1] + (out ? 0 : 120), fill: 'both' });
-      });
-    }
-    function show(next) {
-      if (busy || next === cur) return;
-      busy = true;
-      var dir = next > cur ? 1 : -1, a = BPS[cur], b = BPS[next];
-      feed(b.v, true);
-      var reach = Math.hypot(Math.max(G.x, G.w - G.x), Math.max(G.y, G.h - G.y)) + 4;
-      b.layer.style.zIndex = 2; a.layer.style.zIndex = 1;
-      pulse.animate({ r: ['5px', '34px'], opacity: [0.7, 0] }, { duration: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      b.layer.animate({ clipPath: ['circle(0px at ' + G.x + 'px ' + G.y + 'px)', 'circle(' + reach + 'px at ' + G.x + 'px ' + G.y + 'px)'] }, { duration: DUR, easing: EASE, fill: 'forwards' })
-        .onfinish = function () {
-          b.layer.style.clipPath = ''; b.layer.getAnimations().forEach(function (x) { x.cancel(); });
-          a.layer.style.clipPath = 'circle(0px at 0px 0px)'; a.v.getAnimations().forEach(function (x) { x.cancel(); }); feed(a.v, false);
-          a.el.classList.remove('go'); busy = false;
-          if (want !== cur) show(want);
-        };
-      b.v.animate({ transform: ['scale(1.18)', 'scale(1)'] }, { duration: DUR, easing: EASE });
-      a.v.animate({ transform: ['scale(1)', 'scale(1.06)'], filter: ['brightness(1)', 'brightness(0.55)'] }, { duration: DUR, easing: EASE, fill: 'forwards' });
-      // the words: the old leave in the direction of travel as the new arrive
-      a.el.classList.remove('on'); a.el.classList.add('go'); b.el.classList.add('on');
-      words(a, dir, true); words(b, dir, false);
-      // the ring's words: the old three travel on round the ring and fade, the new three follow them in
-      [].slice.call(tagBox.children).forEach(function (t) {
-        var ang = DOT + (+t.dataset.slot) * STEP;
-        t.animate({ transform: [tf(ang), tf(ang + dir * 70)], opacity: [1, 0] }, { duration: DUR * 0.9, easing: EASE, fill: 'forwards' }).onfinish = function () { t.remove(); };
-      });
-      tagsOf(next).forEach(function (t) {
-        var k = +t.dataset.slot, ang = DOT + k * STEP; tagBox.appendChild(t);
-        t.animate({ transform: [tf(ang - dir * 70), tf(ang)], opacity: [0, 1] }, { duration: DUR * 0.9, easing: EASE, fill: 'backwards', delay: DUR * 0.12 + k * 60 });
-      });
-      cur = next; reelTo(cur);
-      // the ring: the old fill fades, the new count starts once the reveal is under way
-      fill.animate({ opacity: [1, 0, 0, 1] , offset: [0, 0.27, 0.5, 0.6] }, { duration: DUR });
-      t0 = performance.now() + DUR * 0.6;
-    }
-    // every way round moves the page's scroll to the brand's screen, so the change and its stop stay one thing
-    function go(i) {
-      i = clamp(i, 0, n - 1); if (i === cur && i === want) return;
-      want = i; prog = true; show(i);
-      var y = y0() + (i + 0.5) * vh, done = function () { prog = false; };
-      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1, force: true, onComplete: done }); else scrollTo({ top: y, behavior: 'smooth' });
-      setTimeout(done, 1700);
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { go(cur + +b.dataset.d); }); });
-    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-    var sx = null;
-    st.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) sx = { x: e.clientX, y: e.clientY }; });
-    addEventListener('pointerup', function (e) {
-      if (!sx) return; var dx = e.clientX - sx.x;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sx.y)) go(cur + (dx < 0 ? 1 : -1));
-      sx = null;
-    });
-    (function tick(now) {
-      var r = BW.getBoundingClientRect(), near = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
-      if (near) {
-        feed(BPS[cur].v, true);
-        if (!entered && r.top < vh * 0.35) { entered = true; words(BPS[cur], 1, false); }
-        if (!prog) { var z = zone(); if (z !== want) { want = z; show(z); } }
-      } else BPS.forEach(function (b) { feed(b.v, false); });
-      // the count runs only while the screen holds still on a brand
-      var pinned = r.top <= 1 && r.bottom >= vh - 1, still = Math.abs(scrollY - ly) < 0.5;
-      ly = scrollY;
-      // a keyboard user inside the slider stops the count (WCAG 2.2.2)
-      if ((!pinned || !still || prog || cur >= n - 1 || document.hidden || st.matches(':focus-within')) && !busy) t0 = now;
-      var q = clamp((now - t0) / INT, 0, 1);
-      fill.style.strokeDashoffset = (LEN * (1 - q)).toFixed(2);
-      if (q >= 1 && !busy) go(cur + 1);
-      requestAnimationFrame(tick);
-    })(performance.now());
   })();
 
   /* ---------- 02: the device scene plays on its own while on screen, follows the pointer, and the device under it comes forward ---------- */
