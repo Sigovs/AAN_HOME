@@ -118,7 +118,7 @@
   .mc-home .nav a { text-decoration: none; }
   .mc-home .plate { display: inline-flex; align-items: center; justify-content: center; height: 44px; color: #fff; text-decoration: none; }
   .mc-home .plate--line { border: 1px solid rgba(255, 255, 255, 0.36); }
-  .mc-home .plate--blue { gap: 10px; padding: 0 24px; background: #004994; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mc-home .plate--blue { gap: 10px; padding: 0 24px; background: #004994; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
   .mc-home .foot p { margin: 0; }
   .mc-home .foot p a { text-decoration: none; }
   /* the theme sets nav { padding-top: 0 !important } and one font on every link with !important */
