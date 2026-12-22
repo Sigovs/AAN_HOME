@@ -19,8 +19,19 @@ html[data-v2] .home-banner-car .banner-bottom-content { pointer-events: auto; }
     font-weight: 300 !important; line-height: 0.9 !important; /* DS token --t-hero-line */ letter-spacing: 0 !important; text-transform: uppercase; color: var(--gold, #edb000) !important;
     translate: 0 5.55vh; background: none !important; }
   html[data-v2="home"] body .banner-section .banner-top .banner-top-hover p span, html[data-v2="home"] body .banner-section .banner-top .banner-top-hover p::before { display: none !important; }
-  html[data-v2="home"] .banner-bottom-content { transition: opacity .2s ease; }
-  html[data-v2="home"] .banner-bottom-content.h3-off { opacity: .58; }
+  /* the panel not chosen folds to its title on a dark plate, set lower; the chosen one shows all its words (Alex's
+     frame, 2026-12-22). No animation, and no slash between the two */
+  html[data-v2="home"] body .banner-section .banner-bottom > .row::before { display: none !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content.h3-off {
+    flex: none; align-self: flex-start; max-width: none; margin-top: var(--s-8, 64px);
+    padding: var(--s-5, 24px) var(--s-6, 32px) !important; background: rgba(18, 19, 22, .66); opacity: 1; cursor: pointer; }
+  html[data-v2="home"] .banner-bottom-content.h3-off .automotive-content, html[data-v2="home"] .banner-bottom-content.h3-off .website-content { display: none; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content.h3-off h2 { margin: 0 !important; color: rgba(255, 255, 255, .72) !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content.h3-off h2::before { color: rgba(255, 255, 255, .5) !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content:not(.h3-off) h2 { color: #fff !important; opacity: 1 !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content:not(.h3-off) h2::before { color: var(--gold, #edb000) !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content:not(.h3-off) { opacity: 1 !important; }
+  html[data-v2="home"] body .banner-section .banner-bottom .banner-bottom-content:not(.h3-off) p { color: rgba(255, 255, 255, .86) !important; opacity: 1 !important; }
 }
 html[data-v2] header.fixed-top, html[data-v2] header.mast { z-index: 6; }
 /* no plate under the header when the page scrolls (Alex, 2026-12-22: "uberi plashku s indexa"): the theme's .shrink/.addbg fill is off here */
