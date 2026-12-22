@@ -16,6 +16,7 @@
   --t-h2-lh: .9;
   --t-accent: clamp(20px, min(1.9vw, 3.4vh), 34px); /* "Which is yours?", Big Shoulders 400, caps */
   --t-accent-w: 400;
+  --t-hero-line: calc(var(--t-h1) * .9226);         /* the home hero's line under its H1 ("What is yours?"), Big Shoulders 300, gold (Alex, 2026-12-22) */
   --t-cta: 20px;                                  /* View Portfolio, Get Proposal: Big Shoulders 700, caps */
   --t-cta-w: 700;
   --t-text: 16px;                                 /* reading text, Archivo 400 (500 over moving footage) */

@@ -1,0 +1,15 @@
+<div class="h3-track" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="xfade" aria-hidden="true"></canvas>
+<div class="h3-scrim" aria-hidden="true"></div>
+<div id="fade"></div>
+<div id="credits">Tow truck: <a href="https://sketchfab.com/3d-models/lightbody-90-md-tow-truck-low-poly-model-5cba208001c64e8ea164f89e4dde91e7" target="_blank" rel="noopener">&ldquo;Lightbody &rsquo;90 MD Tow Truck&rdquo;</a> by Daniel Zhabotinsky, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+<script>/* the headline: words set like the v2 home (the last word heavy, on its own line); the service under the pointer
+   or the keyboard shows its own headline, at once, and the other panel steps back */
+(function(){var t={a:document.querySelector('.automotive-content-title'),w:document.querySelector('.website-content-title')},
+ s={a:document.getElementById('auto_marketing'),w:document.getElementById('web_development')};if(!t.a||!t.w||!s.a||!s.w)return;
+ [t.a,t.w].forEach(function(b){var h=b.querySelector('h1');if(!h)return;var ws=h.textContent.trim().split(/\s+/);h.textContent='';
+  ws.forEach(function(w,i){var e=document.createElement('span');e.className='wd';e.textContent=w;h.appendChild(e);if(i<ws.length-1)h.appendChild(document.createTextNode(' '));});});
+ function show(k){t.a.style.display=k==='a'?'':'none';t.w.style.display=k==='w'?'':'none';s.a.classList.toggle('h3-off',k!=='a');s.w.classList.toggle('h3-off',k!=='w');}
+ ['mouseenter','focusin'].forEach(function(ev){s.a.addEventListener(ev,function(){show('a')});s.w.addEventListener(ev,function(){show('w')});});show('a');})();</script>
+<script type="module" src="___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/js/scene.js"></script>

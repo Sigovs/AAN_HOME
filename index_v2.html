@@ -134,8 +134,6 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 </style>
 <link rel="stylesheet" href="fonts-new/fonts.css?v=12120746">
 <link rel="stylesheet" href="fonts-new/override.css?v=12130100">
-<link rel="stylesheet" href="fx/car-fx.css?v=12120746">
-<link rel="stylesheet" href="fx/car-lights.css?v=12120746">
 <link rel="stylesheet" href="fx/mobile-chrome.css?v=23">
 <!-- v2: Big Shoulders Display + Archivo. Built by make_v2.py from index.html; do not edit by hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,8 +141,10 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts-new/v2-fonts.css?v=53">
 <script src="fx/v2-line.js?v=53" defer></script>
+<link rel="stylesheet" href="fx/home-3d.css?v=53">
+<script type="importmap">{ "imports": { "three": "./___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/vendor/three/build/three.module.min.js" } }</script>
 </head>
-<body class="home page-template page-template-index page-template-index-php page page-id-11 home_page_bg elementor-default elementor-kit-6 elementor-page elementor-page-11">
+<body data-mode="scroll" data-root="___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/" class="home page-template page-template-index page-template-index-php page page-id-11 home_page_bg elementor-default elementor-kit-6 elementor-page elementor-page-11">
 
 
 <!-- AAN Google Tag Manager (noscript) -->
@@ -166,7 +166,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
     header ul.navbar-nav li::before{
         height: 38px;
         top: -7px;
-        border: 1px solid var(--line-frame);
+        border: 1px solid rgba(255,255,255,.4);
     }
     .fixed-top.shrink .navbar-brand img{
         transition: all .4s ease-in-out;
@@ -267,9 +267,10 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
         }
     }
 </style>
- <video id="home-video" class="w-100 banner-slider-img" preload="auto" autoplay="autoplay" playsinline loop="loop" muted >
+ <!-- the old hero, off for now -->
+<template data-old-hero><video id="home-video" class="w-100 banner-slider-img" preload="auto" autoplay="autoplay" playsinline loop="loop" muted >
     <source src="wp-content/uploads/2023/03/1920_1080_March-Video-Update-to-Ali.mp4" type="video/mp4" />
-</video>
+</video></template>
 <div class="home-banner-car">
     <section class="banner-section home-mobile-banner">
         <div class="container-new">
@@ -430,11 +431,26 @@ var wpcf7 = {"api":{"root":"https:\/\/www.allautonetwork.com\/wp-json\/","namesp
 <script type='text/javascript' src='wp-includes/js/dist/vendor/regenerator-runtime.min.js' id='regenerator-runtime-js'></script>
 <script type='text/javascript' src='wp-includes/js/dist/vendor/wp-polyfill.min.js' id='wp-polyfill-js'></script>
 
-<script src="fx/car-fx.js?v=12122350" defer></script>
-<script src="fx/car-lights.js?v=12120746" defer></script>
 <script src="fx/leave.js?v=2" defer></script>
 <script src="fx/mobile-chrome.js?v=5" defer></script>
 <script src="fx/version-switch.js?v=4" defer></script>
+
+<!-- the 3D hero: fx/home-3d-body.html -->
+<div class="h3-track" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="xfade" aria-hidden="true"></canvas>
+<div class="h3-scrim" aria-hidden="true"></div>
+<div id="fade"></div>
+<div id="credits">Tow truck: <a href="https://sketchfab.com/3d-models/lightbody-90-md-tow-truck-low-poly-model-5cba208001c64e8ea164f89e4dde91e7" target="_blank" rel="noopener">&ldquo;Lightbody &rsquo;90 MD Tow Truck&rdquo;</a> by Daniel Zhabotinsky, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+<script>/* the headline: words set like the v2 home (the last word heavy, on its own line); the service under the pointer
+   or the keyboard shows its own headline, at once, and the other panel steps back */
+(function(){var t={a:document.querySelector('.automotive-content-title'),w:document.querySelector('.website-content-title')},
+ s={a:document.getElementById('auto_marketing'),w:document.getElementById('web_development')};if(!t.a||!t.w||!s.a||!s.w)return;
+ [t.a,t.w].forEach(function(b){var h=b.querySelector('h1');if(!h)return;var ws=h.textContent.trim().split(/\s+/);h.textContent='';
+  ws.forEach(function(w,i){var e=document.createElement('span');e.className='wd';e.textContent=w;h.appendChild(e);if(i<ws.length-1)h.appendChild(document.createTextNode(' '));});});
+ function show(k){t.a.style.display=k==='a'?'':'none';t.w.style.display=k==='w'?'':'none';s.a.classList.toggle('h3-off',k!=='a');s.w.classList.toggle('h3-off',k!=='w');}
+ ['mouseenter','focusin'].forEach(function(ev){s.a.addEventListener(ev,function(){show('a')});s.w.addEventListener(ev,function(){show('w')});});show('a');})();</script>
+<script type="module" src="___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/js/scene.js"></script>
 </body>
 </html>
 

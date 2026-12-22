@@ -1,4 +1,4 @@
-@import url("tokens.css?v=5");
+@import url("tokens.css?v=6");
 /* All Auto Network — the phone and tablet header and footer (below 992 px). SHARED: built on the login first
    (Alex, 2026-12-16: "super mobiljnuju versiju ... etot zhe header i footer pojdet i na drugije stranici"), on the
    site's own header/footer markup (.mast, .burger, .nav, .tools, .foot), so any page that loads this file after its

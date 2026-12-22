@@ -20,6 +20,36 @@ if sys.argv[1:]:
     ARGS = sys.argv[1:] + (['login/radar.html'] if 'login/index.html' in sys.argv[1:] else [])   # the old name still builds the login
     PAGES = [p for p in PAGES if p in ARGS]
 
+
+# THE V2 HOME IS THE 3D PIT LANE (Alex, 2026-12-22: "ostavljaem toljko novij 3d scene"; the old hero "coment put poka").
+# index_v2.html gets the live three.js scene (___INDEX_SCENE_3D/AAN 3 D SCENE/AAN 3D LIVE, the scroll version) behind
+# the page's own header and footer: fx/home-3d.css + fx/home-3d-body.html. The old hero's video stays in the page,
+# switched off inside <template data-old-hero>, so it can come back; its words and titles stay as they were (Alex,
+# 2026-12-22: "verni texti i titles kak bilo"). v1 and v3 keep it.
+H3D_ROOT = '___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/'
+def _wrap_div(html, start):
+    """wrap the <div ...> that begins at `start` (and everything up to its matching </div>) in an inert template"""
+    i, depth = start, 0
+    while True:
+        o, c = html.find('<div', i), html.find('</div>', i)
+        if o != -1 and o < c: depth += 1; i = o + 4
+        else:
+            depth -= 1; i = c + 6
+            if depth == 0: break
+    return html[:start] + '<template data-old-hero>' + html[start:i] + '</template>' + html[i:]
+def home_3d(html):
+    html = html.replace('</head>', '<link rel="stylesheet" href="fx/home-3d.css?v=' + VERSION + '">\n'
+        '<script type="importmap">{ "imports": { "three": "./' + H3D_ROOT + 'vendor/three/build/three.module.min.js" } }</script>\n</head>', 1)
+    html = html.replace('<body class="home ', '<body data-mode="scroll" data-root="' + H3D_ROOT + '" class="home ', 1)
+    # the old car's effects go (fx/car-fx.js, car-lights.js); the headline is set and swapped plainly by fx/home-3d-body.html
+    html = re.sub(r'<script src="fx/car-(?:fx|lights)\.js[^>]*></script>\n', '', html)
+    html = re.sub(r'<link rel="stylesheet" href="fx/car-(?:fx|lights)\.css[^>]*>\n', '', html)
+    a = html.index('<video id="home-video"'); b = html.index('</video>', a) + len('</video>')
+    html = html[:a] + '<!-- the old hero, off for now -->\n<template data-old-hero>' + html[a:b] + '</template>' + html[b:]
+    body = io.open('fx/home-3d-body.html', encoding='utf-8').read()
+    k = html.rindex('</body>')
+    return html[:k] + '\n<!-- the 3D hero: fx/home-3d-body.html -->\n' + body + html[k:]
+
 for page in PAGES:
     html = io.open(page, encoding='utf-8').read()
     up = '../' if '/' in page else ''
@@ -33,7 +63,7 @@ for page in PAGES:
     html = re.sub(r'href="((?:\.\./)?(?:services/|website-development/|login/|portfolio/|search-engine-optimization/|digital-marketing/|social-media-technology/|aan-website-system/)?)index\.html"', r'href="\1index_v2.html"', html)
     html = html.replace('<html', '<html data-v2="' + ('home' if page == 'index.html' else 'inner') + '"', 1)
     out = page[:-5] + '_v2.html'
-    io.open(out, 'w', encoding='utf-8', newline='').write(html)
+    io.open(out, 'w', encoding='utf-8', newline='').write(home_3d(html) if page == 'index.html' else html)
     print('wrote', out)
     # V3: the same pages again, plus fonts-new/v3-home.css. Home: the services as two glass cards on the right.
     # All pages: header and footer in the page column, square plates. Links between the pages go to the v3 copies.
