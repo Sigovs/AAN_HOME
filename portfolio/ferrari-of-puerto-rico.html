@@ -185,11 +185,11 @@ html .fp .t2 { font: 500 min(calc(var(--t-h2) * .8), calc(var(--wc, 400px) / 8.6
 .fp-close { --band: clamp(168px, 24svh, 216px); }
 .fp-close .film { position: absolute; left: 0; top: var(--hdr); width: 100%; height: calc(100% - var(--hdr) - var(--band)); }
 .fp-close .in { position: absolute; left: var(--fx); right: var(--fx); top: calc(100% - var(--band)); bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.next { text-decoration: none; display: grid; gap: var(--s-3); }
-.next b { font: 500 var(--t-h2)/1 var(--fer); }
+.next { text-decoration: none; display: grid; gap: var(--s-4); }
+.next b { font: 500 var(--t-accent)/1.1 var(--fer); white-space: nowrap; }   /* the next case is set small, on one line (Alex: the giant name and the footer pressed together) */
 .next b span { display: inline-block; transition: transform .5s var(--ease); }
 .next:hover b span { transform: translateX(14px); }
-.allw { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; background: none; }
+.allw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; background: none; }
 .allw:hover { background: #fff; color: var(--ground); }
 .fp-body .foot { position: relative; z-index: 3; background: var(--ground); }
 
@@ -260,7 +260,7 @@ html.rm .sig .dev, html.rm .sig .side, html.rm .sig .filmbox { visibility: visib
   .pal { aspect-ratio: 4 / 3; }
   .fp-close { --band: 232px; }
   .fp-close .in { left: var(--s-5); right: var(--s-5); flex-direction: column; align-items: flex-start; justify-content: center; }
-  .fp-close .next b { font-size: clamp(32px, 9vw, 44px); }
+  .fp-close .next b { font-size: clamp(22px, 6.4vw, 28px); }
   .rail { display: none; }
   html.rm .c-dealer, html.rm .c-kit { height: auto; }
   html.rm .ch .dev.up2, html.rm .ch .ph.up2, html.rm .ch .ph.up3 { translate: -50% 0; }

@@ -51,10 +51,9 @@ CSS = r'''
 /* ground: the services' ink with a low blue light from the right (no colour another page owns) */
 .pf2 { position: relative; overflow-x: clip; background: radial-gradient(ellipse 60% 55% at 82% 18%, rgba(0, 73, 148, .28), rgba(0, 73, 148, 0) 70%), #0b0b0d; }
 html:has(.pf2), html .pf-body { height: auto !important; overflow: visible !important; }
-/* STICKY HEADER (Alex: "HEADER STICKY"): on the desktop too, with no bar: a scrim at the top only */
+/* STICKY HEADER (Alex: "HEADER STICKY"): on the desktop too, with no bar and no gradient under it (Alex, 2026-12-22) */
 @media (min-width: 992px) {
   .pf-body .mast { position: fixed; }
-  .pf-body .mast::before { content: ""; position: absolute; inset: 0 0 -40px 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,11,13,.86), rgba(11,11,13,.55) 55%, rgba(11,11,13,0)); }
   .pf-body .mast-row { position: relative; }
 }
 /* ---------- the first screen ---------- */

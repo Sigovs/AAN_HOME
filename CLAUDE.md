@@ -310,9 +310,15 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Spacing scale 4 8 12 16 24 32 48 64 96 128 (--s-1..--s-10); pages move onto it one at a time, before/after at 1440 and 390.
   The DS IS THE LAW (Alex, 2026-12-21: "naghera delat' DS esli ego ne sobljudat'"): the interface follows it without exception;
   anything off it is fixed on the site or written into the DS on purpose, never left. design-system/index.html shows it live.
+  The DS page shows the site's REAL parts at their exact values (2026-12-22: its field had padding 0, so autofill made a box with the
+  dots glued to the edge, Alex: "opjat' prilipshij text"; now the login's field, 16 px inside). Fill every demo field before showing.
   Added the same day: two lines only, --line-frame (white 40%, the edge of a control) and --line-rule (white 16%, dividers);
   three text colours --tx / --tx-read 80% / --tx-muted 62%; the plate = gold number + the COMPANY NAME (never its town) at
   14/500 muted, nothing above it (the short gold bars over plates, facts and the login notice are removed); cards side by side
   keep their CTA on one line (text lines reserved). Two zones: the interface vs the artwork of a service (01 car readout,
   02 arcade, 03 ad collage, 04 comic, 05 inventory board) and client recordings, which keep their own type.
+- **AIR BETWEEN STACKED ITEMS (Alex, 2026-12-22, furious, "skol'ko raz ob etom govorit'")**: label, title, button and footer never
+  press together. Label to title at least --s-4, a block to its neighbours (film, footer) at least --s-7; a button's label stays on ONE
+  line (flex: none; nowrap). The next-case name is set small on one line (Ferrari PR close had a 72 px two-line name jammed between
+  the film and the footer, and "All work" wrapped to two lines). Measure the gaps on the render at every QA width before showing.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".

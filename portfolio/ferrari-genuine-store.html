@@ -158,12 +158,12 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
   background: linear-gradient(to top, rgba(24, 24, 24, .9), rgba(24, 24, 24, .72) var(--foot-h, 72px), rgba(24, 24, 24, 0)); }
 .close-in { position: absolute; z-index: 1; left: calc((100% - var(--F)) / 2); width: var(--F); bottom: calc(var(--foot-h, 72px) + var(--s-7));
   display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-.next { text-decoration: none; display: grid; row-gap: var(--s-2); }
+.next { text-decoration: none; display: grid; row-gap: var(--s-4); }
 .next small { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .86); }
 .next b { font: 700 var(--ct)/1.05 var(--fs); text-transform: uppercase; }
 .next b span { display: inline-block; transition: transform .5s var(--ease); }
 .next:hover b span { transform: translateX(10px); }
-.back { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame); border-radius: var(--radius);
+.back { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame); border-radius: var(--radius);
   text-decoration: none; font: 600 var(--t-small)/1 var(--font-text); color: #fff; background: rgba(24, 24, 24, .35); transition: background .3s, color .3s; }
 .back:hover { background: #fff; color: var(--g9); }
 .fgs-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
