@@ -349,6 +349,14 @@ html.rm .ch { height: 100svh; }
 .w-strip { width: 100%; height: auto; display: block; }
 
 html.rm .w-strip { transform: none !important; }
+/* 03 / Model: the frame on the page frame's lines, words above its left edge, the pair in the screen's vertical centre */
+.w-model .stage { background: var(--ground); display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
+.w-model .stage > .w-mcol { position: relative; }
+.w-mcol { width: min(var(--C), calc((100svh - var(--hdr) - 2 * var(--s-8) - 96px) * 1150 / 677)); margin: 0 auto; display: grid; gap: var(--s-4); }
+.w-mframe { margin: var(--s-4) 0 0; aspect-ratio: 1150 / 677; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); background: #161616; }
+.w-mframe img, .w-mframe video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 991px) { .w-mcol { width: auto; margin: 0 var(--s-5); } .w-model .stage { height: auto; min-height: 0; padding: calc(var(--hdr) + var(--s-6)) 0 var(--s-7); } }
+
 @media (min-width: 992px) { .w-facts dd { white-space: nowrap; } }
 html.rm .ch.w { height: auto; }
 @media (max-width: 991px) {
@@ -447,13 +455,25 @@ html.rm .ch.w { height: auto; }
     </div>
   </section>
 
-  <!-- 03 / Menu: all of it, from one address -->
-  <section class="ch c-menu" style="--len: 80svh" aria-labelledby="fp-menu" data-n="3">
+  <!-- 03 / Model (Alex, 2026-12-22): the 2026 range as the site shows it, the list of models on the left, the car, its figures
+       and Explore; the label and the title above the frame. Still from Alex's own screen until the recording is made -->
+  <section class="ch w w-model" aria-labelledby="fp-model" data-n="3">
+    <div class="stage">
+      <div class="w-mcol">
+        <p class="lab lay" style="--i: 1">03 / Model</p>
+        <h2 class="w-h2 lay" style="--i: 0" id="fp-model">Model</h2>
+        <figure class="w-mframe lay" style="--i: 2"><img src="media/case/ferrari-of-puerto-rico/still-model-range.webp" alt="The 2026 range on the site: the model list, the Ferrari Amalfi, its engine, 0-60 mph, power and top speed, and Explore" width="1150" height="677" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Menu: all of it, from one address -->
+  <section class="ch c-menu" style="--len: 80svh" aria-labelledby="fp-menu" data-n="4">
     <div class="stage">
       <div class="frame lay up2 m-ph" style="--i: 0"><video data-src="media/case/ferrari-of-puerto-rico/rec-menu.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-menu.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.webp" muted loop playsinline preload="none" aria-label="The site's menu opening area by area"></video></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">03 / Menu</p>
+        <p class="lab lay" style="--i: 3">04 / Menu</p>
         <h2 class="t3 lay" style="--i: 1" id="fp-menu">77 pages</h2>
         <p class="ln lay" style="--i: 2">Pre-owned stock, service and test drives, motorsports programmes, owners and events</p>
       </div>
@@ -461,7 +481,7 @@ html.rm .ch.w { height: auto; }
   </section>
 
   <!-- 04 / Choose: the dealer's own Purosangue, held still; on the cut, in the same box, Ferrari's Purosangue film and her page -->
-  <section class="ch sig c-choose" style="--len: 120svh; --lenm: 120svh" aria-labelledby="fp-choose" data-n="4" data-cut=".3">
+  <section class="ch sig c-choose" style="--len: 120svh; --lenm: 120svh" aria-labelledby="fp-choose" data-n="5" data-cut=".3">
     <div class="stage">
       <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-purosangue.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-purosangue-p.webp" alt="The 2026 Ferrari Purosangue on the showroom turntable in San Juan" width="1600" height="1067" loading="lazy"></div>
       <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-purosangue.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-purosangue-m.mp4"
@@ -469,7 +489,7 @@ html.rm .ch.w { height: auto; }
       <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-choose-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-choose-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.webp" muted playsinline preload="none" aria-label="Pre-owned stock filtered to the Purosangue, then her page"></video></div></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">04 / Choose</p>
+        <p class="lab lay" style="--i: 3">05 / Choose</p>
         <h2 class="t2 lay" style="--i: 1" id="fp-choose">Purosangue</h2>
         <p class="ln lay" style="--i: 2">Pre-Owned 2026 Ferrari Purosangue</p>
       </div>
@@ -477,7 +497,7 @@ html.rm .ch.w { height: auto; }
   </section>
 
   <!-- 05 / Own: the 12Cilindri, inside and outside the glass; the tablet on the frame's left line -->
-  <section class="ch sig c-own" style="--len: 130svh; --lenm: 120svh" aria-labelledby="fp-own" data-n="5" data-cut=".28">
+  <section class="ch sig c-own" style="--len: 130svh; --lenm: 120svh" aria-labelledby="fp-own" data-n="6" data-cut=".28">
     <div class="stage">
       <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-12cilindri.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-12cilindri-p.webp" alt="The Ferrari 12Cilindri, the hero of Ferrari Warranty &amp; Power" width="1920" height="1080" loading="lazy"></div>
       <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-12cilindri.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-12cilindri-m.mp4"
@@ -485,14 +505,14 @@ html.rm .ch.w { height: auto; }
       <div class="dev at-l up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-own-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-own-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-own-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-own-phone.webp" muted playsinline preload="none" aria-label="Ferrari Warranty and Power, the site's page"></video></div></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">05 / Own</p>
+        <p class="lab lay" style="--i: 3">06 / Own</p>
         <h2 class="t2 lay" style="--i: 1" id="fp-own" aria-label="Ferrari Warranty &amp; Power">Warranty &amp; Power</h2>
       </div>
     </div>
   </section>
 
   <!-- 06 / Race: THE PEAK. The CCGT still, then Ferrari's own track film over the whole screen and the largest tablet of the page -->
-  <section class="ch sig c-race" style="--len: 140svh; --lenm: 130svh" aria-labelledby="fp-race" data-n="6" data-cut=".25">
+  <section class="ch sig c-race" style="--len: 140svh; --lenm: 130svh" aria-labelledby="fp-race" data-n="7" data-cut=".25">
     <div class="stage">
       <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-ccgt.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-ccgt-p.webp" alt="Club Competizioni GT cars on track, the hero of the site's programme page" width="1920" height="1440" loading="lazy"></div>
       <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-ccgt.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-ccgt-m.mp4"
@@ -500,40 +520,40 @@ html.rm .ch.w { height: auto; }
       <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-race-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-race-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-race-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-race-phone.webp" muted playsinline preload="none" aria-label="Club Competizioni GT, the site's programme page"></video></div></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">06 / Race</p>
+        <p class="lab lay" style="--i: 3">07 / Race</p>
         <h2 class="t2 lay" style="--i: 1" id="fp-race">Club Compe&shy;tizioni GT</h2>
       </div>
     </div>
   </section>
 
   <!-- 07 / Forms: Ferrari's own form, in the hand (typed, never sent) -->
-  <section class="ch c-forms" style="--len: 80svh; --lenm: 140svh" aria-labelledby="fp-forms" data-n="7">
+  <section class="ch c-forms" style="--len: 80svh; --lenm: 140svh" aria-labelledby="fp-forms" data-n="8">
     <div class="stage">
       <div class="box pair up2">
         <figure class="one lay" style="--i: 0"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-value.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-value.webp" muted loop playsinline preload="none" aria-label="Value your Ferrari, typed on a phone"></video></div></div><figcaption class="t3">Value your Ferrari</figcaption></figure>
         <figure class="one lay" style="--i: 1"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-drive.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-drive.webp" muted loop playsinline preload="none" aria-label="Schedule a demo drive, typed on a phone"></video></div></div><figcaption class="t3">Schedule a demo drive</figcaption></figure>
       </div>
       <div class="cap up3">
-        <h2 class="lab lay" style="--i: 3" id="fp-forms">07 / Forms</h2>
+        <h2 class="lab lay" style="--i: 3" id="fp-forms">08 / Forms</h2>
       </div>
     </div>
   </section>
 
   <!-- 08 / Owners: the dealer's own evenings, his own photographs, still (no film, by decision: none exists) -->
-  <section class="ch c-owners" style="--len: 90svh; --lenm: 120svh" aria-labelledby="fp-owners" data-n="8">
+  <section class="ch c-owners" style="--len: 90svh; --lenm: 120svh" aria-labelledby="fp-owners" data-n="9">
     <div class="stage">
       <div class="filmbox lay up2" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/photo-coffee.webp" alt="" width="1400" height="933" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/photo-amalfi-evening.webp" alt="" width="1400" height="933" loading="lazy"></div>
       <div class="dev at-c lay up2" style="--i: 1" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-owners-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-owners-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.webp" muted loop playsinline preload="none" aria-label="The dealer's gallery: the Ferrari Coffee Event, then the Ferrari Amalfi evening"></video></div></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">08 / Owners</p>
+        <p class="lab lay" style="--i: 3">09 / Owners</p>
         <div class="swap lay" style="--i: 2"><h2 class="t2" id="fp-owners" aria-label="Ferrari Coffee Event">Coffee Event</h2><p class="t2" aria-hidden="true">Amalfi evening</p></div>
       </div>
     </div>
   </section>
 
   <!-- 09 / Kit -->
-  <section class="ch c-kit" style="--len: 60svh" aria-labelledby="fp-kit" data-n="9">
+  <section class="ch c-kit" style="--len: 60svh" aria-labelledby="fp-kit" data-n="10">
     <div class="stage">
       <div class="box up2">
         <div class="kit-c lay" style="--i: 0">
@@ -565,7 +585,7 @@ html.rm .ch.w { height: auto; }
         </div>
       </div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">09 / Kit</p>
+        <p class="lab lay" style="--i: 3">10 / Kit</p>
         <h2 class="t3 lay" style="--i: 1" id="fp-kit">Ferrari Sans</h2>
       </div>
     </div>
@@ -574,7 +594,7 @@ html.rm .ch.w { height: auto; }
 
 <nav class="rail" aria-label="Chapters" hidden>
   <button type="button" data-go="-1" aria-label="Previous chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7l6-6 6 6"/></svg></button>
-  <p class="lab"><span class="rail-n">01</span> / 09</p>
+  <p class="lab"><span class="rail-n">01</span> / 10</p>
   <button type="button" data-go="1" aria-label="Next chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>
 </nav>
 
@@ -688,12 +708,12 @@ html.rm .ch.w { height: auto; }
     var cr = close.getBoundingClientRect(), cvis = cr.top < vh && cr.bottom > 0;
     if (cr.top < vh * 2) src(closeV);
     if (cvis) { play(closeV); clipAt(closeL); } else stop(closeV);
-    if (cr.top < vh * 0.5) cur = 10;
+    if (cr.top < vh * 0.5) cur = 11;
     // the rail stands on the ground; over the two full-screen films (the hero and the peak after its cut) it steps aside
     var race = CH.filter(function (c) { return c.el.classList.contains('c-race'); })[0];
     // and on a very short window, where 09 Kit flows at the frame's full width, it steps aside there too
-    var show = cur >= 1 && cur <= 9 && !(cur === 6 && race.cut && !mob.matches) && !(cur === 9 && shortKit.matches);
-    rail.hidden = !show; if (cur >= 1 && cur <= 9) railN.textContent = '0' + cur;
+    var show = cur >= 1 && cur <= 10 && !(cur === 7 && race.cut && !mob.matches) && !(cur === 10 && shortKit.matches);
+    rail.hidden = !show; if (cur >= 1 && cur <= 10) railN.textContent = (cur < 10 ? '0' : '') + cur;
   }
   // 08: the photograph and the title follow the album on the tablet
   var own = document.querySelector('.c-owners'), ownV = own.querySelector('video');
@@ -701,7 +721,7 @@ html.rm .ch.w { height: auto; }
 
   rail.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var k = clamp(cur + +b.dataset.go, 0, 9), t = CH.filter(function (c) { return c.n === k; })[0].el;
+    var k = clamp(cur + +b.dataset.go, 0, 10), t = CH.filter(function (c) { return c.n === k; })[0].el;
     // land on the settled hold of the chapter (its pin stop), not on its first pixel
     var y = t.getBoundingClientRect().top + scrollY + (t.classList.contains('sig') ? (t.offsetHeight - innerHeight) * (parseFloat(t.dataset.cut) + 0.1) : innerHeight * 0.1);
     if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
