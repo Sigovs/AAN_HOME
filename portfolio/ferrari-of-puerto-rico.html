@@ -760,6 +760,7 @@ html.rm .ch.w { height: auto; }
     var REST_X = 0.12, REST_Y = -0.35;    /* the resting lean, in pointer units (-1..1) */
     tx = REST_X; ty = REST_Y; x = tx; y = ty;
     function set(el, k, dz) {
+      if (innerWidth < 992) { el.style.rotate = ''; el.style.translate = ''; return; }   /* the phone layout centres the phone with translate */
       var ax = -y, ay = x, m = Math.hypot(ax, ay), ang = m * k;
       el.style.rotate = m < 1e-4 ? '' : (ax / m).toFixed(4) + ' ' + (ay / m).toFixed(4) + ' 0 ' + ang.toFixed(2) + 'deg';
       el.style.translate = (x * dz).toFixed(1) + 'px ' + (y * dz).toFixed(1) + 'px';
@@ -775,6 +776,7 @@ html.rm .ch.w { height: auto; }
       tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); ty = clamp((e.clientY - r.top) / Math.min(r.height, innerHeight) * 2 - 1, -1, 1); go();
     });
     hero.addEventListener('pointerleave', function () { tx = REST_X; ty = REST_Y; go(); });
+    addEventListener('resize', function () { x += 0.01; go(); });
     go();
   })();
   // 08: the photograph and the title follow the album on the tablet
