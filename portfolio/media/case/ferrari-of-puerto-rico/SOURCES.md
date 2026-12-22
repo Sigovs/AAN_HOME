@@ -8,19 +8,23 @@ no upscaling. Fetched 2026-12-21.
 
 | File | Used in | ferrari.com page | Stream / file fetched | Source | What was done |
 |---|---|---|---|---|---|
-| `film-amalfi-hero.mp4` / `-m.mp4` | 00 hero | https://www.ferrari.com/en-EN/auto/ferrari-amalfi | `https://ferrari-cdn.thron.com/ios/4AOL2L_VideoLoop_1_STREAMHTTPIOSFULLHD_FK995C.ts/playlist-4300000.m3u8` | 1440 x 1440, 25 fps, 6.52 s (aerial, Amalfi coast and town) | centre crop 1440 x 1080 (desktop), 810 x 1440 scaled to 608 x 1080 (phone); 0.48 s crossfade seam; H.264 High yuv420p, +faststart, no audio |
-| `film-amalfi-close.mp4` / `-m.mp4` | close | same | `https://ferrari-cdn.thron.com/ios/3CBBJH_VideoLoop_2_STREAMHTTPIOSFULLHD_GNCE1H.ts/playlist-4300000.m3u8` | 1440 x 1440, 25 fps, 6.59 s (cliffs and sea) | as above; phone crop from the left (the cliff) |
-| `film-purosangue.mp4` / `-m.mp4` | 04 Choose | https://www.ferrari.com/en-EN/auto/ferrari-purosangue | `https://ferrari-cdn.thron.com/delivery/public/video/ferrari/59fd54e1-01e6-4bab-8cc9-9c63759ff230/kcye3l/WEBFULLHD/gt-ferrari_purosangue_video_ufficiale_beauty_1920x1080` ("video ufficiale beauty") | 1920 x 1080, 25 fps, 13.19 s | 1.0 to 12.6 s (the near-black first second trimmed); crossfade seam |
+| `film-amalfi-hero.mp4` / `-m.mp4` | 00 hero, and the close (the bookend: the same film opens and ends the page) | https://www.ferrari.com/en-EN/auto/ferrari-amalfi | `https://ferrari-cdn.thron.com/ios/4AOL2L_VideoLoop_1_STREAMHTTPIOSFULLHD_FK995C.ts/playlist-4300000.m3u8` | 1440 x 1440, 25 fps, 6.52 s (aerial, Amalfi coast and town) | desktop: BOTTOM crop 1440 x 1080 (y 360 to 1440, the sea at the foot under the words), 6.04 s with a 0.48 s crossfade seam, CRF 24 (2.9 MB); phone: centre crop 810 x 1440 scaled to 608 x 1080 (unchanged); H.264 High yuv420p, +faststart, no audio |
+| `film-purosangue.mp4` / `-m.mp4` | 04 Choose (the signature cut: still, then this film in the same box) | https://www.ferrari.com/en-EN/auto/ferrari-purosangue | `https://ferrari-cdn.thron.com/delivery/public/video/ferrari/d6a32139-6702-41e1-b483-fcd14fc60f4e/bocxuw/WEBFULLHD/ferrari-purosangue-video-uffi` ("FERRARI PUROSANGUE - VIDEO", thron xcontentId d6a32139-6702-41e1-b483-fcd14fc60f4e) | 1920 x 1080 letterboxed, 25 fps, 143.29 s | letterbox cropped (y 132, h 816); three shots in which the car is lit and whole in every frame (frame-checked): 110.96 s + 1.44 s, 113.08 s + 0.87 s, 120.28 s + 1.16 s; desktop 1306 x 816 crops at x 530 / 606 / 472, phone 460 x 816 crops at x 690 / 760 / 740 (third shot 1.30 s); 3.47 s, CRF 22 (1.66 MB desktop, 0.55 MB phone). Posters and the reduced-motion still are its first frame |
 | `film-12cilindri.mp4` / `-m.mp4` | 05 Own | https://www.ferrari.com/en-EN/auto/ferrari-12cilindri | `https://ferrari-cdn.thron.com/ios/P9NT9Q_URXMO7_ferrari-12cilindri-official-video_P35EMJ_10_I2PLE6.mp4/P9NT9Q_URXMO7_ferrari-12cilindri-official-video_P35EMJ_10_I2PLE6-4300.m3u8` | 1920 x 1080, 25 fps, 10.06 s | 3.20 to 10.04 s: the single all-white flash frame at 3.16 s is cut out (strobe); crossfade seam |
-| `film-ccgt.mp4` / `-m.mp4` | 06 Race (peak) | https://www.ferrari.com/en-EN/corse-clienti/club-competizioni-gt | `https://ferrari-cdn.thron.com/ios/OMJ3RR_30sec_loop_ccgt__1080p_2PYKAP.mp4/OMJ3RR_30sec_loop_ccgt__1080p_2PYKAP-4300.m3u8` | 1920 x 1080, 25 fps, 36.46 s | 0 to 15.48 s (pit lane, wheel change, helmet, aerials, on track, rain: the first eight shots); crossfade seam |
+| `film-ccgt.mp4` / `-m.mp4` | 06 Race (peak) | https://www.ferrari.com/en-EN/corse-clienti/club-competizioni-gt | `https://ferrari-cdn.thron.com/ios/OMJ3RR_30sec_loop_ccgt__1080p_2PYKAP.mp4/OMJ3RR_30sec_loop_ccgt__1080p_2PYKAP-4300.m3u8` | 1920 x 1080, 25 fps, 36.46 s | three passages, no cockpit and no motion-blur shots: 11.50 s + 3.98 s (aerial chase), 16.50 s + 2.20 s (the white car in the wet), 20.52 s + 3.34 s (the yellow and green pair, then the grid); 9.56 s, CRF 27 (3.38 MB, was 4.5 MB); phone 608 x 1080 crop at x 560 (1.24 MB) |
 
-Reduced-motion stills of the films (`still-purosangue-film*.webp` at 11.2 s, `still-12cilindri-film*.webp` at 4.3 s,
+Reduced-motion stills of the films (`still-purosangue-film*.webp` = the Purosangue film's first frame, `still-12cilindri-film*.webp` at 4.3 s,
 the others the loops' first frames) are frames of the same files.
 
 Frame checks done: no baked titles, subtitles, logos or lower thirds in any passage used (the cars' own badges and liveries
 are physical). Luma per frame measured; the one strobe (12Cilindri, 3.16 s, Y 235 after Y 20) is cut.
 
 ### Looked at and NOT used
+- Purosangue "video ufficiale beauty" (`59fd54e1-…/gt-ferrari_purosangue_video_ufficiale_beauty_1920x1080`, the film used
+  until 2026-12-22): the car is dark or only partly in frame for most of it and whole only at its end, so the cut landed on
+  near-black frames. Replaced by the passage above.
+- Amalfi `VideoLoop_2` (`film-amalfi-close*`, cliffs and sea): the close used it until 2026-12-22; the close now reuses the
+  hero film so the page ends where it began; its files were deleted (nothing referenced them).
 - `CAULEY FERRARI/_AUGUST NEW PAGE POURSANG/assets/raw/The Coasts 01 - Conform.mov` (Purosangue, "American Grand Tour"):
   dealer campaign material from the Cauley job; it could not be confirmed on ferrari.com or Ferrari's official channels,
   so by the brief the official ferrari.com Purosangue film is used instead.
@@ -34,8 +38,10 @@ are physical). Luma per frame measured; the one strobe (12Cilindri, 3.16 s, Y 23
 
 | File | Source |
 |---|---|
-| `photo-showroom.webp` / `-m.webp` | `img/home/hero-showroom-2000.webp`, `hero-showroom-m-800.webp` |
+| `photo-showroom.webp` | `img/home/hero-showroom-2000.webp` |
+| `photo-showroom-m.webp` | `img/home/hero-showroom-2000.webp`, a true 4:5 crop (x 930 to 1650, 720 x 900) with the "Ferrari" and "PUERTO RICO" lettering whole |
 | `still-purosangue.webp` | `img/inventory/FC329737/13-1600.webp` |
+| `still-purosangue-p.webp` | the same photograph, a 4:5 portrait crop for the phone (x 473 to 1327, 854 x 1067) |
 | `still-12cilindri.webp` / `-p.webp` | `img/warranty/hero-12cilindri-1920.webp`, `hero-12cilindri-p-1536.webp` |
 | `still-ccgt.webp` / `-p.webp` | `img/ccgt/hero-1920.webp`, `hero-p-1152.webp` |
 | `photo-coffee.webp` | `img/gallery/coffee-event/01-1400.webp` |
