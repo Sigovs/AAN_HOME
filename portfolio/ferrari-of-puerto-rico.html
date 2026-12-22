@@ -101,7 +101,7 @@ body.fp-body { background: var(--ground); color: var(--tx); }
 /* ---------- 00 hero: Ferrari's Amalfi film edge to edge under the header, the site playing on the sea ---------- */
 /* the film's dark side is the sea at its foot (measured over the whole loop): the words and the tablet stand there, on the
    frame's foot and right lines, the tablet above the words on one left edge (--hx, set by the script from the title's width) */
-.bleed { left: 0; top: var(--hdr); width: 100%; height: calc(100% - var(--hdr)); object-fit: cover; object-position: 50% 100%; display: block; }
+.bleed { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
 .c-hero .bleed, .fp-close .film { filter: brightness(var(--grade, .76)); }   /* one even grade on the Amalfi film, no gradient or plate: the sunlit sea's glitter under 14-18 px words measured 2.7:1 at its brightest frame */
 @media (min-width: 992px) {   /* the open sea under the words: at 16:9 the rocks' foam and the white boat sat under the H1's first line (1.97:1 at 1280x720). The film is set 20 % larger, anchored at its foot and centre, so the rock line rises above the words; done with the box, not a transform, so the header-line clip stays exact */
   .c-hero .bleed { left: -10%; width: 120%; top: calc(100% - (100% - var(--hdr)) * 1.2); height: calc((100% - var(--hdr)) * 1.2); }
@@ -121,7 +121,7 @@ body.fp-body { background: var(--ground); color: var(--tx); }
 /* 06, the peak: on the cut the film takes the whole screen under the header, and the largest tablet of the page stands
    on the frame's right line from --s-6 under the header to --s-6 above the foot of the screen (the plan's stated break of
    the top and foot lines). The words have been read on the still; they leave straight up and the film has the screen */
-html:not(.rm) .c-race.cut .filmbox { left: 0; top: var(--hdr); width: 100%; height: calc(100svh - var(--hdr)); border-radius: 0; box-shadow: none; }
+html:not(.rm) .c-race.cut .filmbox { left: 0; top: 0; width: 100%; height: 100svh; border-radius: 0; box-shadow: none; }
 html:not(.rm) .c-race.cut .dev { --dh: calc(100svh - var(--hdr) - 2 * var(--s-6)); top: calc(var(--hdr) + var(--s-6)); }
 .c-race .cap { transition: opacity .45s var(--ease), transform .45s var(--ease); }
 html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); pointer-events: none; }
@@ -216,7 +216,7 @@ html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); point
 
 /* ---------- close: the coast again, full screen to its top, the footer lying on the film ---------- */
 .fp-close { --grade: .64; position: relative; z-index: 2; height: calc(100svh - var(--foot-h, 72px)); background: var(--ground); }   /* the bookend a step darker than the opening: the sea's whitecaps under the 14 px "Next case" dipped to 3.4:1 at 1920 */
-.fp-close .film { position: absolute; left: 0; top: var(--hdr); width: 100%; height: calc(100svh - var(--hdr)); object-fit: cover; object-position: 50% 100%; display: block; }
+.fp-close .film { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; object-fit: cover; object-position: 50% 100%; display: block; }
 /* the words sit on the film's dark sea at the foot right, sized from their content */
 .fp-close .in { position: absolute; right: var(--fx); bottom: var(--s-7); display: flex; align-items: flex-end; gap: var(--s-7); }
 .next { text-decoration: none; display: grid; gap: var(--s-4); }
@@ -306,10 +306,10 @@ html.rm .ch { height: 100svh; }
 :root { --C: var(--F); --cx: var(--fx); }  /* the new sections stand on the page frame: same lines as every chapter, the rail stays outside */
 .ch.w { height: auto; }
 .w .stage { position: relative; top: auto; height: 100svh; min-height: 640px; overflow: hidden; }
-.w-hero .w-bg { left: 0; top: var(--hdr); width: 100%; height: calc(100% - var(--hdr)); object-fit: cover; object-position: 50% 70%; display: block; filter: brightness(.72); }
+.w-hero .w-bg { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; display: block; filter: brightness(.72); }
 .w-words { left: var(--cx); top: calc(var(--hdr) + var(--s-8)); display: grid; gap: var(--s-4); z-index: 2; }
 /* the film's grade: darker where the words sit (top left), open where the island is */
-.w-hero .stage::after { content: ""; position: absolute; left: 0; right: 0; top: var(--hdr); bottom: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 60%), linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%); }
+.w-hero .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 60%), linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%); }
 .w-tab { z-index: 2 !important; } .w-ph { z-index: 3 !important; }
 .fp .w-h1 { font: 500 clamp(44px, min(4.4vw, 7.2vh), 76px)/1.02 var(--fer) !important; text-transform: none; color: #fff; letter-spacing: -.01em; }   /* !important: the shared .stage h1 rules set Big Shoulders */
 /* the tablet (recorded 820 x 1180) from the label's top line, its right edge on the box's right line; the phone
@@ -352,7 +352,6 @@ html.rm .ch.w { height: auto; }
 @media (max-width: 991px) {
   .w .stage { min-height: 0; }
   .w-words { left: var(--s-5); right: var(--s-5); top: calc(var(--hdr) + var(--s-6)); }
-  .w-hero .w-bg { top: var(--hdr); }
   .w-tab { display: none; }
   .w-hero .stage { --ph: min(52svh, 520px); }
   .w-ph { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: var(--s-7); }
@@ -627,8 +626,9 @@ html.rm .ch.w { height: auto; }
   function play(v, from0) { if (RM) return; src(v); if (from0 && v.currentTime > 0.05) v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function stop(v) { if (!v.paused) v.pause(); }
 
-  /* nothing passes under the menu: every layer is clipped at the header's line as it rises to it */
+  /* no solid header on this page (Alex, 2026-12-22: "uberi sploshnoj header"): layers pass under the open menu, nothing is cut at its line */
   function clipAt(list) {
+    list.forEach(function (k) { if (k.style.clipPath) k.style.clipPath = ''; }); return;
     list.forEach(function (k) {
       var t = HDR - k.getBoundingClientRect().top;
       var want = t > 0 ? 'inset(' + t.toFixed(1) + 'px -8px -8px -8px)' : '';
