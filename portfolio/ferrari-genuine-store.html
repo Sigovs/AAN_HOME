@@ -36,17 +36,17 @@
   --hdr: 96px;                        /* the AAN header, measured by the script */
   --ct: clamp(24px, 2.4vw, 36px);     /* a case title: Ferrari Sans Bold, capitals, modest, as Ferrari sets them */
   --cap: 18px;                        /* a caption: Ferrari Sans Regular */
-  --W: 120px;                         /* the words strip under the frame: label + a title of up to two lines */
-  --FH: min(calc(min(1210px, 84vw) / 1.6), calc(100svh - var(--hdr) - var(--W) - 2 * var(--s-6)));
+  --W: 120px;                         /* the words strip under the frame: measured by the script (the tallest strip on the page), so every chapter shares one box */
+  --FH: min(calc(min(1210px, 84vw) / 1.6), calc(100svh - var(--hdr) - var(--W) - var(--s-5) - 2 * var(--s-6)));
   --F: calc(var(--FH) * 1.6);
 }
 html { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
 html:has(.fgs), html .fgs-body { height: auto !important; overflow: visible !important; }
 body.fgs-body { background: var(--g9); color: #fff; }
-/* the AAN header stands on Ferrari's black: the case alternates light and dark grounds, the white chrome needs one of its own */
-.fgs-body .mast { position: fixed; background: var(--g9); border-bottom: 1px solid var(--line-rule); }
-.fgs-body .mast::before { content: none !important; }
+/* the AAN header is the house header, as on every case page: it stays at the top. Nothing of the case prints under it:
+   every stage (and the close) is clipped at the header's line by the script (--hl), so the chrome always stands on Grey 900 */
+@media (min-width: 992px) { .fgs-body .mast { position: fixed; } }
 
 .fgs { position: relative; z-index: 1; font: 400 16px/1.5 var(--fs); }
 .fgs h1, .fgs h2, .fgs h3 { margin: 0; }
@@ -55,21 +55,30 @@ body.fgs-body { background: var(--g9); color: #fff; }
 
 /* ---------- one section: a pinned stage, the frame box on the same lines at every size ---------- */
 .fs { position: relative; height: calc(100svh + var(--len, 80svh));
-  --avail: calc(100svh - var(--hdr) - var(--W) - 2 * var(--s-6));
+  --avail: calc(100svh - var(--hdr) - var(--W) - var(--s-5) - 2 * var(--s-6));   /* header, frame, 24 px, words, and 32 px above and below */
   --FH: min(calc(min(1210px, 84vw) / 1.6), var(--avail));
   --F: calc(var(--FH) * 1.6);
-  --top: calc(var(--hdr) + (100svh - var(--hdr) - var(--FH) - var(--W)) / 2);
+  --top: calc(var(--hdr) + (100svh - var(--hdr) - var(--FH) - var(--s-5) - var(--W)) / 2);
   --foot: calc(var(--top) + var(--FH));
   --boxl: calc((100% - var(--F)) / 2);
   --bg: var(--g9); --tx1: #fff; --tx2: rgba(255, 255, 255, .8); --tx3: rgba(255, 255, 255, .66); --edge: rgba(255, 255, 255, .16); }
 .fs--light { --bg: var(--g0); --tx1: var(--g9); --tx2: rgba(24, 24, 24, .8); --tx3: rgba(24, 24, 24, .7); --edge: rgba(24, 24, 24, .16); }
-.fs-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); color: var(--tx1); }
+.fs-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); color: var(--tx1);
+  clip-path: inset(var(--hl, 0px) 0 0 0); }   /* --hl: the header's line in the stage's own box; nothing prints under the nav */
 .fs-box { position: absolute; left: var(--boxl); top: var(--top); width: var(--F); height: var(--FH); }
 .fs-dev { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; will-change: transform; }
 
-/* the film: full bleed from the top of the screen to the frame's foot line; the words stand on Ferrari's black under it */
-.fs-bg { position: absolute; left: 0; right: 0; top: 0; height: var(--foot); overflow: hidden; background: #0d0d0d; }
+/* the film or photograph: full bleed from the header's line to the frame's foot line; the words stand on Ferrari's black under it */
+.fs-bg { position: absolute; left: 0; right: 0; top: var(--hdr); height: calc(var(--foot) - var(--hdr)); overflow: hidden; background: #0d0d0d; }
 .fs-bg video, .fs-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Cauley's own photographs: a still given a very slow breath of scale while its chapter is on screen; reduced motion keeps it still */
+.fs-bg img.still { transform-origin: 50% 60%; }
+html:not(.rm) .fs-bg img.still { animation: fgs-breathe 26s ease-in-out infinite alternate; animation-play-state: paused; }
+html:not(.rm) .fs.is-near .fs-bg img.still { animation-play-state: running; }
+@keyframes fgs-breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
+#c03 .fs-bg img { object-position: 50% 62%; }
+#c05 .fs-bg img { object-position: 50% 40%; }
+#c08 .fs-bg img { object-position: 50% 24%; }
 .fs--film .fs-box { clip-path: inset(-100vh -100vw 0 -100vw); }   /* a device rises out of the foot line, never through the words */
 
 /* devices: bare desktop screen, tablet, phone. No tilt, no float, no reflection, no glow */
@@ -86,19 +95,30 @@ body.fgs-body { background: var(--g9); color: #fff; }
 
 /* words: label, title and caption on the strip under the frame's foot line. Never a box, never a card */
 .fs-words { position: absolute; left: var(--boxl); width: var(--F); top: calc(var(--foot) + var(--s-5));
-  display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 46%); column-gap: var(--s-6); row-gap: var(--s-2); align-items: end; }
+  display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 46%); column-gap: var(--s-6); row-gap: var(--s-4); align-items: end; }
 .fs-words > * { will-change: transform; }
 .lab { grid-column: 1; margin: 0; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx3); font-variant-numeric: tabular-nums; }
 .fs-t { grid-column: 1; font: 700 var(--ct)/1.02 var(--fs); text-wrap: balance; text-transform: uppercase; color: var(--tx1); letter-spacing: 0; }
 .fs-cap { grid-column: 2; grid-row: 1 / span 2; margin: 0; font: 400 var(--cap)/1.45 var(--fs); color: var(--tx2); }
+/* a window under 760 px tall: the strip is kept low so the frame keeps its height. Titles at 22 px (two lines at most), the caption
+   given the wider column at 16 px, 24 px of air above and below the composition instead of 32 */
+html.is-short .fs { --avail: calc(100svh - var(--hdr) - var(--W) - var(--s-5) - 2 * var(--s-5)); }
+html.is-short .fs-words { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+html.is-short .fs-words .fs-t:not(#fgs-h1) { font-size: 22px; }
+html.is-short .fs-cap { line-height: 1.35; }
+html.is-short .fs--spec .fs-box { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: var(--s-6); }
+html.is-short .spec-tab dd { line-height: 1.3; }
 
 /* ---------- 00 hero: the store already running, at the building ---------- */
-.fs--hero { --W: calc(var(--t-h1) * .9 + 76px); --len: 70svh; }
-.fs--hero .fs-dev { justify-content: flex-end; }
-.fs--hero .dev--tab { --dh: calc(var(--FH) * .64); }
-.fs--hero .fs-t { grid-column: 1 / -1; font-size: var(--t-h1); line-height: .9; white-space: nowrap; }
+/* the hero shares the one box: the tablet stands the full frame height on the frame's axis; the H1 is fitted to the frame's width
+   (--h1r: the line's measured width per px of type, set by the script) */
+.fs--hero { --len: 70svh; }
+.fs--hero .fs-words { row-gap: var(--s-6); }   /* the H1's glyph box reaches above its .9 line: 32 px keeps 16 px of ink air under the label */
+.fs--hero .fs-t { grid-column: 1 / -1; font-size: min(var(--t-h1), calc(var(--F) / var(--h1r, 7.6))); line-height: .9; white-space: nowrap; }
 .fs--hero .fs-cap { grid-row: 1; width: auto; text-align: right; }
 .fs--hero .fs-bg video, .fs--hero .fs-bg img { object-position: 50% 30%; }
+/* the building's right-hand Ferrari lettering (.737-.860 of the film's width over the whole drone move) stands whole in the margin beside the tablet */
+.fs--hero .fs-bg video { transform: scale(var(--hk, 1.12)); transform-origin: 0 30%; }   /* --hk: set by the script from the tablet's right edge */
 html:not(.rm) .fs--hero .fs-dev { animation: fgs-rise .8s .15s var(--ease) both; }
 html:not(.rm) .fs--hero .fs-words > * { animation: fgs-rise .7s var(--ease) both; }
 html:not(.rm) .fs--hero .lab { animation-delay: .55s; }
@@ -109,11 +129,13 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 
 /* ---------- 01 store: Ferrari's specification block ---------- */
 .fs--spec .fs-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); align-content: start; }
-.spec-lede { margin: 0; font: 300 clamp(24px, 2.3vw, 34px)/1.25 var(--fs); color: var(--tx1); max-width: 18em; }
-.spec-tab { margin: 0; border-top: 1px solid var(--edge); display: grid; grid-auto-rows: 1fr; height: var(--FH); }
-.spec-tab div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); column-gap: var(--s-5); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--edge); }
+/* the lede is set to fill its column: it starts on the table's top line and its last line reaches towards the foot line */
+.spec-lede { align-self: start; margin: 0; font: 300 clamp(24px, calc(var(--FH) * .088), 60px)/1.18 var(--fs); color: var(--tx1); }
+.spec-tab { margin: 0; border-top: 1px solid var(--edge); display: grid; grid-auto-rows: auto; height: var(--FH); }   /* auto rows, stretched to the frame: a two-line value takes its own height, never pressed to the rule */
+.spec-tab div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); column-gap: var(--s-5); align-items: center; padding: var(--s-2) 0; border-bottom: 1px solid var(--edge); }
 .spec-tab dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx3); }
-.spec-tab dd { margin: 0; font: 400 var(--cap)/1.35 var(--fs); color: var(--tx1); }
+.spec-tab dd { margin: 0; font: 400 var(--cap)/1.35 var(--fs); color: var(--tx1); overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .spec-tab div { grid-template-columns: minmax(0, 7em) minmax(0, 1fr); } }
 
 /* ---------- 02 home: the whole page travels inside the frame ---------- */
 .strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
@@ -123,44 +145,43 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 .fs--peak { --len: 140svh; }
 .fs--peak .fs-stage { transition: none; }
 .fs--peak.is-red .fs-stage { background: var(--r6); }
-.fs--peak.is-red { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, .92); --edge: rgba(255, 255, 255, .3); }
-.fs--peak .fs-box { --pk: 1; }
+/* on Red 600 every word is solid white: white on #DA291C measures 4.86:1, any tint of it falls under 4.5 */
+.fs--peak.is-red { --tx3: #fff; --tx2: #fff; --edge: rgba(255, 255, 255, .3); }
 
-/* ---------- 07 checkout: the desktop and the phone on one foot line ---------- */
-.fs--duo .dev--phone { position: absolute; bottom: 0; right: 0; --dh: var(--FH); }
+/* ---------- 07 checkout: the desktop and the phone side by side on one foot line, 32 px apart; the phone never covers the page ---------- */
+.fs--duo .fs-dev { justify-content: space-between; column-gap: var(--s-6); }
+.fs--duo .dev--desk { --dw: calc(var(--F) - var(--FH) * .4796 - var(--s-6)); flex: none; width: var(--dw); height: calc(var(--dw) / 1.6); }
+.fs--duo .dev--phone { --dh: var(--FH); }
 
-/* ---------- 09 phone: two phones, 64 px apart ---------- */
-.fs--phones .fs-dev { gap: var(--s-8); }
-.ph-cap { position: absolute; top: calc(100% + var(--s-5)); left: 0; right: 0; margin: 0; text-align: center; font: 400 var(--cap)/1.3 var(--fs); color: var(--tx2); }
-.ph-wrap { position: relative; height: 100%; display: flex; align-items: flex-end; }
-.fs--phones .fs-words .fs-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- 10 kit ---------- */
+/* ---------- 09 kit ---------- */
 .fs--kit .fs-box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-7); }
 .kit-col { display: flex; flex-direction: column; min-height: 0; }
 .kit-h { margin: 0 0 var(--s-4); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx3); }
 .kit-type { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); border-top: 1px solid var(--edge); }
 .kit-type div { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); border-bottom: 1px solid var(--edge); }
-.kit-type b { font: 400 clamp(40px, 4.4vw, 72px)/1 var(--fs); color: var(--tx1); }
-.kit-type span { font: var(--t-label-w) var(--t-label)/1.2 var(--font-text); color: var(--tx3); text-align: right; }
+.kit-type b { font: 400 min(clamp(40px, 4.4vw, 72px), calc((var(--FH) - 48px) / 4 * .58))/1 var(--fs); color: var(--tx1); }
+.kit-type span { font: var(--t-label-w) var(--t-label)/1.3 var(--font-text); color: var(--tx3); text-align: right; }
 .kit-pal { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge); }
-.kit-pal div { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); font: var(--t-label-w) var(--t-label)/1.25 var(--font-text); }
+.kit-pal div { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); font: var(--t-label-w) var(--t-label)/1.3 var(--font-text); }
 .kit-pal div span:last-child { text-align: right; }
 .kit-cmp { flex: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; row-gap: var(--s-4); min-height: 0; }
 .kit-cmp img { display: block; max-width: 100%; height: auto; }
 .kit-cmp .kt { height: 100%; width: auto; max-height: 100%; object-fit: contain; object-position: left top; min-height: 0; }
 
 /* ---------- close: the building, the light going; the footer lies on the film ---------- */
-.close { position: relative; height: 100svh; overflow: hidden; background: var(--g9); color: #fff; }
+.close { position: relative; height: 100svh; overflow: hidden; background: var(--g9); color: #fff; clip-path: inset(var(--hl, 0px) 0 0 0); }
 .close video, .close > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* deslop-ignore 06: not atmosphere: the legibility scrim under the footer that lies on the closing film, as on prestige-marine.html */
-.close::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--foot-h, 72px) + 200px); pointer-events: none;
-  background: linear-gradient(to top, rgba(24, 24, 24, .9), rgba(24, 24, 24, .72) var(--foot-h, 72px), rgba(24, 24, 24, 0)); }
+/* deslop-ignore 06: not atmosphere: the legibility band under the footer and the close's words, which lie on the closing film,
+   as on prestige-marine.html. It holds Grey 900 at .86 up past the words (Next case, All work) and only then lets the film go */
+.close { --band: calc(var(--foot-h, 72px) + var(--s-7) + var(--close-h, 72px) + var(--s-5)); }   /* --close-h: the words' height, measured */
+.close::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--band) + 120px); pointer-events: none;
+  /* deslop-ignore-next-line 06 */
+  background: linear-gradient(to top, rgba(24, 24, 24, .92), rgba(24, 24, 24, .86) var(--band), rgba(24, 24, 24, 0)); }
 .close-in { position: absolute; z-index: 1; left: calc((100% - var(--F)) / 2); width: var(--F); bottom: calc(var(--foot-h, 72px) + var(--s-7));
   display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
 .next { text-decoration: none; display: grid; row-gap: var(--s-4); }
 .next small { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .86); }
-.next b { font: 700 var(--ct)/1.05 var(--fs); text-transform: uppercase; }
+.next b { font: 700 var(--t-accent)/1.1 var(--fs); text-transform: uppercase; white-space: nowrap; }   /* the next case set small, on one line */
 .next b span { display: inline-block; transition: transform .5s var(--ease); }
 .next:hover b span { transform: translateX(10px); }
 .back { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame); border-radius: var(--radius);
@@ -169,7 +190,8 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 .fgs-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
 
 /* ---------- the chapter rail: AAN chrome, in the margin outside the frame ---------- */
-.rail { position: fixed; z-index: 5; top: calc(var(--hdr) + (100svh - var(--hdr)) / 2); right: calc((100vw - var(--F)) / 2 - 72px); width: 72px;
+/* the rail's 44 px buttons stand 32 px (--s-6) off the frame's right line: (72 - 44) / 2 + 18 = 32 */
+.rail { position: fixed; z-index: 5; top: calc(var(--hdr) + (100svh - var(--hdr)) / 2); right: calc((100vw - var(--F)) / 2 - 72px - 18px); width: 72px;
   transform: translateY(-50%); display: grid; justify-items: center; row-gap: var(--s-3); color: #fff; transition: opacity .4s, color .4s; }
 .rail.is-light { color: var(--g9); }
 /* over a film the rail stands on a solid Grey 900 plate, so the numeral never sits on a bright frame */
@@ -191,45 +213,50 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 @media (max-width: 1100px) { .rail { display: none; } }
 @media (max-height: 820px) and (min-width: 721px) { :root { --cap: 16px; } }
 
-
-/* ---------- the phone: composed on its own ---------- */
-@media (max-width: 720px) {
+/* ---------- the phone, and the portrait tablet (721-1000 px, taller than wide): composed on their own, a phone standing in the frame.
+   The same query lives in the script (PQ) ---------- */
+@media (max-width: 720px), (max-width: 1000px) and (max-aspect-ratio: 4/5) {
   .m-only { display: block !important; }
   .d-only { display: none !important; }
-  .fs { --W: 212px; --avail: calc(100svh - var(--hdr) - var(--W) - 2 * var(--s-5));
+  .fs { --avail: calc(100svh - var(--hdr) - var(--W) - 3 * var(--s-5));
     --FH: min(var(--avail), calc((100vw - 48px) * 2.085)); --F: calc(100vw - 48px);
     --top: calc(var(--hdr) + var(--s-5)); }
-  .fs-words { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
-  .fs-cap { grid-column: 1; grid-row: auto; max-width: none; font-size: 16px; }
+  .fs-words { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  .fs-cap { grid-column: 1; grid-row: auto; max-width: none; font-size: 18px; }
   .fs-t { font-size: 24px; }
-  .fs--hero { --W: calc(48px * .92 * 2 + 88px); }
-  .fs--hero .fs-t { font-size: 48px; line-height: .92; white-space: normal; }
+  .fs--hero .fs-t { font-size: min(76px, 12vw); line-height: .92; white-space: normal; }
   .fs--hero .fs-cap { grid-row: auto; text-align: left; }
-  .fs--phones .fs-dev { gap: var(--s-5); justify-content: center; }
-  .fs--phones .dev--phone { --dh: min(var(--FH), calc((var(--F) - var(--s-5)) / 2 / .4796)); }
   .fs--hero .fs-dev { justify-content: center; }
   .fs--hero .dev--phone { --dh: var(--FH); }
-  .fs--spec .fs { --W: 0px; }
-  .fs--spec .fs-box { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-content: center; height: auto; top: calc(var(--hdr) + var(--s-6)); }
-  .spec-lede { font-size: 22px; }
+  .fs--hero .fs-bg video { transform: none; }
+  /* 01 on the phone: the facts are read, not pinned; the label in flow under the table, the block centred in the screen */
+  .fs.fs--spec { height: auto; }
+  .fs--spec .fs-stage { position: relative; height: auto; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    padding: calc(var(--hdr) + var(--s-6)) 24px var(--s-7); }
+  .fs--spec .fs-box { position: static; width: auto; height: auto; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  .fs--spec .fs-words { position: static; width: auto; margin-top: var(--s-6); }
+  .spec-lede { font-size: 22px; line-height: 1.3; max-width: 30em; }
   .spec-tab { height: auto; grid-auto-rows: auto; }
-  .spec-tab div { grid-template-columns: minmax(0, 8em) minmax(0, 1fr); padding: var(--s-3) 0; }
+  .spec-tab div { grid-template-columns: minmax(0, 7em) minmax(0, 1fr); padding: var(--s-3) 0; }
   .spec-tab dd { font-size: 16px; }
-  .fs--duo .dev--phone { position: relative; right: auto; }
+  .fs--duo .fs-dev { justify-content: center; }
   .fs--kit { height: auto; }
   .fs--kit .fs-stage { position: relative; height: auto; padding: calc(var(--hdr) + var(--s-6)) 24px var(--s-8); }
   .fs--kit .fs-box { position: static; width: auto; height: auto; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
   .fs--kit .fs-words { position: static; width: auto; margin-top: var(--s-6); }
   .kit-type div { padding: var(--s-3) 0; }
+  .kit-type b { font-size: 48px; }
   .kit-pal { min-height: 320px; }
   .kit-cmp .kt { width: 60%; height: auto; }
-  .close-in { left: 24px; width: calc(100% - 48px); }
+  .close-in { left: 24px; width: calc(100% - 48px); row-gap: var(--s-6); }
+  .close video, .close > img { object-position: 17% 50%; }   /* the phone sees ~500 of the crop's 760 px: the lettering whole, the shield fully out */
+  .next b { font-size: clamp(16px, 4.6vw, 22px); }
 }
 
-/* reduced motion: every layer in place, the films as posters, the peak already red */
+/* reduced motion: every layer in place, the films and photographs still, the peak already red */
 html.rm .fs-dev, html.rm .fs-words > * { transform: none !important; opacity: 1 !important; }
 html.rm .fs--peak .fs-stage { background: var(--r6); }
-html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, .92); }
+html.rm .fs--peak { --tx3: #fff; --tx2: #fff; --edge: rgba(255, 255, 255, .3); }
 </style>
 </head>
 <body class="pf-body fgs-body">
@@ -312,10 +339,10 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     </div>
   </section>
 
-  <!-- 03 departments: the mega menu, on a tablet in Ferrari's own boutique (Ferrari's film) -->
+  <!-- 03 departments: the mega menu, on a tablet in Cauley's white showroom (Cauley's own photograph) -->
   <section class="fs fs--film" id="c03" aria-labelledby="c03-t" data-ch="3" data-shutter style="--len: 100svh">
     <div class="fs-stage">
-      <div class="fs-bg"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/film-boutique.webp" aria-hidden="true" data-src="media/case/ferrari-genuine-store/film-boutique.mp4"></video></div>
+      <div class="fs-bg"><picture><source media="(max-width: 720px), (max-width: 1000px) and (max-aspect-ratio: 4/5)" srcset="media/case/ferrari-genuine-store/photo-showroom-m.webp"><img class="still" src="media/case/ferrari-genuine-store/photo-showroom.webp" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="fs-box"><div class="fs-dev" data-m>
         <div class="dev dev--tab d-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-mega-tablet.webp" data-src="media/case/ferrari-genuine-store/rec-mega-tablet.mp4" aria-label="The store's departments menu: Parts, Accessories, Apparel, Collectibles"></video></div></div>
         <div class="dev dev--phone m-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-menu-phone.webp" data-src="media/case/ferrari-genuine-store/rec-menu-phone.mp4" aria-label="The store's departments on a phone"></video></div></div>
@@ -343,10 +370,10 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     </div>
   </section>
 
-  <!-- 05 shop: the listing, on a tablet among the boutique's rails (Ferrari's film); its last screen is still: the quiet before the peak -->
+  <!-- 05 shop: the listing, on a tablet against the building's aluminium skin (Cauley's own photograph); its last screen is still: the quiet before the peak -->
   <section class="fs fs--film" id="c05" aria-labelledby="c05-t" data-ch="5" data-shutter style="--len: 110svh">
     <div class="fs-stage">
-      <div class="fs-bg"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/film-rails.webp" aria-hidden="true" data-src="media/case/ferrari-genuine-store/film-rails.mp4"></video></div>
+      <div class="fs-bg"><picture><source media="(max-width: 720px), (max-width: 1000px) and (max-aspect-ratio: 4/5)" srcset="media/case/ferrari-genuine-store/photo-skin-m.webp"><img class="still" src="media/case/ferrari-genuine-store/photo-skin.webp" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="fs-box"><div class="fs-dev" data-m>
         <div class="dev dev--tab d-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-shop-tablet.webp" data-src="media/case/ferrari-genuine-store/rec-shop-tablet.mp4" aria-label="The shop: departments, the filter sheet, sort"></video></div></div>
         <div class="dev dev--phone m-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-shop-phone.webp" data-src="media/case/ferrari-genuine-store/rec-shop-phone.mp4" aria-label="The shop on a phone"></video></div></div>
@@ -389,10 +416,10 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     </div>
   </section>
 
-  <!-- 08 parts desk: a part not listed is one request away; Ferrari's boutique front (Ferrari's film) -->
+  <!-- 08 parts desk: a part not listed is one request away; the Cauley building at dusk, the stairwell on the phone (Cauley's own photographs) -->
   <section class="fs fs--film" id="c08" aria-labelledby="c08-t" data-ch="8" data-shutter style="--len: 90svh">
     <div class="fs-stage">
-      <div class="fs-bg"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/film-facade.webp" aria-hidden="true" data-src="media/case/ferrari-genuine-store/film-facade.mp4"></video></div>
+      <div class="fs-bg"><picture><source media="(max-width: 720px), (max-width: 1000px) and (max-aspect-ratio: 4/5)" srcset="media/case/ferrari-genuine-store/photo-stair-m.webp"><img class="still" src="media/case/ferrari-genuine-store/photo-facade.webp" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="fs-box"><div class="fs-dev" data-m>
         <div class="dev dev--tab d-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-desk-tablet.webp" data-src="media/case/ferrari-genuine-store/rec-desk-tablet.mp4" aria-label="Request a part: the form filled and sent"></video></div></div>
         <div class="dev dev--phone m-only"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-desk-phone.webp" data-src="media/case/ferrari-genuine-store/rec-desk-phone.mp4" aria-label="Request a part on a phone"></video></div></div>
@@ -405,19 +432,8 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     </div>
   </section>
 
-  <!-- 09 phone: two phones standing on the foot line, both playing -->
-  <section class="fs fs--phones" id="c09" aria-labelledby="c09-t" data-ch="9" data-phones style="--len: 110svh">
-    <div class="fs-stage">
-      <div class="fs-box"><div class="fs-dev" data-m>
-        <div class="ph-wrap"><div class="dev dev--phone"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-home-phone.webp" data-src="media/case/ferrari-genuine-store/rec-home-phone.mp4" aria-label="Home to Shop by model on a phone"></video></div></div><p class="ph-cap d-only">Shop by model</p></div>
-        <div class="ph-wrap"><div class="dev dev--phone"><div class="scr"><video muted loop playsinline preload="none" poster="media/case/ferrari-genuine-store/rec-cap-phone.webp" data-src="media/case/ferrari-genuine-store/rec-cap-phone.mp4" aria-label="Baseball cap with metal Prancing Horse: Add to bag on a phone"></video></div></div><p class="ph-cap d-only">Add to bag</p></div>
-      </div></div>
-      <div class="fs-words"><p class="lab">09 / Phone</p><h2 class="fs-t" id="c09-t">Phone</h2></div>
-    </div>
-  </section>
-
-  <!-- 10 kit: Ferrari Sans, the four colours, the store's own components -->
-  <section class="fs fs--light fs--kit" id="c10" aria-labelledby="c10-t" data-ch="10" style="--len: 60svh">
+  <!-- 09 kit: Ferrari Sans, the four colours, the store's own components -->
+  <section class="fs fs--light fs--kit" id="c09" aria-labelledby="c09-t" data-ch="9" style="--len: 60svh">
     <div class="fs-stage">
       <div class="fs-box">
         <div class="kit-col" data-m>
@@ -448,8 +464,8 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
         </div>
       </div>
       <div class="fs-words">
-        <p class="lab">10 / Kit</p>
-        <h2 class="fs-t" id="c10-t">Ferrari Sans</h2>
+        <p class="lab">09 / Kit</p>
+        <h2 class="fs-t" id="c09-t">Ferrari Sans</h2>
         <p class="fs-cap">Grey 900, Red 600, Grey 050, Grey 500</p>
       </div>
     </div>
@@ -468,7 +484,7 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
 
 <nav class="rail" aria-label="Chapters" hidden>
   <button type="button" data-go="-1" aria-label="Previous chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7l6-6 6 6"/></svg></button>
-  <!-- deslop-ignore 30: a real sequence, the case has ten chapters --><b>01</b><small>/ 10</small>
+  <!-- deslop-ignore 30: a real sequence, the case has nine chapters --><b>01</b><small>/ 09</small>
   <button type="button" data-go="1" aria-label="Next chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>
 </nav>
 
@@ -483,17 +499,51 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
 (function () {
   'use strict';
   var root = document.documentElement, RM = root.classList.contains('rm');
-  var phone = matchMedia('(max-width: 720px)');
+  var phone = matchMedia('(max-width: 720px), (max-width: 1000px) and (max-aspect-ratio: 4/5)');   /* = the CSS query */
   var clamp = function (v, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v)); };
   var ease = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
 
   /* the header's real height sets every line on the page */
-  var mast = document.querySelector('.mast');
-  function hdr() { root.style.setProperty('--hdr', mast.getBoundingClientRect().height + 'px'); }
-  hdr(); addEventListener('resize', hdr);
+  var mast = document.querySelector('.mast'), HDR = 0;
+  function hdr() { HDR = mast.getBoundingClientRect().height; root.style.setProperty('--hdr', HDR + 'px'); }
   var foot = document.querySelector('.foot');
-  function fh() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); }
-  fh(); addEventListener('resize', fh);
+  var closeIn = document.querySelector('.close-in');
+  function fh() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); root.style.setProperty('--close-h', closeIn.offsetHeight + 'px'); }
+
+  /* ONE BOX: the words strip is measured, not guessed. The H1 is fitted to the frame (--h1r = its width per px of type), then the
+     tallest words strip on the page sets --W for every chapter, so the frame keeps the same four lines in all of them */
+  var h1 = document.getElementById('fgs-h1');
+  function fit() {
+    var fs = parseFloat(getComputedStyle(h1).fontSize), ws = h1.style.whiteSpace;
+    h1.style.whiteSpace = 'nowrap'; var r = document.createRange(); r.selectNodeContents(h1);
+    var w = r.getBoundingClientRect().width; h1.style.whiteSpace = ws;
+    if (w && fs) root.style.setProperty('--h1r', (w / fs * 1.02).toFixed(3));
+    var strips = [].slice.call(document.querySelectorAll('.fs .fs-words')).filter(function (el) { return getComputedStyle(el).position === 'absolute'; });
+    var short = !phone.matches && innerHeight < 760;
+    root.classList.toggle('is-short', short);
+    for (var k = 0, last = -1; k < 5; k++) {
+      var W = Math.ceil(Math.max.apply(null, strips.map(function (el) { return el.offsetHeight; })));
+      if (Math.abs(W - last) < 1) break; last = W; root.style.setProperty('--W', W + 'px');
+    }
+  }
+  /* 01: the lede is set as large as its column allows, so it fills the frame's height beside the table instead of leaving a hole */
+  var lede = document.querySelector('.spec-lede'), tab = document.querySelector('.spec-tab');
+  function fitLede() {
+    lede.style.fontSize = ''; lede.style.lineHeight = '';
+    if (phone.matches) return;
+    var H = tab.offsetHeight, lo = 18, hi = 72;
+    while (hi - lo > 1) { var m = (lo + hi) / 2; lede.style.fontSize = m + 'px'; lede.style.lineHeight = m < 32 ? '1.3' : ''; if (lede.offsetHeight <= H * .96) lo = m; else hi = m; }
+    lede.style.fontSize = Math.floor(lo) + 'px';
+    lede.style.lineHeight = lo < 32 ? '1.3' : '';   /* the lede reads as display above 32 px; below that it is body and gets body leading */
+  }
+  var heroTab = document.querySelector('#c00 .dev--tab'), heroSec = document.getElementById('c00');
+  function heroScale() {
+    var R = heroTab.offsetWidth ? (innerWidth + heroTab.offsetWidth) / 2 / innerWidth : 0;   // the tablet's right edge, as a share of the width
+    heroSec.style.setProperty('--hk', Math.min(1.16, Math.max(1.12, (R + .012) / .737)).toFixed(3));
+  }
+  function layout() { hdr(); fh(); fit(); fitLede(); heroScale(); }
+  layout(); addEventListener('resize', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 
   /* films: loaded and played only while on screen; the phone gets its own crops; reduced motion keeps the posters */
   var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
@@ -515,12 +565,16 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
 
   /* the scroll: each section pins; its layers arrive one after another and leave straight up, words first, the film last */
   var secs = [].slice.call(document.querySelectorAll('.fs')).map(function (el) {
-    return { el: el, dev: [].slice.call(el.querySelectorAll('[data-m]')), words: [].slice.call(el.querySelectorAll('.fs-words > *')),
+    return { el: el, stage: el.querySelector('.fs-stage'), box: el.querySelector('.fs-box'), dev: [].slice.call(el.querySelectorAll('[data-m]')), words: [].slice.call(el.querySelectorAll('.fs-words > *')),
       shutter: el.hasAttribute('data-shutter'), hero: el.classList.contains('fs--hero'), strip: el.hasAttribute('data-strip') ? el.querySelectorAll('.strip') : null,
       peak: el.hasAttribute('data-peak'), ch: +el.dataset.ch, light: el.classList.contains('fs--light') };
   });
+  var close = document.querySelector('.close');
+  secs.forEach(function (x) { x.pinned = getComputedStyle(x.stage).position === 'sticky'; });
+  addEventListener('resize', function () { secs.forEach(function (x) { x.pinned = getComputedStyle(x.stage).position === 'sticky'; }); });
 
-  /* 06: the red is spent once, on the frame of the press, and holds until the chapter leaves; back above it, it resets */
+  /* 06: the red is spent once, on the frame of the press, and holds until the chapter leaves; back above it, it resets.
+     Reduced motion: the film is never played; the poster stands on the red ground (CSS) */
   var peak = secs.filter(function (s) { return s.peak; })[0], pv = null, played = false;
   function peakVideo() { return [].slice.call(peak.el.querySelectorAll('video')).filter(shown)[0]; }
   function watch() {
@@ -529,31 +583,43 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     if (!pv.paused && !pv.ended) (pv.requestVideoFrameCallback ? pv.requestVideoFrameCallback(watch) : requestAnimationFrame(watch));
   }
   function peakStart() {
+    if (RM) return;
     pv = peakVideo(); if (!pv || played) return; played = true; load(pv);
     pv.currentTime = 0; var p = pv.play(); if (p && p.catch) p.catch(function () {});
     pv.addEventListener('playing', watch, { once: true });
   }
   function peakReset() { played = false; peak.el.classList.remove('is-red'); if (pv) { pv.pause(); try { pv.currentTime = 0; } catch (e) {} } }
 
+  var LAST = Math.max.apply(null, secs.map(function (s) { return s.ch; }));
   var rail = document.querySelector('.rail'), railN = rail.querySelector('b'), cur = -1;
   rail.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var list = secs.filter(function (s) { return s.ch > 0; }), i = Math.max(0, cur - 1) + +b.dataset.go;
-    var go = secs.filter(function (s) { return s.ch === clamp(cur + +b.dataset.go, 1, 10); })[0];
+    var go = secs.filter(function (s) { return s.ch === clamp(cur + +b.dataset.go, 1, LAST); })[0];
     if (!go) return;
     var y = go.el.getBoundingClientRect().top + scrollY + (go.el.offsetHeight - innerHeight) * .35;
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   });
 
+  /* a layer fades out as it nears the header's line, from its resting place up to the line, so no word ever reaches the nav */
+  function underNav(el, dy, st) {
+    var prev = parseFloat(el.dataset.ty) || 0, top0 = el.getBoundingClientRect().top - prev - st;   // its top inside the stage, unmoved
+    el.dataset.ty = dy;
+    return clamp((st + top0 + dy - HDR) / Math.max(8, top0 - HDR));
+  }
   function frame() {
     var vh = innerHeight;
     secs.forEach(function (s) {
-      var r = s.el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+      var r = s.el.getBoundingClientRect();
+      /* nothing prints under the nav: the stage is clipped at the header's line, in its own box */
+      var st = s.stage.getBoundingClientRect().top;
+      s.stage.style.setProperty('--hl', Math.max(0, HDR - st).toFixed(1) + 'px');
+      s.el.classList.toggle('is-near', r.bottom > -vh * .2 && r.top < vh * 1.2);
+      if (r.bottom < -vh || r.top > vh * 2) return;
       var run = Math.max(1, r.height - vh);
       var e = clamp(1 - r.top / vh);              // arrival: the stage coming up from the foot of the screen
       var t = clamp(-r.top / run);                 // the pin: 0..1 while the stage holds
       var x = clamp((-r.top - run) / vh);          // leaving: the stage going off the top
-      if (s.strip) {                                // 02: the strip travels the page at an even pace inside the frame (pin 15%..85%)
+      if (s.strip) {                                // 02: the strip travels the page at an even pace inside the frame (pin 12%..88%)
         [].forEach.call(s.strip, function (img) {
           var box = img.parentNode, k = clamp((t - .12) / .76);
           var d = Math.max(0, img.offsetHeight - box.clientHeight); img.style.transform = 'translate3d(0,' + (-d * k).toFixed(1) + 'px,0)';
@@ -561,22 +627,33 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
       }
       if (s.peak) { if (t > .02 && !played) peakStart(); if (r.top > vh * .5 && played) peakReset(); }
       if (RM) return;
-      var dy, op;
+      var dy, op, devDy = 0;
       s.dev.forEach(function (d, i) {
         var lag = i * .12;
-        if (s.shutter && !phone.matches) {          // the film first, alone; then the device rises out of the foot line
+        if (s.shutter && !phone.matches) {          // the photograph first, alone; then the device rises out of the foot line
           var k = ease((t - .02 - lag) / .16);
           dy = (1 - k) * (d.offsetHeight + 8) - x * vh * .28; op = 1;
         } else if (s.hero) { dy = -x * vh * .32; op = 1; }
-        else { var a = ease((e - .35 - lag) / .55); dy = (1 - a) * vh * .22 - x * vh * .3; op = .0 + a; }
+        else { var a = ease((e - .35 - lag) / (.65 - lag)); dy = (1 - a) * vh * .22 - x * vh * .3; op = a; }   // every column reaches its line at the hold
+        if (i === 0) devDy = dy;
+        if (s.pinned && d.textContent.trim()) op *= underNav(d, dy, st);   // a pinned layer with words fades before the nav; a film, or a page that simply scrolls (01, 09 on the phone), is only clipped at it   // a layer with words fades before the nav; a film is only clipped at it
         d.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)'; d.style.opacity = op.toFixed(3);
       });
+      /* the words leave straight up, a little faster than the work, and are gone before they reach the frame's foot line */
+      var boxFoot = s.box ? s.box.getBoundingClientRect().bottom : 0, gapMin = 24;   // the frame's foot line where it stands (the film's foot never moves)
       s.words.forEach(function (w, i) {
         var a = s.shutter && !phone.matches ? ease((t - .16 - i * .05) / .12) : s.hero ? 1 : ease((e - .6 - i * .08) / .4);
-        dy = (1 - a) * 28 - x * vh * (.55 - i * .05); op = a * (1 - clamp(x * 2.2));
+        dy = (1 - a) * 28 - x * vh * (.42 - i * .03); op = a * (1 - clamp(x * 2.4));
+        if (x > 0 && s.box && getComputedStyle(s.el.querySelector('.fs-words')).position === 'absolute') {
+          var top0 = w.getBoundingClientRect().top - (parseFloat(w.dataset.dy) || 0);   // the word's place without its own move
+          op *= clamp((top0 + dy - boxFoot) / gapMin);
+        }
+        op *= underNav(w, dy, st);
+        w.dataset.dy = dy.toFixed(1);
         w.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)'; w.style.opacity = op.toFixed(3);
       });
     });
+    var ct = close.getBoundingClientRect().top; close.style.setProperty('--hl', Math.max(0, HDR - ct).toFixed(1) + 'px');
     // the rail: which chapter holds the middle of the screen, and on which ground
     var mid = innerHeight / 2, now = -1, light = false, film = false;
     secs.forEach(function (s) { var r = s.el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { now = s.ch; light = s.light; film = s.el.classList.contains('fs--film'); } });
