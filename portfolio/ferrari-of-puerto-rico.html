@@ -319,12 +319,40 @@ html.rm .ch { height: 100svh; }
   box-sizing: border-box; padding: calc(var(--th) * .016); background: #0f0f0f; border-radius: calc(var(--th) * .04); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
 .w-ph { height: var(--ph); width: calc(var(--ph) * 480 / 1040); z-index: 3;
   right: calc(var(--cx) + var(--th) * 820 / 1180 - var(--ph) * 480 / 1040 + var(--s-8)); top: calc(var(--hdr) + var(--s-8) + var(--th) - var(--ph) + var(--s-8));
-  box-sizing: border-box; padding: calc(var(--ph) * .02); background: #0f0f0f; border-radius: calc(var(--ph) * .1); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+  box-sizing: border-box; padding: calc(var(--ph) * .02); background: #0f0f0f; border-radius: calc(var(--ph) * .064); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
 .w-tab .scr, .w-ph .scr { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
 .w-tab .scr { border-radius: calc(var(--th) * .03); }
-.w-ph .scr { border-radius: calc(var(--ph) * .085); }
+.w-ph .scr { border-radius: calc(var(--ph) * .05); }   /* an iPhone's corner, not a pill (Alex: "bol'she realizma") */
+/* tilt: the two devices turn towards the pointer on one perspective, the phone (nearer) more than the tablet; the individual
+   rotate/translate properties leave the entrance's transform alone. Desktop pointer only, never under reduced motion */
+.w-hero .stage { perspective: 1600px; perspective-origin: 62% 45%; }
+.w-tab, .w-ph { transform-style: preserve-3d; will-change: rotate, translate; }
 .w-tab video, .w-ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
+
+/* 00 intro (Alex, 2026-12-22: "plavnoje pojavlenije artisticheskoje"): the film rises out of the dark and settles from a slow
+   zoom; the title's two lines come up out of their own masks one after the other, the label last; the tablet lifts from
+   below, tipped back on its foot, and lays itself upright; the phone swings in after it from the lower left. Runs once, when
+   the page and the film are ready (.go); the tilt then takes over through rotate/translate, which this never touches */
+.hi-m { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hi-m > .hi { display: block; }
+html:not(.rm) .w-hero .hi { opacity: 0; }
+html:not(.rm) .w-hero .hi-l1, html:not(.rm) .w-hero .hi-l2 { opacity: 1; transform: translateY(108%) rotate(3deg); transform-origin: 0 100%; }
+html:not(.rm) .w-hero.go .hi-film { animation: hiFilm 2.8s cubic-bezier(.22, .7, .12, 1) both; }
+html:not(.rm) .w-hero.go .hi-l1 { animation: hiLine 1.35s cubic-bezier(.16, 1, .3, 1) .55s both; }
+html:not(.rm) .w-hero.go .hi-l2 { animation: hiLine 1.35s cubic-bezier(.16, 1, .3, 1) .72s both; }
+html:not(.rm) .w-hero.go .hi-lab { animation: hiLab 1s cubic-bezier(.16, 1, .3, 1) 1.25s both; }
+html:not(.rm) .w-hero.go .hi-tab { animation: hiTab 1.9s cubic-bezier(.16, 1, .3, 1) .8s both; transform-origin: 50% 100%; }
+html:not(.rm) .w-hero.go .hi-ph { animation: hiPh 1.7s cubic-bezier(.16, 1, .3, 1) 1.15s both; transform-origin: 30% 100%; }
+@keyframes hiFilm { from { opacity: 0; transform: scale(1.14); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes hiLine { from { transform: translateY(108%) rotate(3deg); } to { transform: none; } }
+@keyframes hiLab { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes hiTab { from { opacity: 0; transform: translateY(90px) rotateX(28deg) rotateY(-12deg) scale(.9); filter: blur(8px); }
+  45% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hiPh { from { opacity: 0; transform: translate(-60px, 140px) rotate(-7deg) rotateY(22deg) scale(.88); filter: blur(6px); }
+  45% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+@media (max-width: 991px) { html:not(.rm) .w-hero.go .hi-ph { animation-name: hiPhM; } }
+@keyframes hiPhM { from { opacity: 0; transform: translateY(120px) rotateX(24deg) scale(.9); filter: blur(6px); } 45% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
 /* 01: picture | words, the pair centred on the screen under the header */
 .w-dealer .stage { background: var(--ground); display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
 .w-dealer .stage > .w-row { position: relative; }
@@ -407,15 +435,15 @@ html.rm .ch.w { height: auto; }
        the right with the phone over its lower left corner, both playing the site's home page -->
   <section class="ch w w-hero" aria-labelledby="fp-h1" data-n="0">
     <div class="stage">
-      <video class="w-bg film" data-src="media/case/ferrari-of-puerto-rico/film-amalfi-hero.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-amalfi-hero-m.mp4"
+      <video class="w-bg film hi hi-film" data-src="media/case/ferrari-of-puerto-rico/film-amalfi-hero.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-amalfi-hero-m.mp4"
         poster="media/case/ferrari-of-puerto-rico/film-amalfi-hero.webp" data-poster-m="media/case/ferrari-of-puerto-rico/film-amalfi-hero-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="w-words">
-        <p class="lab lay" style="--i: 2">00 / Case</p>
-        <h1 class="w-h1 lay" style="--i: 1" id="fp-h1">Ferrari of<br>Puerto Rico</h1>
+        <p class="lab hi hi-lab">00 / Case</p>
+        <h1 class="w-h1" id="fp-h1"><span class="hi-m"><span class="hi hi-l1">Ferrari of</span></span><span class="hi-m"><span class="hi hi-l2">Puerto Rico</span></span></h1>
       </div>
-      <div class="w-tab lay" style="--i: 2"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-home-tablet.mp4"
+      <div class="w-tab hi hi-tab"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-home-tablet.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-home-tablet.webp" muted loop playsinline preload="none" aria-label="The Ferrari of Puerto Rico home page on a tablet"></video></div></div>
-      <div class="w-ph lay" style="--i: 3"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-home-phone.mp4"
+      <div class="w-ph hi hi-ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-home-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-home-phone.webp" muted loop playsinline preload="none" aria-label="The same home page on a phone"></video></div></div>
     </div>
   </section>
@@ -714,6 +742,41 @@ html.rm .ch.w { height: auto; }
     var show = cur >= 1 && cur <= 10 && !(cur === 7 && race.cut && !mob.matches) && !(cur === 10 && shortKit.matches);
     rail.hidden = !show; if (cur >= 1 && cur <= 10) railN.textContent = (cur < 10 ? '0' : '') + cur;
   }
+
+
+  /* 00: the intro starts once the film has a frame to show (or after 1.6 s, whichever comes first) */
+  (function () {
+    var hero = document.querySelector('.w-hero'); if (!hero) return;
+    var film = hero.querySelector('.w-bg'), done = false;
+    function go() { if (done) return; done = true; hero.classList.add('go'); }
+    if (RM) { go(); return; }
+    film.addEventListener('playing', go, { once: true }); film.addEventListener('loadeddata', go, { once: true });
+    setTimeout(go, 1600);
+  })();
+  /* 00: tilt of the tablet and the phone, eased towards the pointer; at rest both lean a little, as if lying on a desk */
+  (function () {
+    var hero = document.querySelector('.w-hero'); if (!hero || RM || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var tab = hero.querySelector('.w-tab'), ph = hero.querySelector('.w-ph'), tx = 0, ty = 0, x = 0, y = 0, run = false;
+    var REST_X = 0.12, REST_Y = -0.35;    /* the resting lean, in pointer units (-1..1) */
+    tx = REST_X; ty = REST_Y; x = tx; y = ty;
+    function set(el, k, dz) {
+      var ax = -y, ay = x, m = Math.hypot(ax, ay), ang = m * k;
+      el.style.rotate = m < 1e-4 ? '' : (ax / m).toFixed(4) + ' ' + (ay / m).toFixed(4) + ' 0 ' + ang.toFixed(2) + 'deg';
+      el.style.translate = (x * dz).toFixed(1) + 'px ' + (y * dz).toFixed(1) + 'px';
+    }
+    function tick() {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      set(tab, 9, 6); set(ph, 14, 16);
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.001) requestAnimationFrame(tick); else run = false;
+    }
+    function go() { if (!run) { run = true; requestAnimationFrame(tick); } }
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); ty = clamp((e.clientY - r.top) / Math.min(r.height, innerHeight) * 2 - 1, -1, 1); go();
+    });
+    hero.addEventListener('pointerleave', function () { tx = REST_X; ty = REST_Y; go(); });
+    go();
+  })();
   // 08: the photograph and the title follow the album on the tablet
   var own = document.querySelector('.c-owners'), ownV = own.querySelector('video');
   ownV.addEventListener('timeupdate', function () { own.classList.toggle('second', ownV.duration ? ownV.currentTime / ownV.duration > 0.5 : false); });
