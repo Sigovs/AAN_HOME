@@ -539,7 +539,7 @@ html.rm .c-boat { animation: none; }
 .c-tab { position: relative; z-index: 3; height: calc(100svh + 210vh); overflow: clip; color: #fff; pointer-events: none;
   --bz: clamp(8px, .8vw, 14px); }
 .c-tab-in { position: sticky; top: 0; height: 100svh; }
-.c-tab-bg { position: absolute; inset: 0; background: #06505c url(media/case/prestige-marine/about-blur.webp) center / cover; will-change: transform; }
+.c-tab-bg { display: none; }   /* the blurred About film behind the tablet is gone (Alex, 2026-12-22: "gradient etot uberi"): the page's own sea shows through */
 .c-tab-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* the stage fades under the header's line, like every other stage: nothing crosses the menu */
 .c-tab-box { position: absolute; inset: 0; display: grid; place-items: center;
@@ -560,6 +560,22 @@ html.rm .c-boat { animation: none; }
     width: calc((var(--tabH) - 2 * var(--bz)) * 1180 / 820 + 2 * var(--bz)); }
   .c-tab-lab { top: calc(100% + var(--s-4)); }
 }
+/* the side panel (Alex, 2026-12-22, as on Ferrari of Puerto Rico 04): the tablet lands in the centre, then a translucent panel with
+   the words slides in from the right and pushes it left; leaving, the panel goes first and the tablet drifts back to the centre */
+.c-tab-pan { display: none; }
+@media (min-width: 1024px) {
+  .c-tab { height: calc(100svh + 290vh); }
+  .c-tab-pan { display: flex; flex-direction: column; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0;
+    width: clamp(340px, 28vw, 460px); box-sizing: border-box; padding: var(--top) var(--s-8) var(--s-8) var(--s-7);
+    background: rgba(4, 28, 38, .62); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: -1px 0 0 rgba(255, 255, 255, .16); transform: translate3d(100%, 0, 0); will-change: transform; }
+  .c-tab-pan .c-s2-kick { margin: 0 0 var(--s-4); }
+  .c-tab-pan .c-tab-t { margin: 0 0 var(--s-5); }
+  .c-tab-pan .c-s2-lede { margin: 0; }
+  .c-tab-dev { will-change: transform, opacity; }
+}
+html.rm .c-tab-pan { display: none; }
+@media (prefers-reduced-motion: reduce) { .c-tab-pan { display: none !important; } }
 @media (max-width: 1023px) {
   .c-tab { height: calc(100svh + 130vh); }
   .c-tab-bg { background-image: url(media/case/prestige-marine/about-blur-m.webp); }
@@ -762,6 +778,11 @@ html.rm .c-tab-bg video { display: none; }
           <div class="c-tab-dev"><div class="c-tab-scr"><video data-src="media/case/prestige-marine/tab-about.mp4" poster="media/case/prestige-marine/tab-about-0.webp" muted loop playsinline preload="none" width="1180" height="820" aria-label="The About page on a tablet, recorded from the site: Land, Air and now Sea over the film, then How Prestige Marine began and A division of Prestige Imports"></video></div></div>
         </div>
       </div>
+      <aside class="c-tab-pan" aria-label="About">
+        <p class="c-s2-kick">About</p>
+        <p class="c-s2-t c-tab-t">Land, Air &amp; now Sea.</p>
+        <p class="c-s2-lede">A division of Prestige Imports.</p>
+      </aside>
     </div>
   </section>
 
@@ -1669,7 +1690,7 @@ html.rm .c-tab-bg video { display: none; }
 (function () {
   var S = document.querySelector('.c-tab'); if (!S) return;
   var RM = document.documentElement.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bg = S.querySelector('.c-tab-bg'), bgv = bg.querySelector('video'), dev = S.querySelector('.c-tab-dev'), lab = S.querySelector('.c-tab-lab'),
+  var bg = S.querySelector('.c-tab-bg'), bgv = bg.querySelector('video'), dev = S.querySelector('.c-tab-dev'), lab = S.querySelector('.c-tab-lab'), pan = S.querySelector('.c-tab-pan'),
       tv = S.querySelector('.c-tab-scr video');
   if (RM) { tv.poster = 'media/case/prestige-marine/tab-about.webp'; return; }   // the still: the intro with its film open, the headline set
   var cl = function (x) { return Math.max(0, Math.min(1, x)); }, eo = function (x) { return 1 - Math.pow(1 - cl(x), 3); },
@@ -1687,13 +1708,22 @@ html.rm .c-tab-bg video { display: none; }
       var key = Math.round(r.top) + ':' + H + ':' + innerWidth;
       if (key !== last) { last = key;
         var t = -r.top, len = r.height - H;                       // t: scroll into the pin; len: the pin's length
-        var IN = H * (w ? .6 : .5), OUT = H * (w ? .5 : .3);       // the rise, and the leaving inside the pin
+        var IN = H * (w ? .6 : .5), OUT = H * (w ? .9 : .3);       // the rise, and the leaving inside the pin
         // the film: held on the screen while the edge comes up (before the pin); after the pin it drifts up at half the page's speed
         var by = t < 0 ? t : (t > len ? (t - len) * .5 : 0);
         bg.style.transform = 'translate3d(0,' + by.toFixed(1) + 'px,0)';
         // the tablet rises in from below and lands; then, late in the pin, it rises a little and dissolves under the header's line
-        var e = eo((t + H * .25) / (IN + H * .25)), q = cl((t - (len - OUT)) / OUT), x2 = sm((q - .2) / .8);   // it starts up as the edge settles
-        dev.style.transform = 'translate3d(0,' + ((1 - e) * H * .42 - x2 * H * .12).toFixed(1) + 'px,0) scale(' + (.94 + .06 * e).toFixed(4) + ')';
+        var e = eo((t + H * .25) / (IN + H * .25)), q = cl((t - (len - OUT)) / OUT), x2 = sm((q - .45) / .55);   // it starts up as the edge settles
+        // the panel: in once the tablet has landed, out first when leaving; it pushes the tablet left so that 48 px stay between them
+        var dx = 0;
+        if (pan && w) {
+          var pin = sm((t - IN * 1.15) / (H * .55)), pout = sm(q / .45), pp = pin * (1 - pout), pw = pan.offsetWidth;
+          pan.style.transform = 'translate3d(' + ((1 - pp) * 100).toFixed(2) + '%,0,0)';
+          var dw = dev.offsetWidth, room = innerWidth - pw - 48, want = room / 2 - innerWidth / 2;   // centre the tablet in the room left of the panel
+          if (innerWidth / 2 + dw / 2 + want > room) want = room - innerWidth / 2 - dw / 2;
+          dx = Math.min(0, want) * pp;
+        }
+        dev.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + ((1 - e) * H * .42 - x2 * H * .12).toFixed(1) + 'px,0) scale(' + (.94 + .06 * e).toFixed(4) + ')';
         dev.style.opacity = (cl(e * 1.8) * (1 - x2)).toFixed(3);
         // the label last in, first out
         var l = eo((t - IN * .85) / (IN * .45)), x1 = sm(q / .5);
