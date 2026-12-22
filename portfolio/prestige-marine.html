@@ -760,7 +760,6 @@ html.rm .c-tab-bg video { display: none; }
       <div class="c-tab-box">
         <div class="c-tab-stage">
           <div class="c-tab-dev"><div class="c-tab-scr"><video data-src="media/case/prestige-marine/tab-about.mp4" poster="media/case/prestige-marine/tab-about-0.webp" muted loop playsinline preload="none" width="1180" height="820" aria-label="The About page on a tablet, recorded from the site: Land, Air and now Sea over the film, then How Prestige Marine began and A division of Prestige Imports"></video></div></div>
-          <p class="c-s2-kick c-tab-lab">About</p>
         </div>
       </div>
     </div>
@@ -1698,8 +1697,8 @@ html.rm .c-tab-bg video { display: none; }
         dev.style.opacity = (cl(e * 1.8) * (1 - x2)).toFixed(3);
         // the label last in, first out
         var l = eo((t - IN * .85) / (IN * .45)), x1 = sm(q / .5);
-        lab.style.transform = 'translate3d(0,' + ((1 - l) * 16 - x1 * 32).toFixed(1) + 'px,0)';
-        lab.style.opacity = (l * (1 - x1)).toFixed(3);
+        if (lab) { lab.style.transform = 'translate3d(0,' + ((1 - l) * 16 - x1 * 32).toFixed(1) + 'px,0)';
+        lab.style.opacity = (l * (1 - x1)).toFixed(3); }
         landed = e > .995 && x2 < .5;
       }
     } else if (landed) landed = false;
