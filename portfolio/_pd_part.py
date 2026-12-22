@@ -167,7 +167,7 @@ def pd_html(chev):
 PD_JS = r'''
 (function(){
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
-  var CASEPAGE = { 'prestige-marine': 'prestige-marine.html', 'ferrari-genuine-store': 'ferrari-genuine-store.html' };
+  var CASEPAGE = { 'prestige-marine': 'prestige-marine.html', 'ferrari-genuine-store': 'ferrari-genuine-store.html', 'ferrari-of-puerto-rico': 'ferrari-of-puerto-rico.html' };
   var pd = document.getElementById('pd'), info = pd.querySelector('.pd-info'), main = document.querySelector('main');
   // AAN's own three words for every site it builds (the website-development page, verbatim)
   var STEPS = [['Design', 'We are very passionate about our designs and take great pride in creating what we believe to be the most premier automobile websites online.'],

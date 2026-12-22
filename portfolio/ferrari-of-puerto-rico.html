@@ -1,0 +1,605 @@
+<!doctype html>
+<html data-v2="inner" lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrari of Puerto Rico, case study | All Auto Network</title>
+<meta name="robots" content="noindex">
+<!-- CASE PAGE, Ferrari of Puerto Rico (2026-12-21). Plan: portfolio/_fpr-case-plan.md (A "The route" + B "the still becomes
+     the film" + F's Amalfi bookends). One owner's route through the dealer's site: choose, own, race, belong. Every film is
+     Ferrari's own (ferrari.com, logged in media/case/ferrari-of-puerto-rico/SOURCES.md); every recording is the FPR v3 build,
+     recorded frame by frame under CDP virtual time with nothing unconfirmed on screen. Our layer holds no red: the red belongs
+     to the cars. -->
+<link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
+<script src="../fx/arrive.js?v=1"></script>
+<link rel="stylesheet" href="../services/services.css?v=27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&family=Playfair+Display:wght@400..600&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=23">
+<link rel="preload" as="image" href="media/case/ferrari-of-puerto-rico/film-amalfi-hero.webp">
+<style>
+/* Ferrari Sans: the client's own face, Regular and Medium only (the release has no third weight; nothing is faked) */
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansMedium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ground: #181818;          /* the client's Ground (own.json) */
+  --fer: "Ferrari Sans", "Archivo", system-ui, sans-serif;
+  --hdr: 94px;                /* the AAN header, measured at 1440 */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* ONE FRAME: the same box as the sister Ferrari case, so the two share their lines */
+  --F: min(1210px, 84vw, calc((100svh - var(--hdr) - 2 * var(--s-8)) * 1.6));
+  --FH: calc(var(--F) / 1.6);
+  --fx: calc((100vw - var(--F)) / 2);
+  --fy: calc(var(--hdr) + (100svh - var(--hdr) - var(--FH)) / 2);
+  --gap: var(--s-7);
+}
+html { scrollbar-width: none; background: var(--ground); }
+::-webkit-scrollbar { display: none; }
+html:has(.fp), html .fp-body { height: auto !important; overflow: visible !important; }
+body.fp-body { background: var(--ground); color: var(--tx); }
+@media (min-width: 992px) { .fp-body .mast { position: fixed; } .fp-body .mast-row { position: relative; } }
+
+.fp { position: relative; z-index: 2; font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); }
+.fp a { color: inherit; }
+.fp :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.fp h1, .fp h2, .fp h3, .fp p, .fp figure, .fp dl, .fp dd { margin: 0; }
+
+/* the AAN label role: Archivo 14 / 500, sentence case, tabular figures; nothing before it */
+.lab { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); font-variant-numeric: tabular-nums; color: var(--tx); text-transform: none; }
+/* the case's voice: Ferrari Sans, titles in the case the site sets them */
+/* Ferrari Sans sets about 1.3x wider than Big Shoulders, the face the AAN roles were sized for: the case keeps the roles
+   and corrects them optically (.78), so a Ferrari title takes the room an AAN title of the same role takes */
+html .fp .t1 { font: 500 min(calc(var(--t-h1) * .64), calc(var(--wc, 400px) / 7.6))/1 var(--fer) !important; text-transform: none; letter-spacing: -.01em; }
+html .fp .t2 { font: 500 min(calc(var(--t-h2) * .8), calc(var(--wc, 400px) / 8.6))/1.04 var(--fer); text-transform: none; }
+.ln { font: 400 18px/1.45 var(--fer); color: var(--tx-read); }
+.words { display: grid; gap: var(--s-4); align-content: end; }
+.words .lab { order: -1; }
+
+/* ---------- a chapter: a pinned screen, the run set by --len ---------- */
+.ch { position: relative; height: calc(100svh + var(--len, 100svh)); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ground);
+  --dh: var(--FH); --sw: calc(var(--dh) / 1.4872);                          /* the tablet's screen width */
+  --wc: clamp(300px, 29vw, 480px);                                         /* the words' column, on the ground */
+  --film-l: calc(var(--fx) + var(--wc) + var(--gap));                        /* Ferrari's film runs from here to the right edge */
+  --dl: calc(var(--film-l) + (100vw - var(--film-l) - var(--sw) / .956) / 2); }  /* the tablet stands in the middle of the film */
+.stage > * { position: absolute; }
+/* layers enter one after another (film / still, device, title, line, label), 600 ms, 16 px, 120 ms apart */
+.lay { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 120ms); }
+.ch.on .lay { opacity: 1; transform: none; }
+/* and leave straight up in the same order, the film last: --e is how far the pin has been left (px) */
+.ch .up1 { translate: 0 calc(var(--e, 0px) * -.55); }
+.ch .up2 { translate: 0 calc(var(--e, 0px) * -.3); }
+.ch .up3 { translate: 0 calc(var(--e, 0px) * -.12); }
+
+/* the frame box and the screens inside it: bare screen, radius 10, one quiet line */
+.frame { left: var(--fx); top: var(--fy); width: var(--F); height: var(--FH); border-radius: 10px; overflow: hidden; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
+.frame > video, .frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.film { inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the portrait tablet (recorded 820 x 1180): stands on the frame's top, foot and right lines, straight, no glare, no shadow */
+.dev { --sw: calc(var(--dh) / 1.4872); width: calc(var(--sw) / .956); height: var(--dh); box-sizing: border-box; padding: calc(var(--sw) * .023);
+  top: var(--fy); left: var(--dl); background: var(--ground); border-radius: calc(var(--dh) * .06);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+.dev .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--dh) * .06 - var(--sw) * .023); background: #000; }
+.dev video, .dev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the phone (recorded 390 x 844): a thin bezel */
+.ph { --dh: var(--FH); --pw: calc(var(--dh) / 2.164 * .95); width: calc(var(--pw) / .95); height: var(--dh); box-sizing: border-box; padding: calc(var(--pw) * .026);
+  background: var(--ground); border-radius: calc(var(--pw) * .15); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
+.ph .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw) * .125); background: #000; }
+.ph video, .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* words beside the work: left of the device, on the frame's foot line */
+.side { left: var(--fx); bottom: calc(100svh - var(--fy) - var(--FH)); width: var(--wc); }
+/* the caption row under a full-width frame: label, title, line on one base */
+.cap { left: var(--fx); width: var(--F); top: calc(var(--fy) + var(--FH) + (100svh - var(--fy) - var(--FH)) / 2); translate: 0 -50%;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-5); }
+.cap .t3 { font: 500 24px/1 var(--fer); }
+.cap .ln { color: var(--tx-read); font-size: 16px; }
+.ch .cap.up1 { translate: 0 calc(-50% + var(--e, 0px) * -.55); }
+
+/* ---------- 00 hero: Ferrari's Amalfi, and the site already playing in it ---------- */
+.c-hero .film { z-index: 0; left: var(--film-l); top: var(--hdr); width: calc(100% - var(--film-l)); height: calc(100% - var(--hdr)); }
+.c-hero .dev { z-index: 2; }
+.c-hero .side { z-index: 2; }
+
+
+/* ---------- the signature: the still becomes the film ---------- */
+.sig .still { z-index: 3; }
+.sig .filmbox { left: var(--film-l); top: var(--hdr); right: 0; bottom: 0; overflow: hidden; z-index: 0; }
+.sig .filmbox .film { position: absolute; }
+.sig .dev, .sig .side, .sig .filmbox { visibility: hidden; }
+.sig.cut .dev, .sig.cut .side, .sig.cut .filmbox { visibility: visible; }
+.sig.cut .still { visibility: hidden; }
+.sig .side .lay { opacity: 0; transform: translateY(16px); }
+.sig.cut .side .lay { opacity: 1; transform: none; }
+/* the peak: the largest tablet of the page, centred under the header */
+.c-race { --dhp: min(calc(100svh - var(--hdr) - 2 * var(--s-6)), calc(var(--FH) * 1.14)); }
+.c-race .stage { --dh: var(--dhp); }
+.c-race .dev { top: calc(var(--hdr) + (100svh - var(--hdr) - var(--dhp)) / 2); }
+
+/* ---------- 01 dealer ---------- */
+.c-dealer .frame { box-shadow: none; background: none; border-radius: 0; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: end; }
+.c-dealer .pic { position: relative; height: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); }
+.c-dealer .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+.c-dealer .txt { display: grid; gap: var(--s-6); align-content: end; }
+.lede { font: 400 clamp(22px, 1.95vw, 28px)/1.32 var(--fer); color: var(--tx); max-width: 26ch; }
+.facts { border-top: 1px solid var(--line-rule); padding-top: var(--s-5); display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-6); align-items: baseline; }
+.facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.facts dd { font: 400 18px/1.3 var(--fer); }
+
+/* ---------- 02 home: the whole page travelling in the frame ---------- */
+.c-home .strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+
+/* ---------- 07 forms: two phones in the hand ---------- */
+.c-forms .pair { left: 0; right: 0; top: var(--fy); height: var(--FH); display: flex; justify-content: center; gap: var(--s-8); }
+.c-forms .one { display: grid; grid-template-rows: auto auto; justify-items: center; gap: var(--s-4); }
+.c-forms .ph { --dh: calc(var(--FH) - 46px); position: relative; }
+.c-forms .one p { font: 400 18px/1.3 var(--fer); }
+.c-forms .side { width: calc((var(--F) - 2 * var(--FH) / 2.164 - var(--s-8)) / 2 - var(--s-6)); }
+
+/* ---------- 08 owners: the dealer's own evenings, still ---------- */
+.c-owners .filmbox img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s var(--ease); }
+.c-owners .filmbox img + img { opacity: 0; }
+.c-owners.second .filmbox img + img { opacity: 1; }
+.swap { position: relative; display: grid; }
+.swap > * { grid-area: 1 / 1; transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.swap > :last-child { opacity: 0; transform: translateY(10px); }
+.c-owners.second .swap > :first-child { opacity: 0; transform: translateY(-10px); }
+.c-owners.second .swap > :last-child { opacity: 1; transform: none; }
+.c-owners .filmbox { left: var(--film-l); top: var(--hdr); right: 0; bottom: 0; overflow: hidden; }
+
+/* ---------- 09 kit ---------- */
+.c-kit .frame { background: none; box-shadow: none; border-radius: 0; overflow: visible; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.kit-c { display: grid; grid-template-rows: auto 1fr; gap: var(--s-5); min-height: 0; border-top: 1px solid var(--line-rule); padding-top: var(--s-5); }
+.faces { display: grid; align-content: space-between; gap: var(--s-6); }
+.face b { display: block; font: 400 clamp(72px, 7vw, 112px)/.9 var(--fer); }
+.face:last-child b { font-weight: 500; }
+.face span { display: block; margin-top: var(--s-3); font: 400 18px/1.3 var(--fer); color: var(--tx-read); }
+.pal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); }
+.pal li { background: var(--c); color: var(--on, #fff); padding: var(--s-4) var(--s-5); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.pal b { font: 500 18px/1.2 var(--fer); }
+.pal span { font: var(--t-label-w) var(--t-label)/1.3 var(--font-text); font-variant-numeric: tabular-nums; text-align: right; }
+/* the client's own controls, drawn with the site's CSS values (base.css, dropdown.css) at 1.2x so their 12 px words read at 14.4 */
+.comps { display: grid; align-content: space-between; gap: var(--s-4); }
+.k-row { display: grid; gap: var(--s-3); }
+.k-btn { display: inline-flex; align-items: center; justify-content: center; gap: 19px; height: 77px; padding: 0 38px; box-sizing: border-box; width: 100%;
+  font: 400 14.4px/1 var(--fer); text-transform: uppercase; color: #fff; border: 1px solid transparent; }
+.k-btn--primary { background: linear-gradient(180deg, #a00c01 0%, #da291c 64%); }
+.k-btn--ghost { border-color: #fff; }
+.k-btn svg { width: 19px; height: 19px; }
+.k-dd { background: #fff; color: #000; padding: var(--s-4) var(--s-4) 0; }
+.k-dd .tg { position: relative; height: 67px; border: 1px solid #8f8f8f; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-4); font: 400 14.4px/1 var(--fer); }
+.k-dd .tg em { position: absolute; left: var(--s-3); top: -9px; padding: 0 var(--s-2); background: #fff; font: 400 14px/1 var(--fer); font-style: normal; color: #8f8f8f; }
+.k-dd ul { list-style: none; margin: 0; padding: 0; border: 1px solid #8f8f8f; border-top: 0; }
+.k-dd li { padding: 14px 22px; font: 400 14.4px/1.4 var(--fer); }
+.k-dd li:first-child { background: #f7f7f7; }
+
+/* ---------- close: the coast again, the footer on its own plate at the film's foot ---------- */
+/* the film fills the last screen down to the footer, which lies on the page's own dark with no plate (Alex, 2026-12-17);
+   the film is never darkened under it */
+.fp-close { position: relative; z-index: 2; height: calc(100svh - var(--foot-h, 44px)); overflow: hidden; background: var(--ground); }
+.fp-close { --band: clamp(168px, 24svh, 216px); }
+.fp-close .film { position: absolute; left: 0; top: var(--hdr); width: 100%; height: calc(100% - var(--hdr) - var(--band)); }
+.fp-close .in { position: absolute; left: var(--fx); right: var(--fx); top: calc(100% - var(--band)); bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+.next { text-decoration: none; display: grid; gap: var(--s-3); }
+.next b { font: 500 var(--t-h2)/1 var(--fer); }
+.next b span { display: inline-block; transition: transform .5s var(--ease); }
+.next:hover b span { transform: translateX(14px); }
+.allw { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; background: none; }
+.allw:hover { background: #fff; color: var(--ground); }
+.fp-body .foot { position: relative; z-index: 3; background: var(--ground); }
+
+/* ---------- the chapter rail: AAN's, in the left margin (the ground side of every chapter) ---------- */
+.rail { position: fixed; z-index: 30; left: calc(var(--fx) / 2 - 22px); top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: var(--s-3); transition: opacity .4s; }
+.rail[hidden] { display: grid; opacity: 0; pointer-events: none; }
+.rail button { width: var(--icon-btn); height: var(--icon-btn); display: grid; place-items: center; border: 1px solid var(--line-frame); border-radius: var(--radius); background: none; color: #fff; cursor: pointer; }
+.rail button:hover { background: rgba(255, 255, 255, .1); }
+.rail .lab { writing-mode: horizontal-tb; white-space: nowrap; }
+
+/* ---------- reduced motion: nothing moves; every chapter shows its settled frame, still ---------- */
+html.rm .lay, html.rm .sig .side .lay { opacity: 1; transform: none; transition: none; }
+html.rm .ch .up1, html.rm .ch .up2, html.rm .ch .up3 { translate: none; }
+html.rm .ch .cap.up1 { translate: 0 -50%; }
+html.rm .ch { height: 100svh; }
+html.rm .sig .still { visibility: hidden; }
+html.rm .sig .dev, html.rm .sig .side, html.rm .sig .filmbox { visibility: visible; }
+
+/* ---------- desktop sizes in between ---------- */
+
+/* ---------- phone and small tablet: composed on its own ---------- */
+@media (max-width: 991px) {
+  :root { --hdr: 64px; --F: calc(100vw - 2 * var(--s-5)); --fx: var(--s-5); }
+  .ch { height: calc(100svh + var(--lenm, 60svh)); }
+  .stage > * { position: absolute; }
+  /* words on the ground under the header, the work below them */
+  .side, .cap { left: var(--s-5); right: var(--s-5); width: auto; top: calc(var(--hdr) + var(--s-4)); bottom: auto; translate: none; }
+  .ch .cap.up1 { translate: 0 calc(var(--e, 0px) * -.55); }
+  .cap { display: grid; gap: var(--s-2); white-space: normal; }
+  .cap .ln { white-space: normal; }
+  .words { gap: var(--s-3); }
+  .ln { font-size: 16px; }
+  .m-area { --mt: calc(var(--hdr) + var(--wh, 150px)); }
+  .frame { left: var(--s-5); right: var(--s-5); width: auto; top: calc(var(--hdr) + var(--wh, 150px)); bottom: var(--s-5); height: auto; }
+  .dev, .ph { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-7)); left: 50%; top: calc(var(--hdr) + var(--wh, 150px) + var(--s-5)); translate: -50% 0; }
+  .dev { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-7)); --sw: calc(var(--dh) / 1.4872); }
+  .ch .dev.up2, .ch .ph.up2 { translate: -50% calc(var(--e, 0px) * -.3); }
+  .ch .ph.up3 { translate: -50% calc(var(--e, 0px) * -.12); }
+  .c-forms .side { width: auto; }
+  .c-choose .still img { object-fit: contain; }
+  .c-kit .stage { display: flex; flex-direction: column; }
+  .c-kit .cap { order: -1; }
+  .c-dealer :is(.up1, .up2, .up3), .c-kit :is(.up1, .up2, .up3) { translate: none !important; }   /* these two flow on a phone: no pin to leave */
+  .sig .filmbox, .c-owners .filmbox { left: 0; right: 0; top: calc(var(--hdr) + var(--wh, 150px)); bottom: 0; }
+  .c-race .filmbox { left: 0; }
+  .c-race .dev { top: calc(var(--hdr) + var(--wh, 150px) + var(--s-5)); }
+  .c-hero .film { left: 0; width: 100%; top: calc(var(--hdr) + var(--wh, 150px)); height: auto; bottom: 0; }
+  .sig .still { left: 0; right: 0; bottom: 0; border-radius: 0; box-shadow: none; }
+  /* hero: the film is the whole screen, the phone in it, the words at the foot */
+  html .fp .c-hero .t1 { font-size: clamp(34px, 9.4vw, 52px) !important; }
+  html .fp .t2 { font-size: clamp(28px, 7.6vw, 40px); }
+  /* 01 flows: its facts are taller than a phone screen */
+  .c-dealer { height: auto; }
+  .c-dealer .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-5)) var(--s-5) var(--s-8); }
+  .c-dealer .stage > * { position: static; }
+  .c-dealer .frame { width: auto; height: auto; grid-template-columns: 1fr; gap: var(--s-6); }
+  .c-dealer .pic { height: auto; aspect-ratio: 4 / 5; }
+  .c-forms .pair { left: 0; right: 0; top: calc(var(--hdr) + var(--wh, 150px)); bottom: var(--s-5); height: auto; }
+  .c-forms .one { position: absolute; left: 50%; top: 0; translate: -50% 0; transition: opacity .45s var(--ease); }
+  .c-forms .one + .one { opacity: 0; }
+  .c-forms.second .one { opacity: 0; } .c-forms.second .one + .one { opacity: 1; }
+  .c-forms .ph { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-5) - 46px - var(--s-5)); translate: none; left: auto; top: auto; }
+  .c-kit { height: auto; }
+  .c-kit .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-5)) var(--s-5) var(--s-8); }
+  .c-kit .stage > * { position: static; }
+  .c-kit .cap { margin-bottom: var(--s-6); }
+  .c-kit .frame { width: auto; height: auto; grid-template-columns: 1fr; gap: var(--s-7); }
+  .pal { aspect-ratio: 4 / 3; }
+  .fp-close { --band: 232px; }
+  .fp-close .in { left: var(--s-5); right: var(--s-5); flex-direction: column; align-items: flex-start; justify-content: center; }
+  .fp-close .next b { font-size: clamp(32px, 9vw, 44px); }
+  .rail { display: none; }
+  html.rm .c-dealer, html.rm .c-kit { height: auto; }
+  html.rm .ch .dev.up2, html.rm .ch .ph.up2, html.rm .ch .ph.up3 { translate: -50% 0; }
+  html.rm .c-forms .ph.up2, html.rm .c-forms .ph.up3 { translate: none; }
+}
+</style>
+</head>
+<body class="pf-body fp-body">
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');</script>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="../index_v2.html"><img src="../wp-content/themes/hello-elementor/assets/images/brand-logo.svg" alt="All Auto Network home" width="149" height="51"></a>
+    <a class="mast-tel" href="tel:8477820300" aria-label="Call (847) 782-0300"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index_v2.html">Home</a></li>
+        <li><a href="index_v2.html" aria-current="page">Portfolio</a></li>
+        <li><a href="../services/index_v2.html">Services</a></li>
+        <li><a data-off aria-disabled="true">About</a></li>
+        <li><a data-off aria-disabled="true">Contact</a></li>
+      </ul>
+      <div class="tools">
+        <a class="plate plate--line" href="tel:8477820300" aria-label="Call (847) 782-0300">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="plate plate--blue" href="../login/index_v2.html">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="fp" id="service">
+
+  <!-- 00 / Case: Ferrari's Amalfi film, and the site already playing in it (no title screen) -->
+  <section class="ch c-hero" style="--len: 100svh; --lenm: 70svh" aria-labelledby="fp-h1" data-n="0">
+    <div class="stage">
+      <video class="film up3" data-src="media/case/ferrari-of-puerto-rico/film-amalfi-hero.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-amalfi-hero-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/film-amalfi-hero.webp" data-poster-m="media/case/ferrari-of-puerto-rico/film-amalfi-hero-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="dev d-tab up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-home-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-home-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-home-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-home-phone.webp" muted loop playsinline preload="none" aria-label="The Ferrari of Puerto Rico home page on a tablet"></video></div></div>
+      <div class="side words up1">
+        <h1 class="t1 lay" style="--i: 1" id="fp-h1">Ferrari of Puerto Rico</h1>
+        <p class="ln lay" style="--i: 2">San Juan, PR</p>
+        <p class="lab lay" style="--i: 3">00 / Case</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / Dealer: who, where, how much, beside the real building in San Juan -->
+  <section class="ch c-dealer" style="--len: 60svh" aria-labelledby="fp-dealer" data-n="1">
+    <div class="stage">
+      <div class="frame">
+        <figure class="pic lay up2" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/photo-showroom.webp" data-src-m="media/case/ferrari-of-puerto-rico/photo-showroom-m.webp" alt="The Ferrari of Puerto Rico showroom on John F. Kennedy Ave, San Juan" width="2000" height="900" loading="lazy"></figure>
+        <div class="txt up1">
+          <p class="lab lay" style="--i: 1" id="fp-dealer">01 / Dealer</p>
+          <p class="lede lay" style="--i: 2">The website of the official Ferrari dealer in San Juan, Puerto Rico: pre-owned stock, service and test drives, motorsports programmes, owners and events, in the Ferrari dealer language.</p>
+          <dl class="facts lay" style="--i: 3">
+            <dt>Client</dt><dd>Ferrari of Puerto Rico</dd>
+            <dt>Location</dt><dd>San Juan, PR</dd>
+            <dt>Category</dt><dd>Ferrari dealer website</dd>
+            <dt>Pages</dt><dd>77</dd>
+            <dt>Typeface</dt><dd>Ferrari Sans</dd>
+            <dt>Year</dt><dd>2026</dd>
+            <dt>Status</dt><dd>In preview</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Home: the whole home page at full size, top to footer, travelling in the frame -->
+  <section class="ch c-home" style="--len: 160svh; --lenm: 220svh" aria-labelledby="fp-home" data-n="2">
+    <div class="stage">
+      <div class="frame lay up3 m-ph" style="--i: 0"><img class="strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
+      <div class="cap up1">
+        <p class="lab lay" style="--i: 3">02 / Home</p>
+        <h2 class="t3 lay" style="--i: 1" id="fp-home">Welcome to Ferrari of Puerto Rico</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Menu: all of it, from one address -->
+  <section class="ch c-menu" style="--len: 80svh" aria-labelledby="fp-menu" data-n="3">
+    <div class="stage">
+      <div class="frame lay up3 m-ph" style="--i: 0"><video data-src="media/case/ferrari-of-puerto-rico/rec-menu.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-menu.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.webp" muted loop playsinline preload="none" aria-label="The site's menu opening area by area"></video></div>
+      <div class="cap up1">
+        <p class="lab lay" style="--i: 3">03 / Menu</p>
+        <h2 class="t3 lay" style="--i: 1" id="fp-menu">77 pages</h2>
+        <p class="ln lay" style="--i: 2">Pre-owned stock, service and test drives, motorsports programmes, owners and events</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Choose: the dealer's own Purosangue, held still; on the cut, Ferrari's Purosangue film and her page -->
+  <section class="ch sig c-choose" style="--len: 120svh; --lenm: 120svh" aria-labelledby="fp-choose" data-n="4" data-cut=".3">
+    <div class="stage">
+      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-purosangue.webp" alt="The 2026 Ferrari Purosangue on the showroom turntable in San Juan" width="1600" height="1067" loading="lazy"></div>
+      <div class="filmbox up3"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-purosangue.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-purosangue-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/still-purosangue-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-purosangue-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-choose-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-choose-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.webp" muted playsinline preload="none" aria-label="Pre-owned stock filtered to the Purosangue, then her page"></video></div></div>
+      <div class="side words up1">
+        <h2 class="t2 lay" style="--i: 1" id="fp-choose">Purosangue</h2>
+        <p class="ln lay" style="--i: 2">Pre-Owned 2026 Ferrari Purosangue</p>
+        <p class="lab lay" style="--i: 3">04 / Choose</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Own: the 12Cilindri, inside and outside the glass -->
+  <section class="ch sig c-own" style="--len: 130svh; --lenm: 120svh" aria-labelledby="fp-own" data-n="5" data-cut=".28">
+    <div class="stage">
+      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-12cilindri.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-12cilindri-p.webp" alt="The Ferrari 12Cilindri, the hero of Ferrari Warranty &amp; Power" width="1920" height="1080" loading="lazy"></div>
+      <div class="filmbox up3"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-12cilindri.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-12cilindri-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/still-12cilindri-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-12cilindri-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-own-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-own-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-own-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-own-phone.webp" muted playsinline preload="none" aria-label="Ferrari Warranty and Power, the site's page"></video></div></div>
+      <div class="side words up1">
+        <h2 class="t2 lay" style="--i: 1" id="fp-own">Ferrari Warranty &amp; Power</h2>
+        <p class="lab lay" style="--i: 3">05 / Own</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / Race: THE PEAK. Club Competizioni GT in Ferrari's own pit-lane film, the largest tablet of the page -->
+  <section class="ch sig c-race" style="--len: 140svh; --lenm: 130svh" aria-labelledby="fp-race" data-n="6" data-cut=".25">
+    <div class="stage">
+      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-ccgt.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-ccgt-p.webp" alt="Club Competizioni GT cars on track, the hero of the site's programme page" width="1920" height="1440" loading="lazy"></div>
+      <div class="filmbox up3"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-ccgt.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-ccgt-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/film-ccgt.webp" data-poster-m="media/case/ferrari-of-puerto-rico/film-ccgt-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-race-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-race-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-race-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-race-phone.webp" muted playsinline preload="none" aria-label="Club Competizioni GT, the site's programme page"></video></div></div>
+      <div class="side words up1">
+        <h2 class="t2 lay" style="--i: 1" id="fp-race">Club Competizioni GT</h2>
+        <p class="ln lay" style="--i: 2">Ferrari Corso Pilota · Ferrari Challenge · Club Competizioni GT · 296 GT Modificata · Ferrari Club Challenge · XX Programme</p>
+        <p class="lab lay" style="--i: 3">06 / Race</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / Forms: Ferrari's own form, in the hand (typed, never sent) -->
+  <section class="ch c-forms" style="--len: 80svh; --lenm: 140svh" aria-labelledby="fp-forms" data-n="7">
+    <div class="stage">
+      <div class="pair up2">
+        <figure class="one lay" style="--i: 0"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-value.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-value.webp" muted loop playsinline preload="none" aria-label="Value your Ferrari, typed on a phone"></video></div></div><figcaption><p>Value your Ferrari</p></figcaption></figure>
+        <figure class="one lay" style="--i: 1"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-drive.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-drive.webp" muted loop playsinline preload="none" aria-label="Schedule a demo drive, typed on a phone"></video></div></div><figcaption><p>Schedule a demo drive</p></figcaption></figure>
+      </div>
+      <div class="side words up1">
+        <h2 class="lab lay" style="--i: 3" id="fp-forms">07 / Forms</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 / Owners: the dealer's own evenings, his own photographs, still (no film, by decision: none exists) -->
+  <section class="ch c-owners" style="--len: 90svh; --lenm: 120svh" aria-labelledby="fp-owners" data-n="8">
+    <div class="stage">
+      <div class="filmbox lay up3" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/photo-coffee.webp" alt="" width="1400" height="933" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/photo-amalfi-evening.webp" alt="" width="1400" height="933" loading="lazy"></div>
+      <div class="dev lay up2" style="--i: 1" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-owners-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-owners-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.webp" muted loop playsinline preload="none" aria-label="The dealer's gallery: the Ferrari Coffee Event, then the Ferrari Amalfi evening"></video></div></div>
+      <div class="side words up1">
+        <div class="swap lay" style="--i: 2"><h2 class="t2" id="fp-owners">Ferrari Coffee Event</h2><p class="t2" aria-hidden="true">The Ferrari Amalfi evening</p></div>
+        <p class="lab lay" style="--i: 3">08 / Owners</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 / Kit -->
+  <section class="ch c-kit" style="--len: 60svh" aria-labelledby="fp-kit" data-n="9">
+    <div class="stage">
+      <div class="frame up2">
+        <div class="kit-c lay" style="--i: 0">
+          <p class="lab">Typeface</p>
+          <div class="faces">
+            <div class="face"><b>Aa</b><span>Ferrari Sans Regular</span></div>
+            <div class="face"><b>Aa</b><span>Ferrari Sans Medium</span></div>
+          </div>
+        </div>
+        <div class="kit-c lay" style="--i: 1">
+          <p class="lab">Palette</p>
+          <ul class="pal">
+            <li style="--c: #181818; box-shadow: inset 0 -1px 0 var(--line-rule)"><b>Ground</b><span>#181818<br>24 24 24</span></li>
+            <li style="--c: #DA291C"><b>Rosso Corsa</b><span>#DA291C<br>218 41 28</span></li>
+            <li style="--c: #8F8F8F; --on: #181818"><b>Grey</b><span>#8F8F8F<br>143 143 143</span></li>
+            <li style="--c: #D2D2D2; --on: #181818"><b>Light</b><span>#D2D2D2<br>210 210 210</span></li>
+          </ul>
+        </div>
+        <div class="kit-c lay" style="--i: 2">
+          <p class="lab">Controls</p>
+          <div class="comps" aria-hidden="true">
+            <div class="k-row">
+              <span class="k-btn k-btn--primary">Discover</span>
+              <span class="k-btn k-btn--ghost">Our team <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+            <div class="k-dd"><div class="tg"><em>Your Ferrari*</em><span></span><svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 6.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+              <ul><li>Ferrari 296 GT Modificata</li><li>Ferrari 296 GT3</li><li>Ferrari 488 GT Modificata</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap up1">
+        <p class="lab lay" style="--i: 3">09 / Kit</p>
+        <h2 class="t3 lay" style="--i: 1" id="fp-kit">Ferrari Sans</h2>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="rail" aria-label="Chapters" hidden>
+  <button type="button" data-go="-1" aria-label="Previous chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7l6-6 6 6"/></svg></button>
+  <p class="lab"><span class="rail-n">01</span> / 09</p>
+  <button type="button" data-go="1" aria-label="Next chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>
+</nav>
+
+<!-- close: the Amalfi coast again (the hero's bookend); the footer keeps its own plate at the film's foot -->
+<section class="fp-close" aria-labelledby="fp-next">
+  <video class="film" data-src="media/case/ferrari-of-puerto-rico/film-amalfi-close.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-amalfi-close-m.mp4"
+    poster="media/case/ferrari-of-puerto-rico/film-amalfi-close.webp" data-poster-m="media/case/ferrari-of-puerto-rico/film-amalfi-close-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="in">
+    <a class="next" id="fp-next" href="ferrari-genuine-store.html"><span class="lab">Next case</span><b>Ferrari Genuine <span>Store&nbsp;&rarr;</span></b></a>
+    <a class="allw" href="index_v2.html">All work</a>
+  </div>
+</section>
+<footer class="foot">
+    <div class="wrap foot-row">
+      <p><span class="foot-legal">&copy; 2026 All Auto Network. All Rights Reserved.</span><span class="foot-sep"> | </span><a data-off aria-disabled="true">Privacy Policy</a> | <a data-off aria-disabled="true">Sitemap</a></p>
+      <a class="foot-tel" href="tel:8477820300"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (847) 782-0300</a>
+    </div>
+  </footer>
+
+<script src="../fx/lenis.min.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement, RM = root.classList.contains('rm');
+  var mob = matchMedia('(max-width: 991px)');
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var lenis = null;
+  if (!RM && window.Lenis) { lenis = window.__lenis = new Lenis({ anchors: true, autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, allowNestedScroll: true }); }
+
+  /* the phone composition swaps the tablet for the phone and picks the portrait media */
+  function pickMedia() {
+    var m = mob.matches;
+    document.querySelectorAll('.dev[data-m]').forEach(function (d) { d.classList.toggle('ph', m); d.classList.toggle('dev', !m); });
+    document.querySelectorAll('[data-poster-m]').forEach(function (v) {
+      if (!v.dataset.posterD) v.dataset.posterD = v.getAttribute('poster');
+      var want = m ? v.dataset.posterM : v.dataset.posterD; if (v.getAttribute('poster') !== want && !v.dataset.live) v.setAttribute('poster', want); });
+    document.querySelectorAll('img[data-src-m]').forEach(function (i) {
+      if (!i.dataset.srcD) i.dataset.srcD = i.getAttribute('src');
+      var want = m ? i.dataset.srcM : i.dataset.srcD; if (i.getAttribute('src') !== want) i.setAttribute('src', want); });
+    document.querySelectorAll('.m-ph').forEach(function (f) { f.classList.toggle('ph', m); f.classList.toggle('frame', !m); if (m && !f.querySelector(':scope > .scr')) { var s = document.createElement('div'); s.className = 'scr'; while (f.firstChild) s.appendChild(f.firstChild); f.appendChild(s); } else if (!m && f.querySelector(':scope > .scr')) { var sc = f.querySelector(':scope > .scr'); while (sc.firstChild) f.appendChild(sc.firstChild); sc.remove(); } });
+  }
+  /* the sections: the scroll drives entrances, the pin, the cut and the exit */
+  var CH = [].slice.call(document.querySelectorAll('.ch')).map(function (el) {
+    return { el: el, n: +el.dataset.n, sig: el.classList.contains('sig'), cutAt: parseFloat(el.dataset.cut || 0), vids: [].slice.call(el.querySelectorAll('video')), cut: false, on: false, vis: false };
+  });
+  var close = document.querySelector('.fp-close'), closeV = close.querySelector('video');
+  function src(v) { if (RM) return; var m = mob.matches && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.dataset.live !== m) { v.dataset.live = m; v.src = m; v.preload = 'auto'; } }
+  function play(v, from0) { if (RM) return; src(v); if (from0 && v.currentTime > 0.05) v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function stop(v) { if (!v.paused) v.pause(); }
+
+  /* words measured once per layout on the phone: the media start below them */
+  function measure() {
+    CH.forEach(function (c) {
+      var w = c.el.querySelector('.side, .cap');
+      c.el.style.setProperty('--wh', mob.matches && w ? (w.offsetHeight + 32) + 'px' : '150px');
+      var d = c.el.querySelector('.dev');
+      if (d) c.el.style.setProperty('--sw-px', d.offsetWidth + 'px');
+    });
+  }
+
+  var vh = innerHeight, rail = document.querySelector('.rail'), railN = rail.querySelector('.rail-n'), cur = -1;
+  function frame() {
+    vh = innerHeight;
+    CH.forEach(function (c) {
+      var r = c.el.getBoundingClientRect(), run = Math.max(1, r.height - vh);
+      var p = clamp(-r.top / run, 0, 1);
+      var vis = r.top < vh && r.bottom > 0;
+      // entrances: once the chapter holds half the screen; they replay when it comes back
+      var on = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+      if (on !== c.on) { c.on = on; if (on || r.top > vh * 0.5) c.el.classList.toggle('on', on); }
+      if (r.bottom <= vh * 0.5) c.el.classList.add('on');
+      // the exit: how far the pin has been left, for layers that part straight up
+      c.el.style.setProperty('--e', Math.max(0, vh - r.bottom).toFixed(1) + 'px');
+      // the cut: one straight edit at the hold's mark, and back on the way up
+      if (c.sig && !RM) {
+        var cut = p >= c.cutAt;
+        if (cut !== c.cut) { c.cut = cut; c.el.classList.toggle('cut', cut); if (cut) c.vids.forEach(function (v) { play(v, true); }); else c.vids.forEach(stop); }
+      }
+      // 02: the home travels its whole height while the frame holds (10 % in, 10 % out)
+      if (c.el.classList.contains('c-home')) {
+        var img = c.el.querySelector('.strip'), box = img.parentElement.closest('.frame, .ph') || img.parentElement;
+        var travel = Math.max(0, img.offsetHeight - (img.parentElement.clientHeight));
+        img.style.transform = 'translate3d(0,' + (-travel * clamp((p - 0.08) / 0.84, 0, 1)).toFixed(1) + 'px,0)';
+      }
+      // 07 (phone): one form at a time, the scroll changes it in place
+      if (c.el.classList.contains('c-forms')) c.el.classList.toggle('second', mob.matches && p > 0.5);
+      // 08: the second album follows the recording (it reaches the Amalfi evening at 11 s of 21)
+      // films and recordings play only on screen
+      if (vis !== c.vis) { c.vis = vis;
+        if (vis) { c.vids.forEach(function (v) { src(v); }); if (!c.sig || c.cut) c.vids.forEach(function (v) { play(v); }); }
+        else c.vids.forEach(stop); }
+      if (vis && r.top < vh * 0.5 && r.bottom > vh * 0.5 && c.n !== cur) { cur = c.n; }
+      // preload the next chapter's media a screen ahead
+      if (r.top < vh * 2 && r.bottom > -vh) c.vids.forEach(function (v) { if (!RM) src(v); });
+    });
+    var cr = close.getBoundingClientRect(), cvis = cr.top < vh && cr.bottom > 0;
+    if (cvis) play(closeV); else stop(closeV);
+    if (cr.top < vh * 0.5) cur = 10;
+    var show = cur >= 1 && cur <= 9;
+    rail.hidden = !show; if (show) railN.textContent = '0' + cur;
+  }
+  // 08: the photograph and the title follow the album on the tablet
+  var own = document.querySelector('.c-owners'), ownV = own.querySelector('video');
+  ownV.addEventListener('timeupdate', function () { own.classList.toggle('second', ownV.duration ? ownV.currentTime / ownV.duration > 0.5 : false); });
+
+  rail.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = clamp(cur + +b.dataset.go, 0, 9), t = CH[k].el;
+    // land on the settled hold of the chapter (its pin stop), not on its first pixel
+    var y = t.getBoundingClientRect().top + scrollY + (t.classList.contains('sig') ? (t.offsetHeight - innerHeight) * (parseFloat(t.dataset.cut) + 0.1) : innerHeight * 0.1);
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
+  });
+
+  var foot = document.querySelector('.foot');
+  function layout() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); pickMedia(); measure(); CH.forEach(function (c) { c.vids.forEach(function (v) { if (v.dataset.live) { var want = mob.matches && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (want !== v.dataset.live) { v.dataset.live = ''; if (c.vis) src(v); } } }); }); frame(); }
+  layout();
+  if (RM) { // reduced motion: every chapter settled and still, posters only
+    CH.forEach(function (c) { c.el.classList.add('on'); if (c.sig) c.el.classList.add('cut'); });
+  }
+  addEventListener('resize', layout);
+  if (document.fonts) document.fonts.ready.then(layout);
+  if (lenis) lenis.on('scroll', frame); else addEventListener('scroll', frame, { passive: true });
+  // the hero is on screen from the first frame
+  frame();
+})();
+</script>
+<script src="../fx/mobile-chrome.js?v=5" defer></script>
+</body>
+</html>
