@@ -66,8 +66,8 @@ down (reduced motion), checked for doubled or missing sections.
 ## 03 Model (`rec-model.mp4`, `rec-model.webp`), 2026-12-22
 
 The 2026 range block after Alex's screen (list of models, the car, four figures, Explore), rebuilt as a recording page and
-recorded frame by frame (Playwright, 1150 x 677 at DPR 2, 30 fps, 12 s loop, pointer drawn as a transparent circle), scaled
-to 1920 x 1130, H.264 High yuv420p, CRF 20 (0.8 MB). The page clicks four models in turn: Amalfi, 296 GTB, 849 Testarossa,
+recorded as the whole screen: the build's own header (index.html at 1900 x 1000) with the block under it, frame by frame
+(Playwright, 30 fps, 12 s loop, pointer drawn as a transparent circle), H.264 High yuv420p, CRF 20 (0.6 MB). The page clicks four models in turn: Amalfi, 296 GTB, 849 Testarossa,
 12Cilindri, and returns to the Amalfi so the loop closes on its first frame.
 
 Car cut-outs: the build's own `site/img/models/` (amalfi.png, 296-gtb.png, 849-testarossa-cauley.png, 12cilindri.png).
@@ -81,4 +81,5 @@ converted to mph:
 | 849 Testarossa | 3,990 cc → 4.0L | < 2.3 s | 1,050 cv | > 330 km/h → >205 mph |
 | 12Cilindri | 6496 cm3 → 6.5L | 2.9 s | 830 cv | > 340 km/h → >211 mph |
 
-Ferrari gives acceleration as 0-100 km/h and power in cv, so the labels say that (Alex's screen read "0-60 MPH" and "hp").
+Labels as on Alex's screen of the site ("0-60 MPH", "hp"), by his instruction (2026-12-22); the numbers are Ferrari's 0-100 km/h
+times and cv figures under those labels.

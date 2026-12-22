@@ -379,8 +379,8 @@ html.rm .w-strip { transform: none !important; }
 /* 03 / Model: the frame on the page frame's lines, words above its left edge, the pair in the screen's vertical centre */
 .w-model .stage { background: var(--ground); display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
 .w-model .stage > .w-mcol { position: relative; }
-.w-mcol { width: min(var(--C), calc((100svh - var(--hdr) - 2 * var(--s-8) - 96px) * 1150 / 677)); margin: 0 auto; display: grid; gap: var(--s-4); }
-.w-mframe { margin: var(--s-4) 0 0; aspect-ratio: 1150 / 677; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); background: #161616; }
+.w-mcol { width: min(var(--C), calc((100svh - var(--hdr) - 2 * var(--s-8) - 96px) * 1900 / 1000)); margin: 0 auto; display: grid; gap: var(--s-4); }
+.w-mframe { margin: var(--s-4) 0 0; aspect-ratio: 1900 / 1000; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); background: #161616; }
 .w-mframe img, .w-mframe video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 991px) { .w-mcol { width: auto; margin: 0 var(--s-5); } .w-model .stage { height: auto; min-height: 0; padding: calc(var(--hdr) + var(--s-6)) 0 var(--s-7); } }
 
@@ -482,14 +482,14 @@ html.rm .ch.w { height: auto; }
     </div>
   </section>
 
-  <!-- 03 / Model (Alex, 2026-12-22): the 2026 range as the site shows it, the list of models on the left, the car, its figures
+  <!-- 03 / Model (Alex, 2026-12-22): the whole screen of the site, its header and the 2026 range under it, the list of models on the left, the car, its figures
        and Explore; the label and the title above the frame. The recording picks four models in turn and loops (12 s) -->
   <section class="ch w w-model" aria-labelledby="fp-model" data-n="3">
     <div class="stage">
       <div class="w-mcol">
         <p class="lab lay" style="--i: 1">03 / Model</p>
         <h2 class="w-h2 lay" style="--i: 0" id="fp-model">Model</h2>
-        <figure class="w-mframe lay" style="--i: 2"><video data-src="media/case/ferrari-of-puerto-rico/rec-model.mp4" poster="media/case/ferrari-of-puerto-rico/rec-model.webp" muted loop playsinline preload="none" aria-label="The 2026 range on the site: the Amalfi, the 296 GTB, the 849 Testarossa and the 12Cilindri chosen in turn from the list, each with its engine, 0-100 km/h, power and top speed"></video></figure>
+        <figure class="w-mframe lay" style="--i: 2"><video data-src="media/case/ferrari-of-puerto-rico/rec-model.mp4" poster="media/case/ferrari-of-puerto-rico/rec-model.webp" muted loop playsinline preload="none" aria-label="The 2026 range on the site: the Amalfi, the 296 GTB, the 849 Testarossa and the 12Cilindri chosen in turn from the list, each with its engine, 0-60 mph, power and top speed"></video></figure>
       </div>
     </div>
   </section>
