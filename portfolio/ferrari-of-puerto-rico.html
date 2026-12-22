@@ -80,11 +80,11 @@ body.fp-body { background: var(--ground); color: var(--tx); }
 
 /* the portrait tablet (recorded 820 x 1180): straight, no glare, no shadow; by default on the frame's top, foot and right lines */
 .dev { --dh: var(--FH); --sw: calc(var(--dh) / 1.4872); width: calc(var(--dh) / 1.4218); height: var(--dh); box-sizing: border-box; padding: calc(var(--sw) * .023);
-  top: var(--top); left: calc(var(--fx) + var(--F) - var(--dh) / 1.4218); background: var(--ground); border-radius: calc(var(--dh) * .06);
+  top: var(--top); left: calc(var(--fx) + var(--F) - var(--dh) / 1.4218); background: var(--ground); border-radius: calc(var(--dh) * .04);   /* tablet corners two-thirds of the old .06 (Alex, 2026-12-22: "nemnogo pomen'she"); the screen's corner follows, bezel even */
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
 .dev.at-l { left: var(--fx); }
 .dev.at-c { left: calc(var(--fx) + (var(--F) - var(--dh) / 1.4218) / 2); }
-.dev .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--dh) * .06 - var(--sw) * .023); background: #000; }
+.dev .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--dh) * .04 - var(--sw) * .023); background: #000; }
 .dev video, .dev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* the phone (recorded 390 x 844): a thin bezel */
 .ph { --dh: var(--FH); --pw: calc(var(--dh) / 2.164 * .95); width: calc(var(--pw) / .95); height: var(--dh); box-sizing: border-box; padding: calc(var(--pw) * .026);
@@ -114,17 +114,22 @@ body.fp-body { background: var(--ground); color: var(--tx); }
 .c-hero .side .lab { grid-row: 2; grid-column: 1; }
 .c-hero .side .ln { grid-row: 2; grid-column: 2; }   /* both small lines on the left of the foot row: the right end lies in the boat's wake path (1.4:1 when it passed) */
 
-/* ---------- the signature: the still becomes the film, in the same box ---------- */
-.sig .filmbox, .sig .dev { visibility: hidden; }
-.sig.cut .filmbox, .sig.cut .dev { visibility: visible; }
-.sig.cut .still { visibility: hidden; }
-/* 06, the peak: on the cut the film takes the whole screen under the header, and the largest tablet of the page stands
-   on the frame's right line from --s-6 under the header to --s-6 above the foot of the screen (the plan's stated break of
-   the top and foot lines). The words have been read on the still; they leave straight up and the film has the screen */
-html:not(.rm) .c-race.cut .filmbox { left: 0; top: 0; width: 100%; height: 100svh; border-radius: 0; box-shadow: none; }
-html:not(.rm) .c-race.cut .dev { --dh: calc(100svh - var(--hdr) - 2 * var(--s-6)); top: calc(var(--hdr) + var(--s-6)); }
-.c-race .cap { transition: opacity .45s var(--ease), transform .45s var(--ease); }
-html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+/* 07, the peak: the film takes the whole screen, and the largest tablet of the page stands on the frame's right line from
+   --s-6 under the header to --s-6 above the foot of the screen (the plan's stated break of the top and foot lines) */
+.c-race .filmbox { left: 0; top: 0; width: 100%; height: 100svh; border-radius: 0; box-shadow: none; }
+.c-race .dev { --dh: calc(100svh - var(--hdr) - 2 * var(--s-6)); top: calc(var(--hdr) + var(--s-6)); }
+/* 07 opens on the film (the framed still removed, Alex 2026-12-22: "etu kartinku prosto tak nam tozhe ne nado"): the label and
+   the title stand at the foot left, on the tablet's foot line and clear of it by --s-7, on a soft dark fall from the screen's foot
+   (white words over the track's sunlit tarmac measured 1.4:1 without it) */
+@media (min-width: 992px) {
+  .c-race .rshade { left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgb(24 24 24 / .86) 0, rgb(24 24 24 / .8) 34%, rgb(24 24 24 / .42) 68%, rgb(24 24 24 / 0) 100%); }
+  .c-race .cap { z-index: 2; top: auto; bottom: var(--s-6); left: var(--fx); width: calc(var(--F) - (100svh - var(--hdr) - 2 * var(--s-6)) / 1.4218 - var(--s-7));
+    grid-template-columns: minmax(0, 1fr); }
+  .c-race .cap .lab { grid-column: 1; }
+  .fp .c-race .t2 { white-space: normal; text-wrap: balance; }
+  .c-race .dev { z-index: 2; }
+}
 
 /* ---------- 01 dealer: the photograph on the frame, the facts beside it down to the strip's foot ---------- */
 .c-dealer .box { height: calc(var(--FH) + var(--W)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--s-8); }
@@ -158,36 +163,16 @@ html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); point
   .cap { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
   .cap .lab { margin-bottom: var(--s-1); }
   .cap .ln { grid-column: 1; justify-self: start; text-align: left; }
-  /* 09 Kit flows too: its three columns need more than the short frame's height */
+  /* 11 Kit flows too: its three columns need more than the short frame's height */
   .c-kit { height: auto; }
   .c-kit .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-6)) 0 var(--s-7); }
   .c-kit .stage > * { position: relative; left: auto; top: auto; translate: none; width: min(1210px, 84vw); margin: 0 auto; }
   .c-kit .stage > .box { height: auto; }
   .c-kit .cap { margin-top: var(--s-6); }
-  .c-forms .one figcaption { top: calc(100% + var(--s-5) + 18px + var(--s-4) + var(--s-1)); }   /* on the stacked strip's title row */
   .rail { display: none; }   /* a frame this small leaves the margin to the titles; the header and the keyboard still move between chapters */
 }
 
-/* ---------- 02 home: the whole page travelling in the frame ---------- */
-.c-home .strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
-
-/* ---------- 07 forms: two phones on the foot line, 64 apart, centred; each with the page's own words under it ---------- */
-.c-forms .pair { display: flex; justify-content: center; align-items: flex-end; gap: var(--s-8); }
-.c-forms .one { position: relative; }
-.c-forms .ph { position: relative; }
-.c-forms .one figcaption { position: absolute; left: 50%; top: calc(100% + var(--s-5) + 18px + var(--s-4)); translate: -50% 0; width: max-content; max-width: calc(100% + var(--s-8) - var(--s-5)); text-align: center; text-wrap: balance; }   /* each caption stays inside its phone's column plus half the 64 px gap less 12: at 1024 the two one-line captions ran into each other */
-
-/* ---------- 08 owners: the dealer's own evenings, his photographs, the tablet on the frame's axis ---------- */
-.c-owners .filmbox img { transition: opacity .6s var(--ease); }
-.c-owners .filmbox img + img { opacity: 0; }
-.c-owners.second .filmbox img + img { opacity: 1; }
-.swap { position: relative; display: grid; }
-.swap > * { grid-area: 1 / 1; transition: opacity .45s var(--ease), transform .45s var(--ease); }
-.swap > :last-child { opacity: 0; transform: translateY(10px); }
-.c-owners.second .swap > :first-child { opacity: 0; transform: translateY(-10px); }
-.c-owners.second .swap > :last-child { opacity: 1; transform: none; }
-
-/* ---------- 09 kit ---------- */
+/* ---------- 11 kit ---------- */
 .c-kit .box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
 .kit-c { display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: var(--s-5); min-height: 0; border-top: 1px solid var(--line-rule); padding-top: var(--s-5); }
 .faces { display: grid; align-content: start; gap: var(--s-7); }
@@ -207,7 +192,7 @@ html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); point
 .k-btn--ghost { border-color: #fff; }
 .k-btn svg { width: 19px; height: 19px; }
 .k-dd { background: #fff; color: #000; padding: var(--s-4) var(--s-4) 0; }
-.k-dd .tg { position: relative; height: 67px; border: 1px solid #8f8f8f; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-4); font: 400 14.4px/1 var(--fer); }
+.k-dd .tg { position: relative; height: 67px; box-sizing: border-box; padding: var(--s-2) var(--s-4); border: 1px solid #8f8f8f; display: flex; align-items: center; justify-content: space-between; font: 400 14.4px/1 var(--fer); }
 /* the field's floating label, darkened from the site's #8F8F8F (3.2:1 on white) to #6F6F6F (5.1:1) so the specimen reads */
 .k-dd .tg em { position: absolute; left: var(--s-3); top: -9px; padding: 0 var(--s-2); background: #fff; font: 400 14px/1 var(--fer); font-style: normal; color: #6f6f6f; }
 .k-dd ul { list-style: none; margin: 0; padding: 0; border: 1px solid #8f8f8f; border-top: 0; }
@@ -232,8 +217,8 @@ html:not(.rm) .c-race.cut .cap { opacity: 0; transform: translateY(-24px); point
 .fp-body .foot { position: relative; z-index: 3; background: none; }
 .fp-body .foot :is(p, a, span, .foot-tel) { color: #fff !important; }   /* !important: the shared muted footer colours (.47/.58) win on specificity; muted white over the moving sea measured 1.3:1 */
 
-/* ---------- the chapter rail: AAN's, in the right margin, --s-6 clear of the frame ---------- */
-.rail { position: fixed; z-index: 30; right: calc(var(--fx) - var(--s-6) - 56px); width: 56px; top: calc(var(--top) + var(--FH) / 2); transform: translateY(-50%);
+/* ---------- the chapter rail: AAN's, in the right margin, --s-7 clear of the widest pair (the landscape tablets) ---------- */
+.rail { position: fixed; z-index: 30; right: max(var(--s-5), calc((100vw - max(var(--F), var(--PW))) / 2 - var(--s-7) - 56px)); width: 56px; top: calc(var(--top) + var(--FH) / 2); transform: translateY(-50%);
   display: grid; justify-items: center; gap: var(--s-3); transition: opacity .4s; }
 .rail[hidden] { display: grid; opacity: 0; pointer-events: none; }
 .rail button { width: var(--icon-btn); height: var(--icon-btn); display: grid; place-items: center; border: 1px solid var(--line-frame); border-radius: var(--radius); background: none; color: #fff; cursor: pointer; }
@@ -269,10 +254,10 @@ html.rm .ch { height: 100svh; }
   .c-hero .side .lab { order: -1; }
   .c-hero .bleed { top: calc(var(--hdr) + var(--wh, 150px)); height: auto; bottom: 0; object-position: 50% 50%; }
   .c-hero .ph { left: 50%; }
-  /* the cut on a phone: the still fills the screen under the words, the film the same area (portrait crops, cover) */
-  html:not(.rm) .c-race.cut .filmbox { left: 0; top: calc(var(--hdr) + var(--wh, 150px)); height: auto; bottom: 0; }
-  html:not(.rm) .c-race.cut .ph { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-5) - var(--s-6)); top: calc(var(--hdr) + var(--wh, 150px) + var(--s-5)); }
-  html:not(.rm) .c-race.cut .cap { opacity: 1; transform: none; }
+  /* 07 on a phone: the words on the ground under the header, the film fills the screen below them (portrait crop, cover) */
+  .c-race .filmbox { left: 0; top: calc(var(--hdr) + var(--wh, 150px)); height: auto; bottom: 0; }
+  .c-race .ph { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-5) - var(--s-6)); top: calc(var(--hdr) + var(--wh, 150px) + var(--s-5)); }
+  .c-race .rshade { display: none; }
   /* 01 flows: its facts are taller than a phone screen */
   .c-dealer, .c-kit { height: auto; }
   .c-dealer .stage, .c-kit .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-5)) var(--s-5) var(--s-8); }
@@ -280,13 +265,6 @@ html.rm .ch { height: 100svh; }
   .c-dealer .box { width: auto; height: auto; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
   .c-dealer .pic { height: auto; aspect-ratio: 4 / 5; }
   .facts { grid-template-columns: auto 1fr; }
-  /* 07: one form at a time, the scroll changes it in place */
-  .c-forms .pair { left: 0; right: 0; width: auto; top: calc(var(--hdr) + var(--wh, 150px)); bottom: var(--s-5); height: auto; display: block; }
-  .c-forms .one { position: absolute; left: 50%; top: 0; translate: -50% 0; transition: opacity .45s var(--ease); display: grid; justify-items: center; row-gap: var(--s-4); }
-  .c-forms .one + .one { opacity: 0; }
-  .c-forms.second .one { opacity: 0; } .c-forms.second .one + .one { opacity: 1; }
-  .c-forms .ph { --dh: calc(100svh - var(--hdr) - var(--wh, 150px) - var(--s-5) - 29px - var(--s-4) - var(--s-5)); left: auto; top: auto; translate: none; }
-  .c-forms .one figcaption { position: static; width: max-content; max-width: calc(100vw - 2 * var(--s-5)); margin-left: 50%; translate: -50% 0; text-align: center; }   /* one line, centred on the phone, free of the phone's narrow column */
   /* 09 flows */
   .c-kit .stage { display: flex; flex-direction: column; }
   .c-kit .cap { order: -1; margin-bottom: var(--s-6); }
@@ -316,12 +294,12 @@ html.rm .ch { height: 100svh; }
    (480 x 1040) over its lower left corner, standing a step lower */
 .w-hero .stage { --th: min(61svh, 640px); --ph: min(32svh, 340px); }
 .w-tab { height: var(--th); width: calc(var(--th) * 820 / 1180); top: calc(var(--hdr) + var(--s-8)); right: var(--cx); z-index: 1;
-  box-sizing: border-box; padding: calc(var(--th) * .016); background: #0f0f0f; border-radius: calc(var(--th) * .04); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+  box-sizing: border-box; padding: calc(var(--th) * .016); background: #0f0f0f; border-radius: calc(var(--th) * .027); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
 .w-ph { height: var(--ph); width: calc(var(--ph) * 480 / 1040); z-index: 3;
   right: calc(var(--cx) + var(--th) * 820 / 1180 - var(--ph) * 480 / 1040 + var(--s-8)); top: calc(var(--hdr) + var(--s-8) + var(--th) - var(--ph) + var(--s-8));
   box-sizing: border-box; padding: calc(var(--ph) * .02); background: #0f0f0f; border-radius: calc(var(--ph) * .064); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
 .w-tab .scr, .w-ph .scr { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
-.w-tab .scr { border-radius: calc(var(--th) * .03); }
+.w-tab .scr { border-radius: calc(var(--th) * (.027 - .016)); }   /* outer corner minus the bezel: the bezel stays even round the corner */
 .w-ph .scr { border-radius: calc(var(--ph) * .05); }   /* an iPhone's corner, not a pill (Alex: "bol'she realizma") */
 /* tilt: the two devices turn towards the pointer on one perspective, the phone (nearer) more than the tablet; the individual
    rotate/translate properties leave the entrance's transform alone. Desktop pointer only, never under reduced motion */
@@ -353,38 +331,51 @@ html:not(.rm) .w-hero.go .hi-ph { animation: hiPh 1.7s cubic-bezier(.16, 1, .3, 
   45% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
 @media (max-width: 991px) { html:not(.rm) .w-hero.go .hi-ph { animation-name: hiPhM; } }
 @keyframes hiPhM { from { opacity: 0; transform: translateY(120px) rotateX(24deg) scale(.9); filter: blur(6px); } 45% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
-/* 01: picture | words, the pair centred on the screen under the header */
-.w-dealer .stage { background: var(--ground); display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
-.w-dealer .stage > .w-row { position: relative; }
-.w-row { margin: 0 var(--cx); display: grid; grid-template-columns: minmax(0, 548fr) minmax(min(400px, 56%), 464fr); column-gap: var(--s-6); align-items: start; }
-.w-pic { margin: 0; aspect-ratio: 548 / 373; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); }
-.w-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
-.w-txt { display: grid; gap: var(--s-4); align-content: start; }
-.w-lede { font: 400 18px/1.4 var(--fer); color: #fff; }
-.w-facts { margin: var(--s-6) 0 0; display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-6); align-items: baseline; }
-.w-facts > div { display: contents; }
-.w-facts dt { font: var(--t-label-w) var(--t-label)/1.6 var(--font-text); color: var(--tx-muted); }
-.w-facts dd { margin: 0; font: 400 18px/1.55 var(--fer); }
+/* 01 / Dealer (Alex, 2026-12-22: "sdelaj na ves' ekran background image, zatemni ego, tekst po-drugomu razlozhi poverhu"):
+   the showroom fills the screen, darkened so white words hold AA wherever they sit, the header transparent over it; the label and the line large at the top on the page frame's left line, the facts one row of plates
+   along the foot, label over value, hairlines between. No card, no box, no text-shadow */
+.w-dealer .stage { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8);
+  box-sizing: border-box; padding: calc(var(--hdr) + var(--s-8)) var(--fx) var(--s-7); background: var(--ground); }
+.w-dealer .stage > .d-bg, .w-dealer .stage > .d-dim, .w-dealer .stage > .d-cover { position: absolute; }
+.w-dealer .stage > .d-top, .w-dealer .stage > .d-facts { position: relative; z-index: 2; }
+.d-bg { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
+html:not(.rm) .d-bg { transform: scale(1.04); transition: transform 2.2s cubic-bezier(.16, 1, .3, 1); }
+html:not(.rm) .w-dealer.on .d-bg { transform: none; }
+.d-dim { inset: 0; z-index: 1; pointer-events: none;   /* heavier only where the words sit: the line at the top, the facts at the foot */
+  background: linear-gradient(to bottom, rgb(12 12 12 / .84) 0, rgb(12 12 12 / .77) 42%, rgb(12 12 12 / .54) 62%, rgb(12 12 12 / .66) 78%, rgb(12 12 12 / .86) 100%); }   /* a step deeper (Alex: "sdelaj eshche temnee fon") */
+.d-top { display: grid; gap: var(--s-4); max-width: min(100%, 980px); }
+.d-lead { font-family: var(--fer); font-weight: 400; font-size: clamp(26px, min(2.55vw, 4.4vh), 44px); line-height: 1.35; color: #fff; max-width: 34ch; text-wrap: pretty; }
+.d-facts { margin: 0; display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; column-gap: var(--s-5); }
+.d-facts > div { display: grid; gap: var(--s-2); align-content: start; padding-left: var(--s-5); border-left: 1px solid var(--line-rule); }
+.d-facts > div:first-child { padding-left: 0; border-left: 0; }
+.d-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-read); }
+.d-facts dd { margin: 0; font: 400 18px/1.35 var(--fer); color: #fff; }
+/* 01 holds and 02 slides over it (Alex, 2026-12-22: "poprobuj sdelat' ego sticky, a sledujushchaja idet vnahlest"): on a desktop
+   where the whole of 01 fits the screen (.cov-on, set by the script) 01 sticks at the top inside the pair and 02, opaque on the
+   page's ground with a clean top edge, comes up over it; 01 dims to .6 and its words fade as it is covered. Phone and reduced
+   motion: the two flow as before */
+.d-cover { inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
+html:not(.rm) .cover.cov-on > .w-dealer { position: sticky; top: 0; z-index: 1; }
+html:not(.rm) .cover.cov-on > .w-dealer .d-cover { opacity: calc(var(--cov, 0) * .4); }
+html:not(.rm) .cover.cov-on > .ch.sx { z-index: 2; }
+@media (max-width: 1279px) and (min-width: 992px) { .d-facts dd { font-size: 16px; } .d-facts > div { padding-left: var(--s-4); } .d-facts { column-gap: var(--s-4); } }
 
-/* 02: the title and the tall page on one centred column; the section is two screens */
-.w-home .stage { height: auto; min-height: 0; background: #202020; padding: calc(var(--hdr) + var(--s-8)) 0 var(--s-9); }
-.w-home .stage > .w-col { position: relative; }
-.w-col { width: min(464px, 32vw); margin: 0 auto; display: grid; gap: var(--s-4); }
 .w-h2 { font: 500 clamp(26px, min(2.55vw, 4.4vh), 44px)/1.12 var(--fer); text-transform: none; white-space: nowrap; }
-/* the whole home page at once, top to footer, no scroll inside (Alex, 2026-12-22: "ostavim stranicu celikom") */
-.w-tall { margin-top: var(--s-6); position: relative; border-radius: 10px; overflow: hidden; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
-.w-strip { width: 100%; height: auto; display: block; }
 
-html.rm .w-strip { transform: none !important; }
 /* 03 / Model: the frame on the page frame's lines, words above its left edge, the pair in the screen's vertical centre */
-.w-model .stage { background: var(--ground); display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
+.w-model .stage { background: #1a1a1a; /* the recording plays its #181818 ground back as #1a1a1a: the section takes the video's value so no edge shows (Alex, 2026-12-22) */ display: grid; align-items: center; padding-top: var(--hdr); box-sizing: border-box; }
 .w-model .stage > .w-mcol { position: relative; }
-.w-mcol { width: min(var(--C), calc((100svh - var(--hdr) - 2 * var(--s-8) - 96px) * 1900 / 1000)); margin: 0 auto; display: grid; gap: var(--s-4); }
-.w-mframe { margin: var(--s-4) 0 0; aspect-ratio: 1900 / 1000; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-rule); background: #161616; }
+/* (Alex, 2026-12-22: the range block straight on the page's ground, no frame, no site header, no seams; "2026 RANGE" with its
+   line kept.) The clip's ground is #181818, the page's; a soft fade at its four edges (3 % at the sides, clear of the red
+   line at 60 px; 4 % top and foot, on empty ground) keeps a level or two of H.264 drift from ever drawing the rectangle */
+.w-mcol { width: min(var(--C), calc((100svh - var(--hdr) - 2 * var(--s-8) - 96px) * 1580 / 740)); margin: 0 auto; display: grid; gap: var(--s-4); }
+.w-mframe { margin: calc(var(--s-6) - var(--s-4)) 0 0; aspect-ratio: 1580 / 740; background: #1a1a1a; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }   /* one hairline round the clip, the tablets' own (Alex, 2026-12-22: "tonkuju ramku ... single hair line kak tablet") */
 .w-mframe img, .w-mframe video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 991px) { .w-mcol { width: auto; margin: 0 var(--s-5); } .w-model .stage { height: auto; min-height: 0; padding: calc(var(--hdr) + var(--s-6)) 0 var(--s-7); } }
 
-@media (min-width: 992px) { .w-facts dd { white-space: nowrap; } }
+@media (min-width: 992px) {
+}
 html.rm .ch.w { height: auto; }
 @media (max-width: 991px) {
   .w .stage { min-height: 0; }
@@ -392,14 +383,213 @@ html.rm .ch.w { height: auto; }
   .w-tab { display: none; }
   .w-hero .stage { --ph: min(52svh, 520px); }
   .w-ph { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: var(--s-7); }
-  .w-dealer .stage { height: auto; padding: calc(var(--hdr) + var(--s-7)) 0 var(--s-8); }
-  .w-row { margin: 0 var(--s-5); grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
-  .w-pic { aspect-ratio: 4 / 5; }
-  .w-lede { font-size: 17px; }
-  .w-col { width: auto; margin: 0 var(--s-5); }
+  .w-dealer .stage { min-height: 100svh; padding: calc(var(--hdr) + var(--s-7)) var(--s-5) var(--s-7); gap: var(--s-7); }
+  .d-lead { font-size: 26px; }
+  .d-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: var(--s-5) var(--s-5); }
+  .d-facts > div, .d-facts > div:first-child { padding: var(--s-3) 0 0; border-left: 0; border-top: 1px solid var(--line-rule); }
+  .d-facts dd { font-size: 17px; }
   .w-h2 { white-space: normal; }
-  .w-tall { width: min(100%, 360px); justify-self: center; }
 }
+
+/* ================= 02, 04-06, 08-10: the home page, one section at a time, each on the screen it lives on (2026-12-22) ======
+   The device stands on the frame's top and foot lines (--FH high) and the pair (device + words) is centred on the screen under
+   the header; where the window is too narrow for a landscape tablet --FH high, the tablet gets smaller and stays centred.
+   The words: the label on the device's top line, the title under it, the line on the device's foot line. */
+:root { --WC: clamp(260px, 22vw, 360px); --GAP: var(--s-8);
+  --RB: calc(var(--s-5) + 56px + var(--s-7));   /* the rail's band at each side: the rail, its margin and its air */
+  --DHL: min(var(--FH), calc((100vw - 2 * var(--RB) - var(--WC) - var(--GAP)) / 1.4254));   /* a landscape tablet's height */
+  --PW: calc(var(--DHL) * 1.4254 + var(--GAP) + var(--WC)); }                                       /* the widest pair: the rail stands clear of it */
+.sx { --DW: calc(var(--DH) * 1.4254); }
+.sx.tl { --DH: var(--DHL); }
+.sx.tp { --DH: var(--FH); --DW: calc(var(--DH) / 1.4218); }
+.sx .stage { --PL: calc((100vw - var(--DW) - var(--GAP) - var(--WC)) / 2); --DT: calc(var(--hdr) + (100svh - var(--hdr) - var(--DH)) / 2); }
+/* the tablet: the hero's bezel (.dev), landscape or upright; no tilt here */
+.sx-dev { top: var(--DT); height: var(--DH); width: var(--DW); box-sizing: border-box; background: var(--ground); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); z-index: 2; }
+.sx.tl .sx-dev { padding: calc(var(--DH) * .0155); border-radius: calc(var(--DW) * .04 * .72); }
+.sx.tp .sx-dev { padding: calc(var(--DW) * .023); border-radius: calc(var(--DH) * .04); }
+.sx-dev .scr { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+.sx.tl .sx-dev .scr { border-radius: calc(var(--DW) * .04 * .72 - var(--DH) * .0155); }
+.sx.tp .sx-dev .scr { border-radius: calc(var(--DH) * .04 - var(--DW) * .023); }
+.sx-dev video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.sx-words { top: var(--DT); height: var(--DH); width: var(--WC); display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; row-gap: var(--s-4); align-content: stretch; z-index: 2; }
+.sx-words .ln { grid-row: 4; }
+.fp .sx .w-h2 { white-space: normal; text-wrap: balance; }
+.sx-wl .sx-words { left: var(--PL); }
+.sx-wl .sx-dev { left: calc(var(--PL) + var(--WC) + var(--GAP)); }
+.sx-wr .sx-dev { left: var(--PL); }
+.sx-wr .sx-words { left: calc(var(--PL) + var(--DW) + var(--GAP)); }
+
+/* 04 and 06: the film is the ground. Ferrari's films are light from edge to edge (white type over them measured 1.4 to 4.3:1
+   at its best, every frame), so the words never sit on them: the film takes the whole screen first, then gives way on the
+   words' side to the page's own ground, and the tablet stands on it. No scrim, no plate, the film is never darkened. */
+.sx-bg { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sx-film .sx-bg { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--ease); }
+.sx-film.sx-wr.set .sx-bg { clip-path: inset(0 calc(100vw - var(--PL) - var(--DW) - var(--GAP) / 2) 0 0); }
+.sx-film.sx-wl.set .sx-bg { clip-path: inset(0 0 0 calc(var(--PL) + var(--WC) + var(--GAP) / 2)); }
+.sx.sig .sx-bg { visibility: hidden; }
+.sx.sig.cut .sx-bg { visibility: visible; }
+@media (min-width: 992px) {
+  html:not(.rm) .sx-film .lay { opacity: 0; transform: translateY(16px); }
+  html:not(.rm) .sx-film.set .lay { opacity: 1; transform: none; }
+  /* the words never cross the film: they come only once the film has given way, and leave before it takes the screen back */
+  .sx-film .sx-bg { transition: clip-path 1s var(--ease) .35s; }
+  .sx-film.set .sx-bg { transition-delay: 0s; }
+  html:not(.rm) .sx-film .sx-words .lay { transition-duration: .3s; transition-delay: 0s; }
+  html:not(.rm) .sx-film.set .sx-words .lay { transition-duration: .6s; transition-delay: calc(1s + (var(--i) - 2) * 120ms); }
+}
+
+
+/* ---------- 12 / Site map: the site's structure on the page's own ground ---------- */
+/* (Alex, 2026-12-22: "uberi kletku, uberi sinij fon, sdelaj kakoj-to blur, grjaznyj, nerovnyj gradient"): no grid, no blue
+   sheet. A static, blurred, uneven field of soft blotches in the page's near-neutral darks (#181818 up to about #2b2b2b, one
+   faint red-brown from Rosso Corsa at very low strength), off-centre and asymmetric, no bright centre; a fine grain over it.
+   It never moves. The nodes are transparent so the field runs under them */
+.sm { --bp-ground: transparent; }
+.sm .stage { background-color: var(--ground); isolation: isolate; }
+.sm .stage::before, .sm .stage::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sm .stage::before { clip-path: inset(0); filter: blur(48px);
+  background:
+    radial-gradient(34% 42% at 18% 26%, #2b2a29 0%, rgb(43 42 41 / 0) 72%),
+    radial-gradient(22% 30% at 71% 18%, #262525 0%, rgb(38 37 37 / 0) 70%),
+    radial-gradient(40% 28% at 63% 71%, #292727 0%, rgb(41 39 39 / 0) 74%),
+    radial-gradient(18% 26% at 91% 52%, #242424 0%, rgb(36 36 36 / 0) 70%),
+    radial-gradient(26% 22% at 9% 84%, rgb(74 34 28 / .35) 0%, rgb(74 34 28 / 0) 72%),
+    radial-gradient(30% 36% at 42% 48%, #1f1f1f 0%, rgb(31 31 31 / 0) 70%),
+    radial-gradient(14% 18% at 84% 90%, #272523 0%, rgb(39 37 35 / 0) 70%); }
+.sm .stage::after { opacity: .07; mix-blend-mode: screen; background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.sm .stage > .sm-in { z-index: 1; }
+.sm-in { left: 50%; translate: -50% 0; top: calc(var(--hdr) + var(--s-7)); width: min(calc(100vw - 2 * var(--RB)), 1440px); display: grid; row-gap: var(--s-4); }
+.sm.fit .sm-in { top: calc(var(--hdr) + (100svh - var(--hdr) - var(--smh, 0px)) / 2); }
+.sm-sheet { position: relative; margin-top: var(--s-7); border: 1px solid var(--line-rule); padding: var(--s-6) var(--s-6) var(--s-5); }
+.sm-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sm-svg path { fill: none; stroke: var(--line-frame); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sm-nav ul { list-style: none; margin: 0; padding: 0; }
+.sm-n { display: inline-block; box-sizing: border-box; border: 1px solid var(--line-frame); padding: var(--s-2) var(--s-3); background: var(--bp-ground);
+  font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-read); text-transform: none; position: relative; }
+.sm-n.sm-gn, .sm-n.sm-home { font: 600 var(--t-text)/1.3 var(--font-text); color: var(--tx); }
+.sm-n.is-red, .sq.is-red { border-color: #da291c; }
+.sm-root > li { display: grid; justify-items: center; }
+.sm-gs { margin-top: var(--s-8) !important; width: 100%; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--s-4); align-items: start; }
+/* a wide sheet: New Model Range sets its ten models in two sub-columns, the second with its own spine, so the tallest column
+   keeps to one screen */
+@media (min-width: 1700px) {
+  .sm-gs { grid-template-columns: minmax(0, 2fr) repeat(7, minmax(0, 1fr)); }
+  .sm-ps2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+  .sm-ps2 > :not(.m) { grid-column: 1 / -1; }
+  .sm-ps2 > .c2 { padding-left: var(--s-5); }
+}
+.sm-g { position: relative; display: grid; row-gap: var(--s-2); justify-items: start; padding-left: var(--s-3); min-width: 0; }
+.sm-g > .sm-n { margin-bottom: var(--s-2); max-width: 100%; }
+.sm-ps { display: grid; row-gap: var(--s-2); width: 100%; }
+.sm-p { display: grid; row-gap: var(--s-2); justify-items: start; align-content: start; align-items: start; min-width: 0; }
+.sm-p > .sm-n { max-width: 100%; }
+.sm-sq { display: flex; flex-wrap: wrap; gap: 6px; padding-left: var(--s-3); }
+.sq { display: block; width: 8px; height: 8px; box-sizing: border-box; border: 1px solid var(--line-frame); cursor: default; }
+.sq:hover, .sq:focus-visible { background: #fff; outline: none; }
+.sm-hint { min-height: 18px; margin: var(--s-2) 0 0; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-read); }
+.sm-tb { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line-rule); display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--s-3) var(--s-6);
+  font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.sm-tb p { margin: 0; }
+.sm-key { display: inline-flex; align-items: center; gap: var(--s-2); }
+/* the entrance, once: the sheet and its grid, the trunk out of Home both ways, the spines column by column with their nodes,
+   the red frames last; reduced motion shows the finished drawing */
+html:not(.rm) .sm .stage, html:not(.rm) .sm-sheet { transition: opacity .3s var(--ease); }
+html:not(.rm) .sm:not(.drawn):not(.drawp) .sm-sheet { opacity: 0; }
+html:not(.rm) .sm-svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--d, .4s) linear var(--w, 0s); }
+html:not(.rm) .sm.drawn .sm-svg path, html:not(.rm) .sm-svg path.on { stroke-dashoffset: 0; }
+html:not(.rm) .sm-nav .sm-n, html:not(.rm) .sm-sq { opacity: 0; transition: opacity .25s var(--ease) var(--w, 0s), border-color .2s; }
+html:not(.rm) .sm.drawn .sm-n, html:not(.rm) .sm.drawn .sm-sq, html:not(.rm) .sm .in > .sm-n, html:not(.rm) .sm-g.in .sm-n, html:not(.rm) .sm-g.in .sm-sq { opacity: 1; }
+html:not(.rm) .sm:not(.reds) .is-red { border-color: var(--line-frame); }
+@media (min-width: 992px) {
+  html .ch.sm:not(.fit) { height: auto; }
+  .sm:not(.fit) .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-7)) 0 var(--s-8); }
+  .sm:not(.fit) .sm-in { position: relative; left: auto; translate: none; top: auto; margin: 0 auto; }
+}
+@media (max-width: 1100px) { :root { --RB: var(--s-7); } }   /* no rail under 1100: the pair keeps --s-7 to the edges */
+@media (max-width: 991px) {
+  /* the home sections on a phone: one column, the words, then the site's phone recording as a bare screen; no pin */
+  html .ch.sx { height: auto; }
+  .sx .stage { position: relative; height: auto; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); padding: calc(var(--hdr) + var(--s-7)) 0 0; }
+  .sx .stage > * { position: relative; left: auto; top: auto; translate: none; }
+  .sx-words { grid-row: 1; grid-column: 1; width: auto; height: auto; margin: 0 var(--s-5); grid-template-rows: none; }
+  .sx-words .ln { grid-row: auto; }
+  .sx-dev, .sx.tl .sx-dev, .sx.tp .sx-dev { grid-row: 2; grid-column: 1; justify-self: center; width: min(74vw, 300px); height: auto; aspect-ratio: 480 / 1040; padding: 0; margin: var(--s-7) 0;
+    border-radius: 18px; background: #000; box-shadow: 0 0 0 1px var(--line-rule); overflow: hidden; }
+  .sx.tl .sx-dev .scr, .sx.tp .sx-dev .scr { border-radius: 18px; }
+  .sx-bg { grid-row: 2; grid-column: 1; width: 100%; height: 100%; }
+  .sx-film .sx-dev { margin: var(--s-8) 0; }
+  .sx-film .sx-bg { clip-path: none !important; }
+  /* 12 on a phone: a vertical tree, Home at the top, the spine down the left; no pin */
+  html .ch.sm { height: auto; }
+  .sm .stage { position: relative; height: auto; overflow: visible; padding: calc(var(--hdr) + var(--s-7)) 0 var(--s-8); }
+  .sm-in { position: relative; left: auto; translate: none; top: auto; width: auto; margin: 0 var(--s-5); }
+  .sm-sheet { padding: var(--s-5) var(--s-4); }
+  .sm-root > li { justify-items: start; }
+  .sm-gs { margin-top: var(--s-6) !important; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); padding-left: var(--s-6) !important; }
+  .sm-g { padding-left: 0; }
+  .sm-nav .sm-ps { padding-left: var(--s-6); }
+  .sm-gs { row-gap: var(--s-5); }
+  .sm-tb { justify-content: flex-start; }
+}
+
+/* ================= critics' fixes (2026-12-22) ================= */
+/* 04 Pre-owned (Alex, 2026-12-22: "ostav' tut video celikom ... side bar s tekstom s fonom, prozrachnym, slide in"; then
+   "pered vyezdom teksta s plashkoj tablet stoit po centru, potom plashka ego dvigaet"): the film stays whole and full screen;
+   the tablet lands in the centre of the screen and holds; then the translucent panel with the words slides in from the right
+   edge, scrubbed by the scroll, and its edge pushes the tablet left to the settled place (--s-7 between them); leaving, the
+   panel slides out and the tablet drifts back to the centre. The script sets the panel's transform and the tablet's --tx from
+   one value. No backdrop blur: over a playing film under a moving layer it is the flicker Alex has refused before ("morgaet"),
+   so the panel is a plain translucent ground. The header stays transparent over the film (Alex: "uberi gradient s header") */
+.sx-panel { display: contents; }
+@media (min-width: 992px) {
+  .c-cpo .sx-panel { display: block; left: calc(var(--PL) + var(--DW) + var(--s-7)); right: 0; top: 0; bottom: 0; z-index: 3;
+    box-sizing: border-box; padding: var(--s-6); background: url(media/case/ferrari-of-puerto-rico/grain.png) 0 0 / 256px, rgb(24 24 24 / .8); transform: translateX(101%); will-change: transform; }   /* the page's grain on the panel's ground too */
+  html.rm .c-cpo .sx-panel { transform: none; }
+  .c-cpo .sx-panel > .sx-words { position: absolute; left: var(--s-6); top: var(--DT); width: calc(var(--WC) - var(--s-4)); translate: none; }   /* 16 px narrower: the words keep --s-7 to the rail */
+  html:not(.rm) .c-cpo .sx-panel .lay { opacity: 1; transform: none; transition: none; }   /* the words ride in with the panel */
+  .c-cpo .sx-dev { translate: var(--tx, 0px) calc(var(--e, 0px) * -.3); }
+  .c-cpo.sx-film.set .sx-bg { clip-path: none; }
+}
+@media (max-width: 991px) {
+  .sx-panel > .sx-words { position: relative; left: auto; top: auto; translate: none; }
+  /* 04 and 06 on a phone: the words keep --s-7 above the film; the device, not the film's own size, sets the row */
+  .sx-film .sx-words { margin-bottom: var(--s-7); }
+  .sx-bg { contain: size; align-self: stretch; height: auto; }
+  .sx .stage { min-height: 0; }   /* the shared .stage min-height (100dvh, services.css) made the film run on below the device at 768-991 */
+}
+/* 07 on the narrowest phones: "Competizioni" is wider than the column at 24 px margins (it ran 3-19 px past its box at 360-375),
+   so this one caption takes --s-4 at the left and --s-3 at the right; the type keeps its size */
+@media (max-width: 379px) { .c-race .cap { left: var(--s-4); right: var(--s-3); } }
+/* 11 Kit: the client's ghost button keeps "Our team" on one line in a narrow column */
+.k-btn { white-space: nowrap; padding: 0 clamp(16px, 1.6vw, 38px); }
+/* 12 Site map: a page shown in this case carries its chapter number (a second cue besides the red) and a 2 px frame */
+.sm-c { margin-left: var(--s-2); color: var(--tx); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); font-variant-numeric: tabular-nums; }
+.sm-n.sm-gn .sm-c, .sm-n.sm-home .sm-c { font-weight: var(--t-label-w); }
+.sm-n.is-red, .sq.is-red { box-shadow: inset 0 0 0 1px #da291c; }
+.sq.is-red { border-width: 2px; box-shadow: none; }
+html:not(.rm) .sm:not(.reds) .is-red { box-shadow: none; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sm-key .sm-n { padding: 0 var(--s-2); color: var(--tx); }
+.sm-sq { gap: var(--s-4); }
+/* until the wide sheet (1700) the eight groups stand as two rows of four (one trunk per row): eight equal columns met and
+   crossed from 1024 up to 1440, and "Personalization" still crossed its column by 1-3 px at 1500-1512 */
+@media (min-width: 992px) and (max-width: 1699px) {
+  .sm-gs { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-8); }
+}
+/* the phone tree: each group shows the pages this case shows, the rest folded behind one button */
+.sm-more { display: none; }
+@media (max-width: 991px) {
+  .sm-g:not(.open) .sm-p.fold { display: none; }
+  .sm-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-2); padding: 0 var(--s-4); box-sizing: border-box; border: 1px solid var(--line-frame); border-radius: 0; background: var(--bp-ground);
+    font: var(--t-label-w) var(--t-label)/1 var(--font-text); color: var(--tx); cursor: pointer; }
+  .sm-more:hover { background: rgba(255, 255, 255, .08); }
+  html:not(.rm) .sm-nav .sm-more { opacity: 0; transition: opacity .25s var(--ease); }
+  html:not(.rm) .sm-g.in .sm-more { opacity: 1; }
+}
+/* grain on the plain ground (Alex, 2026-12-22: "add some noise on backgrounds"): a fixed 256 px tile, black and white specks at low
+   alpha, so the ground reads as a surface; films, photos and recordings sit above it and stay clean; the site map keeps its own */
+html, body.fp-body, .fp .ch:not(.sm) > .stage { background-image: url(media/case/ferrari-of-puerto-rico/grain.png); background-size: 256px 256px; }
 </style>
 </head>
 <body class="pf-body fp-body">
@@ -448,39 +638,42 @@ html.rm .ch.w { height: auto; }
     </div>
   </section>
 
-  <!-- 01 / Dealer: the building on the left, the line and the facts on the right, the pair in the middle of the screen -->
+  <div class="cover">
+  <!-- 01 / Dealer: the showroom full screen, darkened; the label and the line at the top, the facts in one row at the foot -->
   <section class="ch w w-dealer" aria-labelledby="fp-dealer" data-n="1">
     <div class="stage">
-      <div class="w-row">
-        <figure class="w-pic lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/photo-showroom.webp" data-src-m="media/case/ferrari-of-puerto-rico/photo-showroom-m.webp" alt="The Ferrari of Puerto Rico showroom on John F. Kennedy Ave, San Juan" width="2000" height="900" loading="lazy"></figure>
-        <div class="w-txt">
-          <p class="lab lay" style="--i: 1" id="fp-dealer">01 / Dealer</p>
-          <p class="w-lede lay" style="--i: 2">The website of the official Ferrari dealer in San Juan, Puerto Rico: pre-owned stock, service and test drives, motorsports programmes, owners and events, in the Ferrari dealer language.</p>
-          <dl class="w-facts lay" style="--i: 3">
-            <div><dt>Client</dt><dd>Ferrari of Puerto Rico</dd></div>
-            <div><dt>Location</dt><dd>San Juan, PR</dd></div>
-            <div><dt>Category</dt><dd>Ferrari dealer website</dd></div>
-            <div><dt>Pages</dt><dd>77</dd></div>
-            <div><dt>Typeface</dt><dd>Ferrari Sans</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-            <div><dt>Status</dt><dd>In preview</dd></div>
-          </dl>
-        </div>
+      <img class="d-bg" src="media/case/ferrari-of-puerto-rico/photo-showroom.webp" data-src-m="media/case/ferrari-of-puerto-rico/photo-showroom-m.webp" alt="The Ferrari of Puerto Rico showroom on John F. Kennedy Ave, San Juan" width="2000" height="900" loading="lazy">
+      <div class="d-dim" aria-hidden="true"></div>
+      <div class="d-cover" aria-hidden="true"></div>
+      <div class="d-top">
+        <p class="lab lay" style="--i: 1" id="fp-dealer">01 / Dealer</p>
+        <p class="d-lead lay" style="--i: 2">The website of the official Ferrari dealer in San Juan, Puerto Rico: pre-owned stock, service and test drives, motorsports programmes, owners and events, in the Ferrari dealer language.</p>
       </div>
+      <dl class="d-facts lay" style="--i: 4">
+        <div><dt>Client</dt><dd>Ferrari of Puerto Rico</dd></div>
+        <div><dt>Location</dt><dd>San Juan, PR</dd></div>
+        <div><dt>Category</dt><dd>Ferrari dealer website</dd></div>
+        <div><dt>Pages</dt><dd>77</dd></div>
+        <div><dt>Typeface</dt><dd>Ferrari Sans</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>In preview</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- 02 / Home: the title, then the whole home page in one tall column across two screens; the page runs top to footer
-       inside it as the column passes -->
-  <section class="ch w w-home" aria-labelledby="fp-home" data-n="2">
+  <!-- 02 / Home: the site's hero on a tablet (landscape), the words on its left -->
+  <section class="ch sx sx-wl tl" style="--len: 100svh" aria-labelledby="fp-home" data-n="2">
     <div class="stage">
-      <div class="w-col">
-        <p class="lab lay" style="--i: 1">02 / Home</p>
-        <h2 class="w-h2 lay" style="--i: 0" id="fp-home">Welcome to Ferrari<br>of Puerto Rico</h2>
-        <div class="w-tall lay" style="--i: 2"><img class="w-strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
+      <div class="sx-dev tl lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-hero-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-hero-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-hero-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-hero-phone.webp" muted loop playsinline preload="none" aria-label="The home page's first screen on a tablet: the showroom, Discover and Our team, then the 2026 range below it"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">02 / Home</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-home">Welcome to Ferrari of Puerto Rico</h2>
+        <p class="ln lay" style="--i: 4">The showroom opens the site, with two ways in: Discover and Our team.</p>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- 03 / Model (Alex, 2026-12-22): the whole screen of the site, its header and the 2026 range under it, the list of models on the left, the car, its figures
        and Explore; the label and the title above the frame. The recording picks four models in turn and loops (12 s) -->
@@ -489,98 +682,111 @@ html.rm .ch.w { height: auto; }
       <div class="w-mcol">
         <p class="lab lay" style="--i: 1">03 / Model</p>
         <h2 class="w-h2 lay" style="--i: 0" id="fp-model">Model</h2>
-        <figure class="w-mframe lay" style="--i: 2"><video data-src="media/case/ferrari-of-puerto-rico/rec-model.mp4" poster="media/case/ferrari-of-puerto-rico/rec-model.webp" muted loop playsinline preload="none" aria-label="The 2026 range on the site: the Amalfi, the 296 GTB, the 849 Testarossa and the 12Cilindri chosen in turn from the list, each with its engine, 0-60 mph, power and top speed"></video></figure>
+        <figure class="w-mframe lay" style="--i: 2"><video data-src="media/case/ferrari-of-puerto-rico/rec-model-range.mp4" poster="media/case/ferrari-of-puerto-rico/rec-model-range.webp" muted loop playsinline preload="none" aria-label="The 2026 range on the site: the Amalfi, the 296 GTB, the 849 Testarossa and the 12Cilindri chosen in turn from the list, each with its engine, 0-60 mph, power and top speed"></video></figure>
       </div>
     </div>
   </section>
 
-  <!-- 04 / Menu: all of it, from one address -->
-  <section class="ch c-menu" style="--len: 80svh" aria-labelledby="fp-menu" data-n="4">
+  <!-- 04 / Pre-owned: Ferrari's Purosangue film full screen from the first frame (the still opener removed, Alex 2026-12-22: "etu sekciju uberi"); the tablet lands in the centre, then the words' panel slides in and pushes it left -->
+  <section class="ch sx sx-film sx-wr tl c-cpo" style="--len: 176svh" aria-labelledby="fp-cpo" data-n="4" data-set=".11" data-rail=".57" data-push=".25,.455,.82,.966">
     <div class="stage">
-      <div class="frame lay up2 m-ph" style="--i: 0"><video data-src="media/case/ferrari-of-puerto-rico/rec-menu.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.mp4"
-        poster="media/case/ferrari-of-puerto-rico/rec-menu.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-menu-phone.webp" muted loop playsinline preload="none" aria-label="The site's menu opening area by area"></video></div>
-      <div class="cap up3">
-        <p class="lab lay" style="--i: 3">04 / Menu</p>
-        <h2 class="t3 lay" style="--i: 1" id="fp-menu">77 pages</h2>
-        <p class="ln lay" style="--i: 2">Pre-owned stock, service and test drives, motorsports programmes, owners and events</p>
+      <video class="sx-bg film" data-src="media/case/ferrari-of-puerto-rico/film-purosangue.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-purosangue-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/still-purosangue-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-purosangue-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="sx-dev tl lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-cpo-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-cpo-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-cpo-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-cpo-phone.webp" muted loop playsinline preload="none" aria-label="The certified pre-owned rail on a tablet: dragged a car on, stepped with the arrows, then the Purosangue opened on her own page"></video></div></div>
+      <div class="sx-panel"><div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">04 / Pre-owned</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-cpo">Certified pre-owned</h2>
+        <p class="ln lay" style="--i: 4">The dealer's own cars on one rail, one step at a time, each opening its own page.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 05 / Service: the section through its pin on a tablet, the words on its left -->
+  <section class="ch sx sx-wl tl" style="--len: 100svh" aria-labelledby="fp-service" data-n="5">
+    <div class="stage">
+      <div class="sx-dev tl lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-service-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-service-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-service-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-service-phone.webp" muted loop playsinline preload="none" aria-label="Service and Maintenance on a tablet: the section slides over the rail, then Schedule Service and Contact Service Team"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">05 / Service</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-service">Service &amp; Maintenance</h2>
+        <p class="ln lay" style="--i: 4">The workshop in its own photograph, service booked from the first screen.</p>
       </div>
     </div>
   </section>
 
-  <!-- 04 / Choose: the dealer's own Purosangue, held still; on the cut, in the same box, Ferrari's Purosangue film and her page -->
-  <section class="ch sig c-choose" style="--len: 120svh; --lenm: 120svh" aria-labelledby="fp-choose" data-n="5" data-cut=".3">
+  <!-- 06 / Owners: Ferrari's 12Cilindri film, then the four tiles on an upright tablet, the words on the ground beside it -->
+  <section class="ch sx sig sx-film sx-wr tp" style="--len: 120svh" aria-labelledby="fp-owners" data-n="6" data-cut="0" data-set=".22">
     <div class="stage">
-      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-purosangue.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-purosangue-p.webp" alt="The 2026 Ferrari Purosangue on the showroom turntable in San Juan" width="1600" height="1067" loading="lazy"></div>
-      <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-purosangue.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-purosangue-m.mp4"
-        poster="media/case/ferrari-of-puerto-rico/still-purosangue-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-purosangue-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-      <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-choose-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.mp4"
-        poster="media/case/ferrari-of-puerto-rico/rec-choose-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-choose-phone.webp" muted playsinline preload="none" aria-label="Pre-owned stock filtered to the Purosangue, then her page"></video></div></div>
-      <div class="cap up3">
-        <p class="lab lay" style="--i: 3">05 / Choose</p>
-        <h2 class="t2 lay" style="--i: 1" id="fp-choose">Purosangue</h2>
-        <p class="ln lay" style="--i: 2">Pre-Owned 2026 Ferrari Purosangue</p>
+      <video class="sx-bg film" data-src="media/case/ferrari-of-puerto-rico/film-12cilindri.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-12cilindri-m.mp4"
+        poster="media/case/ferrari-of-puerto-rico/still-12cilindri-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-12cilindri-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="sx-dev tp lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-owners-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-owners-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-owners-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-owners-phone.webp" muted loop playsinline preload="none" aria-label="The owners' tiles on a tablet: Warranty, Maintenance, MyFerrari and Assistance in turn, then Ferrari Warranty and Power opened"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">06 / Owners</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-owners">Ownership</h2>
+        <p class="ln lay" style="--i: 4">Warranty, maintenance, MyFerrari and Assistance: one tile, one page each.</p>
       </div>
     </div>
   </section>
 
-  <!-- 05 / Own: the 12Cilindri, inside and outside the glass; the tablet on the frame's left line -->
-  <section class="ch sig c-own" style="--len: 130svh; --lenm: 120svh" aria-labelledby="fp-own" data-n="6" data-cut=".28">
+  <!-- 07 / Race: THE PEAK. Ferrari's own track film over the whole screen from the first frame and the largest tablet of the page -->
+  <section class="ch c-race" style="--len: 105svh; --lenm: 98svh" aria-labelledby="fp-race" data-n="7">
     <div class="stage">
-      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-12cilindri.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-12cilindri-p.webp" alt="The Ferrari 12Cilindri, the hero of Ferrari Warranty &amp; Power" width="1920" height="1080" loading="lazy"></div>
-      <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-12cilindri.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-12cilindri-m.mp4"
-        poster="media/case/ferrari-of-puerto-rico/still-12cilindri-film.webp" data-poster-m="media/case/ferrari-of-puerto-rico/still-12cilindri-film-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-      <div class="dev at-l up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-own-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-own-phone.mp4"
-        poster="media/case/ferrari-of-puerto-rico/rec-own-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-own-phone.webp" muted playsinline preload="none" aria-label="Ferrari Warranty and Power, the site's page"></video></div></div>
-      <div class="cap up3">
-        <p class="lab lay" style="--i: 3">06 / Own</p>
-        <h2 class="t2 lay" style="--i: 1" id="fp-own" aria-label="Ferrari Warranty &amp; Power">Warranty &amp; Power</h2>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 / Race: THE PEAK. The CCGT still, then Ferrari's own track film over the whole screen and the largest tablet of the page -->
-  <section class="ch sig c-race" style="--len: 140svh; --lenm: 130svh" aria-labelledby="fp-race" data-n="7" data-cut=".25">
-    <div class="stage">
-      <div class="frame still lay" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/still-ccgt.webp" data-src-m="media/case/ferrari-of-puerto-rico/still-ccgt-p.webp" alt="Club Competizioni GT cars on track, the hero of the site's programme page" width="1920" height="1440" loading="lazy"></div>
       <div class="filmbox up2"><video class="film" data-src="media/case/ferrari-of-puerto-rico/film-ccgt.mp4" data-src-m="media/case/ferrari-of-puerto-rico/film-ccgt-m.mp4"
         poster="media/case/ferrari-of-puerto-rico/film-ccgt.webp" data-poster-m="media/case/ferrari-of-puerto-rico/film-ccgt-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="rshade" aria-hidden="true"></div>
       <div class="dev up2" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-race-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-race-phone.mp4"
         poster="media/case/ferrari-of-puerto-rico/rec-race-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-race-phone.webp" muted playsinline preload="none" aria-label="Club Competizioni GT, the site's programme page"></video></div></div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">07 / Race</p>
-        <h2 class="t2 lay" style="--i: 1" id="fp-race">Club Compe&shy;tizioni GT</h2>
+        <p class="lab lay" style="--i: 1">07 / Race</p>
+        <h2 class="t2 lay" style="--i: 2" id="fp-race">Club Competizioni GT</h2>
       </div>
     </div>
   </section>
 
-  <!-- 07 / Forms: Ferrari's own form, in the hand (typed, never sent) -->
-  <section class="ch c-forms" style="--len: 80svh; --lenm: 140svh" aria-labelledby="fp-forms" data-n="8">
+  <!-- 08 / News: the News &amp; Events carousel on a tablet, the words on its left -->
+  <section class="ch sx sx-wl tl" style="--len: 100svh" aria-labelledby="fp-news" data-n="8">
     <div class="stage">
-      <div class="box pair up2">
-        <figure class="one lay" style="--i: 0"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-value.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-value.webp" muted loop playsinline preload="none" aria-label="Value your Ferrari, typed on a phone"></video></div></div><figcaption class="t3">Value your Ferrari</figcaption></figure>
-        <figure class="one lay" style="--i: 1"><div class="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-form-drive.mp4" poster="media/case/ferrari-of-puerto-rico/rec-form-drive.webp" muted loop playsinline preload="none" aria-label="Schedule a demo drive, typed on a phone"></video></div></div><figcaption class="t3">Schedule a demo drive</figcaption></figure>
-      </div>
-      <div class="cap up3">
-        <h2 class="lab lay" style="--i: 3" id="fp-forms">08 / Forms</h2>
+      <div class="sx-dev tl lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-news-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-news-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-news-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-news-phone.webp" muted loop playsinline preload="none" aria-label="News and Events on a tablet: the carousel dragged two stories on, one story pointed at, then dragged back"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">08 / News</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-news">News &amp; Events</h2>
+        <p class="ln lay" style="--i: 4">Ferrari's latest stories, read on the dealer's own site.</p>
       </div>
     </div>
   </section>
 
-  <!-- 08 / Owners: the dealer's own evenings, his own photographs, still (no film, by decision: none exists) -->
-  <section class="ch c-owners" style="--len: 90svh; --lenm: 120svh" aria-labelledby="fp-owners" data-n="9">
+  <!-- 09 / Value: the home's valuation block, then the valuation form typed (never sent), the words on its right -->
+  <section class="ch sx sx-wr tl" style="--len: 100svh" aria-labelledby="fp-value" data-n="9">
     <div class="stage">
-      <div class="filmbox lay up2" style="--i: 0"><img src="media/case/ferrari-of-puerto-rico/photo-coffee.webp" alt="" width="1400" height="933" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/photo-amalfi-evening.webp" alt="" width="1400" height="933" loading="lazy"></div>
-      <div class="dev at-c lay up2" style="--i: 1" data-m="ph"><div class="scr"><video data-src="media/case/ferrari-of-puerto-rico/rec-owners-tablet.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.mp4"
-        poster="media/case/ferrari-of-puerto-rico/rec-owners-tablet.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-owners-phone.webp" muted loop playsinline preload="none" aria-label="The dealer's gallery: the Ferrari Coffee Event, then the Ferrari Amalfi evening"></video></div></div>
-      <div class="cap up3">
-        <p class="lab lay" style="--i: 3">09 / Owners</p>
-        <div class="swap lay" style="--i: 2"><h2 class="t2" id="fp-owners" aria-label="Ferrari Coffee Event">Coffee Event</h2><p class="t2" aria-hidden="true">Amalfi evening</p></div>
+      <div class="sx-dev tl lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-value-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-value-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-value-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-value-phone.webp" muted loop playsinline preload="none" aria-label="Know your Ferrari's value on a tablet: Get Estimate, then the valuation form filled in, never sent"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">09 / Value</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-value">Know your Ferrari&rsquo;s value</h2>
+        <p class="ln lay" style="--i: 4">From the home page to the valuation form in one step.</p>
       </div>
     </div>
   </section>
 
-  <!-- 09 / Kit -->
-  <section class="ch c-kit" style="--len: 60svh" aria-labelledby="fp-kit" data-n="10">
+  <!-- 10 / Events: the dealer's Amalfi evening album (gallery-amalfi-evening.html) on an upright tablet: scrolled to the
+       facade, the photograph opened full screen, the next one, closed (Alex: the Instagram block "hrenovoe video", take Events) -->
+  <section class="ch sx sx-wl tp" style="--len: 100svh" aria-labelledby="fp-events" data-n="10">
+    <div class="stage">
+      <div class="sx-dev tp lay up2" style="--i: 1"><div class="scr"><video data-p5 data-src="media/case/ferrari-of-puerto-rico/rec-s-events-tab.mp4" data-src-m="media/case/ferrari-of-puerto-rico/rec-s-events-phone.mp4"
+        poster="media/case/ferrari-of-puerto-rico/rec-s-events-tab.webp" data-poster-m="media/case/ferrari-of-puerto-rico/rec-s-events-phone.webp" muted loop playsinline preload="none" aria-label="The Ferrari Amalfi evening album on a tablet: scrolled down the photographs, the showroom facade opened full screen, the next photograph, closed"></video></div></div>
+      <div class="sx-words up3">
+        <p class="lab lay" style="--i: 2">10 / Events</p>
+        <h2 class="w-h2 sx-t lay" style="--i: 3" id="fp-events">The Ferrari Amalfi evening</h2>
+        <p class="ln lay" style="--i: 4">28 Aug 2026, twelve photographs, each opening full screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 / Kit -->
+  <section class="ch c-kit" style="--len: 60svh" aria-labelledby="fp-kit" data-n="11">
     <div class="stage">
       <div class="box up2">
         <div class="kit-c lay" style="--i: 0">
@@ -612,8 +818,34 @@ html.rm .ch.w { height: auto; }
         </div>
       </div>
       <div class="cap up3">
-        <p class="lab lay" style="--i: 3">10 / Kit</p>
-        <h2 class="t3 lay" style="--i: 1" id="fp-kit">Ferrari Sans</h2>
+        <p class="lab lay" style="--i: 1">11 / Kit</p>
+        <h2 class="t3 lay" style="--i: 2" id="fp-kit">Ferrari Sans</h2>
+      </div>
+    </div>
+  </section>
+  <!-- 12 / Site map: the site's structure drawn as a sheet (build.mjs NAV, checked against the built pages); red frames: the pages this case shows -->
+  <section class="ch sm" style="--len: 100svh" aria-labelledby="fp-map" data-n="12">
+    <div class="stage">
+      <div class="sm-in">
+        <p class="lab sm-w">12 / Site map</p>
+        <h2 class="w-h2 sm-w" id="fp-map">Site map</h2>
+        <div class="sm-sheet">
+          <svg class="sm-svg" aria-hidden="true" focusable="false"></svg>
+          <nav class="sm-nav" aria-label="Site map">
+            <ul class="sm-root"><li><span class="sm-n sm-home is-red">Home<span class="sm-c"><span class="vh">, shown in chapter </span>02</span></span>
+            <ul class="sm-gs">
+              <li class="sm-g"><span class="sm-n sm-gn">New Model Range</span><ul class="sm-ps sm-ps2"><li class="sm-p"><span class="sm-n is-red">Current Range<span class="sm-c"><span class="vh">, shown in chapter </span>03</span></span></li><li class="sm-p m"><span class="sm-n">Amalfi</span></li><li class="sm-p m c2"><span class="sm-n">Amalfi Spider</span></li><li class="sm-p m"><span class="sm-n">849 Testarossa</span></li><li class="sm-p m c2"><span class="sm-n">849 Testarossa Spider</span></li><li class="sm-p m"><span class="sm-n">12Cilindri</span></li><li class="sm-p m c2"><span class="sm-n">12Cilindri Spider</span></li><li class="sm-p m"><span class="sm-n">Purosangue</span></li><li class="sm-p m c2"><span class="sm-n">Luce</span></li><li class="sm-p m"><span class="sm-n">296 GTB</span></li><li class="sm-p m c2"><span class="sm-n">296 GTS</span></li><li class="sm-p"><span class="sm-n">Configure Your Ferrari</span></li><li class="sm-p"><span class="sm-n">Schedule a Demo Drive</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Pre-Owned</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n is-red">Pre-Owned Inventory<span class="sm-c"><span class="vh">, shown in chapter </span>04</span></span><ul class="sm-sq"><li><span class="sq" role="img" tabindex="0" title="2009 Ferrari Scuderia 16M Spider" aria-label="2009 Ferrari Scuderia 16M Spider"></span></li><li><span class="sq" role="img" tabindex="0" title="2020 Ferrari Portofino" aria-label="2020 Ferrari Portofino"></span></li><li><span class="sq" role="img" tabindex="0" title="2021 Ferrari SF90 Stradale" aria-label="2021 Ferrari SF90 Stradale"></span></li><li><span class="sq" role="img" tabindex="0" title="2024 Ferrari 296 GTB" aria-label="2024 Ferrari 296 GTB"></span></li><li><span class="sq" role="img" tabindex="0" title="2024 Ferrari Roma" aria-label="2024 Ferrari Roma"></span></li><li><span class="sq is-red" role="img" tabindex="0" title="2026 Ferrari Purosangue, shown in chapter 04" aria-label="2026 Ferrari Purosangue, shown in chapter 04"></span></li></ul></li><li class="sm-p"><span class="sm-n">Ferrari Approved Inventory</span></li><li class="sm-p"><span class="sm-n">Ferrari Approved Program</span></li><li class="sm-p"><span class="sm-n">Sell or Consign Your Ferrari</span></li><li class="sm-p"><span class="sm-n">How Consignment Works</span></li><li class="sm-p"><span class="sm-n is-red">Value Your Ferrari<span class="sm-c"><span class="vh">, shown in chapter </span>09</span></span></li><li class="sm-p"><span class="sm-n">Recently Sold</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Service</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Schedule Service</span></li><li class="sm-p"><span class="sm-n is-red">Ferrari Warranty &amp;&nbsp;Power<span class="sm-c"><span class="vh">, shown in chapter </span>06</span></span></li><li class="sm-p"><span class="sm-n">Ferrari Classiche</span></li><li class="sm-p"><span class="sm-n">Roadside Assistance</span></li><li class="sm-p"><span class="sm-n">Parts &amp; Accessories</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Financing</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Finance Center</span></li><li class="sm-p"><span class="sm-n">Apply for Financing</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Motorsports</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Ferrari Corso Pilota</span></li><li class="sm-p"><span class="sm-n">Ferrari Challenge</span></li><li class="sm-p"><span class="sm-n is-red">Club Competizioni GT<span class="sm-c"><span class="vh">, shown in chapter </span>07</span></span></li><li class="sm-p"><span class="sm-n">296 GT Modificata</span></li><li class="sm-p"><span class="sm-n">Ferrari Club Challenge</span></li><li class="sm-p"><span class="sm-n">XX Programme</span></li><li class="sm-p"><span class="sm-n">Our Racing Pedigree</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Owners</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Owner Resources</span></li><li class="sm-p"><span class="sm-n">Owner&rsquo;s Manuals</span></li><li class="sm-p"><span class="sm-n">Hybrid Recharge Guide</span></li><li class="sm-p"><span class="sm-n">Personalization</span></li><li class="sm-p"><span class="sm-n">My Ferrari App</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">About Us</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Our Story</span></li><li class="sm-p"><span class="sm-n">Our Team</span></li><li class="sm-p"><span class="sm-n">Contact Us</span></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+              <li class="sm-g"><span class="sm-n sm-gn">Events &amp;&nbsp;Media</span><ul class="sm-ps"><li class="sm-p"><span class="sm-n">Event Schedule</span></li><li class="sm-p"><span class="sm-n">Event Recaps (Blog)</span><ul class="sm-sq"><li><span class="sq" role="img" tabindex="0" title="The Ferrari Amalfi evening" aria-label="The Ferrari Amalfi evening"></span></li><li><span class="sq" role="img" tabindex="0" title="Ferrari Coffee Event" aria-label="Ferrari Coffee Event"></span></li></ul></li><li class="sm-p"><span class="sm-n is-red">Gallery<span class="sm-c"><span class="vh">, shown in chapter </span>10</span></span><ul class="sm-sq"><li><span class="sq is-red" role="img" tabindex="0" title="The Ferrari Amalfi evening, shown in chapter 10" aria-label="The Ferrari Amalfi evening, shown in chapter 10"></span></li><li><span class="sq" role="img" tabindex="0" title="Ferrari Coffee Event" aria-label="Ferrari Coffee Event"></span></li></ul></li><li class="sm-p"><span class="sm-n is-red">News &amp; Events<span class="sm-c"><span class="vh">, shown in chapter </span>08</span></span><ul class="sm-sq"><li><span class="sq" role="img" tabindex="0" title="Scuderia Ferrari HP unveils special Austin livery" aria-label="Scuderia Ferrari HP unveils special Austin livery"></span></li><li><span class="sq" role="img" tabindex="0" title="United States Grand Prix 2026 by Margherita Caspani" aria-label="United States Grand Prix 2026 by Margherita Caspani"></span></li><li><span class="sq" role="img" tabindex="0" title="American triple-header kicks off in Austin" aria-label="American triple-header kicks off in Austin"></span></li><li><span class="sq" role="img" tabindex="0" title="A New Manual Era" aria-label="A New Manual Era"></span></li><li><span class="sq" role="img" tabindex="0" title="The 550 Maranello Bloodline" aria-label="The 550 Maranello Bloodline"></span></li><li><span class="sq" role="img" tabindex="0" title="Comments ahead of 6 Hours of Barcelona" aria-label="Comments ahead of 6 Hours of Barcelona"></span></li></ul></li></ul><p class="sm-hint" aria-hidden="true"></p></li>
+            </ul></li></ul>
+          </nav>
+          <div class="sm-tb"><p class="sm-key"><span class="sm-n is-red" aria-hidden="true">04</span>Shown in this case, with its chapter</p><p>Ferrari of Puerto Rico / Site map / 2026 / All Auto Network</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -621,7 +853,7 @@ html.rm .ch.w { height: auto; }
 
 <nav class="rail" aria-label="Chapters" hidden>
   <button type="button" data-go="-1" aria-label="Previous chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7l6-6 6 6"/></svg></button>
-  <p class="lab"><span class="rail-n">01</span> / 10</p>
+  <p class="lab"><span class="rail-n">01</span> / 12</p>
   <button type="button" data-go="1" aria-label="Next chapter"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>
 </nav>
 
@@ -667,25 +899,48 @@ html.rm .ch.w { height: auto; }
   /* the sections: the scroll drives entrances, the pin, the cut and the exit */
   var CH = [].slice.call(document.querySelectorAll('.ch')).map(function (el) {
     var stage = el.querySelector('.stage');
-    return { el: el, n: +el.dataset.n, sig: el.classList.contains('sig'), cutAt: parseFloat(el.dataset.cut || 0), vids: [].slice.call(el.querySelectorAll('video')),
+    return { el: el, n: +el.dataset.n, sig: el.classList.contains('sig'), cutAt: parseFloat(el.dataset.cut || 0), setAt: el.dataset.set ? parseFloat(el.dataset.set) : -1, vids: [].slice.call(el.querySelectorAll('video')),
       layers: [].slice.call(stage.children).filter(function (k) { return !k.classList.contains('probe'); }), cut: false, on: false, vis: false };
   });
+  /* 04: the panel and the tablet, one value q: 0 the tablet alone in the centre, 1 the panel in and the tablet pushed left.
+     q rises over the first pair of marks of data-push and falls over the second (smoothstep, no overshoot) */
+  CH.forEach(function (c) { if (c.el.dataset.push) { c.push = c.el.dataset.push.split(',').map(Number); c.panel = c.el.querySelector('.sx-panel'); c.dev = c.el.querySelector('.sx-dev'); } });
+  function ss(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function push(c, p) {
+    if (mob.matches) { c.q = 1; c.panel.style.transform = ''; c.dev.style.removeProperty('--tx'); return; }
+    var k = c.push, q = RM ? 1 : ss(k[0], k[1], p) - ss(k[2], k[3], p); c.q = q;
+    var vw = c.el.clientWidth, L0 = c.panel.offsetLeft, Wp = vw - L0, DW = c.dev.offsetWidth, home = c.dev.offsetLeft;
+    var edge = L0 + (1 - q) * Wp * 1.01, gap = 48, left = Math.min((vw - DW) / 2, edge - gap - DW);
+    c.panel.style.transform = q >= 1 ? 'none' : 'translateX(' + ((1 - q) * 101).toFixed(3) + '%)';
+    c.dev.style.setProperty('--tx', (left - home).toFixed(1) + 'px');
+  }
+  /* 01 under 02: on when 01 fits the screen on a desktop; --cov is how much of the screen 02 covers */
+  var cover = document.querySelector('.cover'), c01 = cover.querySelector('.w-dealer'), c02 = cover.querySelector('.ch.sx'), d01 = [c01.querySelector('.d-top'), c01.querySelector('.d-facts')];
+  function coverOn() { cover.classList.toggle('cov-on', !RM && !mob.matches && c01.querySelector('.stage').offsetHeight <= innerHeight + 1); }
+  function coverFrame() {
+    if (!cover.classList.contains('cov-on')) { c01.style.removeProperty('--cov'); d01.forEach(function (e) { e.style.opacity = ''; }); return; }
+    var k = clamp((innerHeight - c02.getBoundingClientRect().top) / innerHeight, 0, 1);
+    c01.style.setProperty('--cov', k.toFixed(3));
+    var o = clamp(1 - k * 1.6, 0, 1); d01.forEach(function (e) { e.style.opacity = o >= 1 ? '' : o.toFixed(3); });
+  }
   var close = document.querySelector('.fp-close'), closeV = close.querySelector('video'), closeL = [].slice.call(close.children);
   function src(v) { if (RM) return; var m = mob.matches && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (v.dataset.live !== m) { v.dataset.live = m; v.src = m; v.preload = 'auto'; } }
-  function play(v, from0) { if (RM) return; src(v); if (from0 && v.currentTime > 0.05) v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function play(v, from0) { if (RM || v.dataset.held) return; src(v); if (from0 && v.currentTime > 0.05) v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function stop(v) { if (!v.paused) v.pause(); }
 
   /* no solid header on this page (Alex, 2026-12-22: "uberi sploshnoj header"): layers pass under the open menu, nothing is cut at its line */
   function clipAt(list) {
     list.forEach(function (k) { if (k.style.clipPath) k.style.clipPath = ''; }); return;
   }
-  /* words never sit on the menu's words: they fade out over the last 64 px before the header's foot; pictures pass under */
-  var WORDS = [].slice.call(document.querySelectorAll('.fp .lab, .fp h1, .fp h2, .fp .w-lede, .fp .w-facts, .fp .ln, .fp .cap .t3'));
+  /* words never sit on the menu's words: they fade out over the 64 px before they reach the header's foot (+8) and are
+     gone inside the header band; the Kit's specimens (faces, palette bands, the client's buttons and dropdown) go the same way */
+  var WORDS = [].slice.call(document.querySelectorAll('.fp .lab, .fp h1, .fp h2, .fp .d-lead, .fp .d-facts > div, .fp .ln, .fp .cap .t3, .fp .sm-n, .fp .sm-tb, .fp .sm-hint, .fp .sm-more, .fp .c-kit .face, .fp .c-kit .pal li, .fp .c-kit .k-btn, .fp .c-kit .k-dd .tg, .fp .c-kit .k-dd li'));
   function fadeWords() {
     WORDS.forEach(function (k) {
       var r = k.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight) return;
-      var f = clamp((r.top - (HDR - 24)) / 64, 0, 1), want = f >= 1 ? '' : 'opacity(' + f.toFixed(3) + ')';
+      var f = clamp((r.top - (HDR + 8)) / 64, 0, 1), want = f >= 1 ? '' : 'opacity(' + f.toFixed(3) + ')', vis = f <= 0 ? 'hidden' : '';
       if (k.style.filter !== want) k.style.filter = want;
+      if (k.style.visibility !== vis) k.style.visibility = vis;
     });
   }
 
@@ -717,11 +972,11 @@ html.rm .ch.w { height: auto; }
       // the cut: one straight edit at the hold's mark, and back on the way up
       if (c.sig && !RM) {
         var cut = p >= c.cutAt;
-        if (cut !== c.cut) { c.cut = cut; c.el.classList.toggle('cut', cut); if (cut) c.vids.forEach(function (v) { play(v, true); }); else c.vids.forEach(stop); }
+        if (cut !== c.cut) { c.cut = cut; c.el.classList.toggle('cut', cut); if (cut && vis) c.vids.forEach(function (v) { play(v, true); }); else if (!cut) c.vids.forEach(stop); }
       }
-      // 02: the home travels its whole height while the frame holds (8 % in, 8 % out)
-      // 07 (phone): one form at a time, the scroll changes it in place
-      if (c.el.classList.contains('c-forms')) c.el.classList.toggle('second', mob.matches && p > 0.5);
+      if (c.setAt >= 0 && !RM) c.el.classList.toggle('set', p >= c.setAt);
+      if (c.setAt >= 0 && !RM) c.el.classList.toggle('out', r.bottom < vh - 0.5);
+      if (c.push) push(c, p);
       // films and recordings play only on screen
       if (vis !== c.vis) { c.vis = vis;
         if (vis) { c.vids.forEach(function (v) { src(v); }); if (!c.sig || c.cut) c.vids.forEach(function (v) { play(v); }); }
@@ -731,16 +986,23 @@ html.rm .ch.w { height: auto; }
       // fetch a chapter's media only within one screen of the viewport
       if (r.top < vh * 2 && r.bottom > -vh) c.vids.forEach(function (v) { if (!RM) src(v); });
     });
-    fadeWords();
+    fadeWords(); coverFrame();
     var cr = close.getBoundingClientRect(), cvis = cr.top < vh && cr.bottom > 0;
     if (cr.top < vh * 2) src(closeV);
     if (cvis) { play(closeV); clipAt(closeL); } else stop(closeV);
-    if (cr.top < vh * 0.5) cur = 11;
-    // the rail stands on the ground; over the two full-screen films (the hero and the peak after its cut) it steps aside
-    var race = CH.filter(function (c) { return c.el.classList.contains('c-race'); })[0];
-    // and on a very short window, where 09 Kit flows at the frame's full width, it steps aside there too
-    var show = cur >= 1 && cur <= 10 && !(cur === 7 && race.cut && !mob.matches) && !(cur === 10 && shortKit.matches);
-    rail.hidden = !show; if (cur >= 1 && cur <= 10) railN.textContent = (cur < 10 ? '0' : '') + cur;
+    if (cr.top < vh * 0.5) cur = 13;
+    // the rail stands on the ground. It steps aside wherever a light full-bleed layer or the site map's sheet would lie
+    // under it: 04 until its panel is in, 06 until its film has given way (and both again as they leave), the 07 film and
+    // the close as soon as they reach its box, the sheet when it comes within --s-7 of it; and on a very short window,
+    // where 11 Kit flows at the frame's full width
+    var raceF = document.querySelector('.c-race .filmbox');
+    var rr = rail.getBoundingClientRect(), hit = function (b, pad) { return b.top < rr.bottom + pad && b.bottom > rr.top - pad && b.left < rr.right + pad && b.right > rr.left - pad; };
+    var film = CH.filter(function (c) { return c.n === cur && c.setAt >= 0; })[0];
+    var onFilm = !!film && !mob.matches && (film.push ? film.q < 0.97 : (!film.el.classList.contains('set') || film.el.classList.contains('out')));
+    var onSheet = cur === 12 && !mob.matches && hit(mapSheet.getBoundingClientRect(), 32);
+    var show = cur >= 1 && cur <= 12 && !hit(cr, 16) && !(!mob.matches && hit(raceF.getBoundingClientRect(), 16)) && !onFilm && !onSheet && !(cur === 11 && shortKit.matches);
+    rail.hidden = !show; if (cur >= 1 && cur <= 12) railN.textContent = (cur < 10 ? '0' : '') + cur;
+    drawMap();
   }
 
 
@@ -779,23 +1041,145 @@ html.rm .ch.w { height: auto; }
     addEventListener('resize', function () { x += 0.01; go(); });
     go();
   })();
-  // 08: the photograph and the title follow the album on the tablet
-  var own = document.querySelector('.c-owners'), ownV = own.querySelector('video');
-  ownV.addEventListener('timeupdate', function () { own.classList.toggle('second', ownV.duration ? ownV.currentTime / ownV.duration > 0.5 : false); });
+  /* P5: a click on a recording pauses it, a second click plays it on; a paused one is left paused by the scroll */
+  document.querySelectorAll('video[data-p5]').forEach(function (v) {
+    v.addEventListener('click', function () { if (v.paused) { v.dataset.held = ''; var q = v.play(); if (q && q.catch) q.catch(function () {}); } else { v.dataset.held = '1'; v.pause(); } });
+  });
+
+  /* 12: the site map. The connectors are drawn from the boxes as they are laid out (after the fonts, on every resize):
+     on a desktop the trunk runs out of Home across the columns and one spine runs down each column's left edge, with a short
+     horizontal into each box's edge; on a phone one spine runs down from Home into each group, and each group's spine into
+     its pages. Orthogonal only, no marks on the lines. */
+  var map = document.querySelector('.sm'), mapSvg = map.querySelector('.sm-svg'), mapSheet = map.querySelector('.sm-sheet'), mapIn = map.querySelector('.sm-in');
+  var mapState = { drawn: false, w: 0 };
+  function buildMap() {
+    var sr = mapSheet.getBoundingClientRect(), W = sr.width, H = sr.height, d = [];
+    if (!W) return;
+    function R(el) { var r = el.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, cx: (r.left + r.right) / 2 - sr.left, cy: (r.top + r.bottom) / 2 - sr.top }; }
+    function P(str, wait, dur, y) { d.push('<path pathLength="1" d="' + str + '" data-y="' + Math.round(y || 0) + '" style="--w:' + wait.toFixed(2) + 's;--d:' + dur.toFixed(2) + 's"/>'); }
+    var px = function (v) { return Math.round(v) + 0.5; };
+    var home = R(map.querySelector('.sm-home')), groups = [].slice.call(map.querySelectorAll('.sm-g'));
+    var nodeWait = [];
+    if (!mob.matches) {
+      var cols = groups.map(function (g) { return { g: g, x: px(g.getBoundingClientRect().left - sr.left), b: g.getBoundingClientRect().bottom - sr.top, gn: R(g.querySelector('.sm-gn')), ps: [].slice.call(g.querySelectorAll('.sm-p > .sm-n')).map(R) }; });
+      // the columns in rows (eight in one, or two rows of four on a narrower sheet): one trunk per row, the second row fed
+      // by a bus down the sheet's left margin
+      var rows = [];
+      cols.forEach(function (c) { var row = rows.filter(function (r) { return Math.abs(r[0].gn.t - c.gn.t) < 4; })[0]; if (row) row.push(c); else rows.push([c]); });
+      var xL = px(16), prevB = home.b, ty0 = 0;
+      rows.forEach(function (row, ri) {
+        var ty = px((prevB + Math.min.apply(null, row.map(function (c) { return c.gn.t; }))) / 2), last = row[row.length - 1].x, w0 = ri * 0.6;
+        if (ri === 0) {
+          ty0 = ty;
+          P('M' + px(home.cx) + ' ' + px(home.b) + 'V' + ty, 0.3, 0.12);
+          P('M' + px(home.cx) + ' ' + ty + 'H' + (rows.length > 1 ? xL : row[0].x), 0.42, 0.38);
+          P('M' + px(home.cx) + ' ' + ty + 'H' + last, 0.42, 0.38);
+        } else {
+          P('M' + xL + ' ' + ty0 + 'V' + ty + 'H' + last, 0.42 + w0, 0.5);
+        }
+        row.forEach(function (c) { c.ty = ty; c.w0 = w0; });
+        prevB = Math.max.apply(null, row.map(function (c) { return c.b; }));
+      });
+      cols.forEach(function (c, i) {
+        var ty = c.ty, w = 0.8 + c.w0 + i * 0.08, c2 = [].slice.call(c.g.querySelectorAll('.sm-p.c2')), main = [c.gn], sub = [];
+        if (c2.length && c2[0].getBoundingClientRect().left - c.g.getBoundingClientRect().left < 40) c2 = [];   // one column: no second spine
+        [].slice.call(c.g.querySelectorAll('.sm-p > .sm-n')).forEach(function (n, k) { (c2.length && n.parentNode.classList.contains('c2') ? sub : main).push(c.ps[k]); });
+        var bot = px(main[main.length - 1].cy), at = function (y) { return w + 0.4 * (y - ty) / Math.max(1, bot - ty); };
+        P('M' + c.x + ' ' + ty + 'V' + bot, w, 0.4);
+        main.forEach(function (n) { P('M' + c.x + ' ' + px(n.cy) + 'H' + px(n.l), at(n.cy), 0.06); });
+        if (sub.length) {   // out of the main spine in the air above the first model, across, then down the second sub-column
+          var sx2 = px(c2[0].getBoundingClientRect().left - sr.left), firstM = R(c.g.querySelector('.sm-p.m > .sm-n')), prev = R(c.g.querySelector('.sm-ps2 > :first-child > .sm-n'));
+          var y0 = px((prev.b + firstM.t) / 2);
+          P('M' + c.x + ' ' + y0 + 'H' + sx2 + 'V' + px(sub[sub.length - 1].cy), at(y0), 0.3);
+          sub.forEach(function (n) { P('M' + sx2 + ' ' + px(n.cy) + 'H' + px(n.l), at(n.cy) + 0.1, 0.06); });
+        }
+        nodeWait.push({ g: c.g, w: w });
+      });
+    } else {
+      var sx = px(home.l + 16), gns = groups.map(function (g) { return R(g.querySelector('.sm-gn')); });
+      // one stretch of the main spine per group, so each group's lines draw as the group scrolls in
+      var y0 = home.b;
+      groups.forEach(function (g, i) {
+        var gn = gns[i], ps = [].slice.call(g.querySelectorAll('.sm-p > .sm-n')).filter(function (n) { return n.getClientRects().length; }).map(R);
+        P('M' + sx + ' ' + px(y0) + 'V' + px(gn.cy) + 'H' + px(gn.l), 0, 0.35, gn.t); y0 = gn.cy;
+        if (!ps.length) return;
+        var gx = px(gn.l + 16);
+        P('M' + gx + ' ' + px(gn.b) + 'V' + px(ps[ps.length - 1].cy), 0.3, 0.5, gn.t);
+        ps.forEach(function (n, k) { P('M' + gx + ' ' + px(n.cy) + 'H' + px(n.l), 0.3 + 0.5 * (k + 1) / ps.length, 0.06, gn.t); });
+      });
+    }
+    mapSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); mapSvg.innerHTML = d.join('');
+    // a rebuild (a fold opened, a resize) keeps the lines already drawn: they are set at once, before any style is computed
+    if (mob.matches && map.classList.contains('drawp')) { var top0 = sr.top, lim0 = innerHeight * 0.85; mapSvg.querySelectorAll('path').forEach(function (p) { if (top0 + +p.dataset.y < lim0) p.classList.add('on'); }); }
+    // the nodes appear as their spine passes
+    map.querySelector('.sm-home').style.setProperty('--w', '0.15s');
+    nodeWait.forEach(function (o) {
+      var items = [].slice.call(o.g.querySelectorAll('.sm-n, .sm-sq')), n = items.length;
+      items.forEach(function (el, k) { el.style.setProperty('--w', (o.w + 0.4 * (k / Math.max(1, n - 1))).toFixed(2) + 's'); });
+    });
+    // the sheet holds one screen where it fits (pinned, centred under the header); otherwise it is read as the page flows
+    if (!mob.matches) {
+      var hh = mapIn.offsetHeight; map.style.setProperty('--smh', hh + 'px');
+      map.classList.toggle('fit', hh <= innerHeight - HDR - 2 * 24);
+    }
+  }
+  function drawMap() {
+    if (mob.matches) {   // a phone: each group draws as it scrolls in
+      if (RM) return;
+      var top = mapSheet.getBoundingClientRect().top, lim = innerHeight * 0.85;
+      if (top > lim) return;
+      map.classList.add('drawp', 'reds'); map.querySelector('.sm-root > li').classList.add('in');
+      mapSvg.querySelectorAll('path:not(.on)').forEach(function (p) { if (top + +p.dataset.y < lim) p.classList.add('on'); });
+      map.querySelectorAll('.sm-g:not(.in)').forEach(function (g) { if (g.getBoundingClientRect().top < lim) g.classList.add('in'); });
+      return;
+    }
+    if (mapState.drawn) return;
+    var r = map.getBoundingClientRect();
+    if (r.top < innerHeight * 0.6 && r.bottom > 0) {
+      mapState.drawn = true; map.classList.add('drawn');
+      setTimeout(function () { map.classList.add('reds'); }, RM ? 0 : 1700);
+    }
+  }
+  /* a collection square names its page in the line under its column */
+  map.querySelectorAll('.sq').forEach(function (q) {
+    var hint = q.closest('.sm-g').querySelector('.sm-hint');
+    function on() { hint.textContent = q.getAttribute('aria-label'); } function off() { hint.textContent = ''; }
+    q.addEventListener('mouseenter', on); q.addEventListener('focus', on); q.addEventListener('mouseleave', off); q.addEventListener('blur', off);
+  });
+  if (RM) { map.classList.add('drawn', 'reds'); mapState.drawn = true; }
+  /* the phone tree: the pages this case shows stay open, the rest of each group folds behind one button (CSS folds them
+     only under 992 px, so the desktop sheet is untouched) */
+  map.querySelectorAll('.sm-g').forEach(function (g, gi) {
+    var ul = g.querySelector(':scope > .sm-ps'), fold = [].slice.call(ul.children).filter(function (li) { return !li.querySelector('.is-red'); });
+    if (!fold.length) return;
+    fold.forEach(function (li) { li.classList.add('fold'); });
+    ul.id = 'sm-ps-' + gi;
+    var b = document.createElement('button'), n = fold.length, word = n === 1 ? ' page' : ' pages';
+    b.type = 'button'; b.className = 'sm-more'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', ul.id);
+    b.textContent = '+' + n + word;
+    b.addEventListener('click', function () {
+      var open = g.classList.toggle('open');
+      b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide ' + n + word : '+' + n + word;
+      buildMap(); frame();
+    });
+    ul.parentNode.insertBefore(b, ul.nextSibling);
+    WORDS.push(b);
+  });
 
   rail.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var k = clamp(cur + +b.dataset.go, 0, 10), t = CH.filter(function (c) { return c.n === k; })[0].el;
+    var k = clamp(cur + +b.dataset.go, 0, 12), t = CH.filter(function (c) { return c.n === k; })[0].el;
     // land on the settled hold of the chapter (its pin stop), not on its first pixel
-    var y = t.getBoundingClientRect().top + scrollY + (t.classList.contains('sig') ? (t.offsetHeight - innerHeight) * (parseFloat(t.dataset.cut) + 0.1) : innerHeight * 0.1);
+    var mark = t.dataset.rail || t.dataset.set || t.dataset.cut, run = t.offsetHeight - innerHeight,
+        y = t.getBoundingClientRect().top + scrollY + (t.dataset.rail ? run * parseFloat(t.dataset.rail) : mark ? run * (parseFloat(mark) + 0.1) : innerHeight * 0.1);
     if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   });
 
   var foot = document.querySelector('.foot');
-  function layout() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); pickMedia(); measure(); CH.forEach(function (c) { c.vids.forEach(function (v) { if (v.dataset.live) { var want = mob.matches && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (want !== v.dataset.live) { v.dataset.live = ''; if (c.vis) src(v); } } }); }); frame(); }
+  function layout() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); pickMedia(); measure(); coverOn(); buildMap(); CH.forEach(function (c) { c.vids.forEach(function (v) { if (v.dataset.live) { var want = mob.matches && v.dataset.srcM ? v.dataset.srcM : v.dataset.src; if (want !== v.dataset.live) { v.dataset.live = ''; if (c.vis) src(v); } } }); }); frame(); }
   layout();
   if (RM) { // reduced motion: every chapter settled and still, posters only
-    CH.forEach(function (c) { c.el.classList.add('on'); if (c.sig) c.el.classList.add('cut'); });
+    CH.forEach(function (c) { c.el.classList.add('on'); if (c.sig) c.el.classList.add('cut'); if (c.setAt >= 0) c.el.classList.add('set'); });
   }
   addEventListener('resize', layout);
   if (document.fonts) document.fonts.ready.then(layout);
