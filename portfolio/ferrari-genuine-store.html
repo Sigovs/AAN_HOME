@@ -109,7 +109,7 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 
 /* ---------- 01 store: Ferrari's specification block ---------- */
 .fs--spec .fs-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); align-content: start; }
-.spec-lede { margin: 0; font: 300 clamp(24px, 2.3vw, 34px)/1.25 var(--fs); color: var(--tx1); max-width: 18em; }
+.spec-lede { margin: 0; font: 300 clamp(24px, 2.3vw, 34px)/1.3 var(--fs); color: var(--tx1); max-width: 18em; }
 .spec-tab { margin: 0; border-top: 1px solid var(--edge); display: grid; grid-auto-rows: 1fr; height: var(--FH); }
 .spec-tab div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); column-gap: var(--s-5); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--edge); }
 .spec-tab dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx3); }
@@ -117,13 +117,14 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 
 /* ---------- 02 home: the whole page travels inside the frame ---------- */
 .strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+.dev img.strip { height: auto; object-fit: fill; }   /* outranks .dev img (height 100%, cover), so the page keeps its own height and travels */
 .dev--desk:has(.strip), .scr:has(.strip) { position: relative; background: #fff; }
 
 /* ---------- 06 the peak: the red is spent once ---------- */
 .fs--peak { --len: 140svh; }
 .fs--peak .fs-stage { transition: none; }
 .fs--peak.is-red .fs-stage { background: var(--r6); }
-.fs--peak.is-red { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, .92); --edge: rgba(255, 255, 255, .3); }
+.fs--peak.is-red { --tx3: #fff; --tx2: #fff; --edge: rgba(255, 255, 255, .3); }   /* solid white on Red 600: 4.87:1 (.86 / .92 measured 3.92 / 4.31) */
 .fs--peak .fs-box { --pk: 1; }
 
 /* ---------- 07 checkout: the desktop and the phone on one foot line ---------- */
@@ -144,7 +145,7 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 .kit-type b { font: 400 clamp(40px, 4.4vw, 72px)/1 var(--fs); color: var(--tx1); }
 .kit-type span { font: var(--t-label-w) var(--t-label)/1.2 var(--font-text); color: var(--tx3); text-align: right; }
 .kit-pal { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge); }
-.kit-pal div { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); font: var(--t-label-w) var(--t-label)/1.25 var(--font-text); }
+.kit-pal div { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); font: var(--t-label-w) var(--t-label)/1.3 var(--font-text); }
 .kit-pal div span:last-child { text-align: right; }
 .kit-cmp { flex: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; row-gap: var(--s-4); min-height: 0; }
 .kit-cmp img { display: block; max-width: 100%; height: auto; }
@@ -166,6 +167,13 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 .back { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame); border-radius: var(--radius);
   text-decoration: none; font: 600 var(--t-small)/1 var(--font-text); color: #fff; background: rgba(24, 24, 24, .35); transition: background .3s, color .3s; }
 .back:hover { background: #fff; color: var(--g9); }
+/* phones and short windows: the next case stands higher on the film, over the lit ceiling and the glare; the foot band
+   holds its depth up past the top of the words, then fades (measured: "Next case" 1.2:1 at 430 x 932 without it) */
+@media (max-width: 720px), (max-height: 759px) {
+  .close::after { height: calc(var(--foot-h, 72px) + var(--s-7) + var(--ci-h, 160px) + 168px);
+    background: linear-gradient(to top, rgba(24, 24, 24, .9), rgba(24, 24, 24, .72) var(--foot-h, 72px),
+      rgba(24, 24, 24, .72) calc(var(--foot-h, 72px) + var(--s-7) + var(--ci-h, 160px) + 8px), rgba(24, 24, 24, 0)); }
+}
 .fgs-body .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
 
 /* ---------- the chapter rail: AAN chrome, in the margin outside the frame ---------- */
@@ -190,6 +198,14 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 
 @media (max-width: 1100px) { .rail { display: none; } }
 @media (max-height: 820px) and (min-width: 721px) { :root { --cap: 16px; } }
+/* short windows: a two-line title still clears the foot of the screen (unchanged from 760 px of height up) */
+@media (max-height: 759px) and (min-width: 721px) { :root { --ct: clamp(24px, min(2.4vw, calc((100svh - 560px) * .2)), 36px); } }
+/* 721-1000: the one-line H1 fits the frame's width, and the facts table gives its values the room */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .fs--hero .fs-t { font-size: min(var(--t-h1), calc(var(--F) / 10.7)); }
+  .spec-tab div { grid-template-columns: minmax(0, 4.5em) minmax(0, 1fr); column-gap: var(--s-4); }
+  .spec-tab dd { overflow-wrap: anywhere; }
+}
 
 
 /* ---------- the phone: composed on its own ---------- */
@@ -199,7 +215,7 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
   .fs { --W: 212px; --avail: calc(100svh - var(--hdr) - var(--W) - 2 * var(--s-5));
     --FH: min(var(--avail), calc((100vw - 48px) * 2.085)); --F: calc(100vw - 48px);
     --top: calc(var(--hdr) + var(--s-5)); }
-  .fs-words { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+  .fs-words { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
   .fs-cap { grid-column: 1; grid-row: auto; max-width: none; font-size: 16px; }
   .fs-t { font-size: 24px; }
   .fs--hero { --W: calc(48px * .92 * 2 + 88px); }
@@ -209,8 +225,11 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
   .fs--phones .dev--phone { --dh: min(var(--FH), calc((var(--F) - var(--s-5)) / 2 / .4796)); }
   .fs--hero .fs-dev { justify-content: center; }
   .fs--hero .dev--phone { --dh: var(--FH); }
-  .fs--spec .fs { --W: 0px; }
   .fs--spec .fs-box { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-content: center; height: auto; top: calc(var(--hdr) + var(--s-6)); }
+  /* the facts run to their own length, so the label follows them in the flow instead of standing on a computed foot line */
+  .fs--spec .fs-box, .fs--spec .fs-words { position: relative; left: auto; top: auto; margin-inline: auto; }
+  .fs--spec .fs-box { margin-top: calc(var(--hdr) + var(--s-6)); }
+  .fs--spec .fs-words { margin-top: var(--s-5); }
   .spec-lede { font-size: 22px; }
   .spec-tab { height: auto; grid-auto-rows: auto; }
   .spec-tab div { grid-template-columns: minmax(0, 8em) minmax(0, 1fr); padding: var(--s-3) 0; }
@@ -229,7 +248,7 @@ html:not(.rm) .fs--hero .fs-dev, html:not(.rm) .fs--hero .fs-words > * { animati
 /* reduced motion: every layer in place, the films as posters, the peak already red */
 html.rm .fs-dev, html.rm .fs-words > * { transform: none !important; opacity: 1 !important; }
 html.rm .fs--peak .fs-stage { background: var(--r6); }
-html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, .92); }
+html.rm .fs--peak { --tx3: #fff; --tx2: #fff; --edge: rgba(255, 255, 255, .3); }
 </style>
 </head>
 <body class="pf-body fgs-body">
@@ -492,8 +511,9 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
   function hdr() { root.style.setProperty('--hdr', mast.getBoundingClientRect().height + 'px'); }
   hdr(); addEventListener('resize', hdr);
   var foot = document.querySelector('.foot');
-  function fh() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); }
-  fh(); addEventListener('resize', fh);
+  var closeIn = document.querySelector('.close-in');
+  function fh() { root.style.setProperty('--foot-h', foot.offsetHeight + 'px'); root.style.setProperty('--ci-h', closeIn.offsetHeight + 'px'); }
+  fh(); addEventListener('resize', fh); addEventListener('load', fh); if (document.fonts) document.fonts.ready.then(fh);
 
   /* films: loaded and played only while on screen; the phone gets its own crops; reduced motion keeps the posters */
   var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
@@ -529,6 +549,7 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     if (!pv.paused && !pv.ended) (pv.requestVideoFrameCallback ? pv.requestVideoFrameCallback(watch) : requestAnimationFrame(watch));
   }
   function peakStart() {
+    if (RM) return;                               /* reduced motion: the poster and the red ground, no film fetched or played */
     pv = peakVideo(); if (!pv || played) return; played = true; load(pv);
     pv.currentTime = 0; var p = pv.play(); if (p && p.catch) p.catch(function () {});
     pv.addEventListener('playing', watch, { once: true });
@@ -545,6 +566,7 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   });
 
+  function topIn(n, anc) { var y = 0; while (n && n !== anc) { y += n.offsetTop; n = n.offsetParent; } return y; }   /* layout top, transforms ignored */
   function frame() {
     var vh = innerHeight;
     secs.forEach(function (s) {
@@ -568,12 +590,18 @@ html.rm .fs--peak { --tx3: rgba(255, 255, 255, .86); --tx2: rgba(255, 255, 255, 
           var k = ease((t - .02 - lag) / .16);
           dy = (1 - k) * (d.offsetHeight + 8) - x * vh * .28; op = 1;
         } else if (s.hero) { dy = -x * vh * .32; op = 1; }
-        else { var a = ease((e - .35 - lag) / .55); dy = (1 - a) * vh * .22 - x * vh * .3; op = .0 + a; }
+        else { var a = ease((e - .35 - lag) / Math.min(.55, .65 - lag)); dy = (1 - a) * vh * .22 - x * vh * .3; op = .0 + a; }   /* the last column lands by the hold too */
         d.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)'; d.style.opacity = op.toFixed(3);
       });
+      /* leaving, the words rise faster than what stands above them: each is gone before it reaches the frame's foot line
+         (a film ground holds still on that line; a device leaves at .28-.32 of the screen) */
+      var film = s.el.classList.contains('fs--film'), obs = film ? 0 : s.shutter && !phone.matches ? .28 : .3;
+      var stage = s.el.querySelector('.fs-stage'), box = s.el.querySelector('.fs-box');
       s.words.forEach(function (w, i) {
         var a = s.shutter && !phone.matches ? ease((t - .16 - i * .05) / .12) : s.hero ? 1 : ease((e - .6 - i * .08) / .4);
-        dy = (1 - a) * 28 - x * vh * (.55 - i * .05); op = a * (1 - clamp(x * 2.2));
+        var sp = .55 - i * .05, xf = 1 / 2.2;
+        if (x > 0 && sp > obs) xf = Math.min(xf, Math.max(0, topIn(w, stage) - topIn(box, stage) - box.offsetHeight - 4) / (vh * (sp - obs)));
+        dy = (1 - a) * 28 - x * vh * sp; op = a * (1 - clamp(xf > 0 ? x / xf : 1));
         w.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)'; w.style.opacity = op.toFixed(3);
       });
     });
