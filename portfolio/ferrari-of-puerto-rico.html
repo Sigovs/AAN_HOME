@@ -343,9 +343,8 @@ html.rm .ch { height: 100svh; }
 .w-home .stage > .w-col { position: relative; }
 .w-col { width: min(464px, 32vw); margin: 0 auto; display: grid; gap: var(--s-4); }
 .w-h2 { font: 500 clamp(26px, min(2.55vw, 4.4vh), 44px)/1.12 var(--fer); text-transform: none; white-space: nowrap; }
-/* the home page scrolls inside its window only while the pointer is on it (Alex, 2026-12-22); elsewhere the wheel moves the case page */
-.w-tall { margin-top: var(--s-6); position: relative; height: max(420px, calc(100svh - var(--hdr) - 2 * var(--s-8))); overflow-y: auto; overflow-x: hidden; overscroll-behavior: auto; scrollbar-width: none; border-radius: 10px; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
-.w-tall::-webkit-scrollbar { display: none; }
+/* the whole home page at once, top to footer, no scroll inside (Alex, 2026-12-22: "ostavim stranicu celikom") */
+.w-tall { margin-top: var(--s-6); position: relative; border-radius: 10px; overflow: hidden; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
 .w-strip { width: 100%; height: auto; display: block; }
 
 html.rm .w-strip { transform: none !important; }
@@ -371,7 +370,7 @@ html.rm .ch.w { height: auto; }
   .w-lede { font-size: 17px; }
   .w-col { width: auto; margin: 0 var(--s-5); }
   .w-h2 { white-space: normal; }
-  .w-tall { width: min(100%, 360px); justify-self: center; height: max(420px, calc(100svh - var(--hdr) - 2 * var(--s-6))); }
+  .w-tall { width: min(100%, 360px); justify-self: center; }
 }
 </style>
 </head>
@@ -450,7 +449,7 @@ html.rm .ch.w { height: auto; }
       <div class="w-col">
         <p class="lab lay" style="--i: 1">02 / Home</p>
         <h2 class="w-h2 lay" style="--i: 0" id="fp-home">Welcome to Ferrari<br>of Puerto Rico</h2>
-        <div class="w-tall lay" style="--i: 2" data-lenis-prevent tabindex="0" aria-label="The home page, scroll inside to read it"><img class="w-strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
+        <div class="w-tall lay" style="--i: 2"><img class="w-strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
       </div>
     </div>
   </section>
