@@ -343,8 +343,10 @@ html.rm .ch { height: 100svh; }
 .w-home .stage > .w-col { position: relative; }
 .w-col { width: min(464px, 32vw); margin: 0 auto; display: grid; gap: var(--s-4); }
 .w-h2 { font: 500 clamp(26px, min(2.55vw, 4.4vh), 44px)/1.12 var(--fer); text-transform: none; white-space: nowrap; }
-.w-tall { margin-top: var(--s-6); position: relative; height: calc(155svh); overflow: hidden; border-radius: 10px; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
-.w-strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
+/* the home page scrolls inside its window only while the pointer is on it (Alex, 2026-12-22); elsewhere the wheel moves the case page */
+.w-tall { margin-top: var(--s-6); position: relative; height: max(420px, calc(100svh - var(--hdr) - 2 * var(--s-8))); overflow-y: auto; overflow-x: hidden; overscroll-behavior: auto; scrollbar-width: none; border-radius: 10px; background: #0f0f0f; box-shadow: 0 0 0 1px var(--line-rule); }
+.w-tall::-webkit-scrollbar { display: none; }
+.w-strip { width: 100%; height: auto; display: block; }
 
 html.rm .w-strip { transform: none !important; }
 @media (min-width: 992px) { .w-facts dd { white-space: nowrap; } }
@@ -361,7 +363,7 @@ html.rm .ch.w { height: auto; }
   .w-lede { font-size: 17px; }
   .w-col { width: auto; margin: 0 var(--s-5); }
   .w-h2 { white-space: normal; }
-  .w-tall { width: min(100%, 360px); justify-self: center; height: 120svh; }
+  .w-tall { width: min(100%, 360px); justify-self: center; height: max(420px, calc(100svh - var(--hdr) - 2 * var(--s-6))); }
 }
 </style>
 </head>
@@ -440,7 +442,7 @@ html.rm .ch.w { height: auto; }
       <div class="w-col">
         <p class="lab lay" style="--i: 1">02 / Home</p>
         <h2 class="w-h2 lay" style="--i: 0" id="fp-home">Welcome to Ferrari<br>of Puerto Rico</h2>
-        <div class="w-tall lay" style="--i: 2"><img class="w-strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
+        <div class="w-tall lay" style="--i: 2" data-lenis-prevent tabindex="0" aria-label="The home page, scroll inside to read it"><img class="w-strip" src="media/case/ferrari-of-puerto-rico/tall-home.webp" data-src-m="media/case/ferrari-of-puerto-rico/tall-home-phone.jpg" alt="The whole Ferrari of Puerto Rico home page, top to footer" width="1440" height="8335" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -629,10 +631,14 @@ html.rm .ch.w { height: auto; }
   /* no solid header on this page (Alex, 2026-12-22: "uberi sploshnoj header"): layers pass under the open menu, nothing is cut at its line */
   function clipAt(list) {
     list.forEach(function (k) { if (k.style.clipPath) k.style.clipPath = ''; }); return;
-    list.forEach(function (k) {
-      var t = HDR - k.getBoundingClientRect().top;
-      var want = t > 0 ? 'inset(' + t.toFixed(1) + 'px -8px -8px -8px)' : '';
-      if (k.style.clipPath !== want) k.style.clipPath = want;
+  }
+  /* words never sit on the menu's words: they fade out over the last 64 px before the header's foot; pictures pass under */
+  var WORDS = [].slice.call(document.querySelectorAll('.fp .lab, .fp h1, .fp h2, .fp .w-lede, .fp .w-facts, .fp .ln, .fp .cap .t3'));
+  function fadeWords() {
+    WORDS.forEach(function (k) {
+      var r = k.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight) return;
+      var f = clamp((r.top - (HDR - 24)) / 64, 0, 1), want = f >= 1 ? '' : 'opacity(' + f.toFixed(3) + ')';
+      if (k.style.filter !== want) k.style.filter = want;
     });
   }
 
@@ -667,13 +673,6 @@ html.rm .ch.w { height: auto; }
         if (cut !== c.cut) { c.cut = cut; c.el.classList.toggle('cut', cut); if (cut) c.vids.forEach(function (v) { play(v, true); }); else c.vids.forEach(stop); }
       }
       // 02: the home travels its whole height while the frame holds (8 % in, 8 % out)
-      if (c.el.classList.contains('w-home') && !RM) {
-        // the tall column passes the screen; the page inside runs from its top to its footer meanwhile
-        var img = c.el.querySelector('.w-strip'), box = img.parentElement, br = box.getBoundingClientRect();
-        var travel = Math.max(0, img.offsetHeight - box.clientHeight);
-        var q = clamp((vh * 0.85 - br.top) / Math.max(1, br.height - vh * 0.55), 0, 1);
-        img.style.transform = 'translate3d(0,' + (-travel * q).toFixed(1) + 'px,0)';
-      }
       // 07 (phone): one form at a time, the scroll changes it in place
       if (c.el.classList.contains('c-forms')) c.el.classList.toggle('second', mob.matches && p > 0.5);
       // films and recordings play only on screen
@@ -685,6 +684,7 @@ html.rm .ch.w { height: auto; }
       // fetch a chapter's media only within one screen of the viewport
       if (r.top < vh * 2 && r.bottom > -vh) c.vids.forEach(function (v) { if (!RM) src(v); });
     });
+    fadeWords();
     var cr = close.getBoundingClientRect(), cvis = cr.top < vh && cr.bottom > 0;
     if (cr.top < vh * 2) src(closeV);
     if (cvis) { play(closeV); clipAt(closeL); } else stop(closeV);
