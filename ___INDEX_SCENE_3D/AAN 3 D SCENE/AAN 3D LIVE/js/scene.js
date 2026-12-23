@@ -9,6 +9,7 @@
 // URL switches: ?at=<s> a still at that time; ?leave=1 leave as soon as parked; ?flash=1 hold a flash; ?static=1
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/libs/meshopt_decoder.module.js';
 
 const Q = new URLSearchParams(location.search);
 // where media/ lives when the scene is loaded by a page outside this folder (index_v2_3d.html sets body data-root)
@@ -33,8 +34,12 @@ const HFOV = 73.74;                                     // the Cycles camera: 24
 // the view switcher: ?view=B..H loads that viewpoint's panorama (media/bake/views/B/...); A is the main one
 // the scroll page (scroll.html, body data-mode="scroll"): three shots A -> D -> F, the drive away scrubbed by the scroll
 const SCROLL = document.body.dataset.mode === 'scroll';
+// the home hero (index_v2.html, body data-mode="hero"): one screen, shot A only. The drive runs on its own clock (the
+// loop), the camera moves on its own (a slow push in, follows the car out). The page's first scroll is the SIGNAL that
+// sends the car (never a slider); the hero holds through a short pin stop, then goes up, and out of sight nothing is drawn
+const HERO = document.body.dataset.mode === 'hero';
 const DBG = !!Q.get('dbg');
-const VIEW = !SCROLL && /^[B-H]$/.test(Q.get('view') || '') ? Q.get('view') : 'A';
+const VIEW = !SCROLL && !HERO && /^[B-H]$/.test(Q.get('view') || '') ? Q.get('view') : 'A';
 const BAKE = VIEW === 'A' ? ROOT + 'media/bake/' : ROOT + 'media/bake/views/' + VIEW + '/';
 let AIM0 = B2T(-5.0, -5.0, 2.3);
 
@@ -131,7 +136,7 @@ const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateria
 bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
 
 // ---------- depth-only copy of the static geometry near the car ----------
-const gltfL = new GLTFLoader();
+const gltfL = new GLTFLoader(); gltfL.setMeshoptDecoder(MeshoptDecoder);
 gltfL.load(ROOT + 'media/bake/proxy.glb', function (g) {
   // without the floors (the ground is drawn on its own): then it also hides the car's mirror image where walls stand
   const m = new THREE.MeshBasicMaterial({ colorWrite: false });
@@ -236,12 +241,27 @@ const MAT = {
 };
 let envTex = null, carReady = false;
 const WHEEL_M = ['Wheel1A', 'Wheel2A', 'Wheel_metal', 'Wheel_Plastic', 'disc_s', 'disc_ma'];
-gltfL.load(ROOT + 'media/models/manthey_gt3rs.glb', function (gltf) {
+// the web car's attributes come quantized (normalized ints, KHR_mesh_quantization): back to plain floats before the
+// geometry is moved into the car's frame, or applyMatrix4 would clamp them to -1..1
+function toFloat(g) {
+  Object.keys(g.attributes).forEach(function (k) {
+    const a = g.attributes[k];
+    if (!a.isInterleavedBufferAttribute && a.array instanceof Float32Array && !a.normalized) return;
+    const n = a.count, s = a.itemSize, f = new Float32Array(n * s), get = ['getX', 'getY', 'getZ', 'getW'];
+    for (let i = 0; i < n; i++) for (let j = 0; j < s; j++) f[i * s + j] = a[get[j]](i);
+    g.setAttribute(k, new THREE.BufferAttribute(f, s));
+  });
+  return g;
+}
+// the car for the web (2026-12-23): the same model through gltf-transform (dedup, prune, meshopt, WebP textures, weld,
+// a sub-millimetre simplify, no meshes joined: the code finds wheels, lamps and calipers by mesh). 47 MB -> 7 MB.
+// ?car=orig loads the original for comparison
+gltfL.load(ROOT + 'media/models/' + (Q.get('car') === 'orig' ? 'manthey_gt3rs.glb' : 'manthey_gt3rs_web.glb'), function (gltf) {
   const root = gltf.scene; root.updateMatrixWorld(true);
   const meshes = []; root.traverse(function (o) { if (o.isMesh) meshes.push(o); });
   const headPts = [], tailPts = [];
   meshes.forEach(function (o) {
-    const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.computeBoundingBox();
+    const g = toFloat(o.geometry.clone()); g.applyMatrix4(o.matrixWorld); g.computeBoundingBox();
     const c = g.boundingBox.getCenter(new THREE.Vector3());
     let mat = o.material; const mn = mat.name || '';
     if (mn.indexOf('Material.005') === 0) mat = MAT.livery;
@@ -553,13 +573,16 @@ const spSize = new Float32Array(SPN), spAlpha = new Float32Array(SPN);
 const spG = new THREE.BufferGeometry();
 spG.setAttribute('position', new THREE.BufferAttribute(SPR.pos, 3)); spG.setAttribute('aSize', new THREE.BufferAttribute(spSize, 1));
 spG.setAttribute('aAlpha', new THREE.BufferAttribute(spAlpha, 1)); spG.setAttribute('aKind', new THREE.BufferAttribute(SPR.kind, 1));
-const spU = { uScale: { value: 1 }, uTail: G.uTail, uBrake: G.uBrake, uLamp: G.uLamp, uFlash: U.uFlash };
+const spU = { uDrop: { value: HERO ? 1 : 0 }, uScale: { value: 1 }, uTail: G.uTail, uBrake: G.uBrake, uLamp: G.uLamp, uFlash: U.uFlash };
 const sprayPts = new THREE.Points(spG, new THREE.ShaderMaterial({
   uniforms: spU, transparent: true, depthWrite: false, toneMapped: false,
   vertexShader: [
-    'attribute float aSize, aAlpha, aKind; uniform float uScale; varying float vA, vKind; varying vec3 vW;',
+    'attribute float aSize, aAlpha, aKind; uniform float uScale, uDrop; varying float vA, vKind; varying vec3 vW;',
     'void main(){ vA = aAlpha; vKind = aKind; vW = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;',
-    '  gl_PointSize = clamp(aSize * uScale / -mv.z, 1.0, 256.0); if (aAlpha <= 0.0) gl_PointSize = 0.0; }'].join('\n'),
+    '  gl_PointSize = clamp(aSize * uScale / -mv.z, 1.0, 256.0);',
+    // the hero: the drops thrown off the tyres are fine beads of water, never flakes (Alex, 2026-12-23: "kak budto po snegu edet")
+    '  if (uDrop > 0.5 && aKind < 0.5) { gl_PointSize = clamp(gl_PointSize * 0.25, 1.0, 3.0); vA *= 0.6; }',
+    '  if (aAlpha <= 0.0) gl_PointSize = 0.0; }'].join('\n'),
   fragmentShader: [
     'uniform vec3 uTail[2]; uniform float uBrake, uLamp, uFlash; varying float vA, vKind; varying vec3 vW;',
     'void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;',
@@ -643,14 +666,15 @@ let svc = null;
 const SVC = { x: 999, next: 9999, beacons: [], hazards: [], hubs: [] };
 function buildService() {
   const glowT = lamps.head.length ? lamps.head[0].material.map : null;
-  gltfL.load(ROOT + 'media/models/tow_truck.glb', function (gltf) {
+  gltfL.load(ROOT + 'media/models/' + (Q.get('car') === 'orig' ? 'tow_truck.glb' : 'tow_truck_web.glb'),   // web copy: 8.5 -> 1.9 MB
+ function (gltf) {
     const root = gltf.scene; root.updateMatrixWorld(true);
     svc = new THREE.Group(); svc.visible = false; scene.add(svc);
     const meshes = []; root.traverse(function (o) { if (o.isMesh) meshes.push(o); });
     const mk = function (col, k) { return new THREE.MeshStandardMaterial({ color: 0x111111, emissive: col, emissiveIntensity: k }); };
     const headM = mk(0xfff1dc, 30), brakeM = mk(0xff1408, 5), blinkM = mk(0xff8a10, 0);
     meshes.forEach(function (o) {
-      const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.computeBoundingBox();
+      const g = toFloat(o.geometry.clone()); g.applyMatrix4(o.matrixWorld); g.computeBoundingBox();
       const nm = o.name; let mat = o.material, parent = svc;
       if (/_Headlights_UCB/.test(nm)) mat = headM;
       else if (/Brakelights|Taillights_Glass/.test(nm)) mat = brakeM;
@@ -677,11 +701,17 @@ function buildService() {
       const lens = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.32), mat); lens.position.set(0.75, 1.83, z); lens.layers.enable(REFL); svc.add(lens);
       SVC.beacons.push({ mat: mat, sp: glowT ? halo(0xff8410, 4.2, 0.75, 1.86, z) : null, ph: i % 2 ? 0.5 : 0 });
     }
-    SVC.beaconLight = new THREE.PointLight(0xff8a14, 0, 22, 1.6); SVC.beaconLight.position.set(0.75, 2.3, 0); SVC.beaconLight.layers.enable(REFL); svc.add(SVC.beaconLight);
+    SVC.beaconLight = new THREE.PointLight(0xff8a14, 0, 22, 1.6); SVC.beaconLight.position.set(999, -50, 0); SVC.beaconLight.layers.enable(REFL); scene.add(SVC.beaconLight);
+    // the beacon's light lives in the scene for good (at 0 while the truck is away): a light that came and went with the
+    // truck changed the scene's light count and recompiled every material the moment the truck appeared, a half-second
+    // freeze just as the car left the apron (Alex, 2026-12-23: "malen'kaja ostanovka ... kakoj-to bag")
     SVC.headM = headM; SVC.blinkM = blinkM;
     // the truck marks the stencil; the pit wall's wire mesh is drawn again only there, so the truck is behind it
     svc.traverse(function (o) { if (o.isMesh) { o.material.stencilWrite = true; o.material.stencilRef = 1; o.material.stencilFunc = THREE.AlwaysStencilFunc; o.material.stencilZPass = THREE.ReplaceStencilOp; } });
     if (envTex) applyEnv();
+    // compile the truck's materials now, out of sight, so its first appearance costs nothing
+    svc.visible = true; svc.position.set(SVC_X0, 0, SVC_Z); renderer.compile(scene, camera); svc.visible = false;
+    svc.traverse(function (o) { const m = o.material; if (!m) return; ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach(function (k) { if (m[k]) renderer.initTexture(m[k]); }); });
   }, undefined, function (e) { console.error('tow truck', e); });
 }
 // the wire mesh on the pit wall (Blender: x -242..46, y -23.78, z 1.2..3.45, 1800 x 14 cells), over the truck only
@@ -698,6 +728,7 @@ const meshFence = new THREE.Mesh(new THREE.PlaneGeometry(288, 2.25).translate(-9
 meshFence.position.z = 23.78; meshFence.renderOrder = 20; meshFence.frustumCulled = false; scene.add(meshFence);
 const SVC_Z = 26.4, SVC_V = 17, SVC_X0 = -170, SVC_X1 = 70;   // the track's near side by the pit wall (Blender y -26.4), 61 km/h towards the lens
 function service(dt) {
+  if (SVC.beaconLight) SVC.beaconLight.intensity = 0;   // dark unless the truck is out (set again below)
   if (!svc || REDUCED) return;
   if (SCROLL) {
     // the scroll's last shot: the tow truck comes up the track towards the lens, its place set by the scroll
@@ -720,7 +751,7 @@ function service(dt) {
   SVC.beacons.forEach(function (bk) { const k = on((st.t * 1.5 + bk.ph) % 1); sum += k; bk.mat.emissiveIntensity = 60 * k; if (bk.sp) { bk.sp.material.opacity = k; bk.sp.scale.setScalar(3.6 + 1.2 * k); } });
   const hz = ((st.t * 1.5) % 1) < 0.5 ? 1 : 0;
   SVC.blinkM.emissiveIntensity = 25 * hz; SVC.hazards.forEach(function (sp) { sp.material.opacity = 0.95 * hz; });
-  SVC.beaconLight.intensity = 60 * sum / 2;
+  SVC.beaconLight.intensity = 60 * sum / 2; SVC.beaconLight.position.set(svc.position.x + 0.75, 2.3, svc.position.z);
   G.uBeacon.value.set(SVC.x + 0.75, 1.8, SVC_Z, sum / 2);
   G.uSvc.value.set(SVC.x + 2.7, 0.87, SVC_Z, 1);
   if (Q.get('dbg') && Math.random() < 0.05) { const n = svc.position.clone().setY(0.8).project(camera); console.log('svc', SVC.x.toFixed(1), svc.visible, 'ndc', n.x.toFixed(2), n.y.toFixed(2), n.z.toFixed(3), 't', st.t.toFixed(2)); }
@@ -749,11 +780,18 @@ const P = function (x, y) { return B2T(x, y, 0); };
 const PARK = P(-3, -9);
 const EXIT = new Path([[P(0, 4.6), P(0, -1)], [P(0, -1), P(0, -4.6), P(-3, -5.4), PARK]]);
 const AWAY = new Path([[PARK, P(-3, -13), P(-6, -16.6), P(-11, -16.6)], [P(-11, -16.6), P(-400, -16.6)]]);
+// the hero's drive: out of the box and away down the lane in ONE run, no stop on the apron (Alex, 2026-12-23: "mashina
+// uezzhaet iz garazha bez ostanovki")
+// (Alex, 2026-12-23: "ochen' rezko daet v bok"): straight out of the box onto the apron, then ONE wide left arc (a quarter
+// circle of 12.6 m) into the lane, no sideways jog
+const THRU = new Path([[P(0, 4.6), P(0, -4)], [P(0, -4), P(0, -10.96), P(-5.64, -16.6), P(-12.6, -16.6)], [P(-12.6, -16.6), P(-400, -16.6)]]);
+const THRU_OUT = 12;   // m along it: off the apron, gone from the box
+function thruS(u) { u = Math.max(0, u); return 0.5 * 1.6 * u * u + 0.5 * 2.4 * Math.pow(Math.max(0, u - 3), 2); }
 function restToRest(u, a, d) { u = Math.min(1, Math.max(0, u)); const v = 1 / (1 - a / 2 - d / 2); if (u < a) return v * u * u / (2 * a); if (u < 1 - d) return v * (u - a / 2); return 1 - v * (1 - u) * (1 - u) / (2 * d); }
 const F_DOOR0 = 12, F_DOOR1 = 100, F_GO = 84, F_STOP = 196;
 const AT = Q.get('at') ? parseFloat(Q.get('at')) : -1;        // a still: run up to this time and hold
 const st = { s: 0, t: AT >= 0 ? Math.max(0, AT - 2) : parseFloat(Q.get('t') || '0'), leaveAt: -1, wantLeave: Q.get('leave') === '1', prev: null, spin: 0, steer: 0, v: 0, aL: 0, aY: 0, p: 0, pv: 0, r: 0, rv: 0 };
-if (REDUCED) st.t = 12;
+if (REDUCED) st.t = HERO ? 4.2 : 12;   // the hero's still: the door up, the car lit in the box
 // ---------- the loop (no scroll yet): out of the box, wait, away down the lane, the service car, fade, again ----------
 const WAIT = 4.0, CYCLE = 14.0;                          // s parked before it goes; s from going to the restart
 const fadeEl = document.getElementById('fade');
@@ -761,7 +799,51 @@ function resetCycle() {
   Object.assign(st, { t: 0, leaveAt: -1, prev: null, v: 0, aL: 0, aY: 0, p: 0, pv: 0, r: 0, rv: 0, steer: 0 });
   puffed = false; SVC.x = 999; SVC.next = 9999; wake.length = 0;
 }
+// THE HERO'S LOOP closes on its own first frame, no fade (Alex, 2026-12-23: "nenravitsja vikljuchenije v temnotu ... dolzhen
+// bitj loop polnocenij"): the car goes, box 12's door shuts behind it (H_SHUT), the camera comes back to the shut box,
+// and that is the start of the next turn: the door opens on the next car
+// the turn, about 22 s (art director, 2026-12-23): the door rises (0.5-4 s), the car rolls out and parks (3.5-8 s), it waits
+// idling in the rain (to 14 s), goes (14-17 s), the door comes down behind it (17-19 s), the shut box with its lamp
+// (19-22 s), and the door starts again: the first frame
+const H_SHUT = [3.0, 5.2], H_AGAIN = 8.0, H_WAIT = 5.4;   // s after it goes: the door shuts over this; the turn restarts here
+let heroFirst = true;
+// THE INTRO (Alex, 2026-12-23: "kamera pod'ezzhaet iz dal'nego rakursa, priletaet k etomu garazhu, v etot moment mashina
+// vyezzhaet"): the first turn opens looking far down the pit lane, wide and up into the storm, and over INTRO_S the camera
+// swings in and closes on box 12 as its door rises and the car rolls out. The scene comes up out of the dark inside that
+// move (no poster, no cut). The panorama is seen from one lens point, so this is a turn and a push in, not a flight
+// THE INTRO IS THE SCROLL (Alex, 2026-12-23: "intro nachat' so skrolla ... kamera sverhu, skrollim i podletaem k garazham,
+// skrollim dal'she, mashina uezzhaet iz garazha bez ostanovki"): at the top the camera looks down from up in the storm,
+// the first part of the pin stop brings it down and in to box 12 (ap 0..1), and as it lands the door rises and the car
+// drives out and away in one run on its own clock; the rest of the pin turns the camera after it down the lane (heroQ).
+// One lens point, so "from above" is a tilt down out of the sky and a push in, not a flight. Phones (no pin) play the
+// approach on a clock instead
+// THE CAR IS SEEN AT ONCE (Alex, 2026-12-23: "kogda zahodit chelovek on dazhe ne vidit mashiny"): the first frame already
+// holds box 12, a little wider and higher; its door rises by itself on arrival and the car waits inside with its lamps on
+// (H_READY); the scroll brings the camera in and sends it
+const H_READY = (F_GO - 3) / FPS;
+const INTRO_S = 5.2, INTRO_YAW = 5, INTRO_PITCH = -3, INTRO_FOV = 0.2, AP_LEN = 0.7, Q_LEN = 0.8, AP_GO = 0.55;
+const NOPIN = matchMedia('(max-width: 991px)');
+let ap = HERO && AT < 0 && !REDUCED ? 0 : 1, apClock = 0;    // the approach, 0 = up in the sky, 1 = on the box
+// THE FIRST TURN PLAYS BY ITSELF (Alex, 2026-12-23): on arrival the door opens and the car drives out and away on its
+// own; the camera comes back to the shut box, the door opens again and from then on the car waits for the scroll
+let heroGo = true, heroTurn = 0;                                // the car's clock runs (the door, the drive); turns so far
+// a turn after the first needs a NEW scroll gesture once the car is waiting (Alex: "vtoroj raz ona sama edet"): where the
+// page already stands does not count, so a page left scrolled from the first turn does not send it
+let heroNudge = -1, heroReadyAt = -1;
+if (HERO) ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+  addEventListener(ev, function (e) { if (ev !== 'keydown' || /^(ArrowDown|PageDown|Space| )$/.test(e.code || e.key)) heroNudge = performance.now(); }, { passive: true });
+});
 function loop() {
+  if (HERO) {
+    if (heroFirst) { if (!carReady) return; heroFirst = false; fadeEl.style.transition = 'opacity 1.6s ease-out'; } fadeEl.style.opacity = 0;
+    // the turn ends with the door shut behind the car; the next one starts once the camera is back on the box
+    if (st.leaveAt >= 0 && st.t - st.leaveAt > H_AGAIN && heroQ() < 0.3) {
+      Object.assign(st, { t: 0, leaveAt: -1, wantLeave: false, prev: null, v: 0, aL: 0, aY: 0, p: 0, pv: 0, r: 0, rv: 0, steer: 0 }); puffed = false; heroGo = false; heroTurn++;
+    }
+    if (!heroGo && st.t >= H_READY - 1e-3) { if (heroReadyAt < 0) heroReadyAt = performance.now(); if (heroNudge > heroReadyAt) heroGo = true; }
+    if (heroGo) heroReadyAt = -1;
+    return;
+  }
   if (SCROLL) { fadeEl.style.opacity = Math.max(0, 1 - st.t * 1.5); return; }
   if (st.leaveAt < 0) { fadeEl.style.opacity = Math.max(0, 1 - st.t * 1.5); return; }
   const u = st.t - st.leaveAt;
@@ -771,7 +853,7 @@ function loop() {
 
 // ---------- the mouse: drag to look round, wheel to zoom, double click to reset ----------
 const user = { yaw: 0, pitch: 0, zoom: 1, drag: null };
-if (SCROLL) {
+if (SCROLL || HERO) {
   canvas.style.touchAction = 'auto';
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { user.tx = (e.clientX / innerWidth - 0.5) * -3; user.ty = (e.clientY / innerHeight - 0.5) * -1.6; } });
 } else {
@@ -825,30 +907,42 @@ function cutAfterRender() {
   applyShot(want);
 }
 
+function easeInOut(u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
 function sm(u) { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); }
 function carAt(t) {
   const f = t * FPS + 1;
+  if (HERO) return THRU.at(thruS(t - (F_GO - 1) / FPS));
   if (SCROLL && st.leaveAt >= 0) return AWAY.at(st.s);
   if (st.leaveAt >= 0) { const u = t - st.leaveAt; return AWAY.at(0.5 * 2.6 * u * u + 0.5 * 2.4 * Math.pow(Math.max(0, u - 1.2), 2)); }
   if (f < F_GO) return EXIT.at(0);
   return EXIT.at(EXIT.L * restToRest((f - F_GO) / (F_STOP - F_GO), 0.3, 0.32));
 }
 function step(dt) {
+  // the hero: sent while it is still rolling out, the roll-out quickens (1.6x) so it goes sooner
+  if (HERO && !carReady) dt = 0;
+  else if (HERO && !heroGo) dt = Math.min(dt, Math.max(0, H_READY - st.t));   // the door opens by itself, the car waits for the scroll
+  else if (HERO && heroTurn > 0 && st.t * FPS < F_GO) dt *= 1.8;            // the door rises quicker than in the loop
   st.t += dt; if (AT >= 0 && st.t > AT) { st.t = AT; dt = 0; }
   const t = st.t, f = t * FPS + 1;
   if (SCROLL) {
     // parked: from here the scroll drives it (at most 40 m/s, so a jump in the scroll is still a drive)
     if (st.leaveAt < 0 && f >= F_STOP + 12) st.leaveAt = t;
     if (st.leaveAt >= 0) { const ds0 = awayOf(scr.p) - st.s; st.s += Math.max(-40 * dt, Math.min(40 * dt, ds0)); }
-  } else if (st.leaveAt < 0 && (f >= F_STOP + 12 + WAIT * FPS || (st.wantLeave && f >= F_STOP + 12))) st.leaveAt = t;
-  // box 12's door
-  const u = sm((f - F_DOOR0) / (F_DOOR1 - F_DOOR0));
+  } else {
+    // the hero: the first turn of the wheel sends it as soon as it is parked (the drive itself keeps its own pace)
+    if (HERO) { if (st.leaveAt < 0 && thruS(t - (F_GO - 1) / FPS) >= THRU_OUT) st.leaveAt = t; }   // off the apron = gone
+    else if (st.leaveAt < 0 && (f >= F_STOP + 12 + (HERO ? H_WAIT : WAIT) * FPS || (st.wantLeave && f >= F_STOP + 12))) st.leaveAt = t;
+  }
+  // box 12's door (in the hero it shuts again behind the car, which closes the loop)
+  let u = sm((f - F_DOOR0) / (F_DOOR1 - F_DOOR0));
+  if (HERO && st.leaveAt >= 0) u *= 1 - sm((t - st.leaveAt - H_SHUT[0]) / (H_SHUT[1] - H_SHUT[0]));
   doorRun(DOOR_H * 1.02 * u); U.uOpen.value = u;
   // the car on its path
   const pd = carAt(t), pos = pd[0], d = pd[1];
   const yaw = Math.atan2(d.x, d.z);
   car.position.copy(pos); car.rotation.y = yaw;
   let ds = 0, dyaw = 0;
+  if (DBG && HERO) (window.__roll = window.__roll || []).push([+st.t.toFixed(3), +(st.r * 57.3).toFixed(2), +(st.p * 57.3).toFixed(2), +st.v.toFixed(2), Math.round(performance.now()), +dt.toFixed(4)]);
   if (st.prev) { ds = pos.distanceTo(st.prev[0]); dyaw = Math.atan2(Math.sin(yaw - st.prev[1]), Math.cos(yaw - st.prev[1])); }
   st.prev = [pos.clone(), yaw];
   Object.keys(hubs).forEach(function (k) { hubs[k].spin.rotation.x += ds / 0.37; });
@@ -857,27 +951,29 @@ function step(dt) {
   Object.keys(hubs).forEach(function (k) { if (hubs[k].front) hubs[k].hub.rotation.y = st.steer; });
   // the body on its springs (as in the Blender build): squat, dive, the rock after the stop, the lean, the idle tremble
   const v = dt > 0 ? ds / dt : 0, acc = dt > 0 ? Math.max(-8, Math.min(8, (v - st.v) / dt)) : 0; st.v = v;
-  st.aL += (acc - st.aL) * Math.min(1, dt * 10); st.aY += ((dt > 0 ? v * dyaw / dt : 0) - st.aY) * Math.min(1, dt * 10);
-  const w0 = 2 * Math.PI * 1.25, z0 = 0.3, n = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / n;
+  st.aL += (acc - st.aL) * Math.min(1, dt * 10); st.aY += ((dt > 0 ? v * dyaw / dt : 0) - st.aY) * Math.min(1, dt * (HERO ? 3 : 10));
+  const w0 = 2 * Math.PI * (HERO ? 1.6 : 1.25), z0 = HERO ? 1.0 : 0.3,   // the hero: a firm race car, critically damped, no rocking (Alex: "ona ne tak ezdit")
+   n = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / n;
   for (let i = 0; i < n; i++) {
-    st.pv += (-w0 * w0 * (st.p + 0.012 * st.aL) - 2 * z0 * w0 * st.pv) * h; st.p += st.pv * h;
-    st.rv += (-w0 * w0 * (st.r + 0.01 * st.aY) - 2 * z0 * w0 * st.rv) * h; st.r += st.rv * h;
+    st.pv += (-w0 * w0 * (st.p + (HERO ? 0.003 : 0.012) * st.aL) - 2 * z0 * w0 * st.pv) * h; st.p += st.pv * h;
+    st.rv += (-w0 * w0 * (st.r + (HERO ? 0.0007 : 0.01) * st.aY) - 2 * z0 * w0 * st.rv) * h; st.r += st.rv * h;
   }
   const on = f > 58 ? 1 : 0, idle = on * (Math.sin(t * 43) + 0.6 * Math.sin(t * 71)) * 0.0004;
   pivot.rotation.x = st.p + idle; pivot.rotation.z = -(st.r + idle * 0.7); pivot.position.y = 0.5 + idle * 0.8;
   // lamps: a stutter as they wake, the tail lamps brighter while it brakes to the stop
   let k = 0; [[56, 0], [58, 1], [59, 0.2], [61, 1], [62, 0.6], [64, 1]].forEach(function (q) { if (f >= q[0]) k = q[1]; });
-  let br = 1; if (st.leaveAt < 0 && f > 170 && f < 204) br = f < 176 ? 1 + 2 * (f - 170) / 6 : (f < 196 ? 3 : 3 - 2 * (f - 196) / 8);
+  let br = 1; if (!HERO && st.leaveAt < 0 && f > 170 && f < 204) br = f < 176 ? 1 + 2 * (f - 170) / 6 : (f < 196 ? 3 : 3 - 2 * (f - 196) / 8);
   // driving away the tail lamps are what we see: brighter, and their glow in the rain holds its size with distance
   const away = st.leaveAt < 0 ? 0 : (SCROLL ? sm(st.s / 3) : sm((st.t - st.leaveAt) / 0.8));
   const tailK = br * (1 + 1.2 * away), dist = camera.position.distanceTo(car.position);
-  MAT.head.emissiveIntensity = 40 * k; MAT.tail.emissiveIntensity = 6 * k * tailK;
-  lamps.head.forEach(function (s) { s.material.opacity = 0.9 * k; });
+  const HL = HERO ? 2.2 : 1, TL = HERO ? 2.6 : 1;   // the hero: lamps that read (Alex, 2026-12-23: "mne nuzhen svet")
+  MAT.head.emissiveIntensity = 40 * k * HL; MAT.tail.emissiveIntensity = 6 * k * tailK * TL;
+  lamps.head.forEach(function (s) { s.material.opacity = Math.min(1, 0.9 * k * HL); s.scale.setScalar(HERO ? 1.5 : 1.3); });
   // seen from behind (the car's back to the lens) the glow is drawn over the body and the spray: the lamps face us
   const back = new THREE.Vector3(0, 0, -1).applyQuaternion(car.quaternion), toCam = camera.position.clone().sub(car.position).normalize();
   const facing = sm((back.dot(toCam) + 0.1) / 0.45);
-  lamps.tail.forEach(function (s) { s.material.depthTest = facing < 0.5; s.material.opacity = Math.min(1, (0.35 + 0.45 * away) * k * tailK * (0.25 + 0.75 * facing)); s.scale.setScalar(0.9 + away * (0.6 + dist * 0.035)); s.renderOrder = 30; });
-  G.uLamp.value = k; G.uBrake.value = br;
+  lamps.tail.forEach(function (s) { s.material.depthTest = facing < 0.5; s.material.opacity = Math.min(1, (0.35 + 0.45 * away) * k * tailK * TL * (0.25 + 0.75 * facing)); s.scale.setScalar((HERO ? 1.25 : 0.9) + away * (0.6 + dist * 0.035)); s.renderOrder = 30; });
+  G.uLamp.value = k * (HERO ? 1.8 : 1); G.uBrake.value = br * (HERO ? 1.6 : 1);
   // inside the box its ceiling panels light the car; out on the apron the canopy lamp does
   const inside = sm((-pos.z + 1.5) / 3);
   boxLights.forEach(function (l) { l.intensity = 60 * inside; });
@@ -890,10 +986,10 @@ function step(dt) {
 const aim = AIM0.clone();
 // the camera doesn't follow the car for now (Alex is choosing the angle by hand): ?auto=1 brings the follow back.
 // The view is shown bottom left: azimuth, elevation, vertical fov in degrees
-const AUTO_CAM = Q.get('auto') === '1';
+const AUTO_CAM = Q.get('auto') === '1' || (HERO && Q.get('auto') !== '0');
 const hud = document.createElement('div');
 hud.style.cssText = 'position:fixed;left:12px;bottom:16px;font:12px/1.3 ui-monospace,monospace;color:rgba(255,255,255,0.75);background:rgba(0,0,0,0.45);padding:4px 8px;border-radius:4px;z-index:3;pointer-events:none';
-if (!SCROLL || DBG) document.body.appendChild(hud);
+if ((!SCROLL && !HERO) || DBG) document.body.appendChild(hud);
 const vbar = document.createElement('div');
 vbar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:4px;z-index:5';
 'ABCDEFGH'.split('').forEach(function (k) {
@@ -901,10 +997,23 @@ vbar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:
   b.style.cssText = 'font:600 13px/1 system-ui,sans-serif;padding:7px 10px;border-radius:4px;text-decoration:none;color:#fff;background:' + (k === VIEW ? 'rgba(40,110,255,0.85)' : 'rgba(0,0,0,0.5)');
   vbar.appendChild(b);
 });
-if (!SCROLL) document.body.appendChild(vbar);
+if (!SCROLL && !HERO) document.body.appendChild(vbar);
 function aimCamera(dt) {
   let tgt = AIM0.clone(), fovK = 1;
-  if (AUTO_CAM && st.leaveAt >= 0) {
+  if (HERO) {
+    // the hero's camera runs on its own clock (the scroll owns nothing in it): when the car goes it follows it out,
+    // then comes back to the box as the door shuts, so the restart is on the very frame the turn began with
+    // THE SCROLL TURNS THE CAMERA (Alex, 2026-12-23: "oblet na scroll ... mashina uezzhaet i sajt nachinaet spuskat'sja"):
+    // through the hero's pin stop the scroll swings the camera down the pit lane after the car and closes in; the car
+    // keeps its own clock. Unscrolled, the camera follows the car out on its own and comes home before the restart
+    const q = sm(heroQ()), mv = (st.t * FPS - F_GO) / FPS;
+    // on its own the camera looks after the car as it rolls out and comes home by the restart; the scroll holds it on
+    // the car and further down the lane
+    const follow = mv < 0 ? 0 : sm(mv / 2.4) * (1 - sm((mv - 7) / 3.0));
+    const cp = car.position.clone(); cp.y = 0.9; if (cp.x < -60) cp.x = -60;
+    tgt.lerp(cp, Math.max(follow, q) * 0.85);
+    fovK = (1 - 0.08 * follow) * (1 - 0.1 * q);   // only a touch closer (Alex: "ne nado slishkom blizkij zum k mashine")
+  } else if (AUTO_CAM && st.leaveAt >= 0) {
     // look after it down the lane, and close in a little
     const u = sm((st.t - st.leaveAt) / 3.2);
     const cp = car.position.clone(); cp.y = 0.9;
@@ -915,6 +1024,28 @@ function aimCamera(dt) {
     const a = scr.shot === 0 ? 0 : CUTS[scr.shot - 1], b = scr.shot === 2 ? 1 : CUTS[scr.shot];
     fovK = 1 - 0.08 * sm((scr.p - a) / (b - a));
     user.yaw += ((user.tx || 0) - user.yaw) * Math.min(1, dt * 2); user.pitch += ((user.ty || 0) - user.pitch) * Math.min(1, dt * 2);
+  }
+  if (HERO) {
+    // a hand on the camera: it breathes (slow, never still), closes in a little over the parked wait, the mouse leans it
+    const T = U.uTime.value, lu = st.leaveAt >= 0 ? st.t - st.leaveAt : 0;
+    fovK *= 1 - 0.05 * sm(st.t / 9) * (1 - sm(lu / 3));
+    // the intro: from far down the lane and up, in to the box (an ease that keeps moving till it lands)
+    if (HERO && AT < 0 && !REDUCED) {
+      if (carReady) apClock += dt;
+      const want = NOPIN.matches ? Math.min(1, apClock / INTRO_S) : Math.min(1, Math.max(0, scrollY / (AP_LEN * innerHeight)));
+      ap += (want - ap) * Math.min(1, dt * 3);                 // the wheel's steps glide
+      if (Math.abs(want - ap) < 1e-4) ap = want;
+    }
+    const k = 1 - easeInOut(ap), iy = INTRO_YAW * k, ip = INTRO_PITCH * k; fovK *= 1 + INTRO_FOV * k;
+    const bx = 0.6 * Math.sin(T * 0.21) + 0.25 * Math.sin(T * 0.53 + 1.3), by = 0.3 * Math.sin(T * 0.17 + 0.7);
+    // the approach owns the camera; the mouse joins once it has landed
+    // LOOK ROUND WITH THE MOUSE (Alex, 2026-12-23: "posmotret' po storonam, vrashchaja myshkoj"): the pointer across the
+    // screen turns the view about 22 deg either way and 7 up or down, with a soft lag; it gives way to the car as it goes
+    const look = (1 - sm(heroQ() * 2)) * (1 - 0.7 * sm(((st.t * FPS - F_GO) / FPS) / 2.5));
+    user.lx = (user.lx || 0) + ((user.tx || 0) * 15 * look - (user.lx || 0)) * Math.min(1, dt * 1.6);
+    user.ly = (user.ly || 0) + ((user.ty || 0) * 9 * look - (user.ly || 0)) * Math.min(1, dt * 1.6);
+    user.yaw += (user.lx + bx + iy - user.yaw) * Math.min(1, dt * 4);
+    user.pitch += (user.ly + by + ip - user.pitch) * Math.min(1, dt * 4);
   }
   const asp = innerWidth / innerHeight;
   let vf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(HFOV / 2)) / asp) * 180 / Math.PI;
@@ -931,6 +1062,20 @@ function aimCamera(dt) {
   camera.lookAt(C0.x + Math.cos(r(el2)) * Math.cos(r(az2)), C0.y + Math.sin(r(el2)), C0.z - Math.cos(r(el2)) * Math.sin(r(az2)));
   hud.textContent = 'az ' + az2.toFixed(1) + '°   el ' + el2.toFixed(1) + '°   fov ' + vf.toFixed(1) + '°';
 }
+
+// the hero's scroll: 0 at the top, 1 at the end of its pin stop (one screen of scroll turns the camera, then the page goes up)
+// THE PAGE WAITS FOR THE CAR (Alex, 2026-12-23: "priderzhi stranicu poka mashina ne uedet"): while the car is on its
+// way the scroll can go no further than the car has: the approach, then the turn down the lane opens as the car drives
+// it (HOLD_S = s of driving until it is well down the lane), and only then does the page go on to the sections
+const HOLD_S = 5.5;
+function heroHold() {
+  if (!HERO || NOPIN.matches || REDUCED || AT >= 0 || heroTurn > 0) return;   // only the first turn holds; a scroll that sends a later car scrolls on (Alex: "ne dolzhny uderzhivat' ekran")
+  const mv = heroGo ? (st.t * FPS - F_GO) / FPS : -1;
+  if (st.leaveAt >= 0 && mv >= HOLD_S) return;
+  const cap = innerHeight * (AP_LEN + Q_LEN * Math.min(1, Math.max(0, mv / HOLD_S)));
+  if (scrollY > cap + 1) { const L = window.__lenis; if (L) L.scrollTo(cap, { immediate: true, force: true }); else scrollTo(0, cap); }
+}
+function heroQ() { return NOPIN.matches ? 0 : Math.min(1, Math.max(0, (scrollY - AP_LEN * innerHeight) / Math.max(1, Q_LEN * innerHeight))); }
 
 // ---------- the mirror image of the car on the ground plane ----------
 const RM = new THREE.Matrix4().makeScale(1, -1, 1);
@@ -966,13 +1111,14 @@ addEventListener('resize', resize); resize();
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (HERO && scrollY > 2.6 * innerHeight) { requestAnimationFrame(frame); return; }   // the hero is out of sight: draw nothing
   scrollTick(dt);
   if (AT >= 0 && !st.pre && carReady && svc) {      // a still: play the drive (and the spray) up to just before it
     st.pre = true; st.t = 0; st.prev = null; st.leaveAt = -1; st.v = st.aL = st.aY = st.p = st.pv = st.r = st.rv = 0; puffed = false;
     SVC.x = 999; SVC.next = 9999; if (SCROLL) applyShot(shotFor(scr.p));
     while (st.t < AT - 0.05) { step(1 / 60); car.updateMatrixWorld(); spray(1 / 60); service(1 / 60); aimCamera(1 / 60); }
   }
-  step(REDUCED ? 0 : dt); if (AT < 0) loop(); else fadeEl.style.opacity = 0; weather(dt); lightning(dt); aimCamera(REDUCED ? 1 : dt); spray(REDUCED ? 0 : dt); service(REDUCED ? 0 : dt);
+  step(REDUCED ? 0 : dt); if (AT < 0) loop(); else fadeEl.style.opacity = 0; weather(dt); lightning(dt); heroHold(); aimCamera(REDUCED ? 1 : dt); spray(REDUCED ? 0 : dt); service(REDUCED ? 0 : dt);
   U.uTime.value += dt; spU.uScale.value = innerHeight * renderer.getPixelRatio() * camera.projectionMatrix.elements[5] * 0.5;
   // the lamp spots on the ground follow the car
   if (lamps.headPos) {

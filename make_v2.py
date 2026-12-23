@@ -40,12 +40,20 @@ def _wrap_div(html, start):
 def home_3d(html):
     html = html.replace('</head>', '<link rel="stylesheet" href="fx/home-3d.css?v=' + VERSION + '">\n'
         '<script type="importmap">{ "imports": { "three": "./' + H3D_ROOT + 'vendor/three/build/three.module.min.js" } }</script>\n</head>', 1)
-    html = html.replace('<body class="home ', '<body data-mode="scroll" data-root="' + H3D_ROOT + '" class="home ', 1)
+    html = html.replace('<body class="home ', '<body data-mode="hero" data-root="' + H3D_ROOT + '" class="home ', 1)
     # the old car's effects go (fx/car-fx.js, car-lights.js); the headline is set and swapped plainly by fx/home-3d-body.html
     html = re.sub(r'<script src="fx/car-(?:fx|lights)\.js[^>]*></script>\n', '', html)
     html = re.sub(r'<link rel="stylesheet" href="fx/car-(?:fx|lights)\.css[^>]*>\n', '', html)
     a = html.index('<video id="home-video"'); b = html.index('</video>', a) + len('</video>')
     html = html[:a] + '<!-- the old hero, off for now -->\n<template data-old-hero>' + html[a:b] + '</template>' + html[b:]
+    # one screen of hero, then the sections below it (fx/home-sections.html), then the page's footers at the very end
+    a = html.index('\t<footer>'); b = html.index('</footer>', html.index('<footer class="foot mc-home">')) + len('</footer>')
+    feet = html[a:b]; html = html[:a] + html[b:]
+    # the scene's stage sits inside the hero, held (sticky) with its words through the hero's pin stop
+    h = html.index('<div class="home-banner-car">') + len('<div class="home-banner-car">')
+    html = html[:h] + '\n' + io.open('fx/home-3d-stage.html', encoding='utf-8').read() + html[h:]
+    k = html.index('</div>', html.index('</section>', html.index('<div class="home-banner-car">'))) + len('</div>')
+    html = html[:k] + '\n<!-- below the hero: fx/home-sections.html -->\n' + io.open('fx/home-sections.html', encoding='utf-8').read() + feet + html[k:]
     body = io.open('fx/home-3d-body.html', encoding='utf-8').read()
     k = html.rindex('</body>')
     return html[:k] + '\n<!-- the 3D hero: fx/home-3d-body.html -->\n' + body + html[k:]

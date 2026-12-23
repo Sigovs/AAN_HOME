@@ -2,9 +2,15 @@
    Loaded by index_v2.html only (make_v2.py adds it). The old hero (video + banner words) is kept in the page inside
    <template data-old-hero> (Alex, 2026-12-22: "starij hero ... coment put poka, ostavljaem toljko novij 3d scene"). */
 /* THE 3D HERO: the scene fills the screen behind the page; the page's own header and footer stay where they are on every page */
-html[data-v2] body.home { background: #05070a; }
+html[data-v2] body.home { background: #0b0d11; }
 html[data-v2] #home-video { display: none !important; }
-html[data-v2] .home-banner-car { position: fixed; inset: 0; z-index: 5; background: none !important; pointer-events: none; }
+/* THE HERO: nothing ever comes over it (Alex, 2026-12-23, after a covering section and a dimmed scene behind the page
+   were turned down). It HOLDS for 1.5 screens of scroll (a pin stop, Alex 2026-12-23: "intro nachat' so skrolla"): the first 0.7 brings the
+   camera down out of the sky to box 12, the car drives out and away in one run as it lands, the next 0.8 turns the camera
+   after it down the lane; then the whole hero goes up as one block and the sections follow on the page's own dark */
+html[data-v2] .home-banner-car { display: block !important; position: relative; height: 250vh; height: 250svh; z-index: 5; background: none !important; pointer-events: none; }
+html[data-v2] .home-banner-car > .h3-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; }
+html[data-v2] .home-banner-car > .banner-section { position: sticky !important; top: 0; height: 100vh !important; height: 100svh !important; margin-top: -100vh; margin-top: -100svh; z-index: 1; }
 html[data-v2] .home-banner-car a, html[data-v2] .home-banner-car button { pointer-events: auto; }
 html[data-v2] .home-banner-car .banner-section { background: none !important; }
 /* the page's own words, as they were (Alex, 2026-12-22: "verni texti i titles kak bilo"), over the scene */
@@ -36,15 +42,16 @@ html[data-v2] .home-banner-car .banner-bottom-content { pointer-events: auto; }
 html[data-v2] header.fixed-top, html[data-v2] header.mast { z-index: 6; }
 /* no plate under the header when the page scrolls (Alex, 2026-12-22: "uberi plashku s indexa"): the theme's .shrink/.addbg fill is off here */
 html[data-v2] header.fixed-top.shrink, html[data-v2] header.fixed-top.addbg, html[data-v2] header.mast.shrink, html[data-v2] header.mast.addbg { background: none !important; box-shadow: none !important; }
-.h3-track { height: 520vh; }
-#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
-#xfade { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; opacity: 0; transform-origin: 50% 50%; z-index: 1; }
-#fade { position: fixed; inset: 0; z-index: 2; background: #000; opacity: 1; pointer-events: none; }
-#credits { position: fixed; right: 12px; bottom: 76px; z-index: 4; font: 10px/1.3 'Archivo', system-ui, sans-serif; color: rgba(255,255,255,.28); }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+#xfade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transform-origin: 50% 50%; z-index: 1; }
+/* the first frame comes out of the dark inside the intro's camera move (no poster: a still under the live scene read as a
+   glitch, Alex 2026-12-23) */
+#fade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; background: #05070a; opacity: 1; pointer-events: none; }
+#credits { position: absolute; right: 12px; top: calc(250svh - 92px); z-index: 4; font: 10px/1.3 'Archivo', system-ui, sans-serif; color: rgba(255,255,255,.28); }
 #credits a { color: inherit; }
 /* legibility is fixed at the background layer (a scrim, no glow on the type): the left side darker for the headline,
    the foot darker for the service words and the footer */
-.h3-scrim { position: fixed; inset: 0; z-index: 3; pointer-events: none;
+.h3-scrim { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
   background: linear-gradient(90deg, rgba(3,5,9,.62) 0%, rgba(3,5,9,.28) 34%, rgba(3,5,9,0) 56%),
               linear-gradient(0deg, rgba(3,5,9,.78) 0%, rgba(3,5,9,.42) 30%, rgba(3,5,9,0) 52%); }
 .h3-scrim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(3,5,9,.5) 0%, rgba(3,5,9,0) 40%); opacity: var(--rs, 0); transition: opacity .6s ease; }
@@ -52,4 +59,41 @@ html[data-v2] .h3-scrim { --rs: 1; }
 @media (max-width: 991px) {
   .h3-scrim { background: linear-gradient(180deg, rgba(3,5,9,.55) 0%, rgba(3,5,9,0) 34%), linear-gradient(0deg, rgba(3,5,9,.85) 0%, rgba(3,5,9,.5) 38%, rgba(3,5,9,0) 62%); } .h3-scrim::after { display: none; } }
 /* the phone: the page's words run in the page as before, the scene stays fixed behind them */
-@media (max-width: 991px) { html[data-v2] .home-banner-car { position: relative; inset: auto; } .h3-track { height: 0; } #credits { position: relative; z-index: 5; right: auto; bottom: auto; padding: var(--s-4, 16px) var(--side, 24px) var(--s-6, 32px); } }
+@media (max-width: 991px) { html[data-v2] .home-banner-car { height: auto; min-height: 100svh; } html[data-v2] .home-banner-car > .h3-stage { position: absolute; inset: 0 0 auto; } html[data-v2] .home-banner-car > .banner-section { position: relative !important; height: auto !important; min-height: 100svh; margin-top: 0; } #credits { position: relative; top: auto; z-index: 5; right: auto; bottom: auto; padding: var(--s-4, 16px) var(--side, 24px) var(--s-6, 32px); } }
+
+/* ---------- BELOW THE HERO: the draft of the sections (fx/home-sections.html). Each one screen, on the page's own dark,
+   coming up over the fixed scene. Grey frames hold the place of films and reviews still to come. ---------- */
+.hs { position: relative; z-index: 4; color: var(--tx, #fff); }
+.hs-sec { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: var(--s-9) 0; border-top: 1px solid var(--line-rule); overflow: hidden; }
+.hs-wrap { width: min(100% - 2 * var(--side, 24px), 1210px); margin-inline: auto; }
+@media (min-width: 1441px) { .hs-wrap { width: min(100% - 2 * var(--side, 24px), 1390px); } }
+.hs-lab { margin: 0 0 var(--s-4); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.hs-t { margin: 0; font: 300 var(--t-h2)/var(--t-h2-lh) var(--font-display); text-transform: uppercase; color: var(--tx); }
+.hs-note { max-width: 34ch; margin: var(--s-6) 0 0; font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); }
+.hs-ph { display: flex; align-items: center; justify-content: center; background: rgba(21, 24, 30, .72); border: 1px dashed var(--line-frame); }
+.hs-ph span { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+/* 02: the reel fills the screen, its name at the foot */
+.hs-reel { align-items: flex-end; }
+.hs-reel .hs-film { position: absolute; inset: 0; background: rgba(21, 24, 30, .5); border: 0; border-bottom: 1px dashed var(--line-frame); }
+.hs-reel .hs-film span { translate: 0 -10vh; }
+.hs-reel .hs-foot { position: relative; }
+/* 03, 04: words and a framed film, then the other way round */
+.hs-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-9); align-items: center; }
+.hs-flip .hs-row { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.hs-flip .hs-words { order: 2; }
+.hs-frame { margin: 0; aspect-ratio: 1424 / 900; border: 1px solid var(--line-frame); border-radius: 8px; overflow: hidden; }
+.hs-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 05: three reviews side by side */
+.hs-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
+.hs-quotes li { min-height: 280px; }
+/* 06: About, the footer lies on it */
+.hs-about { min-height: calc(100svh - 80px); }
+html[data-v2] .hs ~ footer:not(.foot) { position: relative; z-index: 4; background: none; }
+@media (max-width: 991px) {
+  .hs-sec { padding: var(--s-8) 0; }
+  .hs-row, .hs-flip .hs-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .hs-flip .hs-words { order: 0; }
+  .hs-quotes { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .hs-quotes li { min-height: 160px; }
+  html[data-v2] footer.mc-home { position: relative; z-index: 4; margin-top: 0; background: none; }
+}

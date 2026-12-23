@@ -144,7 +144,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <link rel="stylesheet" href="fx/home-3d.css?v=53">
 <script type="importmap">{ "imports": { "three": "./___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/vendor/three/build/three.module.min.js" } }</script>
 </head>
-<body data-mode="scroll" data-root="___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/" class="home page-template page-template-index page-template-index-php page page-id-11 home_page_bg elementor-default elementor-kit-6 elementor-page elementor-page-11">
+<body data-mode="hero" data-root="___INDEX_SCENE_3D/AAN%203%20D%20SCENE/AAN%203D%20LIVE/" class="home page-template page-template-index page-template-index-php page page-id-11 home_page_bg elementor-default elementor-kit-6 elementor-page elementor-page-11">
 
 
 <!-- AAN Google Tag Manager (noscript) -->
@@ -272,6 +272,13 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
     <source src="wp-content/uploads/2023/03/1920_1080_March-Video-Update-to-Ali.mp4" type="video/mp4" />
 </video></template>
 <div class="home-banner-car">
+<div class="h3-stage" aria-hidden="true">
+<canvas id="scene"></canvas>
+<canvas id="xfade"></canvas>
+<div class="h3-scrim"></div>
+<div id="fade"></div>
+</div>
+
     <section class="banner-section home-mobile-banner">
         <div class="container-new">
             <div class="row">
@@ -368,6 +375,65 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
             </div>
         </div>
 
+
+</section>
+
+    </div>
+<!-- below the hero: fx/home-sections.html -->
+<!-- THE HOME BELOW THE HERO: a DRAFT of the order (Alex, 2026-12-23: "kak nabrosok ih dobavim chto bi ponimatj obshuu
+     kartinu"). Each section one screen. Words here are the sections' names only, no copy yet; the grey frames say what
+     will stand in them. The real design of each section comes later, with the design team. -->
+<main class="hs" id="home-sections">
+  <section class="hs-sec hs-reel" aria-labelledby="hs-reel-t">
+    <div class="hs-film hs-ph"><span>Showreel of our work: video to come</span></div>
+    <div class="hs-wrap hs-foot">
+      <p class="hs-lab">02 / Our work</p>
+      <h2 class="hs-t" id="hs-reel-t">Our work</h2>
+    </div>
+  </section>
+
+  <section class="hs-sec hs-split" aria-labelledby="hs-cp-t">
+    <div class="hs-wrap hs-row">
+      <div class="hs-words">
+        <p class="hs-lab">03 / The platform</p>
+        <h2 class="hs-t" id="hs-cp-t">The AAN control panel</h2>
+        <p class="hs-note">Draft: a short film of the control panel (Gen 11) goes in the frame, recorded from our own build.</p>
+      </div>
+      <figure class="hs-frame"><img src="fx/draft/cp-dealer-home.jpg" alt="The AAN control panel, Dealer Home" width="1424" height="900" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="hs-sec hs-split hs-flip" aria-labelledby="hs-learn-t">
+    <div class="hs-wrap hs-row">
+      <div class="hs-words">
+        <p class="hs-lab">04 / Training</p>
+        <h2 class="hs-t" id="hs-learn-t">Training</h2>
+        <p class="hs-note">Draft: the training video, with a short block of text beside it.</p>
+      </div>
+      <div class="hs-frame hs-ph"><span>Training video to come</span></div>
+    </div>
+  </section>
+
+  <section class="hs-sec hs-reviews" aria-labelledby="hs-rev-t">
+    <div class="hs-wrap">
+      <p class="hs-lab">05 / Reviews</p>
+      <h2 class="hs-t" id="hs-rev-t">Reviews</h2>
+      <ul class="hs-quotes">
+        <li class="hs-ph"><span>A client's review, word for word</span></li>
+        <li class="hs-ph"><span>A client's review, word for word</span></li>
+        <li class="hs-ph"><span>A client's review, word for word</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hs-sec hs-about" aria-labelledby="hs-about-t">
+    <div class="hs-wrap">
+      <p class="hs-lab">06 / About</p>
+      <h2 class="hs-t" id="hs-about-t">About All Auto Network</h2>
+      <p class="hs-note">Draft: a short About in AAN's own words.</p>
+    </div>
+  </section>
+</main>
 	<footer>
 	    <div class="container-new">
 	        <div class="row"> 
@@ -409,9 +475,6 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 	    <p><span class="foot-legal">&copy; 2026 All Auto Network. All Rights Reserved.</span><span class="foot-sep"> | </span><a data-off aria-disabled="true">Privacy Policy</a> | <a data-off aria-disabled="true">Sitemap</a></p>
 	  </div>
 	</footer>
-</section>
-
-    </div>
 
 
 <script src="_ext/cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
@@ -436,11 +499,6 @@ var wpcf7 = {"api":{"root":"https:\/\/www.allautonetwork.com\/wp-json\/","namesp
 <script src="fx/version-switch.js?v=4" defer></script>
 
 <!-- the 3D hero: fx/home-3d-body.html -->
-<div class="h3-track" aria-hidden="true"></div>
-<canvas id="scene" aria-hidden="true"></canvas>
-<canvas id="xfade" aria-hidden="true"></canvas>
-<div class="h3-scrim" aria-hidden="true"></div>
-<div id="fade"></div>
 <div id="credits">Tow truck: <a href="https://sketchfab.com/3d-models/lightbody-90-md-tow-truck-low-poly-model-5cba208001c64e8ea164f89e4dde91e7" target="_blank" rel="noopener">&ldquo;Lightbody &rsquo;90 MD Tow Truck&rdquo;</a> by Daniel Zhabotinsky, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
 <script>/* the headline: words set like the v2 home (the last word heavy, on its own line); the service under the pointer
    or the keyboard shows its own headline, at once, and the other panel steps back */

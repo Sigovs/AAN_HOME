@@ -330,6 +330,13 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   headline at once, no animation; the panel not chosen folds to its title on a dark plate, set lower; no slash between them; no
   plate under the header. Only the scene files the home needs are in git (74 MB; GT3 RS glb 47 MB, to be compressed), never .blend.
   Edit the scene in Alex's folder; rebuild with python make_v2.py.
+  Hero intro (2026-12-23, "napravlenie nashchupali"): the intro is the scroll. Camera starts tilted up in the sky, the first
+  0.7 screen brings it down to box 12, the car drives out and away in ONE run (no park), the page is held until it is gone,
+  then a mild turn after it (no close zoom on the car). REJECTED 1/10 the same day and rolled back: the polish round done
+  as overlays on the baked panorama (other boxes dimmed and lamps "switched off" in the shader, a flickering lamp,
+  darker concrete, stencil number plates incl. Big Shoulders Stencil, stronger lamps, damped suspension). Lighting changes
+  to the boxes belong in the Blender bake, not in shader patches over it. KEPT from that round, on Alex's word ("mne nuzhen svet"): the
+  bright head and tail lamps (HERO: head x2.2, tail x2.6, their light on the ground x1.8).
 
 ## WHERE WE STOPPED (2026-12-22, Mac; pick up here)
 
@@ -337,7 +344,9 @@ Everything below is pushed (main = login-v2-wip). Live: https://sigovs.github.io
 - **v2 home** (index_v2.html): the 3D pit lane hero, see "V2 HOME = THE 3D PIT LANE" above. Last thing done: the panel
   fold (chosen panel whole, the other its title on a dark plate). Alex has not scored it yet. NEXT: compress
   manthey_gt3rs.glb (47 MB; the home loads ~74 MB), then the phone. The Blender sources (AAN 3D CYCLES, .blend, zips) are
-  only on the Mac, not in git: on another machine only the LIVE files the home uses can be edited.
+  only on the Mac, not in git (too heavy: aan_pitlane.blend is 739 MB). They travel between machines through Dropbox, folder
+  AAN GD2/ALL AUTO NETWORK - MAIN/AAN 2026 WEBSITE/3D TO SHARE (Alex uploads by hand; this Mac has no Dropbox app). Work on the
+  Mac for now; when the scene work is finished, Alex updates that Dropbox folder.
 - **Ferrari of Puerto Rico case** (portfolio/ferrari-of-puerto-rico.html): critics' round done and fixed; 01 Dealer full-screen
   dark photo, sticky, 02 slides over it, facts as plates at its foot; 03 Model frameless block with hairline frame (video
   rec-model-range.mp4, ground #1a1a1a to match the video); 04 Pre-owned film full screen, tablet centred then a translucent
