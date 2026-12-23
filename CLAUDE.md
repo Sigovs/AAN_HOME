@@ -322,3 +322,11 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   line (flex: none; nowrap). The next-case name is set small on one line (Ferrari PR close had a 72 px two-line name jammed between
   the film and the footer, and "All work" wrapped to two lines). Measure the gaps on the render at every QA width before showing.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
+- **V2 HOME = THE 3D PIT LANE (2026-12-22)**: index_v2.html shows the live three.js scene from ___INDEX_SCENE_3D/AAN 3 D SCENE/AAN 3D LIVE
+  (scroll version, js/scene.js reads media/ through body data-root) behind the page's own header, footer, titles and service panels.
+  Built by make_v2.py (home_3d(): fx/home-3d.css + fx/home-3d-body.html); v1 and v3 keep the old hero. The old hero video stays
+  in the page inside <template data-old-hero> ("coment put poka"); fx/car-fx.js and car-lights are off on v2. Headline as Alex's
+  frame: POSITION IS light / EVERYTHING heavy / WHAT IS YOURS? large light gold (DS token --t-hero-line). Panels: hover swaps the
+  headline at once, no animation; the panel not chosen folds to its title on a dark plate, set lower; no slash between them; no
+  plate under the header. Only the scene files the home needs are in git (74 MB; GT3 RS glb 47 MB, to be compressed), never .blend.
+  Edit the scene in Alex's folder; rebuild with python make_v2.py.
