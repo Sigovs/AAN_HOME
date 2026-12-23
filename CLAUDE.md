@@ -330,3 +330,25 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   headline at once, no animation; the panel not chosen folds to its title on a dark plate, set lower; no slash between them; no
   plate under the header. Only the scene files the home needs are in git (74 MB; GT3 RS glb 47 MB, to be compressed), never .blend.
   Edit the scene in Alex's folder; rebuild with python make_v2.py.
+
+## WHERE WE STOPPED (2026-12-22, Mac; pick up here)
+
+Everything below is pushed (main = login-v2-wip). Live: https://sigovs.github.io/AAN_HOME/
+- **v2 home** (index_v2.html): the 3D pit lane hero, see "V2 HOME = THE 3D PIT LANE" above. Last thing done: the panel
+  fold (chosen panel whole, the other its title on a dark plate). Alex has not scored it yet. NEXT: compress
+  manthey_gt3rs.glb (47 MB; the home loads ~74 MB), then the phone. The Blender sources (AAN 3D CYCLES, .blend, zips) are
+  only on the Mac, not in git: on another machine only the LIVE files the home uses can be edited.
+- **Ferrari of Puerto Rico case** (portfolio/ferrari-of-puerto-rico.html): critics' round done and fixed; 01 Dealer full-screen
+  dark photo, sticky, 02 slides over it, facts as plates at its foot; 03 Model frameless block with hairline frame (video
+  rec-model-range.mp4, ground #1a1a1a to match the video); 04 Pre-owned film full screen, tablet centred then a translucent
+  panel pushes it left; 10 = Events ("The Ferrari Amalfi evening"); 12 site map on a dirty blurred gradient; grain on the
+  grounds; NO gradient on the header (Alex), so the nav is below AA over light film frames by his choice. Open: at 1180x820 the
+  04 controls are cut; the site map's second-row trunk reads as a double line; offer the 04 panel move for 06.
+- **Prestige Marine case**: tablet section without the "About" label and without the blurred film behind it (the page's sea
+  shows); tablet lands centred, then a translucent About panel ("Land, Air & now Sea." / "A division of Prestige Imports.")
+  slides in and pushes it left.
+- **Figma** (file 8blSGfIoEdbHU5dMIqGvu0 "AAN RESSELER 2027", page PORTFOLIO 194:48): FPR 14 frames at x 20628 (ids 234:63...),
+  Prestige Marine 12 frames at x 22788 (ids 236:63...), layered 1920. Tools and how-to: tools/figma-export/README.md.
+- Still open from earlier: site-map title wording (Alex's call); FGS 07 phone overlap; dash markers inside client
+  recordings; login handoff repack; Prestige Marine 07 3.4 px off at 1280x720.
+- No emails until Alex asks again.
