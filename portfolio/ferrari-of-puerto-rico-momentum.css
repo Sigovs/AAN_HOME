@@ -1,0 +1,240 @@
+/* Ferrari of Puerto Rico, case page, "Momentum" version (ferrari-of-puerto-rico-momentum.html).
+   The case area between AAN's header and footer is set in Ferrari's production values (ferrari.com, Momentum):
+   f-container --l, band padding 96 / 128, type roles display-xl / display-l / headline-l / subtitle-m / pretitle-m with
+   the desktop switch at 961 px, white and #181818 themes, the double focus ring. AAN's header, footer and close keep AAN's own.
+   The dealer's work is the dominant: every chapter shows its main recording at the container's full width, capped so the
+   whole frame fits the screen under the header. */
+
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansMedium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --fer: "Ferrari Sans", "Archivo", system-ui, sans-serif;
+  --ground: #181818;
+  --hdr: 94px;                       /* the AAN header (services.css: 20 + 74) */
+  /* Momentum: f-container --l and the lateral space */
+  --pad: 24px;                       /* < 601 */
+  --max: 1008px;                     /* < 1281 */
+  --bp: 96px;                        /* band padding (f-container top/bottom-margin-l) */
+  --gi: 64px;                        /* inner gap between the blocks of a band */
+  --cg: 24px;                        /* column gap */
+  --ez: cubic-bezier(0, 0, .38, 1);  /* Momentum's entrance ease */
+  --hair-d: #303030;
+  --hair-l: #D2D2D2;
+  /* the tallest a frame may be: the screen under the header, less 64 */
+  --cap: calc(100svh - var(--hdr) - 64px);
+}
+@media (min-width: 601px) { :root { --pad: 32px; } }
+@media (min-width: 961px) { :root { --pad: 48px; --bp: 128px; --gi: 96px; --cg: 32px; } }
+@media (min-width: 1281px) { :root { --max: 1216px; } }
+@media (min-width: 1601px) { :root { --max: 1376px; } }
+@media (min-width: 992px) and (max-width: 1199px) { :root { --hdr: 72px; } }   /* services.css: 14 + 58 */
+@media (max-width: 991px) { :root { --hdr: 64px; } }                            /* the phone header, mobile-chrome.css */
+
+/* the page scrolls (services.css locks one-screen pages at >= 992 px) */
+html:has(.fm), html .fm-body { height: auto !important; overflow: visible !important; }
+html:has(.fm) { background: var(--ground); }
+body.fm-body { background: var(--ground); color: #fff; }
+
+/* ---------- themes ---------- */
+.t-d { background: #181818; color: #fff; --t1: #fff; --t2: #D2D2D2; --acc: #F13A2C; --hair: var(--hair-d); --cr: #8F8F8F; --bg: #181818; }
+.t-l { background: #fff; color: #181818; --t1: #181818; --t2: #666; --acc: #DA291C; --hair: var(--hair-l); --cr: #666; --bg: #fff; }
+/* #666 for the credit on white: Momentum's #8F8F8F measures 3.2:1 on white, under the 4.5:1 floor for 16 px text */
+
+.fm { font-family: var(--fer); -webkit-font-smoothing: antialiased; }
+/* the reset at zero specificity, so every margin set below wins over it */
+:where(.fm) :where(h1, h2, h3, p, figure, dl, dd, ul, details) { margin: 0; padding: 0; }
+:where(.fm) ul { list-style: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nw { white-space: nowrap; }
+
+/* ---------- layout ---------- */
+.fc { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.bd { position: relative; padding-block: var(--bp); }
+@media (min-width: 1281px) { .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); } }
+
+/* ---------- type roles (Momentum, production) ---------- */
+.fm .h1 { font: 500 60px/1 var(--fer); text-transform: none; color: var(--t1); }   /* display-xl */
+.fm .h1 { display: grid; row-gap: 20px; }   /* at 60/1 Ferrari Sans' glyph box (1.2 em) runs 6 px past each line: 20 leaves 8 between the two lines' text */
+.fm .h1 span { display: block; white-space: nowrap; }
+.fm .h2 { font: 500 28px/1.25 var(--fer); text-transform: none; color: var(--t1); }  /* display-l */
+.fm .h3 { font: 500 24px/1.25 var(--fer); text-transform: none; color: var(--t1); }  /* headline-l */
+.fm .ld { font: 400 18px/1.4 var(--fer); color: var(--t2); max-width: 800px; }         /* subtitle-m */
+.fm-close .pt { font: 500 16px/1.4 var(--fer); color: #D2D2D2; }                        /* pretitle-m */
+@media (min-width: 961px) { .fm .h2 { font-size: 48px; } .fm .h3 { font-size: 36px; line-height: 1.1; } }
+
+/* the chapter marker: number and name, nothing between or before them */
+.mk { display: flex; gap: 16px; font: 500 16px/1.4 var(--fer); }
+.mk-n { color: var(--acc); font-variant-numeric: tabular-nums; }
+.mk-t { color: var(--t1); }
+
+/* the credit for a film: 24 under a full-bleed film, 16 under a contained one */
+.cr { font: 500 16px/1.4 var(--fer); color: var(--cr); }
+.bd-cr { padding-top: 24px; }
+.bd-cr > .cr { margin-bottom: calc(var(--bp) - 48px); }   /* 48 (phone) / 80 to the marker */
+.cr-in { margin-top: 16px; }
+
+/* a stack of words: marker > title 24, title > lede 16 */
+.hd, .it-w { display: grid; align-content: start; row-gap: 16px; }
+.hd > .mk { margin-bottom: 8px; }
+.hd-after { margin-top: var(--gi); }
+.hd + .fr, .hd + .pair { margin-top: 48px; }
+.fr-main + .it, .pair-main + .it { margin-top: var(--gi); }
+
+/* ---------- frames: radius 0, one hairline drawn over the edge, no shadow ---------- */
+.fr { position: relative; overflow: hidden; border-radius: 0; background: #181818; }
+.fr::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--hair); pointer-events: none; }
+.fr video, .fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fr-l { aspect-ratio: 1180 / 820; }
+.fr-tp { aspect-ratio: 820 / 1180; }
+.fr-ph { aspect-ratio: 480 / 1040; }
+.fr-wide { aspect-ratio: 1580 / 740; background: #1a1a1a; }   /* the recording plays its ground back as #1a1a1a */
+.fr-film { aspect-ratio: 16 / 9; width: min(100%, calc(var(--cap) * 16 / 9)); }
+.fr-photo { aspect-ratio: 2000 / 900; width: min(100%, calc(var(--cap) * 2000 / 900)); margin-top: 48px; }
+
+/* the chapter's main recording: the container's full width, capped so the whole frame fits under the header */
+.fr-main.fr-l { width: min(100%, calc(var(--cap) * 1180 / 820)); }   /* on the words' left edge */
+.fr-main.fr-wide { width: min(100%, calc(var(--cap) * 1580 / 740)); }
+
+/* two devices on one top and one foot line: each grows by its own width-to-height ratio, so both get the same height */
+.pair { display: flex; gap: var(--cg); align-items: flex-start; }
+.pair .fr { flex: 0 1 0; min-width: 0; }
+.pair .fr-tp { flex-grow: 0.694915; }
+.pair .fr-ph { flex-grow: 0.461538; }
+.pair-main { max-width: calc(var(--cap) * 1.156453 + var(--cg)); }
+
+/* ---------- full-bleed films: edge to edge, nothing on them; only the peak takes the whole screen ---------- */
+.fi { position: relative; height: min(75svh, 56.25vw); overflow: hidden; background: #181818; }
+.fi-peak { height: 100svh; }
+.fi-m { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 00 hero: one screen, the recording owns it; the title set small above it ---------- */
+.bd-hero { padding-top: calc(var(--hdr) + 24px); }
+.hero-w { display: grid; row-gap: 16px; margin-bottom: 48px; }
+.hero-w .mk { order: -1; margin-bottom: 8px; }
+@media (min-width: 961px) {
+  /* one screen: the marker (22), 16, the title line (60) and 24 come off the frame's height, with 24 under the header and
+     32 at the foot */
+  .bd-hero { min-height: 100svh; padding-bottom: 32px; box-sizing: border-box;
+    --hcap: calc(100svh - var(--hdr) - 24px - 22px - 16px - 60px - 24px - 32px); }
+  .hero-in { width: min(100% - 2 * var(--pad), var(--max), max(calc(var(--hcap) * 1180 / 820), 700px)); }
+  .hero-w { row-gap: 16px; margin-bottom: 24px; }
+  .hero-w .mk { margin: 0; }
+  .fm .h1 { font-size: 48px; line-height: 1.25; }   /* display-l: the title stands beside the work, not against it */
+  .fm .h1 { display: block; }
+  .fm .h1 span { display: inline; }
+  .hero-f.fr-main { width: min(100%, calc(var(--hcap) * 1180 / 820)); margin-inline: 0; }
+}
+
+/* ---------- 01 dealer: the showroom is the dominant, the line and the facts under it ---------- */
+.dealer { margin-top: 48px; row-gap: 48px; }
+.specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--cg); margin-top: 48px; }
+.specs div { display: grid; row-gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--hair); min-width: 0; }
+.specs dt { font: 500 16px/1.4 var(--fer); color: var(--t2); }
+.specs dd { font: 400 18px/1.4 var(--fer); color: var(--t1); }
+@media (min-width: 601px) { .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1281px) {
+  .dealer-ld { grid-column: 1 / 6; }
+  .specs { grid-column: 7 / 13; margin-top: 0; }
+}
+
+/* ---------- secondary items: words and frame side by side from 1281, the words on five columns ---------- */
+.it-w + .fr { margin-top: 48px; }
+.it .fr-l { width: min(100%, calc(var(--cap) * 1180 / 820)); }
+.it .fr-tp { width: min(100%, calc(var(--cap) * 820 / 1180)); }
+@media (min-width: 1281px) {
+  .it { align-items: center; }
+  .it .fr, .it .fr-l, .it .fr-tp { margin-top: 0; grid-row: 1; width: auto; }
+  .it-w { grid-row: 1; }
+  .it-fr .it-w { grid-column: 1 / 6; }
+  .it-fr .fr-l { grid-column: 6 / 13; }
+  .it-fr.it-p .fr-tp { grid-column: 9 / 13; }   /* an upright tablet takes four columns at the container's edge */
+}
+
+/* ---------- 05 race: the film hands straight over to the work; the words after it, centred ---------- */
+.bd-race { padding-top: 64px; }
+.bd-race .hd-after { margin-top: 48px; }
+
+/* ---------- 07 kit, compact; the site map folded ---------- */
+.kit { display: grid; row-gap: 48px; margin-top: 48px; }
+.kit > * { min-width: 0; }
+.kit-type { display: grid; row-gap: 24px; align-content: start; }
+.faces { display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.face { display: grid; row-gap: 16px; min-width: 0; }
+.face b { font: 400 72px/1 var(--fer); color: var(--t1); }
+.face b.face-m { font-weight: 500; }
+.face span { font: 500 16px/1.4 var(--fer); color: var(--t2); }
+.pal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--cg); align-content: end; }
+.pal li { display: grid; row-gap: 8px; align-content: start; min-width: 0; }
+.pal i { display: block; aspect-ratio: 3 / 2; background: var(--c); box-shadow: inset 0 0 0 1px var(--hair); margin-bottom: 12px; }
+.pal b { font: 500 16px/1.4 var(--fer); color: var(--t1); }
+.pal span { font: 400 16px/1.4 var(--fer); color: var(--t2); font-variant-numeric: tabular-nums; }
+@media (min-width: 601px) { .pal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .face b { font-size: 64px; } }
+@media (min-width: 1281px) {
+  .kit { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); }
+  .kit-type { grid-column: 1 / 6; }
+  .pal { grid-column: 6 / 13; }
+}
+.map { margin-top: var(--gi); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.map summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; min-height: 64px; padding: 16px 40px 16px 0; position: relative; cursor: pointer; list-style: none;
+  font: 500 24px/1.25 var(--fer); color: var(--t1); }
+.map summary::-webkit-details-marker { display: none; }
+.map-k { font: 500 16px/1.4 var(--fer); color: var(--t2); }
+.map summary i { position: absolute; right: 8px; top: 50%; width: 12px; height: 12px; margin-top: -9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .3s var(--ez); }
+.map[open] summary i { transform: rotate(225deg); margin-top: -3px; }
+/* closed, the folded list takes no room (Chrome keeps a closed details' content laid out, only unpainted) */
+.map:not([open]) > :not(summary) { display: none; }
+.map-root { margin-top: 32px; font: 500 16px/1.4 var(--fer); color: var(--t1); }
+.map-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px var(--cg); margin: 32px 0 48px; }
+.map-g > li { display: grid; row-gap: 16px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.map-g li { min-width: 0; overflow-wrap: anywhere; }
+.map-gn { font: 500 16px/1.4 var(--fer); color: var(--t1); }
+.map-g ul { display: grid; row-gap: 8px; }
+.map-g ul li { font: 400 16px/1.4 var(--fer); color: var(--t2); }
+.map-g ul li.on, .map-root.on { color: var(--t1); font-weight: 500; }
+.map em { font-style: normal; font-weight: 500; color: var(--acc); margin-left: 4px; font-variant-numeric: tabular-nums; }
+@media (min-width: 1441px) { .map-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .map-g { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- AAN's close: the next case set small, on one line ---------- */
+.fm-close { background: var(--ground); padding: var(--gi) 0 48px; }
+.fm-close-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+.next { text-decoration: none; display: grid; gap: 16px; color: #fff; }
+.next b { font: 500 28px/1.25 var(--fer); white-space: nowrap; }
+.next b span { display: inline-block; transition: transform .5s var(--ez); }
+.next:hover b span { transform: translateX(14px); }
+.allw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; background: none; }
+.allw:hover { background: #fff; color: var(--ground); }
+.fm-body .foot { background: var(--ground); }
+
+/* ---------- the phone: the phone recordings instead of the tablet ones, up to 80 % of the screen ---------- */
+@media (max-width: 600px) {
+  .fm .h1 { font-size: min(60px, calc((100vw - 2 * var(--pad)) * 60 / 446)); }   /* "Puerto Rico" at 60 is 446 px: scaled to the column so the name stays on two lines */
+  .fr-pm, .fr-pm.fr-l, .fr-pm.fr-tp, .fr-main.fr-l, .it .fr-pm { aspect-ratio: 480 / 1040; width: min(100%, calc(80svh * 480 / 1040)); margin-inline: 0; }
+  .pair-ph { display: none; }
+  .pair .fr-tp { flex-grow: 1; }
+  .pair-main { max-width: calc(80svh * 480 / 1040); margin-inline: 0; }
+  /* the range has no phone recording: a 4:3 cut, the car and its figures, instead of a 160 px strip */
+  .fr-main.fr-wide { aspect-ratio: 4 / 3; width: 100%; }
+  .fr-main.fr-wide video { object-position: 72% 50%; }   /* the car and its four figures whole; the model list is left out */
+  .fr-film { aspect-ratio: 9 / 16; width: min(100%, calc(75svh * 9 / 16)); margin-inline: 0; }
+  .fr-photo { aspect-ratio: 4 / 5; width: 100%; }
+  .fi { height: min(177.78vw, 75svh); }
+  .fi-peak { height: min(177.78vw, 100svh); }
+  .next b { font-size: clamp(18px, 5.4vw, 28px); }   /* one line inside 390 and 360 */
+}
+
+/* ---------- the phone header has no plate: the page's words and frames fade out as they pass under its line ---------- */
+@media (max-width: 991px) {
+  .fm .fc, .fm-close .fc { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px));
+    mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px)); }
+}
+
+/* ---------- focus: Momentum's double ring, red outside, grey inside ---------- */
+.fm :focus-visible, .fm-close :focus-visible { outline: 2px solid #DA291C; outline-offset: 4px; box-shadow: 0 0 0 2px var(--bg, #181818), 0 0 0 4px #8F8F8F; }
+
+/* ---------- motion: fade and a 16 px rise (32 let the staggered stack cross mid-way), once, on entry; nothing moves after ---------- */
+html.js:not(.rm) .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ez), transform .6s var(--ez); transition-delay: var(--d, 0ms); }
+html.js:not(.rm) .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .next b span, .map summary i { transition: none; } }
