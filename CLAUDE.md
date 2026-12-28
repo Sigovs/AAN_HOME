@@ -301,6 +301,144 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Ferrari Sans allowed as the store's world. "NE ZABYVAJ, ETO FERRARI!!!": the bar is Ferrari's own digital work (calm, precise,
   huge real photography, red as a decision); the marks are never distorted or used as a gimmick. The case shows the store
   with no empty "supplied by Cauley" placeholders: missing parts photos are replaced with real, matching ones.
+- **Ferrari of Puerto Rico case, three variants (2026-12-26)**: portfolio/ferrari-of-puerto-rico-a/b/c.html (Paper / Rosso /
+  Index), not linked yet. Order Alex set: opening -> Home -> Model range -> SRP -> VDP -> the rest. Bright ferrari.com films
+  and photos (kit/fcom-*) are the visual breaks, credited to Ferrari S.p.A.; ferrari.com is also the layout reference. Candid
+  party snapshots (speech, sax, crowd) are out. The phone SRP clip came out cut off because the client site's own SRP grid
+  overflows 390 (site-v3 css/inventory.css:373 `1fr`, needs `minmax(0, 1fr)`); recorded with that fix injected. Before
+  recording ANY phone clip, measure that no element ends right of innerWidth, and look at the frames.
+  After a creative director and an art director round, B (Rosso) is the proposed final, A and C stay as alternates (Alex has
+  not scored them yet). The VDP is shown on the 2024 Roma F301025: the 296 GTB's feed has the placeholder colour "Extra
+  Sample". Never show placeholder data ("Extra Sample", "Photos Coming Soon", "Photo to be confirmed") in a case.
+  Record clips one at a time: the local server drops CSS and images under parallel load.
+  Alex on the Figma export (2026-12-26): case pages ALTERNATE light and dark (ink #181818) grounds, never everything on
+  white ("chereduj s temnim fonom"); a screen or recording of the SITE never runs edge to edge ("ne delaj na polnij ekran
+  takih"): it sits in the content width; full bleed is for films and photographs only.
+  The three title-screen heroes (name + facts + a photo) were "ochenj plohoj": the hero opens ON the work (kit/rec-home.mp4
+  + rec-home-phone.mp4 playing) and every case hero has an EFFECTIVE entrance ("dolzhen bitj effektnim"), its own per page.
+  ONLY HIGH-QUALITY VIDEO (Alex, 2026-12-26): recordings at 1920x1200 / 780x1688 CRF 18-19 from 2x frames; films at their
+  native size from the best source (ferrari.com HLS 4.3 Mbit/s beats the Media Centre WEBFULLHD b-roll at ~1.9 Mbit/s);
+  never downscale a film to save weight. Ferrari Media Centre (ferrari.com/en-EN/media-centre, press kits per model) is an
+  allowed source. Motion: "vo vsem dolzhno chuvstvovat'sja Ferrari" (stillness, fast attack, long damped settle; marks never
+  animated); plan in the scratchpad motion-plan.md, round 7.
+  D = THE FPR CASE (Alex, 2026-12-27: "kombinaciju s B i C ... versiju D a ostaljnije udali"): portfolio/ferrari-of-puerto-rico-d.html,
+  A/B/C deleted. B's stack, rail and grounds + C's VDP glass doors and paddle-shift line-up + the 296 Challenge model pages (Evo,
+  Stradale; built for Cauley, shown with the dealer header hidden, caption claims no client) behind a two-way switch.
+  HERO MUST BE STRONG ("kak v versii s video birjuzovim"): Ferrari's turquoise Amalfi coast aerial full screen
+  (kit/fcom-amalfi-sea, HQ re-encode), opened by Rosso Corsa doors; the work (tablet + phone) lands at its foot.
+  NEVER the photo of the empty building (no cars inside): photo-facade-dusk / -day are out, everywhere.
+  Words slide in from the side and slide back out the way they came, gone before the sticky header's line (never under it).
+  Devices (Alex: "priblizhenim k realjnosti"): realistic phone and landscape tablet, rounded corners, a browser of NO brand
+  inside (status bar, address with the site's domain, toolbar). Every transition smooth.
+  PRESENTATION GRADE, at least 8/10 ("eto vse dlja prezentacii designa"): every recording is a story with holds on composed
+  frames (a section's top under the site's sticky header), the pointer only around a click, placeholder cards hidden, the end
+  dissolves into the start (never a fast scroll back). Case films are cut in Remotion (tools/remotion, SpiderCut) and finished
+  with ffmpeg (yuv420p, +faststart). fal.ai: $10 authorised for real quality gains only, never a synthetic car passed as real.
+  DEVICES (Alex, 2026-12-27: CSS-drawn phone/tablet 0/10-1/10, "takije ugli 1/10", "davaj s blenderom"): the bodies are Blender
+  renders (scratchpad dev3d/devices.py -> kit/dev-tablet.webp, dev-phone.webp; front ortho, space-grey alu with a rounded edge
+  that catches the light, black glass, camera, keys; screen cut out transparent), laid OVER the live page; screen corner
+  concentric with the body; clip-path on the screen (a playing video escapes a border-radius clip). Never a flat CSS device,
+  never a dark device as a hairline outline on ink, no grey rings, no shadow halos.
+  EFFECTS ON VIDEO = 1/10 ("kak v detskom sadu"): no doors/wipes/pushes added to footage; straight cuts only.
+  SMOOTHNESS INSIDE RECORDINGS ("net plavnosti absolutno"): native smooth scroll (carousels) runs on the real clock and jumps in
+  a frame-stepped recording; the recorder animates every behavior:'smooth' scroll on the page clock (0.7-1.4 s) with snap off,
+  instant content swaps get a 0.2 s dissolve, and every clip is checked by a frame-jump detector before it ships.
+  THE REST OF THE SITE: the paddle-shift line-up in a box was 1/10; it is now an index (numbered list in Ferrari Sans, one pinned
+  tablet that crossfades to the active row's page; phone: each page under its row). No placeholder pages (Our team, News).
+  E (2026-12-27, Alex's "complete portfolio experience" brief: D "predictable, repetitive"): portfolio/ferrari-of-puerto-rico-e.html,
+  a new page from its own idea, D kept as the recoverable version. Idea: Ferrari of Puerto Rico in its own light; the sea opens,
+  the San Juan showroom (dealer photos) gives the world, the site is the proof, shown flat and large WITHOUT devices. Scenes: the
+  whole home page passing through one window (kit/e-home-long.jpg) with the site's own numbered sections lighting; the ten lineup
+  cards as one strip across the screen (kit/e-lineup.webp; the range has TEN models, not 13); SRP and VDP recordings lapping; the
+  vehicle page's first line as a macro pan (kit/e-crop-price.webp); the Spider film; 296 diptych; five bare phone screens in a row;
+  the index; the dealership evenings; kit; the sea again under the next case. Light chapters arrive as sheets with a rounded top
+  (a blended ground went through grey and was dropped). Custom properties for text colour live on the chapter, never on
+  ".ex :not(...)" (that turned every light chapter's text white).
+  E notes (Alex, 2026-12-27): the macro (an enlarged crop of the VDP's price line panned sideways) 1/10, "skachok": removed.
+  A crop of a screenshot reads as a broken picture; never pan a cut-out of a recording. Asked for parallax and "paru overlays":
+  [data-par] moves whole frames at their own speed (far k > 0 slower, near k < 0 faster; measured from the frame's place
+  without its own shift, so no jumps); 296 = the name on one line behind, the two pages lap only the foot of its letters,
+  the Stradale phone floats over the seam (desktop only).
+  Alex then: 3/10, "paralax ne chustvujetsja ... overlays tozhe net ... sticky kadrov netu". Subtle is invisible: parallax
+  up to k .5, and HELD FRAMES (sticky, the next passes over, the held one darkens via data-held/--cov): the Spider film under
+  the 296 sheet, the 296 name under the pages, SRP under VDP, the Amalfi photo under the coffee photos. The stylesheet link
+  is versioned by its content hash in build.py (?v=1 never changed, so the browser kept the old CSS).
+  E with held frames: 3/10, "ochen' skuchno". Alex chose the direction "Kino" -> F (portfolio/ferrari-of-puerto-rico-f.html,
+  sources scratchpad/f/make_f.py builds from E's, E kept): ink everywhere, the phones the one white break; ZOOM SCENES
+  (pinned, the work fills the screen and settles into its frame, data-fy keeps a face in the full-screen crop, a second
+  picture rises over the first): Pre-owned (SRP, then VDP over it), Events (Amalfi evening, then the coffee photos); each
+  chapter's word giant in Ferrari Sans crossing the screen with the scroll (San Juan, Pre-owned, Events); the range's model
+  name giant with a red number; the Spider film held under the 296 sheet, the 296 name held under the pages.
+  F: 3/10. Asked what is boring, Alex picked ALL FOUR: no living world (Prestige had a sea that answers the pointer), the
+  site recordings are dull scrolls (need direction: cuts, close-ups, rhythm), it does not feel like Ferrari, every chapter
+  is the same scheme (title + caption + framed recording). -> G (portfolio/ferrari-of-puerto-rico-g.html, scratchpad/g/,
+  build_g.py), built SECTION BY SECTION like Prestige C. Opening: the Ferrari Luce live from Ferrari's own configurator
+  films (fcom/dl 01, 09-12; five colours frame-aligned, 200 webp frames each in kit/g-luce/): scroll turns it nose -> side ->
+  doors open, the pointer turns it a little, five real paints (names from Ferrari's file names) swapped on the same frame,
+  colours change by themselves until picked. The ferrari.com library in scratchpad/fcom/dl also has the 849 Testarossa
+  engine OFF/ON modules (baked POWERTRAIN text), Luce top view with doors, tail lights coming on, interior ingress, the 2026
+  range cover film, 296 Challenge aero focus films: material for the next chapters.
+  G opening (2026-12-28): 6.5/10, "mne nravitsja ideja". Not liked: on a wide screen the film's frame showed its edges (the
+  studio floor stopped in a hard vertical line), low picture quality, the display size of the name. Fixed: the frame is sized by
+  the smaller side and the floor runs on past its edges (outer columns stretched, then an eased fall-off into black, no seam at
+  any width; check 2560 and 3440 too); frames re-cut at the film's native 1920 with deband, q86 (1600/q72 blocked in the dark);
+  the name at Ferrari's calm scale (max 68 px, was 120): the car is the one large thing on that screen.
+  The seam came back THREE times on Alex's screen ("povtorjaju 3 raz"): his browser drew OLD cached 1600 px frames with code
+  written for 1920, so the right floor strip read pixels that did not exist. Rules: every re-cut asset gets a new ?v= on its
+  URL; canvas code reads naturalWidth/Height, never assumed sizes; the local review server sends no-store
+  (scratchpad nocache_server.py on 8791); test with the OLD assets too before saying a fix is done.
+  Name block lower ("nado nizhe opustit'"). The foot was "kusok govna iz 1999" / "more sophisticated": now one hairline across
+  the column, facts as quiet label + value in the text face with thin dividers (no wide display face in values, no line per
+  fact). Paint picker: square chips + underline = "1999"; frosted capsule of glossy beads, then flat dots without a box: both
+  "do sih por ploho". Alex's reference (Pinterest "color switch UXUI": tactile toggles, light living inside the knob) -> now a
+  dark recessed track with five paint dots and a glossy capsule in the chosen paint, lit from within, sliding to it (fast
+  attack, long settle); its light stays on the track; a thin line inside is the 3.6 s timer of the automatic change, gone once
+  the visitor picks. The film credit under it is removed for now ("poka mozhno ubrat'"). Opening scored 7/10.
+  G 02 Home as a cut film (six shots, close-ups, a beat index beside it): 1/10, "voobshe ne o chem". Alex: show the home
+  page WHOLE, FULL SCREEN, FULL LENGTH (this overrides "site recordings never edge to edge" for this case). Now: the real
+  page live, a same-origin copy (portfolio/media/case/ferrari-of-puerto-rico/site/, built by scratchpad g/site_copy.py,
+  its Lenis left out), full screen; the case page's scroll moves it top to footer 1:1 with all its own motion; it opens out
+  of a window in the dark and closes back into one; a frosted pill at the foot names its sections (lit, click to go;
+  below 1200 only the current name). Below 992 the stage starts under our fixed header. The local server must serve byte
+  ranges (nocache_server.py does).
+  That live page alone: 4/10 ("eto prosto sajt", entry/exit weak, details). Now READ: the page rises as a full-screen
+  sheet over the car (the car darkens), holds a moment full screen, then sets into a frame on the right (the frame keeps the
+  screen's proportion, so the page sees one screen, full or framed); a reading column on the left names the section on
+  screen (the one with most of its FLOW span in view: pinned sections stick and fool a box test) and what was done there,
+  facts only; a hairline runs from the note to the element, outlined in Ferrari red, never under the site's header.
+  Below 1200: full stage, the note on a frosted plate at the foot, no line.
+  That (live page + reading notes + hairlines): 3/10. Alex: "sdelaj screen vsej stranici v dlinu i polozhi ego". Now: the
+  whole home as ONE long capture (pinned sections unpinned, reveals played, captured in 4000 px parts: one capture taller
+  than 16384 device px wraps round to the page top in Chromium; scratchpad g/long.js; tiles in kit/g-home-long/), laid on
+  a dark table in perspective, the scroll drawing it past the eye top to footer. Poses behind a quiet A/B switch: A the
+  road (straight, running away), B isometric. Phone: the phone capture flat, full width.
+  Alex doubted the perspective ("a stoit li ejo tak ukladyvat'"): now FLAT. 02 = the whole capture in the large right
+  column scrolling by, the left column held (label, title, a line, the ten sections with the passing one lit, click to go).
+  Chapters 03, 04 ... read single sections of the home in detail.
+  ferrari.com study (2026-12-28, Alex's links): model pages are React with a "ScrollReel" (rendered 1920x1080 PNG frames
+  scrubbed by the scroll, chapter words over it, a vertical chapter index; 12Cilindri has "HOLD ON TIGHT", a press-and-hold
+  power button under the V12). In the dealer's range only 12Cilindri and 12Cilindri Spider have reels (284 frames each);
+  296 Speciale's reel exists but that car is not on the FPR site (kept out of this case).
+  G 03 2026 range (built, not scored): the 12Cilindri reel full screen (kit/g-12c/, 9.6 MB webp), the scroll as camera
+  (dark room lights up, orbit, rise, dive into the dark), three stops of words in the free floor lower left (never on the
+  car: windows chosen frame by frame), then the dealer's range section with the 12Cilindri card hovered rises in a frame.
+  02 approved for now ("poka ostavljaj", refine later). 03's words had no meaning; Alex: phones (mobile versions) floating
+  up over the model scroll. Now: three phones in the Blender body (kit/dev-phone.webp) rise through the film one after
+  another, right, left, right, slow at the middle of their path and straightening as they pass it: the range on the phone
+  (rec-range-phone.mp4 playing), the 12Cilindri card, its test drive form with the car named; a small caption under each.
+  The chapter's name opens it and leaves when the first phone comes.
+  03 with the floating phones: 3/10, "tak sebe" (2026-12-28). Rebuild as a new idea, not a patch. Alex chose (of three):
+  "One buyer's path". Now: one car, the 12Cilindri, from the card to the test drive, in one 16:10 frame of the dealer
+  site (captures 1440x900, kit/g3-*.webp): a pointer ring (the buyer) moves with the scroll, finds the card (the site's
+  hover), clicks the name, the car's own ferrari.com page rises over it (the 12Cilindri film, frames 22-262, the dark
+  ends cut), closes back, clicks "Schedule test drive", the site's own drawer slides in (car, photo and message already
+  filled in, a fact of the site), the same form on the phone rises on the frame's foot line at the lower left. Route
+  1-2-3 in the site's label language (red number, line fills red) beside one line per step under the frame. Facts:
+  the card's name links to ferrari.com, the button opens the drawer on the same page. Static .g3-flat (three steps) for
+  no script, reduced motion and below 992.
+  Car configurator (carconfigurator.ferrari.com): only 5-6 fixed "beautyshot" stills per configuration (served inside its
+  session only) and a cloud-streamed 3D mode: no orbit sequence, no GLB. The best orbit sources stay the ferrari.com
+  configurator films (Luce, in the hero) and the ScrollReel PNG sequences (12Cilindri in 03).
 - **DESIGN SYSTEM (Alex, 2026-12-21: approved; v2 is the main version)**: fx/tokens.css, loaded on every page through
   fx/mobile-chrome.css (tokens for all versions, the rules for v2 only). Every new page takes its type roles, controls
   and spacing from it; layout stays free (the portfolio's featured cases especially). Inventory and the approved
@@ -337,10 +475,29 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   darker concrete, stencil number plates incl. Big Shoulders Stencil, stronger lamps, damped suspension). Lighting changes
   to the boxes belong in the Blender bake, not in shader patches over it. KEPT from that round, on Alex's word ("mne nuzhen svet"): the
   bright head and tail lamps (HERO: head x2.2, tail x2.6, their light on the ground x1.8).
+  Hero behaviour (2026-12-24, Alex: "da norm"): no wait before scrolling (the scroll is never held); the scroll only brings
+  the camera down, it never sends the car: every turn (car out, away, door shuts, reopens) plays by itself; the camera
+  follows the car, then comes home to the box once it is gone (never left staring down the empty lane); the mouse looks
+  around during the motion and the camera eases back by itself after ~1 s idle; no sudden swing towards the box at a
+  restart. NO BLACK SCREEN (Alex, 2026-12-24: "chernij ekran ne dolzhen bitj"; a poster still stays rejected): the scene
+  comes up as soon as the backdrop panoramas are in; the car and truck are hidden and their shader programs built a few per
+  frame (background compile + one scissored pixel) behind box 12's shut door, then the door opens. Car, reflections and
+  the flash pass load only after the backdrop. Cold visit: black ~13 s -> ~3 s (local), 4G ~19 s -> ~12 s.
 
-## WHERE WE STOPPED (2026-12-22, Mac; pick up here)
+## WHERE WE STOPPED (2026-12-28, Windows; pick up here)
 
-Everything below is pushed (main = login-v2-wip). Live: https://sigovs.github.io/AAN_HOME/
+Pushed to login-v2-wip. Live review build: https://sigovs.github.io/AAN_HOME/
+- **FPR case, variant G = the current work** (portfolio/ferrari-of-puerto-rico-g.html, not linked from the portfolio yet).
+  Built SECTION BY SECTION from sources in portfolio/_src/fpr-g/ (see its README): edit there, then
+  `python portfolio/_src/fpr-g/build_g.py`. 01 Luce opening 7/10; 02 Home (long capture, flat) "poka ostavljaj";
+  03 "One buyer's path" just built and QA'd (1920/1440/1280x720/1024 live, 768/390 + reduced motion static), NOT SCORED yet:
+  ask Alex for a score first. NEXT: 04 onward, one at a time. D/E/F are kept as recoverable earlier versions.
+  Local review: `python portfolio/_src/fpr-g/tools/nocache_server.py . 8791` from the repo root, open
+  http://127.0.0.1:8791/portfolio/ferrari-of-puerto-rico-g.html. The ferrari.com source films (for re-cutting frames) were
+  on the Windows machine only, not in git; the cut frames ARE in git (kit/g-luce, kit/g-12c, kit/g-home-long).
+- Open question for Alex: delete the unused kit/g-home-cut.mp4 and the old 03 assets (rec-range-phone, g-range-12c.webp)?
+
+Earlier (2026-12-22, Mac):
 - **v2 home** (index_v2.html): the 3D pit lane hero, see "V2 HOME = THE 3D PIT LANE" above. Last thing done: the panel
   fold (chosen panel whole, the other its title on a dark plate). Alex has not scored it yet. NEXT: compress
   manthey_gt3rs.glb (47 MB; the home loads ~74 MB), then the phone. The Blender sources (AAN 3D CYCLES, .blend, zips) are

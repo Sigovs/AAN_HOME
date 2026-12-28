@@ -1,0 +1,37 @@
+/* Service Appointment (service-appointment.html) — on the components already set:
+   hero and welcome (approved.css), the booking form's blocks (vform.css, as Value
+   Your Car), the pair grid (corso.css .pr-life). Set here: the hero frame, the
+   services' checkbox grid and the closing pair's head. */
+
+/* hero: the car sits whole right of centre; the type takes the road on the left */
+.pr-svc__hero .fa-hero__bg img { object-position: 50% 100%; }   /* the frame's foot: the car rides above the type */
+@media (max-aspect-ratio: 5/4) { .pr-svc__hero .fa-hero__bg img { object-position: 50% 45%; } }
+/* landscape tablets: the frame cannot move further right without cutting the car,
+   so the long title takes two lines and stays left of it (as it does on a phone) */
+@media (min-width: 48.01rem) and (max-width: 64rem) {
+  .pr-svc__hero .fa-hero__title { max-width: 12ch; }
+}
+@media (max-width: 48rem) { .pr-svc__hero .fa-hero__bg img { object-position: 50% 45%; } }
+/* upright tablets: the band is taller than a phone's, so the frame rides lower and
+   the car sits above the type */
+@media (min-width: 36rem) and (max-width: 48rem) { .pr-svc__hero .fa-hero__bg img { object-position: 50% 75%; } }
+.pr-svc__hero .btn { width: auto; min-width: 208px; white-space: nowrap; }
+@media (max-width: 30rem) { .pr-svc__hero .btn { width: 100%; } }
+
+/* the services: four in a row, as the form's other rows; one is required */
+.pr-svc__checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 32px; margin: 0; padding: 0; border: 0; }
+.pr-svc__checks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pr-svc__checks .pr-check { align-items: center; min-height: 44px; font-size: 14px; color: var(--pr-ink); }
+.pr-svc__checks.is-invalid .pr-check input { border-color: #DA291C; }
+@media (max-width: 64rem) { .pr-svc__checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .pr-svc__checks { grid-template-columns: 1fr; gap: 0; } }
+
+/* 2 · the closing pair: marker, 24px, the chapter title (as Value Your Car) */
+.pr-svc__more { padding-block: var(--pad-top) 128px; border-block-start: 1px solid var(--rule); }
+.pr-svc__h { margin: 24px 0 64px; font-size: clamp(1.625rem, 1.5vw + 1.1rem, 2.5rem); line-height: 1.1; font-weight: 500; text-transform: uppercase; color: #fff; }
+.pr-svc__go { margin: 0; }
+@media (max-width: 48rem) {
+  .pr-svc__more { padding-block-end: 72px; }
+  .pr-svc__h { margin-block-end: 40px; }
+  .pr-svc__more .pr-life__grid { row-gap: 48px; }
+}

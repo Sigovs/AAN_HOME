@@ -1,0 +1,631 @@
+/* Ferrari of Puerto Rico, case page, variant D (ferrari-of-puerto-rico-d.html, 2026-12-27): B's stack, rail, grounds and
+   motion recipe, C's vehicle-page doors and paddle-shift line-up, and a new opening: Ferrari's Amalfi coast film behind
+   Rosso Corsa doors. Red is used once, as the doors (and the 3 px chapter marker that echoes them).
+   Grounds: ink #181818 (the client's palette), white; the film. Type: Ferrari Sans for the client's world, Archivo for labels.
+   Contrast, measured on the render: #181818 on white 17.4:1, #4d4d4d 8.4:1, #595959 7:1. Phone and reduced motion: a plain stack. */
+
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansMedium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --rs-red: #DA291C;
+  --rs-ink: #181818;
+  --rs-fer: "Ferrari Sans", "Archivo", system-ui, sans-serif;
+  --rs-pad: 24px;                     /* the page's side margin */
+  --rs-max: 1376px;                   /* the content's widest, so 1920 is composed, not stretched */
+  --rs-gap: var(--s-4);               /* the column gap */
+  --rs-band: var(--s-8);              /* a band's top and foot */
+  --rs-hdr: 64px;                     /* the phone header (mobile-chrome.css) */
+  --rs-ez: cubic-bezier(.2, .7, .1, 1);
+  /* the motion tokens (motion-plan.md 1; the JS twins live in the page's script) */
+  --e-fer: cubic-bezier(.165, .84, .44, 1);   /* ferrari.com's own reveal curve: every ordinary entrance */
+  --e-launch: cubic-bezier(.16, 1, .3, 1);    /* a V12 launch: 80 % in the first third, a long damped settle */
+  --e-settle: cubic-bezier(.22, 1, .36, 1);   /* type out of a mask, hairlines, the landing */
+  --e-shift: cubic-bezier(.76, 0, .24, 1);    /* a gear change: masks, the red fold, the recede */
+  --e-ui: cubic-bezier(.2, .7, .1, 1);        /* hover, press, focus, the magnetic return */
+}
+@media (min-width: 601px) { :root { --rs-pad: 32px; --rs-gap: var(--s-5); } }
+@media (min-width: 961px) { :root { --rs-pad: clamp(48px, 4vw, 64px); --rs-gap: var(--s-6); --rs-band: var(--s-9); } }
+@media (min-width: 992px) { :root { --rs-hdr: 72px; } }    /* services.css: 14 + 58 */
+@media (min-width: 1200px) { :root { --rs-hdr: 94px; } }   /* services.css: 20 + 74 */
+@media (min-width: 1700px) { :root { --rs-max: 1504px; } } /* the main chapters scale up on a wide screen */
+
+/* the page scrolls (services.css locks one-screen pages at >= 992 px) */
+html:has(.rs), html .rs-body { height: auto !important; overflow: visible !important; }
+html:has(.rs) { background: var(--rs-ink); }
+body.rs-body { background: var(--rs-ink); color: #fff; }
+.rs-body .foot { background: var(--rs-ink); }
+
+.rs { font-family: var(--rs-fer); -webkit-font-smoothing: antialiased; }
+:where(.rs, .rs-close) :where(h1, h2, p, figure, dl, dd, ul, ol, figcaption) { margin: 0; padding: 0; }
+:where(.rs, .rs-close) :where(ul, ol) { list-style: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* negative tracking on the large display type only (the DS sets every other letter-spacing to 0) */
+html[data-v2]:not([data-v3]):not(#ds) body .rs-h1 { letter-spacing: -.025em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body :is(.rs-h2, .rs-h3, .rs-type-n, .rs-aa) { letter-spacing: -.02em !important; }
+
+/* ---------- grounds ---------- */
+.t-ink { background: var(--rs-ink); color: #fff; --tx1: #fff; --cap-c: var(--tx-read); --lb-c: var(--tx-muted); --hair: var(--line-rule); --bg: var(--rs-ink); --pic: #202020; }
+.t-white { background: #fff; color: var(--rs-ink); --tx1: var(--rs-ink); --cap-c: #4d4d4d; --lb-c: #595959; --hair: #D2D2D2; --bg: #fff; --pic: #eee; }
+
+/* ---------- layout ---------- */
+.rs-fc { width: min(100% - 2 * var(--rs-pad), var(--rs-max)); margin-inline: auto; }
+.rs-band { position: relative; padding-block: var(--rs-band); }
+.rs-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rs-gap); }
+
+/* ---------- type ---------- */
+.rs .rs-h1 { font: 500 48px/1.02 var(--rs-fer); text-transform: none; color: #fff; margin: 0; }
+.rs .rs-h1 span { display: block; white-space: nowrap; }
+.rs-h2 { font: 500 clamp(36px, 4.2vw, 68px)/1.04 var(--rs-fer); color: var(--tx1); text-wrap: balance; }
+.rs-h2-s { font-size: clamp(30px, 2.8vw, 44px); }      /* the rest: a clear step under the main chapters */
+.rs-h3 { font: 500 clamp(26px, 2.2vw, 36px)/1.08 var(--rs-fer); color: var(--tx1); text-wrap: balance; }
+.rs-cap { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--cap-c); max-width: 46ch; text-wrap: pretty; }
+.rs-lb { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--lb-c); font-variant-numeric: tabular-nums; }
+
+/* the heading row. In a chapter: the rail and the headline share one top line (and the caption, where it stands there).
+   In the rest: the title on the left, the caption on the right on the title's foot line. */
+.rs-hd { display: grid; row-gap: var(--s-4); margin-bottom: var(--s-7); }
+@media (min-width: 961px) {
+  .rs-hd { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rs-gap); align-items: end; }
+  .rs-hd .rs-h2 { grid-column: 1 / 8; }
+  .rs-hd .rs-cap { grid-column: 8 / 13; padding-bottom: .35em; justify-self: end; }
+}
+@media (min-width: 992px) {
+  .rs-pn .rs-hd { align-items: start; }
+  .rs-pn .rs-hd .rs-h2 { grid-column: 3 / 13; grid-row: 1; white-space: nowrap; }   /* one line: a long headline loses words, never size */
+  .rs-pn .rs-hd:has(.rs-cap) .rs-h2 { grid-column: 3 / 9; }
+  .rs-pn .rs-hd .rs-cap { grid-column: 9 / 13; grid-row: 1; padding: .45em 0 0; justify-self: end; }
+}
+
+/* the chapter rail: the four chapters, the current one in ink with a long tick, in the heading row's first two columns */
+.rs-rail { display: none; }
+@media (min-width: 992px) {
+  .rs-rail { display: block; grid-column: 1 / 3; grid-row: 1; margin: calc(-1 * var(--s-3)) 0 0 calc(-1 * var(--s-3)); }  /* the first label's cap line on the headline's cap line, the ticks on the content's edge */
+  .rs-rail a { display: flex; align-items: center; gap: var(--s-3); min-height: var(--hit); padding-inline: var(--s-3); white-space: nowrap;
+    font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--rail-c, #595959); text-decoration: none; transition: color .2s ease; }
+  .rs-rail a::before { content: ""; flex: none; width: 24px; height: 1px; background: currentColor; transform: scaleX(.34); transform-origin: 0 50%; margin-right: -16px; transition: transform .2s ease, margin-right .2s ease; }
+  .rs-rail a:hover, .rs-rail a[aria-current] { color: var(--tx1); }
+  .t-ink .rs-rail { --rail-c: var(--tx-muted); }   /* 62 % white on ink 7.4:1; #595959 on white 7:1 */
+  .rs-rail a[aria-current]::before { transform: none; margin-right: 0; }
+  /* the marker: the hero's red, folded into a 3 px line at the rail's left edge, drawn down when the chapter's title arrives */
+  .rs-rail a { position: relative; }
+  .rs-rail a[aria-current]::after { content: ""; position: absolute; left: 0; top: var(--s-2); bottom: var(--s-2); width: 3px; background: var(--rs-red); transform-origin: 50% 0; }
+  html.js:not(.rm) .rs-rail a[aria-current]::after { transform: scaleY(0); transition: transform .6s var(--e-launch); }
+  html.js:not(.rm) .rs-pn:has(.rs-h2.in) .rs-rail a[aria-current]::after { transform: none; }
+}
+
+/* ---------- pictures: square edges, one hairline drawn over the edge of each screen, no shadow ---------- */
+.rs-scr, .rs-pic, .rs-ph { position: relative; overflow: hidden; background: var(--pic, #202020); }
+:is(.rs-scr, .rs-pic, .rs-ph) :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-scr { aspect-ratio: 16 / 10; }
+:is(.rs-scr, .rs-ph)::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--hair); pointer-events: none; }
+.rs-pic { aspect-ratio: 4 / 5; }
+.rs-ph { aspect-ratio: 390 / 844; }
+.rs-ph-rec { aspect-ratio: 480 / 1040; }
+.rs-fig { display: grid; row-gap: var(--s-4); align-content: start; }
+
+/* ================================================================== 00 opening: red doors on the sea
+   Ferrari's film of the Amalfi coast from the air fills the first screen, the turquoise water live. The case opens on it
+   through Rosso Corsa doors: the red sweeps over the whole screen, then parts from the centre; the film draws back into place
+   under it (1.12 to 1, a long damped settle). The name rises out of its masks at the foot left, the facts in one row under it;
+   the home page recording lands at the foot right, tilted back, and stands up; the phone recording comes in over its lower
+   left corner and settles once. At rest (reduced motion, no script) the doors are simply gone and everything stands still.
+   Grounds under the words: a bottom and a left shade on the film (white on the shaded film measured >= 4.5:1). */
+.rs-op.dx-op { position: relative; display: block; background: var(--rs-ink); color: #fff; overflow: clip; }
+.dx-film { position: absolute; inset: 0 0 auto 0; height: max(100svh, 560px); overflow: hidden; background: #0f5c66; }
+.dx-film-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; transform-origin: 50% 40%; }
+.dx-film::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .42) 0, rgba(0, 0, 0, 0) 22%),
+              linear-gradient(0deg, rgba(0, 0, 0, .62) 0, rgba(0, 0, 0, .28) 30%, rgba(0, 0, 0, 0) 55%),
+              linear-gradient(90deg, rgba(0, 0, 0, .34) 0, rgba(0, 0, 0, 0) 55%); }
+.dx-doors { display: none; }
+.dx-op-in { position: relative; z-index: 3; }
+.dx-first { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7);
+  min-height: max(100svh, 560px); padding: calc(var(--rs-hdr) + var(--s-6)) 0 var(--s-7); }
+.dx-name { container-type: inline-size; }
+.rs .dx-op .rs-h1 { font-size: clamp(40px, calc(100cqi / 7.5), 72px); text-shadow: none; }
+.rs-ln { display: block; overflow: hidden; padding-block: .08em; margin-block: -.08em; }   /* each line rises out of its own mask */
+.rs-ln > span { display: block; white-space: nowrap; }
+.dx-op .rs-op-ph { align-self: center; width: min(58vw, 260px); margin: 0; box-shadow: 0 0 0 var(--s-2) var(--rs-ink); }
+.dx-op .rs-op-work { padding: var(--s-7) 0; }
+.rs-op-scr { background: #1a1a1a; }
+.dx-op .dx-facts { padding: 0 0 var(--s-8); }
+.dx-credit { position: absolute; z-index: 3; right: var(--rs-pad); top: calc(max(100svh, 560px) - var(--s-7) - 20px); margin: 0;
+  font: var(--t-label-w) var(--t-label)/20px var(--font-text); color: rgba(255, 255, 255, .86); }
+@media (max-width: 991px) { .dx-credit { display: none; } }   /* the phone: the film is credited in the credits band at the end */
+
+/* the facts: small white type on hairlines (B's), two columns on the phone, one row on the desktop */
+.rs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+.rs-facts div { position: relative; display: grid; row-gap: var(--s-2); align-content: start; padding-top: var(--s-3); min-width: 0; }
+.rs-facts div::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: rgba(255, 255, 255, .5); transform-origin: 0 50%; }
+.rs-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; }
+.rs-facts dd { font: 400 18px/1.35 var(--rs-fer); color: #fff; }
+.rs-facts .rs-facts-w { grid-column: 1 / -1; }
+@media (min-width: 601px) and (max-width: 991px) {
+  .rs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  /* one screen: the name and the facts at the foot left, the recording at the foot right on the same foot line, the phone over
+     the recording's lower left corner. --rw: the recording's width, --pw: the phone's, --nm: the name's size. */
+  .dx-film { height: 100%; }
+  .dx-op-in { --nm: clamp(52px, 6vw, 124px); --rw: clamp(380px, 40vw, 880px); --pw: clamp(112px, 8.4vw, 196px);
+    height: max(100svh, 680px); padding: 0; }
+  .dx-first { display: contents; }
+  .dx-name { position: absolute; left: 0; bottom: calc(var(--s-8) + var(--fh, 72px) + var(--s-7)); container-type: normal; }
+  .rs .dx-op .rs-h1 { font-size: var(--nm); }
+  .dx-op .dx-facts { position: absolute; left: 0; bottom: var(--s-8); padding: 0; display: grid; grid-template-columns: repeat(3, max-content); gap: var(--s-4) var(--s-7);
+    max-width: calc(100% - var(--rw) - var(--pw) * .45 - var(--s-7)); }   /* never under the phone: the row wraps inside the name's column */
+  .dx-op .dx-facts div, .dx-op .dx-facts .rs-facts-w { grid-column: auto; }   /* three and two, on shared column lines */
+  .dx-op .rs-op-work { position: absolute; right: 0; bottom: var(--s-8); width: var(--rw); padding: 0; perspective: 1400px; }
+  .dx-op .rs-op-scr { width: 100%; }
+  .dx-op .rs-op-ph { position: absolute; z-index: 4; width: var(--pw); right: calc(var(--rw) - var(--pw) * .55); bottom: calc(var(--s-8) + var(--s-6));
+    align-self: auto; }
+  /* the credit: under the recording, in the screen's own foot margin */
+  .dx-credit { top: auto; bottom: var(--s-5); right: max(var(--rs-pad), calc((100% - var(--rs-max)) / 2)); }
+}
+/* a low screen: the recording gives way so it never climbs into the name */
+@media (min-width: 992px) and (max-height: 820px) { .dx-op-in { --rw: clamp(380px, min(40vw, 62svh), 880px); --nm: clamp(48px, 5.4vw, 112px); } }
+
+/* the doors: two Rosso Corsa leaves over the whole first screen (the film's height), inside the entrance only */
+html.js:not(.rm) .dx-doors { display: block; position: absolute; inset: 0 0 auto 0; height: max(100svh, 560px); z-index: 5; pointer-events: none; }
+@media (min-width: 992px) { html.js:not(.rm) .dx-doors { height: max(100svh, 680px); } }
+.dx-doors span { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--rs-red); }
+.dx-dl { left: 0; } .dx-dr { right: 0; }
+.dx-doors span::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .5); }   /* the seam: a hairline where the leaves meet */
+.dx-dl::after { right: 0; } .dx-dr::after { left: 0; }
+html.js:not(.rm) .dx-doors span { transform: translateX(-101%); }
+html.js:not(.rm) .dx-doors .dx-dr { transform: translateX(101%); }
+
+/* the entrance, once, about 2.6 s, transform / opacity / clip-path only. 0 to .5 s the red sweeps in from the left over the
+   whole screen; .62 to 1.4 s the leaves part from the centre (a gear change: still, decisive, still); the film settles from
+   1.12 under them; the name lines rise; the recording stands up from 22 deg; the phone lands; the facts draw in. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.rm) .dx-doors { animation: dx-sweep .5s cubic-bezier(.7, 0, .25, 1) both; }
+  html.js:not(.rm) .dx-dl { animation: dx-part-l .82s cubic-bezier(.76, 0, .24, 1) .62s both; }
+  html.js:not(.rm) .dx-dr { animation: dx-part-r .82s cubic-bezier(.76, 0, .24, 1) .62s both; }
+  html.js:not(.rm) .dx-film-v { animation: dx-film 2.6s cubic-bezier(.16, 1, .3, 1) .5s both; }
+  html.js:not(.rm) .dx-op .rs-ln > span { animation: rs-rise .9s cubic-bezier(.16, 1, .3, 1) 1.02s both; }
+  html.js:not(.rm) .dx-op .rs-ln ~ .rs-ln > span { animation-delay: 1.12s; }
+  html.js:not(.rm) .dx-op .rs-op-scr { animation: dx-stand 1.5s cubic-bezier(.16, 1, .3, 1) 1.18s both; transform-origin: 50% 100%; }
+  html.js:not(.rm) .dx-op .rs-op-ph { animation: dx-phone 1.3s cubic-bezier(.16, 1, .3, 1) 1.5s both; }
+  html.js:not(.rm) .dx-op .rs-facts div::before { animation: rs-draw .7s cubic-bezier(.22, 1, .36, 1) 1.55s both; }
+  html.js:not(.rm) .dx-op .rs-facts :is(dt, dd) { animation: rs-in .5s ease 1.7s both; }
+  html.js:not(.rm) .dx-credit { animation: rs-in .5s ease 1.9s both; }
+  @media (max-width: 991px) {   /* the phone: the same doors; the phone recording rises from the film's foot */
+    html.js:not(.rm) .dx-op .rs-op-scr { animation: none; }
+    html.js:not(.rm) .dx-op .rs-op-ph { animation: rs-up 1s cubic-bezier(.16, 1, .3, 1) 1.3s both; }
+  }
+}
+@keyframes dx-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes dx-part-l { from { transform: none; } to { transform: translateX(-101%); } }
+@keyframes dx-part-r { from { transform: none; } to { transform: translateX(101%); } }
+@keyframes dx-film { 0% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+html.js:not(.rm) .dx-op:not(.op-done) .dx-film-v { opacity: 0; }   /* the film waits behind the doors: nothing of it shows before the red has covered the screen */
+@keyframes dx-stand { 0% { opacity: 0; transform: translate3d(0, 90px, 0) rotateX(22deg); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes dx-phone { 0% { opacity: 0; transform: translate3d(0, 120px, 0) rotate(-5deg); } 25% { opacity: 1; } 72% { transform: translate3d(0, -3px, 0) rotate(.5deg); } 100% { opacity: 1; transform: none; } }
+@keyframes rs-settle { from { transform: scale(1.04); } to { transform: none; } }
+@keyframes rs-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes rs-lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rs-draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes rs-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rs-up { from { clip-path: inset(100% 0 0 0); transform: translateY(32px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+
+/* ================================================================== the stack: the four main chapters and the windows */
+.rs-stack { position: relative; }
+.rs-at { display: block; height: 0; }
+.rs-pn { position: relative; }
+.rs-pn:is(.t-white, .t-ink) { padding-block: var(--s-8); }
+@media (min-width: 992px) { .rs-pn:is(.t-white, .t-ink) { min-height: 100svh; padding-block: var(--s-9); } }
+/* the slide: each panel stops when its foot meets the screen's foot (--top, set by the script), the next one covers it;
+   without the script (no --top) a tall panel would be covered before its foot is seen, so there is no slide then */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.rm) .rs-stack > :is(.rs-pn, .rs-op) { position: sticky; top: var(--top, 0px); }
+  /* the holds (pin stops): spacers in the flow, behind the stuck item; short, so the page stays near 17k px at 1920 */
+  html.js:not(.rm) .rs-hold { display: block; height: 10vh; }
+  html.js:not(.rm) .rs-hold--fold { height: 5vh; }   /* the hero rests 5vh; then Home slides in at once while the red folds over the next 60vh */
+  html.js:not(.rm) .rs-hold--zoom { height: 60vh; }   /* the Ferrari zoom pin on the first window */
+  html.js:not(.rm) .rs-hold--peak { height: 25vh; }   /* the vehicle page holds longest */
+  html.js:not(.rm) .rs-stack > .rs-rest { position: relative; z-index: 1; }   /* the last lap: the rest slides over the vehicle page */
+  /* the covered item sinks back under a flat ink veil (never a backdrop filter) */
+  html.js:not(.rm) .rs-stack > .rs-pn::after { content: ""; position: absolute; inset: 0; z-index: 6; background: var(--rs-ink); opacity: var(--veil, 0); pointer-events: none; }
+  html.js:not(.rm) :is(.rs-pn-in, .rs-win-pic) { transform-origin: 50% 0; }
+  /* touching down: the arriving item's content settles 6 px, once (translate, so it composes with the recede's transform) */
+  html.js:not(.rm) .rs-pn.landed > :is(.rs-pn-in, .rs-win-pic) { animation: rs-land .52s var(--e-settle); }
+  /* the windows: the film is a little taller than its window (9svh above and below), so it can lag its panel and zoom */
+  html.js:not(.rm) .rs-win:not(.rs-win-col) .rs-win-pic > video { top: -9svh; height: calc(100% + 18svh); }
+  html.js:not(.rm) .rs-cl-f video { top: -6%; height: 112%; }
+  html.js:not(.rm) :is(.rs-op, .rs-col, .rs-sp) { perspective: 1200px; }
+}
+.rs-hold { display: none; }
+@keyframes rs-land { from { translate: 0 6px; } to { translate: 0 0; } }
+
+/* the collage (ferrari.com): the lead at the full width, the phone over one lower corner on a white mat of its own (not a
+   shadow), part of it below the lead's foot; that foot is the chapter's foot, and the sentence stands on it beside the phone.
+   Heights come from the width (padding in %): phone width w, phone height w / .462, the overhang below the lead's foot. */
+.rs-col { position: relative; }
+.rs-col-ph { position: absolute; bottom: 0; z-index: 2; box-shadow: 0 0 0 var(--s-2) #fff; }
+.rs-col-cap { position: absolute; bottom: 0; }
+/* Home: the phone 23 % wide over the lower right, 45 % of it on the lead, 55 % below: .23 / .4621 x .55 = 27.4 % */
+.rs-col--home { padding-bottom: 27.4%; }
+.rs-col--home .rs-col-ph { right: var(--s-8); width: 23%; }
+.rs-col--home .rs-col-cap { left: 0; right: calc(23% + var(--s-8) + var(--s-7)); max-width: 52ch; }
+/* Pre-owned: the phone 19 % wide over the lower left, on the lead's bottom quarter only (.25 x .625 = 15.6 % of the width),
+   which holds the collapsed Year / Program / Colour rows, never the Model list or the chips: .19 / .4615 - .156 = 25.6 % */
+.rs-col--srp { padding-bottom: 25.6%; }
+.rs-col--srp .rs-col-ph { left: var(--s-6); width: 19%; }
+.rs-col--srp .rs-col-cap { left: calc(19% + var(--s-6) + var(--s-7)); max-width: 52ch; }
+
+/* 02 Model range: one wide recording at the full width (rec-range, 16:10), the sentence right under it */
+.rs-range-fig { display: grid; row-gap: var(--s-4); }
+@media (min-width: 992px) { .rs-foot-cap { max-width: 64ch; } }
+
+/* 04 Vehicle page: the gallery screen at the full content width, inside the page's margins like every screen of the site
+   (only films and photographs run edge to edge); then the desktop and phone recordings on one top and one foot line
+   (16:10 against 480:1040 at one height: 3.4667 to 1). On ink each screen keeps a quiet --line-rule hairline edge, so the
+   site's own dark bars never dissolve into the ground. */
+.rs-sp { display: grid; grid-template-columns: minmax(0, 2.932fr) minmax(0, 1fr); gap: var(--rs-gap); align-items: start; margin-top: var(--s-7); }   /* tablet 100:70.3 against phone 71.6:147.6, one height */
+
+/* the windows: a daylight film edge to edge, its caption on a white sill right under it */
+.rs-win { background: #fff; color: var(--rs-ink); }
+.rs-win-pic { position: relative; overflow: hidden; height: 75vw; background: #cfd8dc; }   /* the phone: a 4:3 cut keeps the car whole */
+.rs-win-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-win-intro video { object-position: 50% 55%; }
+.rs-win-cap { padding-block: var(--s-4); }
+.rs-win-cap .rs-fc { display: flex; justify-content: space-between; gap: var(--s-5); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #595959; }
+.rs-win-cap .rs-fc > span:last-child { flex: none; }
+@media (min-width: 601px) { .rs-win-pic { height: min(56.25vw, 84svh); } }
+@media (min-width: 992px) {
+  .rs-win { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; }
+  .rs-win-pic { height: auto; }
+}
+/* the collage window: Ferrari's still of the Spider from above beside the film of it by the pool, offset, on one foot line.
+   The phone: the film alone in a full portrait slot. */
+.rs-win-col .rs-win-pic { background: #fff; height: auto; overflow: visible; }
+.rs-cl { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }   /* the phone: the film alone, the full width, 3:4 */
+.rs-cl-s { display: none; position: relative; overflow: hidden; aspect-ratio: 2298 / 2952; background: #cfd8dc; }
+.rs-cl-f { position: relative; overflow: hidden; aspect-ratio: 3 / 4; width: 100%; background: #cfd8dc; }
+:is(.rs-cl-s, .rs-cl-f) :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 601px) {
+  .rs-win-col .rs-win-pic { padding-top: var(--s-8); }
+  .rs-cl { grid-template-columns: auto auto; justify-content: center; column-gap: var(--s-8); }
+  .rs-cl-s { display: block; width: min(24vw, 360px); }
+  .rs-cl-f { width: min(46vw, calc((84svh - var(--s-8)) * .75)); }
+}
+@media (min-width: 992px) {
+  .rs-win-col .rs-win-pic { display: grid; align-items: end; padding-top: var(--s-8); }
+  .rs-cl-f { width: calc((100svh - var(--s-8) - var(--s-4) * 2 - 18px) * .75); }   /* the film as tall as the window allows over its sill */
+  .rs-cl-s { width: calc((100svh - var(--s-8) - var(--s-4) * 2 - 18px) * .75 * .62); }
+}
+
+/* ================================================================== the rest: one white grid, rows of two, half the size */
+.rs-only-m { display: none; }
+.rs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--rs-gap); align-items: start; }
+.rs-cell { display: grid; row-gap: var(--s-4); align-content: start; min-width: 0; }
+.rs-cell-c { display: grid; row-gap: var(--s-1); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--cap-c); max-width: 52ch; }
+.rs-cell-c b { font: 500 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--rs-ink); }
+/* a pair of portrait photographs in one 16:10 cell, so the row shares its top and foot lines with the screen beside it */
+.rs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); aspect-ratio: 16 / 10; }
+.rs-two .rs-pic { aspect-ratio: auto; height: 100%; }
+/* the Amalfi evening, a row of its own at the same height: the article's screen a half wide, the photograph a quarter, the
+   words in the last quarter on the foot line */
+.rs-cell--am { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--rs-gap); align-items: end; }
+.rs-cell--am .rs-scr { grid-column: 1 / 3; grid-row: 1; }
+.rs-cell--am .rs-pic { grid-column: 3; grid-row: 1; aspect-ratio: auto; height: 100%; }
+.rs-cell--am .rs-pic img { object-position: 50% 12%; }
+.rs-cell--am .rs-cell-c { grid-column: 4; grid-row: 1; }
+
+
+/* ================================================================== one white band: typeface, palette, credits */
+.rs-end { padding: var(--rs-band) 0 var(--s-9); }
+.rs-end-g { display: grid; gap: var(--s-8) var(--rs-gap); }
+@media (min-width: 768px) {
+  .rs-end-g { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rs-end-type { grid-column: 1 / 6; grid-row: 1; }
+  .rs-end-pal { grid-column: 6 / 13; grid-row: 1; }
+  .rs-end-cred { grid-column: 1 / 13; grid-row: 2; }
+}
+@media (min-width: 1200px) { .rs-end-type { grid-column: 1 / 5; } .rs-end-pal { grid-column: 5 / 10; } .rs-end-cred { grid-column: 10 / 13; grid-row: 1; } }
+.rs-end-c { display: grid; align-content: start; row-gap: var(--s-5); min-width: 0; }
+.rs-end-h { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #595959; padding-bottom: var(--s-3); border-bottom: 1px solid #D2D2D2; }
+.rs-type-n { font: 500 clamp(32px, 2.8vw, 44px)/1 var(--rs-fer); color: var(--rs-ink); }
+.rs-type-w { display: flex; gap: var(--s-8); }
+.rs-type-w li { display: grid; row-gap: var(--s-3); }
+.rs-aa { font: 400 clamp(64px, 6vw, 96px)/.9 var(--rs-fer); color: var(--rs-ink); }
+.rs-aa-m { font-weight: 500; }
+/* the palette: one frame of four bands, each name and hex inside its own colour (white on the two dark ones: 17.4:1 and 4.87:1;
+   ink on the two light ones: 5.6:1 and 11.9:1) */
+.rs-pal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rs-sw { display: flex; flex-direction: column; justify-content: flex-end; row-gap: var(--s-1); min-height: var(--s-10); padding: var(--s-4); background: var(--c); color: var(--rs-ink);
+  font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); font-variant-numeric: tabular-nums; min-width: 0; }
+.rs-sw b { font-weight: inherit; }
+.rs-sw--d { color: #fff; }
+.rs-sw:last-child { box-shadow: inset 0 0 0 1px rgba(24, 24, 24, .12); }   /* the light grey keeps an edge on the white page */
+.rs-cred { display: grid; row-gap: var(--s-2); }
+.rs-cred li { font: 400 clamp(18px, 1.3vw, 20px)/1.35 var(--rs-fer); color: var(--rs-ink); text-wrap: balance; }
+.rs-cred-s { font: 400 var(--t-small)/var(--t-small-lh) var(--font-text); color: #4d4d4d; max-width: 52ch; }
+
+/* ---------- AAN's close: the next case set small, on one line ---------- */
+.rs-close { background: var(--rs-ink); padding: var(--s-8) 0 var(--s-7); }
+.rs-close-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
+.rs-next { display: inline-flex; align-items: baseline; gap: var(--s-4); min-height: var(--hit); padding-block: var(--s-2); color: #fff; text-decoration: none; white-space: nowrap; --lb-c: var(--tx-muted); }
+.rs-next b { font: 500 24px/1.2 var(--rs-fer); }
+.rs-next-n { display: inline-flex; align-items: baseline; gap: var(--s-4); white-space: nowrap; }
+.rs-next i { font-style: normal; font: 400 22px/1 var(--rs-fer); display: inline-block; transition: transform .4s var(--rs-ez); }
+.rs-next:hover i { transform: translateX(8px); }
+.rs-allw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; background: none; transition: background-color .25s ease, color .25s ease; }
+.rs-allw:hover { background: #fff; color: var(--rs-ink); }
+/* the phone: the label stands over the name, so the name and its arrow keep one line inside 360 */
+@media (max-width: 600px) { .rs-next { flex-wrap: wrap; row-gap: var(--s-2); } .rs-next .rs-lb { flex-basis: 100%; } .rs-next b { font-size: 20px; } }
+
+
+/* ---------- the phone: composed again, not squeezed; every main chapter leads with the phone at the full width ---------- */
+@media (max-width: 767px) {
+  /* desktop screens stay inside the page's 24 px margins, like every screen of the site (only films and photographs run
+     edge to edge) */
+  /* Home and Pre-owned: the phone first, at the full width, then the desktop screen, then the sentence */
+  .rs-col { display: flex; flex-direction: column; row-gap: var(--s-6); padding-bottom: 0 !important; }
+  .rs-col > * { position: relative; inset: auto !important; width: auto !important; box-shadow: none; }   /* relative, so each picture still holds its own image */
+  .rs-col-ph { order: -1; }
+  .rs-col-cap { max-width: none; }
+  /* Vehicle page: the phone recording first, then the gallery screen; the desktop recording is left to the desktop */
+  .rs-pn[data-ch="vdp"] .rs-pn-in { display: flex; flex-direction: column; }
+  .rs-pn[data-ch="vdp"] .rs-hd { order: -2; }
+  .rs-pn[data-ch="vdp"] .rs-sp { order: -1; grid-template-columns: minmax(0, 1fr); margin: 0 0 var(--s-6); }
+  .rs-vdp-d { display: none; }
+  /* the range: a 16:9 cut that keeps the 13 names, the car and its four figures whole (frame x 106-1422 of 1580) */
+  .rs-range-ph { margin-bottom: var(--s-6); }
+  /* the rest: no desktop screens; phone screens and one dealer photograph, two to a row, both whole */
+  .rs-only-d { display: none; }
+  .rs-only-m { display: grid; }
+  .rs-grid-m { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); align-items: start; }
+  .rs-ph-photo img { object-position: 55% 30%; }
+  .rs-cell-c { font-size: var(--t-small); line-height: var(--t-small-lh); }
+  .rs-cell-c b { font-size: var(--t-small); line-height: var(--t-small-lh); }
+  .rs-pal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- the phone header has no plate: words and pictures fade out as they pass under its line ---------- */
+@media (max-width: 991px) {
+  /* the column is the full width with the side margin as padding, so the mask also covers the pictures that run edge to edge */
+  .rs-fc { width: 100%; padding-inline: var(--rs-pad); }
+  .rs .rs-fc, .rs-close .rs-fc { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px));
+    mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px)); }
+}
+
+/* ---------- focus: Ferrari's double ring (red outside, grey inside) ---------- */
+.rs :focus-visible, .rs-close :focus-visible { outline: 2px solid var(--rs-red); outline-offset: 4px; box-shadow: 0 0 0 2px var(--bg, #181818), 0 0 0 4px #8F8F8F; }
+
+/* ---------- motion ----------
+   One reveal recipe for every ordinary entrance (ferrari.com's, measured): pictures rise 64 px, text 50 px, labels 10 px;
+   translate 750 ms, opacity 1000 ms, its own curve. It uses the translate property, so the driver can own transform.
+   Headline words rise and settle level from 1.2 deg, 80 ms apart. Once, never undone. Reduced motion: none of it. */
+html.js:not(.rm) .rs-rv { transition: translate .75s var(--e-fer), opacity 1s var(--e-fer), scale .32s var(--e-ui); }
+html.js:not(.rm) .rs-rv:not(.in) { opacity: 0; translate: 0 64px; }
+@media (min-width: 992px) { html.js:not(.rm) :is(.rs-col-ph, .rs-vdp-ph).rs-rv:not(.in) { translate: none; } }   /* the driver lifts these phones itself */
+html.js:not(.rm) :is(.rs-cap, .rs-cell-c, .rs-cred, .rs-cred-s, .rs-type-n, .rs-win-cap) { transition: translate .75s var(--e-fer), opacity 1s var(--e-fer); }
+html.js:not(.rm) :is(.rs-cap, .rs-cell-c, .rs-cred, .rs-cred-s, .rs-type-n, .rs-win-cap):not(.in) { opacity: 0; translate: -40px 0; }   /* words slide in from the side they will leave by */
+html.js:not(.rm) .rs-end-h { transition: translate .75s var(--e-fer), opacity 1s var(--e-fer); }
+html.js:not(.rm) .rs-end-h:not(.in) { opacity: 0; translate: 0 10px; }
+.rs-h2 .rs-w { display: inline-block; }
+html.js:not(.rm) .rs-h2 .rs-w { transform-origin: 0 100%; transition: translate .75s var(--e-fer) calc(var(--i) * 80ms), rotate .75s var(--e-fer) calc(var(--i) * 80ms), opacity 1s var(--e-fer) calc(var(--i) * 80ms); }
+html.js:not(.rm) .rs-h2:not(.in) .rs-w { opacity: 0; translate: -48px 0; }
+/* the kit: the palette fills like a gauge (clipped, never stretched, so the names stay true), 70 ms apart; the Medium "Aa"
+   follows the Regular by 120 ms */
+html.js:not(.rm) .rs-pal .rs-sw { clip-path: inset(0 100% 0 0); transition: clip-path .6s var(--e-launch); }
+html.js:not(.rm) .rs-pal .rs-sw:nth-child(2) { transition-delay: 70ms; }
+html.js:not(.rm) .rs-pal .rs-sw:nth-child(3) { transition-delay: 140ms; }
+html.js:not(.rm) .rs-pal .rs-sw:nth-child(4) { transition-delay: 210ms; }
+html.js:not(.rm) .rs-pal.in .rs-sw { clip-path: inset(0 0 0 0); }
+html.js:not(.rm) .rs-type-w li { transition: translate .75s var(--e-fer), opacity 1s var(--e-fer); }
+html.js:not(.rm) .rs-type-w li + li { transition-delay: 120ms; }
+html.js:not(.rm) .rs-type-w:not(.in) li { opacity: 0; translate: 0 50px; }
+/* the next case: the arrow turns in from -36 deg as the close arrives; a red hairline draws under the name on hover */
+html.js:not(.rm) .rs-next i { transition: transform .4s var(--rs-ez), rotate .75s var(--e-fer), translate .45s var(--e-ui); }
+html.js:not(.rm) .rs-close-in:not(.in) .rs-next i { rotate: -36deg; }
+.rs-next b { position: relative; }
+.rs-next b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--rs-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-settle); }
+.rs-next:hover b::after, .rs-next:focus-visible b::after { transform: none; }
+/* the rest: on hover the picture drifts in its frame (the frame never lifts) and a red hairline draws under the title */
+.rs-cell :is(.rs-scr, .rs-pic, .rs-ph) img { transition: scale .6s var(--e-launch); }
+@media (hover: hover) and (pointer: fine) { .rs-cell:hover :is(.rs-scr, .rs-pic, .rs-ph) img { scale: 1.035; } }
+.rs-cell-c b { position: relative; justify-self: start; }
+.rs-cell-c b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--rs-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-settle); }
+@media (hover: hover) and (pointer: fine) { .rs-cell:hover .rs-cell-c b::after { transform: none; } }
+/* the phones: the landing settle (one damped pitch on the foot, the only oscillation on the page), and the hover forward */
+:is(.rs-col-ph, .rs-vdp-ph, .rs-op-ph) { transform-origin: 50% 100%; }
+.rock { animation: m-rock .52s var(--e-settle); }
+@keyframes m-rock { 0% { rotate: .6deg; } 45% { rotate: -.15deg; } 100% { rotate: 0deg; } }
+.hot { scale: 1.04; }
+:is(.rs-col-ph, .rs-vdp-ph, .rs-op-ph):not(.rs-rv) { transition: scale .32s var(--e-ui); }
+/* the hero after its entrance: the animations are removed, so the driver's fold owns the properties (a finished fill-mode
+   animation would hold them forever) */
+.rs-op.op-done, .rs-op.op-done * { animation: none !important; }
+
+/* click to pause: every film is a button; a small plate at its lower left says what a click does */
+[role="button"]:has(> .rs-pp), .rs-win-pic[role="button"] { cursor: pointer; }
+.rs-pp { position: absolute; left: var(--s-4); bottom: var(--s-4); z-index: 3; padding: var(--s-2) var(--s-3); background: rgba(24, 24, 24, .72); color: #fff;
+  font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); opacity: 0; transition: opacity .24s ease; pointer-events: none; }
+@media (hover: hover) { [role="button"]:hover > .rs-pp { opacity: 1; } }
+[role="button"]:focus-visible > .rs-pp, .pp-show > .rs-pp, .pp-held > .rs-pp { opacity: 1; }
+
+/* the phone: no pins and nothing scroll-linked; each chapter's title gets the 3 px red marker beside it, drawn as it arrives;
+   the phone recordings straighten from -4 deg as they rise and settle once */
+@media (max-width: 991px) {
+  .rs-pn .rs-hd { position: relative; }
+  .rs-pn .rs-hd::before { content: ""; position: absolute; left: calc(-1 * var(--s-4)); top: .15em; width: 3px; height: 1.1em; font-size: 36px; background: var(--rs-red); transform-origin: 50% 0; }
+  html.js:not(.rm) .rs-pn .rs-hd::before { transform: scaleY(0); transition: transform .6s var(--e-launch) .1s; }
+  html.js:not(.rm) .rs-pn .rs-hd:has(.rs-h2.in)::before { transform: none; }
+  html.js:not(.rm) :is(.rs-col-ph, .rs-vdp-ph, .rs-range-ph).in { animation: m-straight .9s var(--e-launch) both; }
+}
+@keyframes m-straight { 0% { rotate: -4deg; } 62% { rotate: 0deg; } 76% { rotate: .6deg; } 88% { rotate: -.15deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .rs-next i, .rs-allw, .rs-rail a, .rs-rail a::before, .rs-cell img, .rs-cell-c b::after, .rs-next b::after { transition: none; } }
+
+
+/* ================================================================== 05 296 Challenge: the switch and its two panes */
+.dx-sw { display: inline-flex; gap: var(--s-1); padding: var(--s-1); margin-bottom: var(--s-6); background: #eee; border-radius: calc(var(--radius) + 4px); }
+.dx-sw-b { display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s-5); border: 0; border-radius: var(--radius); background: none; cursor: pointer;
+  font: 500 var(--t-small)/1 var(--font-text); color: #4d4d4d; white-space: nowrap; transition: background-color .32s var(--e-ui), color .32s var(--e-ui); }
+.dx-sw-b:hover { color: var(--rs-ink); }
+.dx-sw-b[aria-selected="true"] { background: var(--rs-ink); color: #fff; }
+.dx-panes { position: relative; }
+.dx-pane[hidden] { display: none; }
+/* the incoming pane wipes in from the side it is chosen on (the switch's order), the outgoing one drawn away under it */
+html.js:not(.rm) .dx-pane.dx-in > .rs-lead { animation: dx-wipe-r .7s var(--e-shift) both; }
+html.js:not(.rm) .dx-pane.dx-in.dx-from-l > .rs-lead { animation-name: dx-wipe-l; }
+html.js:not(.rm) .dx-pane.dx-in > .rs-col-ph { animation: rs-up .8s var(--e-launch) .18s both; }
+html.js:not(.rm) .dx-pane.dx-in > .rs-col-cap { animation: rs-lift .6s var(--e-fer) .25s both; }
+@keyframes dx-wipe-r { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes dx-wipe-l { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 600px) { .dx-sw { display: flex; } .dx-sw-b { flex: 1 1 0; justify-content: center; padding: 0 var(--s-3); white-space: normal; text-align: center; line-height: 1.2; } }
+
+/* ================================================================== 06 the rest, on ink */
+.rs-rest.t-ink .rs-cell-c b { color: #fff; }
+.rs-rest.t-ink :is(.rs-scr, .rs-ph)::after { border-color: var(--line-rule); }
+/* THE INDEX: the sections of the site as a numbered list in Ferrari Sans, one tablet beside it. Desktop with motion: the
+   stage is pinned for one rest of scroll per row (--n x 34vh); the active row is white with the red 3 px marker of the
+   chapter rail, the others recede to 40 %; its caption opens under it; the tablet's page crossfades (.6 s), nothing slides.
+   Everywhere else: the list with each page on its own tablet under its row. */
+.dx-ix-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dx-ix-i { position: relative; border-top: 1px solid var(--line-rule); }
+.dx-ix-i:last-child { border-bottom: 1px solid var(--line-rule); }
+.dx-ix-b { display: flex; align-items: baseline; gap: var(--s-5); width: 100%; min-height: var(--hit); padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.dx-ix-n { flex: none; width: 2.4em; font: 500 var(--t-label)/1 var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums; }
+.dx-ix-t { font: 500 clamp(24px, 2.1vw, 36px)/1.1 var(--rs-fer); }
+.dx-ix-c { margin: 0; padding: 0 var(--s-4) var(--s-5) calc(var(--s-5) + 2.4em * 14 / 16 + var(--s-5)); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); max-width: 46ch; }
+.dx-ix-i::before { content: ""; position: absolute; left: 0; top: var(--s-4); width: 3px; height: 1.2em; font-size: clamp(24px, 2.1vw, 36px); background: var(--rs-red); }
+.dx-ix-m { margin: 0 0 var(--s-6); }
+.dx-ix-r { display: none; }
+@media (min-width: 992px) {
+  html.js:not(.rm) .dx-ix { padding-block: 0; }
+  html.js:not(.rm) .dx-ix-run { height: calc(100svh + var(--n) * 34vh); }
+  html.js:not(.rm) .dx-ix-st { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rs-gap);
+    align-items: center; padding-top: var(--rs-hdr); }
+  html.js:not(.rm) .dx-ix-l { grid-column: 1 / 6; }
+  html.js:not(.rm) .dx-ix-r { display: block; grid-column: 6 / 13; }
+  html.js:not(.rm) .dx-ix-m { display: none; }
+  html.js:not(.rm) .dx-ix-b { color: rgba(255, 255, 255, .4); transition: color .45s var(--e-ui); }
+  html.js:not(.rm) .dx-ix-b:hover, html.js:not(.rm) .dx-ix-i.is-on .dx-ix-b { color: #fff; }
+  html.js:not(.rm) .dx-ix-c { display: grid; grid-template-rows: 0fr; padding-bottom: 0; transition: grid-template-rows .6s var(--e-settle), padding-bottom .6s var(--e-settle), opacity .45s var(--e-ui); opacity: 0; overflow: hidden; }
+  html.js:not(.rm) .dx-ix-i.is-on .dx-ix-c { grid-template-rows: 1fr; padding-bottom: var(--s-5); opacity: 1; }
+  html.js:not(.rm) .dx-ix-i::before { transform: scaleY(0); transform-origin: 50% 0; transition: transform .6s var(--e-launch); }
+  html.js:not(.rm) .dx-ix-i.is-on::before { transform: none; }
+  .dx-ix-dev .dv-vw > img { opacity: 0; transition: opacity .6s var(--e-ui); }
+  .dx-ix-dev .dv-vw > img.is-on { opacity: 1; }
+}
+/* reduced motion on a desktop: the list and the one tablet side by side, a click swaps the page at once */
+@media (min-width: 992px) {
+  html.rm .dx-ix-st, html:not(.js) .dx-ix-st { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rs-gap); align-items: center; }
+  html.rm .dx-ix-l, html:not(.js) .dx-ix-l { grid-column: 1 / 6; }
+  html.rm .dx-ix-r, html:not(.js) .dx-ix-r { display: block; grid-column: 6 / 13; }
+  html.rm .dx-ix-m, html:not(.js) .dx-ix-m { display: none; }
+  html.rm .dx-ix-c, html:not(.js) .dx-ix-c { display: none; }
+  html.rm .dx-ix-i.is-on .dx-ix-c, html:not(.js) .dx-ix-i.is-on .dx-ix-c { display: block; }
+}
+
+/* ================================================================== the devices (round 2)
+   The site shown as it is used: the desktop recordings on a landscape tablet, the phone recordings on a phone, each with a
+   browser of no brand around the page, in the browser's dark appearance so it belongs to the dark site inside it.
+   Drawn as one precise object, never a toy: ONE even black bezel, corner radii strictly concentric (the screen's radius is
+   the body's minus the bezel, so the bezel keeps one thickness through the corner), a single hairline of metal on the
+   outer edge, the camera in the middle of the bezel, no outline rings, no drop shadow, no gradient. Everything is in the
+   device's own width (cqw), so any size is the same object. The chrome is part of the picture (aria-hidden). */
+.dv { container-type: inline-size; --bz: 2.4cqw; --R: 4.6cqw; }
+.rs-ph.dv-ph, .rs-scr.dv-tab { overflow: visible; background: #050505; box-shadow: inset 0 0 0 .16cqw #4b4d51, inset 0 0 0 .3cqw #050505; }
+:is(.rs-ph.dv-ph, .rs-scr.dv-tab)::after { content: none; }
+.dv-scr { position: absolute; inset: var(--bz); border-radius: calc(var(--R) - var(--bz)); overflow: hidden; display: flex; flex-direction: column; background: #000; }
+.dv-vw { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #111; }
+.dv-vw > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.dv svg { display: block; fill: currentColor; }
+.dv-scr, .dv-scr * { font-family: -apple-system, "SF Pro Text", "Archivo", system-ui, sans-serif; letter-spacing: 0; }
+
+/* the phone: 71.6 x 147.6, bezel 4.2 % of its width, corner 17 %; the island, the status bar, the browser's bar over the page */
+.rs-ph.dv-ph { --bz: 4.2cqw; --R: 17cqw; aspect-ratio: 71.6 / 147.6; border-radius: var(--R); }
+.dv-ph .dv-vw { margin-bottom: -22cqw; }
+.dv-sb { flex: none; position: relative; z-index: 2; height: 11.5cqw; display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4cqw 7cqw 0 9.5cqw; background: #121212; color: #fff; font-size: 3.9cqw; font-weight: 600; line-height: 1; }
+.dv-sb span { display: flex; align-items: center; gap: 1.3cqw; }
+.dv-sb svg { height: 2.8cqw; width: auto; }
+.dv-di { position: absolute; z-index: 3; top: 2.4cqw; left: 50%; width: 28cqw; height: 8.2cqw; margin-left: -14cqw; border-radius: 4.1cqw; background: #000; }
+.dv-bb { flex: none; position: relative; z-index: 2; height: 22cqw; padding: 2.4cqw 4.6cqw 0; display: grid; grid-template-rows: 8.6cqw 4.6cqw; row-gap: 2cqw;
+  background: #1c1c1e; box-shadow: 0 -.2cqw 0 rgba(255, 255, 255, .06); color: #f2f2f7; }
+.dv-url { display: flex; align-items: center; justify-content: center; gap: 1.2cqw; border-radius: 2.6cqw; background: #2c2c2e;
+  font-size: 3.5cqw; font-weight: 500; line-height: 1; white-space: nowrap; overflow: hidden; color: #f2f2f7; }
+.dv-url svg { height: 2.7cqw; width: auto; opacity: .7; }
+.dv-tools { display: flex; justify-content: space-between; padding: 0 2.4cqw; color: #f2f2f7; opacity: .86; }
+.dv-tools svg { height: 4.6cqw; width: auto; }
+.dv-home { position: absolute; z-index: 4; left: 50%; bottom: 1.5cqw; width: 32cqw; height: 1.2cqw; margin-left: -16cqw; border-radius: .6cqw; background: #f2f2f7; }
+.dv-k { position: absolute; width: .7cqw; border-radius: .35cqw; background: #2a2b2e; }
+.dv-k1 { left: -.55cqw; top: 23cqw; height: 9cqw; }
+.dv-k2 { left: -.55cqw; top: 38cqw; height: 17cqw; }
+.dv-k3 { left: -.55cqw; top: 59cqw; height: 17cqw; }
+.dv-k4 { right: -.55cqw; top: 46cqw; height: 27cqw; }
+
+/* the tablet (landscape): bezel 2.4 %, corner 4.6 % (the screen's 2.2 %), the camera centred in the top bezel; the page under
+   the browser's bar stays whole at 16:10: 95.2 / 1.6 + 6 (bar) + 4.8 (bezels) = 70.3 */
+.rs-scr.dv-tab { aspect-ratio: 100 / 70.3; border-radius: var(--R); }
+.dv-cam { position: absolute; z-index: 2; top: calc(var(--bz) / 2 - .3cqw); left: 50%; width: .6cqw; height: .6cqw; margin-left: -.3cqw; border-radius: 50%; background: #16181d; box-shadow: inset 0 0 0 .12cqw #23262d; }
+.dv-tb { flex: none; height: 6cqw; display: grid; grid-template-rows: 1.9cqw 1fr; padding: 0 1.5cqw; background: #1c1c1e; color: #f2f2f7;
+  box-shadow: 0 .08cqw 0 rgba(255, 255, 255, .07); }
+.dv-ts { display: flex; align-items: center; justify-content: space-between; padding: .35cqw .4cqw 0; font-size: .95cqw; font-weight: 600; line-height: 1; }
+.dv-ts span { display: flex; align-items: center; gap: .5cqw; }
+.dv-ts svg { height: .8cqw; width: auto; }
+.dv-nav { display: grid; grid-template-columns: 1fr minmax(0, 42cqw) 1fr; align-items: center; column-gap: 1.6cqw; padding-bottom: .5cqw; }
+.dv-nav > span { display: flex; align-items: center; gap: 1.8cqw; opacity: .86; }
+.dv-nav > span:last-child { justify-content: flex-end; }
+.dv-nav svg { height: 1.4cqw; width: auto; }
+.dv-tab .dv-url { height: 2.6cqw; border-radius: .9cqw; gap: .5cqw; font-size: 1.1cqw; }
+.dv-tab .dv-url svg { height: 1cqw; }
+.dv-tab .dv-url svg:last-child { margin-left: auto; position: absolute; right: 1cqw; }
+.dv-tab .dv-url { position: relative; }
+
+/* the pairs and the hero: the device is its own edge; no white mat, no shadow */
+.rs-col-ph.dv-ph, .dx-op .rs-op-ph.dv-ph { box-shadow: inset 0 0 0 .16cqw #4b4d51, inset 0 0 0 .3cqw #050505; }
+/* the click plate sits on the page, not on the bezel */
+.dv-vw > .rs-pp { left: var(--s-3); bottom: var(--s-3); }
+.dv-ph .dv-vw > .rs-pp { bottom: calc(22cqw + var(--s-2)); }
+
+/* the phone: a device in a pair is held at a phone's size in the column, never a giant phone taller than the screen */
+@media (max-width: 767px) {
+  .rs-col > .rs-ph.dv-ph, .rs-pn[data-ch="range"] .rs-range-ph.dv-ph, .rs-sp > .rs-ph.dv-ph { width: min(72%, 300px) !important; align-self: center; justify-self: center; margin-inline: auto; }
+  .rs-grid-m .rs-ph.dv-ph { width: 100%; }
+}
+
+/* ================================================================== the devices (round 3): rendered bodies
+   The bodies are Blender renders (kit/dev-tablet.webp, kit/dev-phone.webp: front, orthographic, space-grey aluminium with a
+   rounded edge that catches the light, black glass, the camera; the phone's keys), the screen cut out transparent. The live
+   page sits under the render in the screen's exact window; the render lies on top, so every edge is the rendered one.
+   Geometry in the device's width: tablet corner 6, bezel 2.4 (screen corner 3.6); phone corner 17, bezel 4.2 (screen 12.8);
+   the image carries 1.5 of margin round the body. The screen is clipped with clip-path, because a playing video escapes a
+   border-radius clip in Chrome (the square white corners). */
+.rs-ph.dv-ph, .rs-scr.dv-tab { background: none; box-shadow: none; }
+.rs-col-ph.dv-ph, .dx-op .rs-op-ph.dv-ph { box-shadow: none; }
+.dv::after { content: ""; position: absolute; z-index: 6; inset: -1.5cqw; pointer-events: none; background: center / 100% 100% no-repeat; }
+.rs-scr.dv-tab::after { content: ""; background-image: url(media/case/ferrari-of-puerto-rico/kit/dev-tablet.webp); }
+.rs-ph.dv-ph::after { content: ""; background-image: url(media/case/ferrari-of-puerto-rico/kit/dev-phone.webp); }
+.rs-scr.dv-tab { --R: 6cqw; --bz: 2.4cqw; border-radius: var(--R); }
+.rs-ph.dv-ph { --R: 17cqw; --bz: 4.2cqw; }
+.dv-scr { inset: calc(var(--bz) - .2cqw); border-radius: calc(var(--R) - var(--bz) + .2cqw); clip-path: inset(0 round calc(var(--R) - var(--bz) + .2cqw)); }
+.dv-k, .dv-cam { display: none; }
+
+/* the rendered body is the only edge: no hairline box from the older screen rule */
+.dv::after { border: 0 !important; }
+/* the index fits one screen: the title row across the top, the list and the tablet under it on one top line */
+.dx-ix-b { padding-block: var(--s-3); }
+.dx-ix-t { font-size: clamp(22px, 1.75vw, 32px); }
+.dx-ix-i::before { top: var(--s-3); font-size: clamp(22px, 1.75vw, 32px); }
+@media (min-width: 992px) {
+  html.js:not(.rm) .dx-ix-st, html.rm .dx-ix-st, html:not(.js) .dx-ix-st { grid-template-rows: auto auto; align-content: center; row-gap: var(--s-7); align-items: start; }
+  html.js:not(.rm) .dx-ix-l, html.rm .dx-ix-l, html:not(.js) .dx-ix-l { display: contents; }
+  html.js:not(.rm) .dx-ix .rs-hd, html.rm .dx-ix .rs-hd, html:not(.js) .dx-ix .rs-hd { grid-column: 1 / 13; grid-row: 1; margin: 0;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--rs-gap); align-items: end; }
+  .dx-ix .rs-hd .rs-h2 { grid-column: 1 / 8; }
+  .dx-ix .rs-hd .rs-cap { grid-column: 8 / 13; justify-self: end; padding-bottom: .35em; }
+  html.js:not(.rm) .dx-ix-list, html.rm .dx-ix-list, html:not(.js) .dx-ix-list { grid-column: 1 / 6; grid-row: 2; }
+  html.js:not(.rm) .dx-ix-r, html.rm .dx-ix-r, html:not(.js) .dx-ix-r { grid-column: 6 / 13; grid-row: 2; }
+}
+
+/* the red marker belongs to the active row only: on the phone (no active row) the list carries none */
+@media (max-width: 991px) { .dx-ix-i::before { content: none; } .dx-ix-b, .dx-ix-c { padding-left: 0; } }

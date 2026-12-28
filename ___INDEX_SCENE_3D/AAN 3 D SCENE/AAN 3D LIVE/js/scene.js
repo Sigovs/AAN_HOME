@@ -57,9 +57,20 @@ function pano(name) {
   t.anisotropy = Math.min(8, maxAniso); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }
+// a panorama loaded only when asked (the hero's flash pass: not needed for the first frames, 5 MB that would compete
+// with the ones that are)
+function panoLater(name) {
+  const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace;
+  t.anisotropy = Math.min(8, maxAniso); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.userData.src = BAKE + name; return t;
+}
+function loadLater(t) {
+  if (!t.userData.src || t.userData.asked) return; t.userData.asked = true;
+  new THREE.ImageLoader().load(t.userData.src, function (img) { t.image = img; t.needsUpdate = true; });
+}
 const crop = function (b) { return new THREE.Vector4(b[0], b[1], b[2], b[3]); };
 const U = {
-  tBase: { value: pano('base.jpg') }, tFlash: { value: pano('flash.jpg') },
+  tBase: { value: pano('base.jpg') }, tFlash: { value: HERO ? panoLater('flash.jpg') : pano('flash.jpg') },
   tClosed: { value: pano('closed.jpg') }, tTube: { value: pano('tube.jpg') },
   cClosed: { value: crop(meta.closed) }, cTube: { value: crop(meta.tube) },
   uC0: { value: C0 }, uPano: { value: new THREE.Vector4(meta.pano.az0, meta.pano.lon, meta.pano.lat_min, meta.pano.lat_max) },
@@ -256,6 +267,9 @@ function toFloat(g) {
 // the car for the web (2026-12-23): the same model through gltf-transform (dedup, prune, meshopt, WebP textures, weld,
 // a sub-millimetre simplify, no meshes joined: the code finds wheels, lamps and calipers by mesh). 47 MB -> 7 MB.
 // ?car=orig loads the original for comparison
+// the hero asks for the car (and its reflections) only once the backdrop's panoramas are in, so on a slow line they do
+// not share it (backReady())
+function loadCar() {
 gltfL.load(ROOT + 'media/models/' + (Q.get('car') === 'orig' ? 'manthey_gt3rs.glb' : 'manthey_gt3rs_web.glb'), function (gltf) {
   const root = gltf.scene; root.updateMatrixWorld(true);
   const meshes = []; root.traverse(function (o) { if (o.isMesh) meshes.push(o); });
@@ -293,12 +307,14 @@ gltfL.load(ROOT + 'media/models/' + (Q.get('car') === 'orig' ? 'manthey_gt3rs.gl
   exhaust = new THREE.Vector3(0, 0.42, minZ + 0.1);      // the tailpipes, in the car's own frame
   buildService();
   if (envTex) applyEnv();
-  carReady = true;
+  carReady = true; loadLater(U.tFlash.value);
   console.log('car meshes', meshes.length, 'head', headPts.length, 'tail', tailPts.length);
 }, undefined, function (e) { console.error('car', e); });
+}
 
 // the car's reflections: Cycles' linear HDR sphere from where it parks (half floats, rows bottom first)
 const pmrem = new THREE.PMREMGenerator(renderer);
+function loadEnv() {
 fetch(ROOT + 'media/bake/env.bin').then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
   const w = meta.env.size[0], h = meta.env.size[1];
   const t = new THREE.DataTexture(new Uint16Array(buf), w, h, THREE.RGBAFormat, THREE.HalfFloatType);
@@ -306,6 +322,8 @@ fetch(ROOT + 'media/bake/env.bin').then(function (r) { return r.arrayBuffer(); }
   envTex = pmrem.fromEquirectangular(t).texture; t.dispose();
   if (carReady) applyEnv();
 });
+}
+if (!HERO) { loadCar(); loadEnv(); }
 const ENV_K = parseFloat(Q.get('env') || '1.6');
 function applyEnv() {
   [car, svc].forEach(function (g) { if (g) g.traverse(function (o) { if (o.isMesh && o.material.isMeshStandardMaterial) { o.material.envMap = envTex; o.material.envMapIntensity = ENV_K; o.material.needsUpdate = true; } }); });
@@ -318,6 +336,10 @@ canopyLamp.castShadow = true; canopyLamp.shadow.mapSize.set(2048, 2048); canopyL
 canopyLamp.layers.enable(REFL); scene.add(canopyLamp, canopyLamp.target);
 const fill = new THREE.HemisphereLight(0x8899bb, 0x111111, 0.25); fill.layers.enable(REFL); scene.add(fill);
 const boxLights = [-6, -2.5].map(function (z) { const l = new THREE.PointLight(0xf2f4ff, 0, 9, 2); l.position.set(0, 4.6, z); l.layers.enable(REFL); scene.add(l); return l; });
+// the tow truck's amber beacon light: in the scene from the start, at 0 while the truck is away. Added later (with the
+// truck) it changed the light count after the car had compiled and recompiled every material: a 4.6 s freeze on a
+// first visit (front-end consult, 2026-12-24)
+const beaconLight = new THREE.PointLight(0xff8a14, 0, 22, 1.6); beaconLight.position.set(999, -50, 0); beaconLight.layers.enable(REFL); scene.add(beaconLight);
 const flashLight = new THREE.DirectionalLight(0xbfd0ff, 0); flashLight.position.set(-60, 80, -40); flashLight.layers.enable(REFL); scene.add(flashLight);
 
 // ---------- the wet ground: the car's mirror image, its lamps' light, its shadow ----------
@@ -456,6 +478,7 @@ function boltDir() {
   return new THREE.Vector3(Math.cos(az), 0, -Math.sin(az));
 }
 function lightning(dt) {
+  if (!U.tFlash.value.image) return;                     // no storm until the flash pass is in
   flash.next -= dt;
   if (flash.next <= 0 && !REDUCED) {
     flash.next = 6 + Math.random() * 10;
@@ -610,7 +633,8 @@ function spray(dt) {
   _f.set(Math.sin(car.rotation.y), 0, Math.cos(car.rotation.y)); _sd.set(_f.z, 0, -_f.x);
   const wet = car.position.z < 0.3 ? 0 : (car.position.z > 10.3 ? 1 : 0.55);
   // the rear tyres: drops and mist, more with speed and with the throttle
-  if (sp > 0.6 && wet > 0) {
+  // far down the lane the spray is out of sight: none is thrown (it cost frames as the camera came home)
+  if (sp > 0.6 && wet > 0 && car.position.distanceTo(camera.position) < 70) {
     const thr = Math.max(0, st.aL) / 4;
     ['RL', 'RR'].forEach(function (k, j) {
       hubs[k].hub.getWorldPosition(_w); _w.y = 0.06; _w.addScaledVector(_f, -0.3);
@@ -701,7 +725,7 @@ function buildService() {
       const lens = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.32), mat); lens.position.set(0.75, 1.83, z); lens.layers.enable(REFL); svc.add(lens);
       SVC.beacons.push({ mat: mat, sp: glowT ? halo(0xff8410, 4.2, 0.75, 1.86, z) : null, ph: i % 2 ? 0.5 : 0 });
     }
-    SVC.beaconLight = new THREE.PointLight(0xff8a14, 0, 22, 1.6); SVC.beaconLight.position.set(999, -50, 0); SVC.beaconLight.layers.enable(REFL); scene.add(SVC.beaconLight);
+    SVC.beaconLight = beaconLight;
     // the beacon's light lives in the scene for good (at 0 while the truck is away): a light that came and went with the
     // truck changed the scene's light count and recompiled every material the moment the truck appeared, a half-second
     // freeze just as the car left the apron (Alex, 2026-12-23: "malen'kaja ostanovka ... kakoj-to bag")
@@ -709,8 +733,8 @@ function buildService() {
     // the truck marks the stencil; the pit wall's wire mesh is drawn again only there, so the truck is behind it
     svc.traverse(function (o) { if (o.isMesh) { o.material.stencilWrite = true; o.material.stencilRef = 1; o.material.stencilFunc = THREE.AlwaysStencilFunc; o.material.stencilZPass = THREE.ReplaceStencilOp; } });
     if (envTex) applyEnv();
-    // compile the truck's materials now, out of sight, so its first appearance costs nothing
-    svc.visible = true; svc.position.set(SVC_X0, 0, SVC_Z); renderer.compile(scene, camera); svc.visible = false;
+    // its programs (screen, mirror, shadow) are built by drawing it for real in the first frames under the black
+    // (frame(): svcWarm); a compile() alone left a 0.5 s freeze on D3D just as the car reached the lane
     svc.traverse(function (o) { const m = o.material; if (!m) return; ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach(function (k) { if (m[k]) renderer.initTexture(m[k]); }); });
   }, undefined, function (e) { console.error('tow truck', e); });
 }
@@ -825,22 +849,20 @@ const INTRO_S = 5.2, INTRO_YAW = 5, INTRO_PITCH = -3, INTRO_FOV = 0.2, AP_LEN = 
 const NOPIN = matchMedia('(max-width: 991px)');
 let ap = HERO && AT < 0 && !REDUCED ? 0 : 1, apClock = 0;    // the approach, 0 = up in the sky, 1 = on the box
 // THE FIRST TURN PLAYS BY ITSELF (Alex, 2026-12-23): on arrival the door opens and the car drives out and away on its
-// own; the camera comes back to the shut box, the door opens again and from then on the car waits for the scroll
+// own; the camera comes back to the shut box, the door opens again, and every later turn plays by itself too (loop())
 let heroGo = true, heroTurn = 0;                                // the car's clock runs (the door, the drive); turns so far
-// a turn after the first needs a NEW scroll gesture once the car is waiting (Alex: "vtoroj raz ona sama edet"): where the
-// page already stands does not count, so a page left scrolled from the first turn does not send it
-let heroNudge = -1, heroReadyAt = -1;
-if (HERO) ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
-  addEventListener(ev, function (e) { if (ev !== 'keydown' || /^(ArrowDown|PageDown|Space| )$/.test(e.code || e.key)) heroNudge = performance.now(); }, { passive: true });
-});
+let heroReadyAt = -1;                                           // when the waiting car was ready in the box
 function loop() {
   if (HERO) {
-    if (heroFirst) { if (!carReady) return; heroFirst = false; fadeEl.style.transition = 'opacity 1.6s ease-out'; } fadeEl.style.opacity = 0;
+    if (heroFirst) { if (!backReady()) return; heroFirst = false; fadeEl.style.transition = 'opacity 1.6s ease-out'; } fadeEl.style.opacity = 0;
     // the turn ends with the door shut behind the car; the next one starts once the camera is back on the box
-    if (st.leaveAt >= 0 && st.t - st.leaveAt > H_AGAIN && heroQ() < 0.3) {
+    if (st.leaveAt >= 0 && st.t - st.leaveAt > H_AGAIN) {
       Object.assign(st, { t: 0, leaveAt: -1, wantLeave: false, prev: null, v: 0, aL: 0, aY: 0, p: 0, pv: 0, r: 0, rv: 0, steer: 0 }); puffed = false; heroGo = false; heroTurn++;
+      wake.length = 0;   // the last drive's tyre marks belong to the old clock: left in, they misfired on the new turn
     }
-    if (!heroGo && st.t >= H_READY - 1e-3) { if (heroReadyAt < 0) heroReadyAt = performance.now(); if (heroNudge > heroReadyAt) heroGo = true; }
+    // EVERY TURN PLAYS BY ITSELF (Alex, 2026-12-24: a car sent by the scroll drove off while the page was already going
+    // down, "togda voobshche smysla netu"): the next car waits in the lit box for 1.5 s and goes; the scroll sends nothing
+    if (!heroGo && st.t >= H_READY - 1e-3) { if (heroReadyAt < 0) heroReadyAt = performance.now(); if (performance.now() - heroReadyAt > 1500) heroGo = true; }
     if (heroGo) heroReadyAt = -1;
     return;
   }
@@ -855,7 +877,7 @@ function loop() {
 const user = { yaw: 0, pitch: 0, zoom: 1, drag: null };
 if (SCROLL || HERO) {
   canvas.style.touchAction = 'auto';
-  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { user.tx = (e.clientX / innerWidth - 0.5) * -3; user.ty = (e.clientY / innerHeight - 0.5) * -1.6; } });
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { user.tx = (e.clientX / innerWidth - 0.5) * -3; user.ty = (e.clientY / innerHeight - 0.5) * -1.6; user.moveAt = performance.now(); } });
 } else {
 canvas.style.cursor = 'grab';
 canvas.addEventListener('pointerdown', function (e) { user.drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
@@ -919,9 +941,17 @@ function carAt(t) {
 }
 function step(dt) {
   // the hero: sent while it is still rolling out, the roll-out quickens (1.6x) so it goes sooner
-  if (HERO && !carReady) dt = 0;
+  if (HERO && !warmed) dt = 0;
   else if (HERO && !heroGo) dt = Math.min(dt, Math.max(0, H_READY - st.t));   // the door opens by itself, the car waits for the scroll
   else if (HERO && heroTurn > 0 && st.t * FPS < F_GO) dt *= 1.8;            // the door rises quicker than in the loop
+  // THE SCROLL NEVER WAITS (Alex, 2026-12-24: "ne nravitsja chto v nachale nado zhdat'"): on the first turn the page
+  // scrolls freely; a scroll that is ahead hurries only the PRELUDE (the door, the car still at rest, up to 3x), and the
+  // hurry has eased off before the car moves, so the drive itself always keeps its own pace (Alex: "pritormazhivaet"
+  // when the drive itself was hurried and then let go)
+  else if (HERO && heroTurn === 0 && !NOPIN.matches && !REDUCED && AT < 0) {
+    const go = F_GO / FPS, want = go * Math.min(1, scrollY / (AP_LEN * innerHeight));
+    if (st.t < go && st.t < want) dt *= 1 + 2 * sm((want - st.t) / 0.8) * (1 - sm((st.t - (go - 0.6)) / 0.6));
+  }
   st.t += dt; if (AT >= 0 && st.t > AT) { st.t = AT; dt = 0; }
   const t = st.t, f = t * FPS + 1;
   if (SCROLL) {
@@ -1009,17 +1039,25 @@ function aimCamera(dt) {
     const q = sm(heroQ()), mv = (st.t * FPS - F_GO) / FPS;
     // on its own the camera looks after the car as it rolls out and comes home by the restart; the scroll holds it on
     // the car and further down the lane
-    const follow = mv < 0 ? 0 : sm(mv / 2.4) * (1 - sm((mv - 7) / 3.0));
+    // NEVER A STARE AT AN EMPTY LANE (Alex, 2026-12-24: "mashina uehala i ekran visit smotri v dal'"): once the car has
+    // gone into the distance (about 6.5 s into the drive, when it is far down the lane) the camera comes home to the box
+    // over 3 s, scrolled or not, and sees the door come down behind it. Never earlier: turning home while the car was
+    // still in the frame swung the view there and back ("dergaetsja")
+    const home = sm((mv - 6.5) / 3);
+    // the scroll keeps the camera on the car only while it drives: with the car back in the box (a new turn) it did not
+    // ask for a sudden swing to the box just before the door opened (Alex, 2026-12-24: "dergaet ... pered sleduyushchim
+    // otkrytiem garazha")
+    const follow = mv < 0 ? 0 : sm(mv / 2.4) * (1 - home), qh = mv < 0 ? 0 : q * sm(mv / 1.2) * (1 - home);
     const cp = car.position.clone(); cp.y = 0.9; if (cp.x < -60) cp.x = -60;
-    tgt.lerp(cp, Math.max(follow, q) * 0.85);
-    fovK = (1 - 0.08 * follow) * (1 - 0.1 * q);   // only a touch closer (Alex: "ne nado slishkom blizkij zum k mashine")
+    tgt.lerp(cp, Math.max(follow, qh) * 0.72);   // a calm pan: the car leads it a little (it whipped at 35 deg/s)
+    fovK = (1 - 0.08 * follow) * (1 - 0.1 * qh);   // only a touch closer (Alex: "ne nado slishkom blizkij zum k mashine")
   } else if (AUTO_CAM && st.leaveAt >= 0) {
     // look after it down the lane, and close in a little
     const u = sm((st.t - st.leaveAt) / 3.2);
     const cp = car.position.clone(); cp.y = 0.9;
     tgt.lerp(cp, u * 0.85); fovK = 1 - 0.3 * sm((st.t - st.leaveAt - 1.5) / 4);
   }
-  aim.lerp(tgt, Math.min(1, dt * 2.5));
+  aim.lerp(tgt, Math.min(1, dt * (HERO ? 1.5 : 2.5)));
   if (SCROLL) {
     const a = scr.shot === 0 ? 0 : CUTS[scr.shot - 1], b = scr.shot === 2 ? 1 : CUTS[scr.shot];
     fovK = 1 - 0.08 * sm((scr.p - a) / (b - a));
@@ -1031,7 +1069,7 @@ function aimCamera(dt) {
     fovK *= 1 - 0.05 * sm(st.t / 9) * (1 - sm(lu / 3));
     // the intro: from far down the lane and up, in to the box (an ease that keeps moving till it lands)
     if (HERO && AT < 0 && !REDUCED) {
-      if (carReady) apClock += dt;
+      if (!heroFirst) apClock += dt;
       const want = NOPIN.matches ? Math.min(1, apClock / INTRO_S) : Math.min(1, Math.max(0, scrollY / (AP_LEN * innerHeight)));
       ap += (want - ap) * Math.min(1, dt * 3);                 // the wheel's steps glide
       if (Math.abs(want - ap) < 1e-4) ap = want;
@@ -1040,8 +1078,11 @@ function aimCamera(dt) {
     const bx = 0.6 * Math.sin(T * 0.21) + 0.25 * Math.sin(T * 0.53 + 1.3), by = 0.3 * Math.sin(T * 0.17 + 0.7);
     // the approach owns the camera; the mouse joins once it has landed
     // LOOK ROUND WITH THE MOUSE (Alex, 2026-12-23: "posmotret' po storonam, vrashchaja myshkoj"): the pointer across the
-    // screen turns the view about 22 deg either way and 7 up or down, with a soft lag; it gives way to the car as it goes
-    const look = (1 - sm(heroQ() * 2)) * (1 - 0.7 * sm(((st.t * FPS - F_GO) / FPS) / 2.5));
+    // screen turns the view about 22 deg either way and 7 up or down, with a soft lag. IN MOTION TOO, AND IT LETS GO
+    // (Alex, 2026-12-24: "posmotret' v raznye storony na move, no kamera potom vse ravno sama vozvrashchaet kuda nado"):
+    // the mouse turns the view at any moment of the drive; a second after it stops, the camera eases back onto its
+    // own course over two seconds
+    const look = 1 - sm((performance.now() - (user.moveAt || -1e9) - 1000) / 2000);
     user.lx = (user.lx || 0) + ((user.tx || 0) * 15 * look - (user.lx || 0)) * Math.min(1, dt * 1.6);
     user.ly = (user.ly || 0) + ((user.ty || 0) * 9 * look - (user.ly || 0)) * Math.min(1, dt * 1.6);
     user.yaw += (user.lx + bx + iy - user.yaw) * Math.min(1, dt * 4);
@@ -1061,20 +1102,13 @@ function aimCamera(dt) {
   const r = THREE.MathUtils.degToRad;
   camera.lookAt(C0.x + Math.cos(r(el2)) * Math.cos(r(az2)), C0.y + Math.sin(r(el2)), C0.z - Math.cos(r(el2)) * Math.sin(r(az2)));
   hud.textContent = 'az ' + az2.toFixed(1) + '°   el ' + el2.toFixed(1) + '°   fov ' + vf.toFixed(1) + '°';
+  if (DBG && HERO) { camera.updateMatrixWorld(); const n = car.position.clone().setY(0.6).project(camera); (window.__cam = window.__cam || []).push([Math.round(performance.now()), +az2.toFixed(3), +el2.toFixed(3), +vf.toFixed(3), +n.x.toFixed(4), +n.y.toFixed(4), Math.round(scrollY)]); }
 }
 
 // the hero's scroll: 0 at the top, 1 at the end of its pin stop (one screen of scroll turns the camera, then the page goes up)
-// THE PAGE WAITS FOR THE CAR (Alex, 2026-12-23: "priderzhi stranicu poka mashina ne uedet"): while the car is on its
-// way the scroll can go no further than the car has: the approach, then the turn down the lane opens as the car drives
-// it (HOLD_S = s of driving until it is well down the lane), and only then does the page go on to the sections
+// The page used to wait for the car (a cap on the scroll for the first 5.5 s of the drive); since 2026-12-24 it never
+// does: step() hurries the car instead. HOLD_S is still the drive the pin is matched to
 const HOLD_S = 5.5;
-function heroHold() {
-  if (!HERO || NOPIN.matches || REDUCED || AT >= 0 || heroTurn > 0) return;   // only the first turn holds; a scroll that sends a later car scrolls on (Alex: "ne dolzhny uderzhivat' ekran")
-  const mv = heroGo ? (st.t * FPS - F_GO) / FPS : -1;
-  if (st.leaveAt >= 0 && mv >= HOLD_S) return;
-  const cap = innerHeight * (AP_LEN + Q_LEN * Math.min(1, Math.max(0, mv / HOLD_S)));
-  if (scrollY > cap + 1) { const L = window.__lenis; if (L) L.scrollTo(cap, { immediate: true, force: true }); else scrollTo(0, cap); }
-}
 function heroQ() { return NOPIN.matches ? 0 : Math.min(1, Math.max(0, (scrollY - AP_LEN * innerHeight) / Math.max(1, Q_LEN * innerHeight))); }
 
 // ---------- the mirror image of the car on the ground plane ----------
@@ -1108,17 +1142,106 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-let last = performance.now();
+// NOTHING CROSSES THE HEADER: as the hero goes up, its words fade out at the header's foot line instead of running
+// over the logo and the menu (desktop; the phone header has its own scrim)
+const heroBox = HERO ? document.querySelector('.home-banner-car') : null, heroText = heroBox ? heroBox.querySelector('.banner-section') : null;
+const siteHead = document.querySelector('header.fixed-top, header.mast, header');
+let heroLift = -1;
+function heroWords() {
+  if (!heroText || NOPIN.matches) { if (heroLift !== -1 && heroText) { heroText.style.webkitMaskImage = heroText.style.maskImage = ''; heroLift = -1; } return; }
+  const lift = Math.max(0, innerHeight - heroBox.getBoundingClientRect().bottom);
+  if (lift === heroLift) return; heroLift = lift;
+  if (lift <= 0) { heroText.style.webkitMaskImage = heroText.style.maskImage = ''; return; }
+  const hb = siteHead ? siteHead.getBoundingClientRect().bottom : 88;
+  const m = 'linear-gradient(180deg, transparent ' + (lift + hb).toFixed(0) + 'px, #000 ' + (lift + hb + 48).toFixed(0) + 'px)';
+  heroText.style.webkitMaskImage = heroText.style.maskImage = m;
+}
+let last = performance.now(), svcWarm = 0;
+// ---------- THE FIRST VISIT (Alex, 2026-12-24: "chernij ekran ne dolzhen bitj") ----------
+// On a cold first visit Windows (D3D) builds each of the car's and the truck's ~70 shader programs the first time it is
+// drawn, and the first frame drew them all at once: about 10 s of black. Now they are built a few per frame: each
+// material not yet drawn is drawn into ONE corner pixel of the screen and of the mirror (scissored), its program builds
+// there, and the frame goes on; nothing on screen changes. They are first compiled in the background where the browser
+// can (KHR_parallel_shader_compile). The car's clock and box 12's door wait until the last one is built
+let warmQ = null, warmed = !HERO, warmHold = false, warmT0 = 0;
+if (HERO) car.visible = false;                                  // not drawn at all until its programs are built
+// the scene comes up out of the dark as soon as the backdrop's panoramas are on the GPU and the heavy uploads and
+// parsing are behind the black (the car and the truck have arrived); on a slow line it does not wait for them longer
+// than 2.5 s. The car itself waits behind box 12's shut door until its programs are built (warmStep)
+const FIRST = [U.tBase.value, U.tClosed.value, U.tTube.value, U.tSky.value, U.tClouds.value];
+let backAt = -1;
+function backReady() {
+  if (backAt < 0 && FIRST.every(function (t) { return t.image && t.image.width; })) { backAt = performance.now(); loadCar(); loadEnv(); }
+  if (backAt < 0) return false;
+  const k = performance.now() - backAt;
+  const ok = k > 150 && (warmQ !== null || warmed || k > 2500);
+  if (ok && DBG) console.log('revealed', Math.round(performance.now()));
+  return ok;
+}
+function warmStart() {
+  if (warmQ || warmed || !carReady || !svc || !envTex) return;
+  warmT0 = performance.now();
+  const groups = new Map();
+  [car, svc].forEach(function (g) { g.traverse(function (o) {
+    if (!o.isMesh && !o.isSprite) return;
+    const k = o.material.uuid + '|' + Object.keys(o.geometry.attributes).sort().join(',') + '|' + o.layers.mask;
+    if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o);
+  }); });
+  warmQ = Array.from(groups.values());
+  warmQ.forEach(function (l) { l.forEach(function (o) { o.userData.warmVis = o.visible; o.visible = false; }); });
+  if (Q.get('warm') !== 'sync' && renderer.extensions.has('KHR_parallel_shader_compile')) {
+    warmQ.forEach(function (l) { l.forEach(function (o) { o.visible = true; }); });
+    ground.visible = shadowPlane.visible = ao.visible = false;
+    renderer.setRenderTarget(mirrorRT);
+    const a = renderer.compileAsync(car, mirrorCam, scene), b = renderer.compileAsync(svc, mirrorCam, scene);
+    renderer.setRenderTarget(null);
+    const c = renderer.compileAsync(car, camera, scene), d = renderer.compileAsync(svc, camera, scene);
+    ground.visible = shadowPlane.visible = ao.visible = true;
+    warmQ.forEach(function (l) { l.forEach(function (o) { o.visible = false; }); });
+    warmHold = true; Promise.all([a, b, c, d]).then(function () { warmHold = false; if (DBG) console.log('warm compiled', Math.round(performance.now() - warmT0)); });
+  }
+}
+function warmStep() {
+  if (warmed || !warmQ || warmHold) return;
+  const t0 = performance.now(), sv = svc.visible;
+  svc.visible = true; car.visible = true;
+  while (warmQ.length && performance.now() - t0 < 8) {
+    const l = warmQ.shift();
+    l.forEach(function (o) { o.visible = true; o.userData.warmFC = o.frustumCulled; o.frustumCulled = false; });
+    renderer.setScissorTest(true); renderer.setScissor(0, 0, 1, 1);
+    renderer.render(scene, camera);
+    renderer.setScissorTest(false);
+    ground.visible = shadowPlane.visible = ao.visible = false;
+    mirrorRT.scissor.set(0, 0, 1, 1); mirrorRT.scissorTest = true;
+    renderer.setRenderTarget(mirrorRT); renderer.render(scene, mirrorCam); renderer.setRenderTarget(null);
+    mirrorRT.scissorTest = false;
+    ground.visible = shadowPlane.visible = ao.visible = true;
+    l.forEach(function (o) { o.visible = false; o.frustumCulled = o.userData.warmFC; o.userData.warmL = true; });
+  }
+  svc.visible = sv;
+  if (warmQ.length) { car.visible = false; return; }
+  [car, svc].forEach(function (g) { g.traverse(function (o) { if (o.userData.warmL) o.visible = o.userData.warmVis; }); });
+  warmed = true;
+  if (DBG) console.log('warmed', Math.round(performance.now() - warmT0));
+}
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (HERO && scrollY > 2.6 * innerHeight) { requestAnimationFrame(frame); return; }   // the hero is out of sight: draw nothing
+  heroWords();
+  if (HERO && scrollY > 2.6 * innerHeight) {   // the hero is out of sight: draw nothing
+    // scrolled past before the first car had gone: that turn is over, so coming back up finds the shut box (the loop's
+    // own first frame), never a drive frozen half way
+    if (heroTurn === 0 && carReady && st.leaveAt < 0) { st.t = (F_GO - 1) / FPS + 30; st.leaveAt = st.t - H_AGAIN - 1; st.prev = null; }
+    requestAnimationFrame(frame); return;
+  }
   scrollTick(dt);
   if (AT >= 0 && !st.pre && carReady && svc) {      // a still: play the drive (and the spray) up to just before it
     st.pre = true; st.t = 0; st.prev = null; st.leaveAt = -1; st.v = st.aL = st.aY = st.p = st.pv = st.r = st.rv = 0; puffed = false;
     SVC.x = 999; SVC.next = 9999; if (SCROLL) applyShot(shotFor(scr.p));
     while (st.t < AT - 0.05) { step(1 / 60); car.updateMatrixWorld(); spray(1 / 60); service(1 / 60); aimCamera(1 / 60); }
   }
-  step(REDUCED ? 0 : dt); if (AT < 0) loop(); else fadeEl.style.opacity = 0; weather(dt); lightning(dt); heroHold(); aimCamera(REDUCED ? 1 : dt); spray(REDUCED ? 0 : dt); service(REDUCED ? 0 : dt);
+  step(REDUCED ? 0 : dt); if (AT < 0) loop(); else fadeEl.style.opacity = 0; weather(dt); lightning(dt); aimCamera(REDUCED ? 1 : dt); spray(REDUCED ? 0 : dt); service(REDUCED ? 0 : dt);
+  if (!HERO && svc && carReady && svcWarm < 1) { svc.visible = true; svc.position.set(-3, 0, 8); svcWarm++; }   // on the apron, under the black
+  if (HERO) warmStart();
   U.uTime.value += dt; spU.uScale.value = innerHeight * renderer.getPixelRatio() * camera.projectionMatrix.elements[5] * 0.5;
   // the lamp spots on the ground follow the car
   if (lamps.headPos) {
@@ -1134,6 +1257,7 @@ function frame(now) {
   U.uInvVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
   renderMirror();
   renderer.render(scene, camera);
+  if (HERO) warmStep();
   cutAfterRender();
   requestAnimationFrame(frame);
 }

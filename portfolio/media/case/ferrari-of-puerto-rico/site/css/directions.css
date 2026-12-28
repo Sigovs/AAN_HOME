@@ -1,0 +1,92 @@
+/* Get Directions (get-directions.html) — one screen: a real map as the hero, styled
+   as Ferrari's dealer maps (DWS: black & white, the standard red dot pin only, a
+   floating card), then the footer. The card stands where the site's hero copy
+   stands on every other page: the site's shell, low on the left.
+   The map itself: js/directions.js (Leaflet 1.9.4, OpenStreetMap tiles). */
+
+.pr-dir__hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: max(100svh, 46rem);
+  padding-block: calc(var(--head-h) + 32px) clamp(48px, 9vh, 104px);
+  background: #1c1c1c;
+}
+
+/* the map fills the hero; the card's row lets the map be dragged around the card */
+.pr-dir__map { position: absolute; inset: 0; z-index: 0; background: #1c1c1c; }
+.pr-dir__map:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.pr-dir__shell { position: relative; z-index: 1; width: 100%; pointer-events: none; }
+/* OpenStreetMap's tiles, grey and dark like Ferrari's maps — the tile pane only */
+.pr-dir__map .leaflet-tile-pane { filter: grayscale(1) invert(.92) contrast(.9) brightness(.95); }
+.pr-dir__card { pointer-events: auto; }
+
+/* the standard red dot pin (a Leaflet divIcon, 18px, anchored on its centre).
+   Its halo breathes three times on arrival, then rests — Ferrari motion: Fade only
+   (no scale), 1600ms ($motion-duration-6), the accelerate curve; it stops by itself
+   within five seconds, and with motion reduced it is simply there. */
+.leaflet-marker-icon.pr-dir__pin { border-radius: 50%; background: #da291c; }
+.leaflet-marker-icon.pr-dir__pin::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: rgb(218 41 28 / .28);
+  animation: pr-dir-halo 1600ms cubic-bezier(0, 0, .38, 1) 400ms 3 both;
+}
+@keyframes pr-dir-halo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-marker-icon.pr-dir__pin::after { animation: none; }
+}
+
+/* the map's own controls, in the site's terms: square, dark, 44px targets */
+.pr-dir__map .leaflet-bar { border: 0; border-radius: 0; box-shadow: none; }
+.pr-dir__map .leaflet-bar a {
+  width: 44px; height: 44px; line-height: 44px; font-size: 22px; font-weight: 400;
+  border-radius: 0 !important; border: 0; border-bottom: 1px solid rgb(255 255 255 / .16);
+  background: #181818; color: #fff;
+}
+.pr-dir__map .leaflet-bar a:last-child { border-bottom: 0; }
+.pr-dir__map .leaflet-bar a:hover { background: #303030; color: #fff; }
+.pr-dir__map .leaflet-bar a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.pr-dir__map .leaflet-bar a.leaflet-disabled { background: #181818; color: rgb(255 255 255 / .35); }
+.pr-dir__map .leaflet-bottom.leaflet-right { margin: 0 24px 24px 0; }
+.pr-dir__map .leaflet-control-zoom { margin: 0 0 12px 0; }
+.pr-dir__map .leaflet-control-attribution {
+  margin: 0; padding: 2px 8px; background: rgb(24 24 24 / .8);
+  color: rgb(243 244 246 / .75); font-size: 12px; line-height: 1.6;
+}
+.pr-dir__map .leaflet-control-attribution a { color: #fff; }
+
+/* the floating card: the building, then the details and the route */
+.pr-dir__card { width: min(440px, 100%); background: #fff; color: var(--pr-ink); }
+.pr-dir__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 72% 60%; }
+.pr-dir__body { display: grid; justify-items: start; padding: 32px 40px; }
+.pr-dir__pre { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #555; }
+.pr-dir__title { margin: 8px 0 0; font-size: clamp(1.75rem, 1vw + 1.25rem, 2.25rem); line-height: 1.1; font-weight: 500; color: var(--pr-ink); }
+.pr-dir__addr, .pr-dir__tel { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #303030; }
+.pr-dir__addr span { display: inline-block; }
+.pr-dir__tel { margin-block-start: 4px; }
+.pr-dir__tel a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.pr-dir__body .btn { margin-block-start: 24px; width: 100%; }
+.pr-dir__card a:focus-visible { outline: 2px solid var(--pr-ink); outline-offset: 2px; }
+
+/* short desktop screens (≤800px high): the photograph flattens and the card
+   closes up, so the route button stays on the first screen */
+@media (min-width: 48.01rem) and (max-height: 50rem) {
+  .pr-dir__hero { padding-block: calc(var(--head-h) + 16px) 32px; }
+  .pr-dir__img { aspect-ratio: 2 / 1; }
+  .pr-dir__body { padding: 24px 32px; }
+}
+
+/* phones: the map is a band under the header, the dealership in its middle;
+   the card follows it on the page, full width */
+@media (max-width: 48rem) {
+  .pr-dir__hero { display: block; min-height: 0; padding: 0; background: var(--bg); }
+  .pr-dir__map { position: relative; inset: auto; height: 320px; margin-block-start: var(--head-h); }
+  .pr-dir__map .leaflet-bottom.leaflet-right { margin: 0 12px 12px 0; }
+  .pr-dir__shell { padding: 0; pointer-events: auto; }
+  /* the route first: details and button under the map, the building after them */
+  .pr-dir__card { width: 100%; display: flex; flex-direction: column; }
+  .pr-dir__img { order: 2; }
+  .pr-dir__body { padding: 24px 16px 32px; }
+}

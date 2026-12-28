@@ -1,0 +1,72 @@
+
+/* =========================================================================== G 03: ONE BUYER'S PATH
+   One car from the card to the test drive. Above the frame: the chapter's name and the route 1-2-3 in the site's own label
+   language (red number, a line that fills as the path goes on). In the frame (the site at one screen, 16:10): the pointer,
+   the card, Ferrari's page rising over it, the drawer sliding in. Under it: one line per step. The column is as wide as
+   the frame, so name, frame and line share one left and one right edge. */
+.g3 { position: relative; background: var(--ex-ink); color: #fff; }
+.g3-run { position: relative; height: 580svh; display: none; }
+.g3-st { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: size; }
+.g3-col { --fw: min(100cqw - 2 * var(--ex-pad), var(--ex-max), (100cqh - var(--ex-hdr) - var(--s-6) - 64px - var(--s-5) - var(--s-4) - 46px - var(--s-5)) * 1.6);
+  position: absolute; left: 50%; top: calc(var(--ex-hdr) + var(--s-6)); width: var(--fw); transform: translateX(-50%); display: grid; row-gap: var(--s-5); }
+.g3-top { display: flex; align-items: flex-end; min-height: 64px; }
+.g3-top .g3-h { white-space: nowrap; }
+.g3-foot { display: flex; align-items: flex-start; justify-content: space-between; column-gap: var(--s-7); }
+.g3-foot .g3-caps { flex: 1 1 auto; min-width: 0; }
+.g3-foot .g3-route { flex: none; padding-top: 2px; }
+.g3-tag { display: grid; row-gap: var(--s-3); }
+.g3-lab { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .8); }
+.g3-h { font: 500 clamp(22px, 1.9vw, 34px)/1.14 var(--ex-fer); color: #fff; text-wrap: balance; }
+html[data-v2]:not([data-v3]):not(#ds) body .g3-h { letter-spacing: -.015em !important; }
+/* the route: 1 ---- 2 ---- 3, the line between two steps fills red as the buyer moves on */
+.g3-route { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.g3-route li { display: flex; align-items: center; column-gap: var(--s-3); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .62); white-space: nowrap; transition: color .5s var(--e-settle); }
+.g3-route li + li::before { content: ""; width: clamp(32px, 4vw, 72px); height: 1px; margin-inline: var(--s-3) 0; background: linear-gradient(90deg, var(--ex-red) calc(var(--f, 0) * 100%), rgba(255, 255, 255, .24) 0); }
+.g3-route li:nth-child(2) { --f: var(--f1, 0); } .g3-route li:nth-child(3) { --f: var(--f2, 0); }
+.g3-route li.on { color: #fff; }
+/* a narrow frame (a short screen): the steps not current keep only their number */
+.g3-tight .g3-route li:not(.cur) .g3-t { display: none; }
+.g3-tight .g3-route li + li::before { width: var(--s-6); }
+.g3-n { color: var(--ex-red); font-variant-numeric: tabular-nums; }
+/* the frame: the site at one screen */
+.g3-fr { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--ex-r); overflow: hidden; background: #171717; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); isolation: isolate; }
+.g3-l { position: absolute; top: 0; height: 100%; width: 100%; left: 0; object-fit: cover; display: block; }
+.g3-on { opacity: var(--on, 0); } .g3-td { opacity: var(--td, 0); }
+.g3-dim { width: 50%; opacity: var(--dr, 0); }
+.g3-dr { width: 50%; left: 50%; transform: translate3d(calc((1 - var(--dr, 0)) * 100%), 0, 0); will-change: transform; }
+.g3-reel { position: absolute; inset: 0; z-index: 2; background: #000; transform: translate3d(0, calc(var(--rl, 1) * 100%), 0); will-change: transform; }
+.g3-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.g3-fr::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); pointer-events: none; }
+/* the pointer: the buyer. A clear ring; a click sends a second ring out */
+.g3-pt { position: absolute; z-index: 3; left: calc(var(--px, 70) * 1%); top: calc(var(--py, 96) * 1%); width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .92); background: rgba(255, 255, 255, .18); opacity: var(--po, 0); transform: scale(calc(1 - var(--ck, 0) * .22)); pointer-events: none; }
+.g3-pt i { position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid #fff; opacity: calc(var(--cr, 0) * (1 - var(--cr, 0)) * 4); transform: scale(calc(1 + var(--cr, 0) * 1.6)); }
+/* one line per step; it comes in from the side and leaves the way it came */
+.g3-caps { display: grid; min-height: 46px; }
+.g3-caps p { grid-area: 1 / 1; max-width: 46ch; font: 400 16px/1.4 var(--font-text); color: rgba(255, 255, 255, .8); opacity: 0; transform: translate3d(-40px, 0, 0); transition: opacity .45s var(--e-settle), transform .6s var(--e-launch); }
+.g3-caps p.on { opacity: 1; transform: none; transition-delay: .12s; }
+/* the same form on the phone, rising over the frame's lower left corner at the last step */
+.g3-ph { position: absolute; z-index: 5; left: var(--phx, 0px); top: var(--phy, 0px); width: var(--pw, 190px); opacity: var(--ph, 0); transform: translate3d(0, calc((1 - var(--ph, 0)) * 48svh), 0) rotate(calc(-3deg - (1 - var(--ph, 0)) * 4deg)); will-change: transform; }
+.g3-dv { position: relative; width: 100%; aspect-ratio: 71.6 / 147.6; container-type: inline-size; }
+.g3-scr { position: absolute; inset: 3.9cqw; clip-path: inset(0 round 13cqw); background: #000; overflow: hidden; }
+.g3-scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.g3-dv::after { content: ""; position: absolute; inset: -1.5cqw; background: url(media/case/ferrari-of-puerto-rico/kit/dev-phone.webp) center / 100% 100% no-repeat; pointer-events: none; }
+/* the page without the live path: the three steps one under the other (no script, reduced motion, below 992 px) */
+.g3-flat { display: grid; row-gap: var(--s-4); padding-block: var(--s-9); }
+.g3-flat .g3-h { margin-bottom: var(--s-6); }
+.g3-steps { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--s-8); }
+.g3-steps li { display: grid; row-gap: var(--s-4); justify-items: start; }
+.g3-sn { display: flex; column-gap: var(--s-3); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; }
+.g3-sx { max-width: 62ch; font: 400 16px/1.4 var(--font-text); color: rgba(255, 255, 255, .8); }
+.g3-steps .g3-d, .g3-steps .g3-w { display: block; width: 100%; height: auto; border-radius: var(--ex-r); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.g3-steps .g3-m { display: none; width: min(260px, 70vw); justify-self: center; }
+@media (max-width: 767px) { .g3-steps .g3-d { display: none; } .g3-steps .g3-m { display: block; } }
+.g3.g3-live .g3-run { display: block; }
+.g3.g3-live .g3-flat { display: none; }
+/* the entrance: the name and the route slide in from the side as the chapter comes in */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .g3-live .g3-tag, html.js .g3-live .g3-route { opacity: 0; transform: translate3d(-48px, 0, 0); transition: opacity .6s var(--e-settle), transform .9s var(--e-launch); }
+  html.js .g3-live .g3-route { transform: translate3d(48px, 0, 0); }
+  html.js .g3-live.in .g3-tag, html.js .g3-live.in .g3-route { opacity: 1; transform: none; }
+  html.js .g3-live.in .g3-route { transition-delay: .12s; }
+}

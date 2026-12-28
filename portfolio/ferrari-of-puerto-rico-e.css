@@ -1,0 +1,370 @@
+/* Ferrari of Puerto Rico, case page, variant E (ferrari-of-puerto-rico-e.html, 2026-12-27).
+   One idea: Ferrari of Puerto Rico in its own light. The sea opens the case; the San Juan showroom and its cars give the
+   world; the website comes second, as the proof, shown flat, large and moving, never inside a device.
+   One motion language: (1) windows: every picture sits in a rounded window that fills from its foot as it arrives, the
+   picture inside settling the other way; (2) words slide in from the side and back out the way they came, gone before the
+   sticky header; (3) pinned scenes the scroll drives (the whole home page through one window, the ten models across the
+   screen, the phones in a row, the index); (4) one continuous ground under the page that turns between ink and white as
+   the chapters change, instead of blocks of colour. Grounds and type from the client: ink #181818 family, white, Rosso
+   Corsa used once as an action colour; Ferrari Sans for the world, Archivo (the DS) for labels and captions.
+   Contrast measured on the render: #181818 on white 17.4:1, #595959 on white 7:1, white 62 % on #141516 7.4:1. */
+
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansRegular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ferrari Sans"; src: url(media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansMedium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ex-red: #DA291C; --ex-ink: #181818; --ex-fer: "Ferrari Sans", "Archivo", system-ui, sans-serif;
+  --ex-pad: 24px; --ex-max: 1504px; --ex-gap: var(--s-4); --ex-hdr: 64px; --ex-r: 12px;
+  --e-fer: cubic-bezier(.165, .84, .44, 1); --e-launch: cubic-bezier(.16, 1, .3, 1); --e-settle: cubic-bezier(.22, 1, .36, 1);
+  --e-shift: cubic-bezier(.76, 0, .24, 1); --e-ui: cubic-bezier(.2, .7, .1, 1);
+}
+@media (min-width: 601px) { :root { --ex-pad: 32px; --ex-gap: var(--s-5); } }
+@media (min-width: 992px) { :root { --ex-pad: clamp(48px, 4.4vw, 72px); --ex-gap: var(--s-6); --ex-hdr: 72px; } }
+@media (min-width: 1200px) { :root { --ex-hdr: 94px; } }
+
+html:has(.ex), html .ex-body { height: auto !important; overflow: visible !important; }
+html:has(.ex) { background: #0f1214; }
+body.ex-body { background: #0f1214; color: #fff; }
+.ex, .ex-end { font-family: var(--ex-fer); -webkit-font-smoothing: antialiased; position: relative; z-index: 1; }
+:where(.ex, .ex-end) :where(h1, h2, p, figure, dl, dd, ul, ol, figcaption) { margin: 0; padding: 0; }
+:where(.ex, .ex-end) :where(ul, ol) { list-style: none; }
+.ex-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ex-w { width: min(100% - 2 * var(--ex-pad), var(--ex-max)); margin-inline: auto; }
+html[data-v2]:not([data-v3]):not(#ds) body :is(.ex-h1) { letter-spacing: -.025em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body :is(.ex-h2, .ex-lede, .ex-kit-n, .ex-kit-aa, .ex-ix-t) { letter-spacing: -.02em !important; }
+
+/* ---------- the ground: one layer under the page, its colour turned by the script between the chapters' grounds; without
+   the script each chapter paints its own ---------- */
+.ex-ground { position: fixed; inset: 0; z-index: 0; background: #0f1214; pointer-events: none; }
+.ex-story, .ex-car, .ex-phones, .ex-eve, .ex-kit { background: #fff; color: var(--ex-ink); }
+.ex-home, .ex-range, .ex-ix { background: #141516; }
+.ex-296 { background: #050505; }
+.ex-film { background: #0b0c0d; }
+/* the light chapters arrive over the dark ones as sheets with a rounded top edge, never through a grey middle */
+.ex-story, .ex-car, .ex-phones, .ex-eve { position: relative; z-index: 2; border-radius: 28px 28px 0 0; margin-top: -28px; }
+.ex-home, .ex-296, .ex-ix { position: relative; z-index: 2; border-radius: 28px 28px 0 0; margin-top: -28px; }
+.ex-ground { display: none; }
+/* the text colours: dark-ground values on the page, the light chapters override them; children inherit */
+.ex, .ex-end { --tx: #fff; --tx-2: rgba(255, 255, 255, .8); --tx-3: rgba(255, 255, 255, .62); --hair: rgba(255, 255, 255, .14); --pic: #1d1e20; }
+.ex [data-tone="light"] { --tx: var(--ex-ink); --tx-2: #4d4d4d; --tx-3: #595959; --hair: rgba(24, 24, 24, .14); --pic: #ececec; color: var(--ex-ink); }
+
+/* ---------- type ---------- */
+.ex-h1 { font: 500 clamp(48px, 6.2vw, 128px)/1 var(--ex-fer); color: #fff; text-transform: none; }
+.ex-ln { display: block; overflow: hidden; padding-block: .08em; margin-block: -.08em; }
+.ex-ln > span { display: block; white-space: nowrap; }
+.ex-h2 { font: 500 clamp(34px, 3.6vw, 64px)/1.04 var(--ex-fer); color: var(--tx); text-wrap: balance; text-transform: none; }
+.ex-h2-xl { font-size: clamp(64px, 12vw, 216px); line-height: .92; }
+.ex-lede { font: 400 clamp(28px, 3vw, 52px)/1.16 var(--ex-fer); color: var(--tx); max-width: 24em; text-wrap: pretty; }
+.ex-by { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-3); }
+.ex-cap { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-2); max-width: 46ch; text-wrap: pretty; }
+.ex-lb { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-3); }
+
+/* ---------- the windows: square-cut rounded frames with one hairline; the picture fills from the foot as --r goes 0 -> 1 */
+.ex-pic { position: relative; overflow: hidden; border-radius: var(--ex-r); background: var(--pic); }
+.ex-pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; }
+.ex-pic :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+html.ex-mo [data-win] .ex-pic { clip-path: inset(calc((1 - var(--r, 1)) * 100%) 0 0 0 round var(--ex-r)); }
+html.ex-mo [data-win] .ex-pic > :is(img, video) { transform: translate3d(0, calc((1 - var(--r, 1)) * -7% + var(--dy, 0%)), 0) scale(calc(1.16 - .06 * var(--r, 1))); }
+/* parallax: whole frames travel at their own speed (--py from the script); the rule owns translate, never transform */
+html.ex-mo [data-par] { translate: 0 var(--py, 0px); will-change: translate; }
+html.ex-mo [data-win][data-from="l"] { transform: translate3d(calc((1 - var(--r, 1)) * -10vw), 0, 0); }
+html.ex-mo [data-win][data-from="r"] { transform: translate3d(calc((1 - var(--r, 1)) * 10vw), 0, 0); }
+
+/* ---------- the words: slide in from the side they will leave by ---------- */
+html.js:not(.rm) [data-say] { transition: translate .9s var(--e-fer), opacity 1s var(--e-fer); }
+html.js:not(.rm) [data-say]:not(.in) { opacity: 0; translate: -44px 0; }
+
+/* =========================================================================== 00 the sea */
+.ex-open { position: relative; min-height: max(100svh, 620px); color: #fff; overflow: clip; }
+.ex-open-film { position: absolute; inset: 0; overflow: hidden; background: #0f5c66; }
+.ex-open-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; transform-origin: 50% 40%; }
+.ex-open-film::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .4) 0, rgba(0, 0, 0, 0) 22%), linear-gradient(0deg, rgba(0, 0, 0, .62) 0, rgba(0, 0, 0, .26) 32%, rgba(0, 0, 0, 0) 56%), linear-gradient(90deg, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, 0) 52%); }
+.ex-open-in { position: relative; z-index: 3; min-height: max(100svh, 620px); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-7); padding-block: calc(var(--ex-hdr) + var(--s-7)) var(--s-8); }
+.ex-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); max-width: 760px; }
+.ex-facts div { position: relative; display: grid; row-gap: var(--s-2); padding-top: var(--s-3); }
+.ex-facts div::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: rgba(255, 255, 255, .5); transform-origin: 0 50%; }
+.ex-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; }
+.ex-facts dd { font: 400 18px/1.35 var(--ex-fer); color: #fff; }
+@media (min-width: 600px) { .ex-facts { grid-template-columns: repeat(3, max-content); column-gap: var(--s-7); } }
+@media (min-width: 992px) { .ex-facts { grid-template-columns: repeat(5, max-content); } }
+.ex-credit { position: absolute; z-index: 3; right: max(var(--ex-pad), calc((100% - var(--ex-max)) / 2)); bottom: var(--s-5); font: var(--t-label-w) var(--t-label)/20px var(--font-text); color: rgba(255, 255, 255, .86); }
+@media (max-width: 767px) { .ex-credit { display: none; } }
+.ex-doors { display: none; }
+html.js:not(.rm) .ex-doors { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.ex-doors span { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--ex-red); }
+.ex-doors span:first-child { left: 0; } .ex-doors span:last-child { right: 0; }
+html.js:not(.rm) .ex-doors span:first-child { transform: translateX(-101%); } html.js:not(.rm) .ex-doors span:last-child { transform: translateX(101%); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.rm) .ex-doors { animation: ex-sweep .5s cubic-bezier(.7, 0, .25, 1) both; }
+  html.js:not(.rm) .ex-doors span:first-child { animation: ex-part-l .82s var(--e-shift) .62s both; }
+  html.js:not(.rm) .ex-doors span:last-child { animation: ex-part-r .82s var(--e-shift) .62s both; }
+  html.js:not(.rm) .ex-open-v { animation: ex-film 2.6s var(--e-launch) .5s both; }
+  html.js:not(.rm) .ex-open:not(.done) .ex-open-v { opacity: 0; }
+  html.js:not(.rm) .ex-h1 .ex-ln > span { animation: ex-rise .9s var(--e-launch) 1.02s both; }
+  html.js:not(.rm) .ex-h1 .ex-ln + .ex-ln > span { animation-delay: 1.12s; }
+  html.js:not(.rm) .ex-facts div::before { animation: ex-draw .7s var(--e-settle) 1.5s both; }
+  html.js:not(.rm) .ex-facts :is(dt, dd) { animation: ex-in .5s ease 1.65s both; }
+  html.js:not(.rm) .ex-credit { animation: ex-in .5s ease 1.9s both; }
+}
+.ex-open.done, .ex-open.done * { animation: none !important; }
+@keyframes ex-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ex-part-l { from { transform: none; } to { transform: translateX(-101%); } }
+@keyframes ex-part-r { from { transform: none; } to { transform: translateX(101%); } }
+@keyframes ex-film { 0% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes ex-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes ex-draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes ex-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================================================== 01 the story and the world */
+.ex-story { padding-block: var(--s-10) var(--s-9); }
+.ex-story-in { display: grid; row-gap: var(--s-6); margin-bottom: var(--s-9); }
+.ex-world { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); align-items: start; }
+.ex-ph-a { grid-column: 1 / 8; grid-row: 1 / 3; position: relative; z-index: 1; } .ex-ph-a .ex-pic { aspect-ratio: 4 / 5; }
+.ex-ph-b { grid-column: 9 / 13; grid-row: 1; margin-top: 16%; } .ex-ph-b .ex-pic { aspect-ratio: 3 / 4; }
+.ex-ph-c { grid-column: 6 / 9; grid-row: 3; margin-top: -42%; position: relative; z-index: 2; } .ex-ph-c .ex-pic { aspect-ratio: 1 / 1; box-shadow: 0 0 0 var(--s-2) #fff; }
+.ex-ph-a .ex-pic img { object-position: 50% 62%; } .ex-ph-b .ex-pic img { object-position: 50% 66%; }
+.ex-world-cap { grid-column: 9 / 13; grid-row: 2; margin-top: var(--s-6); align-self: start; }
+
+/* =========================================================================== pinned scenes (desktop with motion) */
+html.ex-mo .ex-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+html.ex-mo .ex-home { height: calc(100svh + 170vh); }
+html.ex-mo .ex-range { height: calc(100svh + 130vh); }
+html.ex-mo .ex-phones { height: calc(100svh + 120vh); }
+
+/* 02 the home page whole */
+.ex-home { padding-block: var(--s-9); }
+html.ex-mo .ex-home { padding-block: 0; }
+.ex-home-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); align-items: center; }
+html.ex-mo .ex-home-in { height: 100%; padding-top: var(--ex-hdr); }
+.ex-home-l { grid-column: 1 / 5; display: grid; row-gap: var(--s-6); align-content: center; }
+.ex-secs { display: grid; row-gap: var(--s-1); counter-reset: none; }
+.ex-secs li { font: 500 clamp(18px, 1.3vw, 22px)/1.35 var(--ex-fer); color: rgba(255, 255, 255, .32); transition: color .4s var(--e-ui), translate .5s var(--e-launch); }
+.ex-secs li.is-on { color: #fff; translate: var(--s-3) 0; }
+.ex-secs li.is-on::before { content: ""; position: absolute; margin: .45em 0 0 calc(-1 * var(--s-4)); width: 3px; height: .9em; background: var(--ex-red); }
+.ex-strip-win { grid-column: 5 / 13; position: relative; overflow: hidden; border-radius: var(--ex-r); height: min(78svh, 880px); background: #161718; box-shadow: inset 0 0 0 1px var(--hair); }
+.ex-strip { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
+.ex-strip-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; }
+
+/* 03 ten models */
+.ex-range { padding-block: var(--s-9); overflow: clip; }
+html.ex-mo .ex-range { padding-block: 0; }
+html.ex-mo .ex-range .ex-pin { display: grid; grid-template-rows: auto 1fr auto; align-content: center; row-gap: var(--s-6); padding-top: var(--ex-hdr); }
+.ex-range-hd { display: flex; align-items: end; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.ex-readout { display: flex; align-items: baseline; gap: var(--s-3); font-variant-numeric: tabular-nums; }
+.ex-ro-n { font: 500 clamp(40px, 4vw, 72px)/1 var(--ex-fer); color: #fff; }
+.ex-ro-of { font: var(--t-label-w) var(--t-label)/1 var(--font-text); color: var(--tx-3); }
+.ex-ro-t { font: 500 clamp(18px, 1.4vw, 24px)/1 var(--ex-fer); color: #fff; min-width: 12ch; }
+.ex-range-track { overflow: hidden; }
+.ex-lineup { display: block; height: min(46svh, 470px); width: auto; max-width: none; will-change: transform; border-radius: var(--ex-r); }
+html:not(.ex-mo) .ex-range-track { overflow-x: auto; scrollbar-width: none; padding-inline: var(--ex-pad); scroll-snap-type: x proximity; }
+html:not(.ex-mo) .ex-range-track::-webkit-scrollbar { display: none; }
+html:not(.ex-mo) .ex-lineup { height: min(56vw, 420px); }
+.ex-range-cap { margin-top: var(--s-5); }
+
+/* 04 from the list to the car */
+.ex-car { padding-block: var(--s-10) var(--s-9); }
+.ex-car > .ex-w:first-child { margin-bottom: var(--s-8); }
+.ex-pair { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); }
+.ex-rec .ex-pic { aspect-ratio: 16 / 10; }
+.ex-rec figcaption { margin-top: var(--s-4); }
+.ex-rec-srp { grid-column: 1 / 9; grid-row: 1; position: relative; z-index: 1; }
+.ex-rec-vdp { grid-column: 6 / 13; grid-row: 1; margin-top: 34%; position: relative; z-index: 2; }
+.ex-rec-vdp .ex-pic { box-shadow: 0 0 0 var(--s-2) #fff; }
+
+/* 05 the film */
+.ex-film { padding-bottom: 28px; } /* the next sheet's rounded top laps 28 px: the credit line stays clear of it */
+.ex-film-pic { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #0b0c0d; }
+.ex-film-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-film-cap { display: flex; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-4); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .62); }
+
+/* 06 296 Challenge */
+.ex-296 { padding-block: var(--s-10) var(--s-9); overflow: clip; }
+.ex-296-hd { position: relative; z-index: 0; margin-bottom: var(--s-8); }
+.ex-dip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ex-gap); }
+.ex-dip .ex-lb { display: block; margin-top: var(--s-4); }
+.ex-dip-r .ex-lb { text-align: right; }
+.ex-296-ft { margin-top: var(--s-8); }
+.ex-296-ft .ex-cap { max-width: 52ch; }
+/* the desktop: the pages lap over the lower third of the name; the phone stands over the seam, its foot below the films */
+@media (min-width: 992px) {
+  /* the name on ONE line (8.7 em wide in Ferrari Sans), as large as the column allows; the pages lap over the foot of its letters */
+  .ex-296-hd { --xl: min(216px, calc(min(100vw - 2 * var(--ex-pad), var(--ex-max)) / 8.9)); margin-bottom: calc(var(--xl) * -.1); }
+  .ex-296-hd .ex-h2-xl { font-size: var(--xl); white-space: nowrap; }
+  .ex-dip-ph { position: absolute; z-index: 2; left: 50%; bottom: -14%; width: clamp(150px, 13vw, 230px); margin: 0 0 0 calc(clamp(150px, 13vw, 230px) / -2); }
+  .ex-dip-ph .ex-pic { aspect-ratio: 780 / 1688; border-radius: 22px; box-shadow: 0 0 0 var(--s-2) #050505; }
+  .ex-296-ft { margin-top: calc(var(--s-10) + var(--s-6)); }
+}
+.ex-dip-ph { display: none; }
+@media (min-width: 992px) { .ex-dip-ph { display: block; } }
+
+/* 07 on the phone */
+.ex-phones { padding-block: var(--s-9); }
+html.ex-mo .ex-phones { padding-block: 0; }
+.ex-ph-hd { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); align-items: end; }
+.ex-ph-hd .ex-h2 { grid-column: 1 / 7; } .ex-ph-hd .ex-cap { grid-column: 8 / 13; justify-self: end; }
+html.ex-mo .ex-phones .ex-pin { display: grid; grid-template-rows: auto 1fr; padding-top: calc(var(--ex-hdr) + var(--s-6)); }
+.ex-row { position: relative; }
+.ex-scr { position: relative; aspect-ratio: 780 / 1688; border-radius: 9% / 4.2%; overflow: hidden; background: #111; box-shadow: inset 0 0 0 1px var(--hair); }
+.ex-scr video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-scr .ex-lb { position: absolute; left: 0; right: 0; bottom: calc(-1 * (var(--t-label-lh) + var(--s-4))); text-align: center; }
+html.ex-mo .ex-row li.ex-scr { position: absolute; left: 50%; top: 50%; width: min(19vw, 300px, 30svh); margin: 0; overflow: visible; background: none; box-shadow: none;
+  transform: translate(-50%, -50%) translateX(var(--x, 0px)) scale(var(--s, 1)); opacity: var(--o, 1); z-index: var(--z, 1); transition: opacity .3s linear; }
+html.ex-mo .ex-row li.ex-scr video { border-radius: 9% / 4.2%; box-shadow: inset 0 0 0 1px var(--hair); background: #111; }
+html.ex-mo .ex-row li.ex-scr .ex-lb { opacity: var(--lo, 0); transition: opacity .3s linear; }
+html:not(.ex-mo) .ex-row { display: flex; gap: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: var(--s-7) var(--ex-pad) var(--s-9); margin-inline: calc(-1 * var(--ex-pad)); }
+html:not(.ex-mo) .ex-row::-webkit-scrollbar { display: none; }
+html:not(.ex-mo) .ex-row li.ex-scr { flex: 0 0 min(62vw, 260px); scroll-snap-align: center; overflow: visible; background: none; box-shadow: none; }
+html:not(.ex-mo) .ex-row li.ex-scr video { border-radius: 9% / 4.2%; box-shadow: inset 0 0 0 1px var(--hair); background: #111; }
+html.ex-mo .ex-row { height: 100%; }
+
+/* 08 the index */
+.ex-ix { padding-block: var(--s-9); }
+html.ex-mo .ex-ix { padding-block: 0; }
+html.ex-mo .ex-ix-run { height: calc(100svh + var(--n) * 34vh); }
+.ex-ix-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); row-gap: var(--s-7); align-content: center; }
+html.ex-mo .ex-ix-in { height: 100%; padding-top: var(--ex-hdr); }
+.ex-ix-hd { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); align-items: end; }
+.ex-ix-hd .ex-h2 { grid-column: 1 / 8; } .ex-ix-hd .ex-cap { grid-column: 8 / 13; justify-self: end; }
+.ex-ix-list { grid-column: 1 / 13; display: grid; }
+.ex-ix-i { position: relative; border-top: 1px solid var(--hair); }
+.ex-ix-i:last-child { border-bottom: 1px solid var(--hair); }
+.ex-ix-b { display: flex; align-items: baseline; gap: var(--s-5); width: 100%; min-height: var(--hit); padding: var(--s-3) var(--s-4) var(--s-3) 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.ex-ix-n { flex: none; width: 2.6em; font: 500 var(--t-label)/1 var(--font-text); color: var(--tx-3); font-variant-numeric: tabular-nums; }
+.ex-ix-t { font: 500 clamp(22px, 1.75vw, 32px)/1.1 var(--ex-fer); }
+.ex-ix-c { padding: 0 0 var(--s-4) calc(2.6em * 14 / 16 + var(--s-5)); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-2); max-width: 46ch; }
+.ex-ix-m { margin: 0 0 var(--s-6); position: relative; aspect-ratio: 16 / 10; border-radius: var(--ex-r); overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair); }
+.ex-ix-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ex-ix-win { display: none; }
+@media (min-width: 992px) {
+  .ex-ix-list { grid-column: 1 / 6; grid-row: 2; }
+  .ex-ix-win { display: block; grid-column: 6 / 13; grid-row: 2; position: relative; aspect-ratio: 16 / 10; border-radius: var(--ex-r); overflow: hidden; background: #1d1e20; }
+  .ex-ix-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; }
+  .ex-ix-win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--e-ui); }
+  .ex-ix-win img.is-on { opacity: 1; }
+  .ex-ix-m { display: none; }
+  .ex-ix-b { color: rgba(255, 255, 255, .4); transition: color .45s var(--e-ui); }
+  .ex-ix-b:hover, .ex-ix-i.is-on .ex-ix-b { color: #fff; }
+  .ex-ix-i::before { content: ""; position: absolute; left: calc(-1 * var(--s-4)); top: var(--s-3); width: 3px; height: 1.2em; font-size: clamp(22px, 1.75vw, 32px); background: var(--ex-red); transform: scaleY(0); transform-origin: 50% 0; transition: transform .6s var(--e-launch); }
+  .ex-ix-i.is-on::before { transform: none; }
+  .ex-ix-c { display: grid; grid-template-rows: 0fr; padding-bottom: 0; opacity: 0; overflow: hidden; transition: grid-template-rows .6s var(--e-settle), padding-bottom .6s var(--e-settle), opacity .45s var(--e-ui); }
+  .ex-ix-i.is-on .ex-ix-c { grid-template-rows: 1fr; padding-bottom: var(--s-4); opacity: 1; }
+}
+
+/* 09 at the dealership */
+.ex-eve { padding-block: var(--s-10) var(--s-9); }
+.ex-eve-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ex-gap); row-gap: var(--s-7); align-items: start; }
+.ex-eve-in .ex-h2 { grid-column: 1 / 13; }
+.ex-eve-a { grid-column: 1 / 6; } .ex-eve-a .ex-pic { aspect-ratio: 5 / 7; } .ex-eve-a .ex-pic img { object-position: 45% 30%; }
+.ex-eve-b { grid-column: 7 / 10; margin-top: 18%; } .ex-eve-b .ex-pic { aspect-ratio: 2 / 3; }
+.ex-eve-c { grid-column: 10 / 13; margin-top: 44%; } .ex-eve-c .ex-pic { aspect-ratio: 2 / 3; }
+.ex-eve-in figcaption { margin-top: var(--s-4); }
+
+/* 10 the kit */
+.ex-kit { padding-block: var(--s-9) var(--s-10); }
+.ex-kit-in { display: grid; gap: var(--s-8) var(--ex-gap); border-top: 1px solid var(--hair); padding-top: var(--s-7); }
+@media (min-width: 992px) { .ex-kit-in { grid-template-columns: 4fr 5fr 3fr; } }
+.ex-kit-in > div { display: grid; row-gap: var(--s-4); align-content: start; }
+.ex-kit-n { font: 500 clamp(32px, 2.8vw, 44px)/1 var(--ex-fer); }
+.ex-kit-aa { display: flex; gap: var(--s-7); font: 400 clamp(64px, 6vw, 104px)/.9 var(--ex-fer); }
+.ex-kit-aa .m { font-weight: 500; }
+.ex-pal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ex-pal li { display: flex; flex-direction: column; justify-content: flex-end; row-gap: var(--s-1); min-height: var(--s-10); padding: var(--s-4); background: var(--c); color: var(--ex-ink); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); }
+.ex-pal li.d { color: #fff; } .ex-pal li:last-child { box-shadow: inset 0 0 0 1px rgba(24, 24, 24, .12); } .ex-pal b { font-weight: inherit; }
+.ex-cred { display: grid; row-gap: var(--s-2); } .ex-cred li { font: 400 clamp(18px, 1.3vw, 20px)/1.35 var(--ex-fer); }
+.ex-cred-s { font: 400 var(--t-small)/var(--t-small-lh) var(--font-text); color: var(--tx-2); max-width: 46ch; }
+
+/* the end: the sea again, the next case small, the footer lying on the film */
+.ex-end { position: relative; height: max(100svh, 560px); color: #fff; overflow: hidden; }
+.ex-end-film { position: absolute; inset: 0; background: #0f5c66; }
+.ex-end-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.ex-end-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .66) 0, rgba(0, 0, 0, .2) 40%, rgba(0, 0, 0, .1) 100%); }
+.ex-end-in { position: absolute; left: 0; right: 0; bottom: calc(var(--s-9) + 40px); display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.ex-next { display: inline-flex; align-items: baseline; gap: var(--s-4); min-height: var(--hit); color: #fff; text-decoration: none; white-space: nowrap; flex-wrap: wrap; }
+.ex-next .ex-lb { color: rgba(255, 255, 255, .8); }
+.ex-next-n { display: inline-flex; align-items: baseline; gap: var(--s-4); white-space: nowrap; }
+.ex-next b { font: 500 clamp(22px, 2vw, 32px)/1.2 var(--ex-fer); position: relative; }
+.ex-next b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--ex-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-settle); }
+.ex-next:hover b::after, .ex-next:focus-visible b::after { transform: none; }
+.ex-next i { font-style: normal; font: 400 22px/1 var(--ex-fer); transition: transform .4s var(--e-ui); }
+.ex-next:hover i { transform: translateX(8px); }
+.ex-all { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid #fff; border-radius: var(--radius); text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); color: #fff; transition: background-color .25s ease, color .25s ease; }
+.ex-all:hover { background: #fff; color: var(--ex-ink); }
+.ex-body .foot { position: relative; z-index: 2; margin-top: calc(-1 * var(--ex-foot, 72px)); background: transparent; }
+
+/* ---------- click to pause: every film a button, a small plate at its lower left ---------- */
+[role="button"]:has(> .ex-pp) { cursor: pointer; }
+.ex-pp { position: absolute; left: var(--s-4); bottom: var(--s-4); z-index: 3; padding: var(--s-2) var(--s-3); background: rgba(24, 24, 24, .72); color: #fff; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); opacity: 0; transition: opacity .24s ease; pointer-events: none; border-radius: 4px; }
+@media (hover: hover) { [role="button"]:hover > .ex-pp { opacity: 1; } }
+[role="button"]:focus-visible > .ex-pp, .pp-show > .ex-pp, .pp-held > .ex-pp { opacity: 1; }
+.ex :focus-visible, .ex-end :focus-visible { outline: 2px solid var(--ex-red); outline-offset: 4px; }
+
+/* =========================================================================== the phone: its own composition */
+.ex-m { display: none; }
+@media (max-width: 991px) {
+  .ex-d { display: none !important; }
+  .ex-m { display: block; }
+  .ex-story { padding-block: var(--s-9) var(--s-8); }
+  .ex-world { row-gap: var(--s-5); }
+  .ex-ph-a { grid-column: 1 / 9; grid-row: 1; } .ex-ph-b { grid-column: 6 / 13; margin-top: -18%; } .ex-ph-c { grid-column: 1 / 6; grid-row: 2; width: 100%; margin-top: -28%; justify-self: start; }
+  .ex-ph-b { grid-row: 2; }
+  .ex-world-cap { grid-column: 1 / 13; grid-row: 3; }
+  .ex-home-l { grid-column: 1 / 13; }
+  .ex-home-m { grid-column: 1 / 13; width: min(72%, 300px); justify-self: center; margin-top: var(--s-7); }
+  .ex-mpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin-bottom: var(--s-6); }
+  .ex-mpair .ex-scr { display: block; }
+  .ex-rec-srp, .ex-rec-vdp { grid-column: 1 / 13; margin: 0; }
+  .ex-film-pic { height: auto; aspect-ratio: 3 / 4; min-height: 0; }
+  .ex-ph-hd .ex-h2, .ex-ph-hd .ex-cap, .ex-ix-hd .ex-h2, .ex-ix-hd .ex-cap { grid-column: 1 / 13; justify-self: start; }
+  .ex-ph-hd, .ex-ix-hd { row-gap: var(--s-4); }
+  .ex-eve-a { grid-column: 1 / 10; } .ex-eve-b { grid-column: 1 / 7; margin-top: 0; } .ex-eve-c { grid-column: 7 / 13; margin-top: 24%; }
+  .ex-h2-xl { font-size: clamp(56px, 16vw, 96px); }
+  .ex-296 .ex-mpair { margin-top: 0; }
+}
+/* the phone header has no plate: words and pictures fade as they pass under its line (the shared rule's mask) */
+@media (max-width: 991px) {
+  .ex .ex-w, .ex-end .ex-w { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px)); mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + 24px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ex-next i, .ex-all, .ex-secs li, .ex-ix-b, .ex-ix-win img { transition: none; } }
+
+/* the phone: the name and the big numbers are sized from the screen so their longest word always fits */
+@media (max-width: 767px) {
+  .ex-h1 { font-size: calc((100vw - 2 * var(--ex-pad)) / 7.7); }
+  .ex-h2-xl { font-size: calc((100vw - 2 * var(--ex-pad)) / 6.3); }
+  .ex-296-hd, .ex-story-in, .ex-home-l { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the swipe rows run edge to edge inside their chapter, never past the page */
+.ex-phones, .ex-car, .ex-range { overflow-x: clip; }
+
+@media (max-width: 767px) {
+  .ex-lede { font-size: 24px; line-height: 1.25; }
+}
+/* the readout counts with the pinned strip only; the swipe row needs none */
+html:not(.ex-mo) .ex-readout { display: none; }
+
+/* =========================================================================== held frames (desktop with motion)
+   A frame is held (sticky) while the next one passes over it; the held one darkens as it is covered (--cov). */
+.ex-pic { isolation: isolate; }
+[data-held] .ex-pic::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: #000; opacity: calc(var(--cov, 0) * .5); pointer-events: none; }
+@media (min-width: 992px) {
+  /* 05: the film is held full screen; the black sheet of 296 rises over it */
+  html.ex-mo .ex-film { height: 200svh; padding-bottom: 0; }
+  html.ex-mo .ex-film-pic { position: sticky; top: 0; }
+  html.ex-mo .ex-film-pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, 0) 16%); }
+  html.ex-mo .ex-film-cap { position: sticky; z-index: 1; top: calc(100svh - 56px); margin-top: -56px; color: rgba(255, 255, 255, .8); }
+  html.ex-mo .ex-film + .ex-296 { margin-top: calc(-100svh - 28px); }
+  /* 04: the inventory is held; the vehicle page rises over its right side */
+  html.ex-mo .ex-pair { display: block; }
+  html.ex-mo .ex-rec-srp { position: sticky; top: calc(var(--ex-hdr) + var(--s-8)); width: 66.6%; z-index: 1; }
+  html.ex-mo .ex-rec-vdp { width: 60%; margin: 46svh 0 0 auto; z-index: 2; }
+  /* 06: the name is held in the middle of the screen; the two pages and the phone pass over it */
+  html.ex-mo .ex-296-hd { position: sticky; top: calc(50svh - var(--xl) * .5); margin-bottom: 0; }
+  html.ex-mo .ex-296-stage .ex-dip { margin-top: 40svh; }
+  /* 09: the Amalfi evening is held; the coffee event's photos pass over its right edge */
+  html.ex-mo .ex-eve-a { grid-row: 2 / 4; position: sticky; top: calc(var(--ex-hdr) + var(--s-8)); z-index: 1; }
+  html.ex-mo .ex-eve-a .ex-pic { aspect-ratio: auto; height: calc(100svh - var(--ex-hdr) - var(--s-8) * 2 - 72px); }
+  html.ex-mo .ex-eve-b { grid-column: 5 / 9; grid-row: 2; margin-top: 50svh; z-index: 2; }
+  html.ex-mo .ex-eve-c { grid-column: 9 / 13; grid-row: 3; margin-top: -24svh; z-index: 3; }
+  html.ex-mo :is(.ex-eve-b, .ex-eve-c) .ex-pic { box-shadow: 0 0 0 var(--s-2) #fff; }
+}

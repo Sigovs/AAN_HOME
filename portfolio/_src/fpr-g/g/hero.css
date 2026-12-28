@@ -1,0 +1,119 @@
+
+/* =========================================================================== G: THE CAR, LIVE (the opening)
+   Ferrari's configurator film of the Ferrari Luce as 200 frames per colour on two canvases (the second fades a new paint in
+   on the same frame). Pinned: the scroll turns the car (nose, three quarters, side, doors open); the words stand round it.
+   Sampled swatch colours from the films (75th percentile of the body): Rosso Fiammante #c10030, Blu Elettrico #061885,
+   Verde Masoni #75785d, Bianco Artico #cacfd3, Grigio Silverstone Opaco #6d6d6d. */
+.gx-main { background: #000; }
+.gx { position: relative; background: #000; color: #fff; }
+.gx-run { position: relative; height: 330svh; }
+.gx-st { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.gx-car { position: absolute; inset: 0; }
+.gx-poster, .gx-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gx-poster { object-fit: contain; transform: translateY(4.5%) scale(.84); transform-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.gx.on .gx-poster { visibility: hidden; }
+.gx-b { opacity: 0; }
+.gx-in { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-block: calc(var(--ex-hdr) + var(--s-7)) var(--s-7);
+  opacity: calc(1 - var(--out, 0)); transform: translate3d(calc(var(--out, 0) * -56px), 0, 0); }
+.gx-top { grid-row: 1; grid-column: 1; display: grid; row-gap: var(--s-5); align-content: start; }
+/* the name stands by the car's nose, then leaves sideways as the car turns (its roof would reach the words); when the doors
+   are open, one line takes its place */
+.gx-top:not(.gx-top2) { --h: clamp(0, (var(--p, 0) - .1) * 6, 1); opacity: calc(1 - var(--h)); transform: translate3d(calc(var(--h) * -56px), 0, 0); }
+.gx-top2 { --s: clamp(0, (var(--p, 0) - .8) * 8, 1); opacity: var(--s); transform: translate3d(calc((1 - var(--s)) * -56px), 0, 0); row-gap: var(--s-4); }
+.gx-say { font: 500 clamp(22px, 1.6vw, 30px)/1.15 var(--ex-fer); color: #fff; max-width: 22em; text-wrap: balance; }
+html.rm .gx-top2 { display: none; }
+/* the name at Ferrari's own calm scale: the car is the one large thing on this screen (2026-12-28: 120 px was too big) */
+.gx-h1 { font: 500 clamp(40px, 3.6vw, 68px)/1.02 var(--ex-fer); color: #fff; text-transform: none; }
+html[data-v2]:not([data-v3]):not(#ds) body .gx-h1 { letter-spacing: -.02em !important; }
+.gx-sub { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: rgba(255, 255, 255, .8); max-width: 34ch; }
+/* the foot: one hairline across the column, facts and paint on one line under it (2026-12-28: the per-fact lines and the
+   wide display face in the values read "1999"; Alex: "more sophisticated") */
+.gx-foot { grid-row: 3; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6) var(--s-7); flex-wrap: wrap; padding-top: var(--s-5); }
+.gx-foot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--line-rule, rgba(255, 255, 255, .16)); transform-origin: 0 50%; }
+.gx .gx-facts { display: flex; gap: 0; max-width: none; }
+.gx .gx-facts div { padding: 0 var(--s-6); row-gap: var(--s-1); border-left: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); }
+.gx .gx-facts div:first-child { padding-left: 0; border-left: 0; }
+.gx .gx-facts div::before { content: none; }
+.gx .gx-facts dt { color: rgba(255, 255, 255, .62); }
+.gx .gx-facts dd { font: 500 16px/1.35 var(--font-text); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the paint: a tactile switch (after Alex's references, 2026-12-28). A dark recessed track holds five paint dots; a glossy
+   capsule, filled with the chosen paint and lit from within, slides to the chosen one with the car's own rhythm (fast attack,
+   long settle). Its light falls only on the track, never past it. While the colours change by themselves a thin line inside
+   the capsule is the 3.6 s timer; once the visitor picks, it goes. */
+@property --kc { syntax: "<color>"; inherits: true; initial-value: #c10030; }
+.gx-paint { display: grid; justify-items: end; }
+.gx-pk { display: flex; align-items: center; gap: var(--s-5); }
+.gx-pt { order: -1; display: grid; row-gap: var(--s-1); justify-items: end; text-align: right; }
+.gx-sw { --kw: 64px; position: relative; display: flex; padding: 4px; border-radius: 999px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #070707, #151515);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 1px 0 rgba(255, 255, 255, .07);
+  transition: --kc .8s var(--e-settle); }
+.gx-sw button { position: relative; z-index: 2; width: var(--kw); height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; cursor: pointer; }
+.gx-sw button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); transition: transform .4s var(--e-settle), opacity .3s ease; }
+.gx-sw button:hover::before { transform: scale(1.5); }
+.gx-sw button[aria-checked="true"]::before { opacity: 0; transform: scale(.5); }
+.gx-sw button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+/* the capsule */
+.gx-kn { position: absolute; z-index: 1; left: 4px; top: 8px; width: var(--kw); height: 36px; border-radius: 999px;
+  transform: translateX(calc(var(--i, 0) * var(--kw))); transition: transform .9s var(--e-launch);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--kc) 78%, #fff), var(--kc) 48%, color-mix(in srgb, var(--kc) 62%, #000));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -3px 6px rgba(0, 0, 0, .35), 0 0 18px 2px color-mix(in srgb, var(--kc) 55%, transparent); }
+.gx-kt { position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .85);
+  transform: scaleX(0); transform-origin: 0 50%; transition: opacity .3s ease; }
+.gx.gx-picked .gx-kt { opacity: 0; }
+.gx-pl { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .62); }
+.gx-pw { display: grid; justify-items: end; }
+.gx-pw > span { grid-area: 1 / 1; font: 500 16px/1.35 var(--font-text); color: #fff; white-space: nowrap; }
+.gx-pz { visibility: hidden; }
+
+/* the entrance: the car comes out of the dark, the name rises, the rest follows */
+@keyframes gx-out-of-dark { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .gx-car { animation: gx-out-of-dark 1.6s var(--e-settle) .1s both; }
+  html.js .gx-h1 .ex-ln > span { animation: ex-rise .9s var(--e-launch) .5s both; }
+  html.js .gx-h1 .ex-ln + .ex-ln > span { animation-delay: .6s; }
+  html.js .gx-sub, html.js .gx-paint { animation: ex-in .6s ease 1s both; }
+  html.js .gx-foot::before { animation: ex-draw 1s var(--e-settle) 1s both; }
+  html.js .gx-facts :is(dt, dd) { animation: ex-in .5s ease 1.2s both; }
+}
+html.gx-done .gx-car, html.gx-done .gx-h1 .ex-ln > span, html.gx-done .gx-sub, html.gx-done .gx-paint, html.gx-done .gx-foot::before, html.gx-done .gx-facts :is(dt, dd) { animation: none !important; }
+
+/* the name stands lower, off the header's line (Alex, 2026-12-28: "nado nizhe opustit'"), still above the car's roof */
+@media (min-width: 768px) { .gx-in { padding-top: calc(var(--ex-hdr) + clamp(var(--s-8), 14vh, var(--s-10))); } }
+
+/* the small desktop: three facts, so facts and paint stay on one line under the car */
+@media (min-width: 768px) and (max-width: 1279px) { .gx .gx-facts div:nth-child(n+4) { display: none; } }
+
+/* the tablet: the paint drops under the facts, so it lines up on the left like them */
+@media (max-width: 1279px) { .gx-paint { justify-items: start; } .gx-foot { row-gap: var(--s-5); } }
+
+/* still: reduced motion shows one frame of the side view, the paint still works */
+html.rm .gx-run { height: auto; }
+html.rm .gx-st { position: relative; }
+
+/* the phone: the car a little larger than the screen is wide (its frame is wide, the car sits in its middle) */
+@media (max-width: 767px) {
+  .gx-run { height: 240svh; }
+  .gx-in { padding-block: calc(var(--ex-hdr) + var(--s-6)) var(--s-6); }
+  .gx-h1 { font-size: 36px; }
+  .gx-foot { display: grid; row-gap: var(--s-5); }
+  .gx-paint { justify-items: start; }
+  .gx .gx-facts div { padding: 0 var(--s-4); }
+  .gx .gx-facts div:first-child { padding-left: 0; }
+  .gx .gx-facts dd { white-space: normal; }
+  .gx .gx-facts div:nth-child(n+3) { display: none; }
+  /* the paint on a phone: the name over the chips, the first chip's edge on the column line */
+  .gx-pk { flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+  .gx-pt { justify-items: start; text-align: left; grid-auto-flow: column; column-gap: var(--s-2); align-items: baseline; }
+  .gx-pz { display: none; }
+  .gx-poster { object-fit: none; object-position: 50% 50%; width: 100%; }
+}
+
+/* reduced motion: no timer (the colours do not change by themselves), the capsule moves at once */
+html.rm .gx-kt { display: none; }
+html.rm .gx-kn, html.rm .gx-sw, html.rm .gx-sw button::before { transition: none; }
