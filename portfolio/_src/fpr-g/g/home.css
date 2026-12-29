@@ -35,7 +35,14 @@ html[data-v2]:not([data-v3]):not(#ds) body .g2-h { letter-spacing: -.02em !impor
 @media (max-width: 767px) {
   .g2 { padding-block: var(--s-9) 0; }
   .g2-shot { display: none; }
-  .g2-flat { display: block; margin-top: var(--s-6); }
+  .g2-flat { display: block; }
+  .g2-mrun { margin-top: var(--s-6); }
+}
+/* the phone with motion: the capture runs inside a window under the header at 2.5x the scroll (fin.js sets the run's
+   height to the window + the capture's travel / 2.5 and moves the capture) */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  html.g2-run .g2-mst { position: sticky; top: var(--ex-hdr); height: calc(100svh - var(--ex-hdr)); overflow: hidden; }
+  html.g2-run .g2-flat { will-change: transform; }
 }
 /* a short screen: the held column must fit it whole (the paragraph goes, the column rises) */
 @media (min-width: 992px) and (max-height: 860px) { .g2-hold { top: var(--s-7); row-gap: var(--s-4); } .g2-tx { display: none; } }

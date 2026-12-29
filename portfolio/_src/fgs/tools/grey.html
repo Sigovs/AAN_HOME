@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>grey seam check</title>
+<!-- QA tool (FGS case): a recording paused on a frame on the page's #EDEDEF ground; the screenshot is read for both greys -->
+<style>html,body{margin:0;background:#ededef}video,img{position:absolute;left:0;top:0;width:960px;height:auto;display:block}</style>
+<video muted playsinline preload="auto"></video>
+<script>
+const q=new URLSearchParams(location.search), v=document.querySelector('video');
+v.src=q.get('v'); v.addEventListener('loadeddata',()=>{v.currentTime=+(q.get('t')||0.05);});
+v.addEventListener('seeked',()=>{document.title='ready';});
+</script>

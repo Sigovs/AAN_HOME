@@ -33,10 +33,10 @@ ul{padding:0;list-style:none}
   .t-pretitle{line-height:1.4;letter-spacing:.005em}
 }
 
-/* chapter marker: number — line — NAME */
+/* chapter marker: number, then NAME (no rule between them: house rule U28, no dash or line before or around a label; AAN, 2026-12-28) */
 .chapter{display:flex;align-items:center;gap:var(--f-space-xs);color:var(--f-color-accent-100);font-size:12px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase}
 .chapter::after{content:none}
-.chapter__line{width:72px;height:1px;background:currentColor}
+.chapter__line{display:none}
 
 /* ---------- buttons (f-button) ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--f-space-xs);min-width:200px;padding:24px 32px;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--f-color-ui-100);transition:background-color .3s,color .3s,border-color .3s}
@@ -225,7 +225,7 @@ ul{padding:0;list-style:none}
 .tile a:hover .tile__name{text-decoration:underline;text-underline-offset:4px}
 .rail-nav{display:flex;align-items:center;justify-content:space-between;margin-top:var(--f-space-l)}
 .rail-nav__mid{display:flex;align-items:center;gap:16px}
-.rail-nav__dash{width:72px;height:1px;background:currentColor}
+.rail-nav__dash{display:none} /* no line before the "View all" label (U28, AAN 2026-12-28) */
 .arrow{width:40px;height:40px;display:grid;place-items:center}
 .arrow svg{width:16px;height:16px;fill:currentColor}
 .arrow:disabled{opacity:.4;cursor:default}

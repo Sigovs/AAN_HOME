@@ -281,7 +281,7 @@ html.ex-mo .ex-ix-in { height: 100%; padding-top: var(--ex-hdr); }
 .ex-end-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .66) 0, rgba(0, 0, 0, .2) 40%, rgba(0, 0, 0, .1) 100%); }
 .ex-end-in { position: absolute; left: 0; right: 0; bottom: calc(var(--s-9) + 40px); display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
 .ex-next { display: inline-flex; align-items: baseline; gap: var(--s-4); min-height: var(--hit); color: #fff; text-decoration: none; white-space: nowrap; flex-wrap: wrap; }
-.ex-next .ex-lb { color: rgba(255, 255, 255, .8); }
+.ex-next .ex-lb { color: #fff; }   /* 4.39:1 at 80% on the worst sea frame; white clears 4.5 */
 .ex-next-n { display: inline-flex; align-items: baseline; gap: var(--s-4); white-space: nowrap; }
 .ex-next b { font: 500 clamp(22px, 2vw, 32px)/1.2 var(--ex-fer); position: relative; }
 .ex-next b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--ex-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-settle); }
@@ -368,3 +368,6 @@ html:not(.ex-mo) .ex-readout { display: none; }
   html.ex-mo .ex-eve-c { grid-column: 9 / 13; grid-row: 3; margin-top: -24svh; z-index: 3; }
   html.ex-mo :is(.ex-eve-b, .ex-eve-c) .ex-pic { box-shadow: 0 0 0 var(--s-2) #fff; }
 }
+/* the narrowest phones: the next case stays on one line inside the margins (Ferrari Sans is wide) */
+@media (max-width: 420px) { .ex-next b { font-size: 20px; } .ex-next-n { gap: var(--s-2); } }
+@media (max-width: 600px) { .ex-end-film::after { background: linear-gradient(0deg, rgba(0, 0, 0, .8) 0, rgba(0, 0, 0, .56) 45%, rgba(0, 0, 0, .16) 100%); } }   /* R3: the close at 390 measured 3.66-3.91 */

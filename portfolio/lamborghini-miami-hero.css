@@ -1,0 +1,68 @@
+/* Lamborghini Miami case: the opening (round 4, 2026-12-29; Alex: "delaj eto kak prezentaciju ... WOW", the studio orbit and
+   the box sliding in rejected as cheap).
+   Scene 1, Lamborghini's own film: the Revuelto driving the tunnels (lamborghini.com Revuelto films), at its native scope frame
+   across the full width, straight under our header. Its own black matte carries everything else: our nav sits on the black
+   above it with no plate, the name stands in the black below it, so no word ever lies on the car.
+   Scene 2, one straight cut on the first scroll: the dealer's site fills the screen at its own Revuelto unveiling (slide 10 of
+   the home, the cover coming off on the Miami floor). It holds, then settles into THE frame (--W), nothing else moving.
+   Portrait screens: the film's own vertical cut in a tall band, the name in the black under it, the phone recording.
+   Reduced motion and no-JS (html:not(.lm-hxm)): the still scene 1, the recording's poster under it in THE frame. */
+
+.lm-hx { padding: 0;
+  --ar: 2.4181;                                                         /* the film's frame, 1920 x 794 */
+  --top: var(--hdr);
+  --band: min(100vw / var(--ar), 100svh - var(--hdr) - 96px);           /* a 21:9 screen still keeps a foot for the name */
+  --B: calc(100svh - var(--top) - var(--band)); }
+.lm-hx-stage { position: relative; background: #000; }
+.lm-hx-fr { position: relative; height: 100svh; overflow: hidden; background: #000; }
+.lm-hx-band { position: absolute; left: 0; right: 0; top: var(--top); height: var(--band); overflow: hidden; background: #000; }
+.lm-hx-film, .lm-hx-still img { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.lm-hx-still { position: absolute; inset: 0; }
+html:not(.lm-m):not(.lm-hxm) .lm-hx-film { display: none; }                         /* no-JS would draw the video's native controls */
+html.lm-m .lm-hx-still, html.lm-hxm .lm-hx-still { display: none; }                              /* lazy and hidden: never fetched when the film plays */
+
+/* the foot: the name in the client's face (LM Flex = Roboto Flex, the site's stand-in for Lambotype), the credit on its baseline */
+.lm-hx-foot { position: absolute; left: calc((100% - var(--W)) / 2); right: calc((100% - var(--W)) / 2);
+  top: calc(var(--top) + var(--band)); height: var(--B); display: flex; align-items: center; }
+.lm-hx-row { display: flex; width: 100%; align-items: last baseline; justify-content: space-between; gap: var(--s-6); }
+.lm-hx-name { margin: 0; font: 700 clamp(40px, min(var(--B) * .56, 9.5vw), 168px)/.8 'LM Flex', 'Archivo', sans-serif;
+  font-stretch: 25%; text-transform: uppercase; letter-spacing: 0; color: #fff; white-space: nowrap; }
+.lm-hx-name span { display: inline-block; }
+.lm-hx-credit { margin: 0; flex: none; font: 500 14px/20px var(--font-text); color: rgba(255, 255, 255, .8); white-space: nowrap; }
+
+/* the work: the dealer's home recording, in THE frame */
+.lm-hx-rec { position: relative; width: var(--W); margin: var(--s-7) auto 0; aspect-ratio: 16 / 10; background: #0b0b0b; z-index: 3; }
+.lm-hx-rec video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lm-hx-rec::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); pointer-events: none; }
+.lm-hx-next { padding-top: var(--s-7); }
+
+/* portrait: the film's own vertical cut, a tall band, the name under it */
+@media (orientation: portrait) {
+  .lm-hx { --band: calc(100svh - var(--hdr) - clamp(112px, 17svh, 200px)); }
+  .lm-hx-row { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .lm-hx-name { font-size: clamp(40px, min(var(--B) * .4, 15.6vw), 120px); }
+}
+@media (max-width: 767.98px) {
+  .lm-hx-rec { aspect-ratio: 780 / 1688; width: min(var(--W), (100svh - var(--hdr) - 2 * var(--s-5)) * 780 / 1688); }
+}
+
+/* ---------- the event (only when the script runs and motion is allowed) ---------- */
+html.lm-hxm .lm-hx { height: calc(100svh + var(--hx-run, 220svh)); }
+html.lm-hxm .lm-hx-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+html.lm-hxm .lm-hx-fr { position: absolute; inset: 0; height: auto; }
+html.lm-hxm .lm-hx-rec { position: absolute; left: 50%; top: calc(var(--hdr) + (100% - var(--hdr)) / 2); margin: 0; will-change: transform;
+  transform: translate3d(-50%, calc(-50% + var(--hx-y, 0px)), 0) scale(var(--hx-s, 1)); visibility: hidden; }
+html.lm-hxm .lm-hx.is-cut .lm-hx-rec { visibility: visible; }
+html.lm-hxm .lm-hx.is-cut .lm-hx-fr { visibility: hidden; }               /* the cut: one frame, the film is gone, the site is there */
+html.lm-m .lm-hx-name, html.lm-hxm .lm-hx-name { clip-path: inset(-20% -10% 0 -10%); }           /* the name rises out of its own baseline, a hard edge */
+html.lm-hxm .lm-hx-name span { will-change: transform; }
+html.lm-m:not(.lm-hx-named) .lm-hx-name span, html.lm-hxm:not(.lm-hx-named) .lm-hx-name span { transform: translate3d(0, 110%, 0); }   /* lm-m: set in the head, before the first paint */
+html.lm-hxm.lm-hx-named .lm-hx-name span { transition: transform 820ms cubic-bezier(.18, .9, .22, 1); }
+html.lm-hxm.lm-hx-named .lm-hx-name span + span { transition-delay: 70ms; }
+html.lm-hxm .lm-hx-credit { transition: opacity 400ms ease 300ms; }
+html.lm-m:not(.lm-hx-named) .lm-hx-credit, html.lm-hxm:not(.lm-hx-named) .lm-hx-credit { opacity: 0; }
+
+/* ---------- 03: a new model in Lamborghini's own film, full bleed, then the dealer's model page ---------- */
+.lm-model .lm-film-box--wide { margin-top: var(--s-7); aspect-ratio: 16 / 9; }
+.lm-model .lm-credit { margin-top: var(--s-3); }
+.lm-model .lm-credit + * { margin-top: var(--s-7); }

@@ -14,25 +14,32 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .gx.on .gx-poster { visibility: hidden; }
 .gx-b { opacity: 0; }
+/* the words' sideways travel never takes them past the screen's edge: 56 px, on the phone the margin less 8 px */
+.gx { --gxt: min(56px, var(--ex-pad) - var(--s-2)); }
 .gx-in { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-block: calc(var(--ex-hdr) + var(--s-7)) var(--s-7);
-  opacity: calc(1 - var(--out, 0)); transform: translate3d(calc(var(--out, 0) * -56px), 0, 0); }
+  opacity: calc(1 - var(--out, 0)); transform: translate3d(calc(var(--out, 0) * var(--gxt) * -1), 0, 0); }
 .gx-top { grid-row: 1; grid-column: 1; display: grid; row-gap: var(--s-5); align-content: start; }
 /* the name stands by the car's nose, then leaves sideways as the car turns (its roof would reach the words); when the doors
    are open, one line takes its place */
-.gx-top:not(.gx-top2) { --h: clamp(0, (var(--p, 0) - .1) * 6, 1); opacity: calc(1 - var(--h)); transform: translate3d(calc(var(--h) * -56px), 0, 0); }
-.gx-top2 { --s: clamp(0, (var(--p, 0) - .8) * 8, 1); opacity: var(--s); transform: translate3d(calc((1 - var(--s)) * -56px), 0, 0); row-gap: var(--s-4); }
+.gx-top:not(.gx-top2) { --h: clamp(0, (var(--p, 0) - .1) * 6, 1); opacity: calc(1 - var(--h)); transform: translate3d(calc(var(--h) * var(--gxt) * -1), 0, 0); }
+.gx-top2 { --s: clamp(0, (var(--p, 0) - .8) * 8, 1); opacity: var(--s); transform: translate3d(calc((1 - var(--s)) * var(--gxt) * -1), 0, 0); row-gap: var(--s-4); }
 .gx-say { font: 500 clamp(22px, 1.6vw, 30px)/1.15 var(--ex-fer); color: #fff; max-width: 22em; text-wrap: balance; }
 html.rm .gx-top2 { display: none; }
 /* the name at Ferrari's own calm scale: the car is the one large thing on this screen (2026-12-28: 120 px was too big) */
 .gx-h1 { font: 500 clamp(40px, 3.6vw, 68px)/1.02 var(--ex-fer); color: #fff; text-transform: none; }
 html[data-v2]:not([data-v3]):not(#ds) body .gx-h1 { letter-spacing: -.02em !important; }
+/* each line's mask holds the whole glyph and the two masks never overlap */
+/* the name is one text, broken where the source breaks it, risen as one: its mask is a clip-path that reaches past the
+   box, so no glyph is cut */
+.gx-h1 .ex-ln { overflow: visible; padding-block: 0; margin-block: 0; clip-path: inset(-.24em -.5em); }
+.gx-h1 .ex-ln > span { white-space: pre-line; }
 .gx-sub { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: rgba(255, 255, 255, .8); max-width: 34ch; }
 /* the foot: one hairline across the column, facts and paint on one line under it (2026-12-28: the per-fact lines and the
    wide display face in the values read "1999"; Alex: "more sophisticated") */
 .gx-foot { grid-row: 3; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6) var(--s-7); flex-wrap: wrap; padding-top: var(--s-5); }
 .gx-foot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--line-rule, rgba(255, 255, 255, .16)); transform-origin: 0 50%; }
 .gx .gx-facts { display: flex; gap: 0; max-width: none; }
-.gx .gx-facts div { padding: 0 var(--s-6); row-gap: var(--s-1); border-left: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); }
+.gx .gx-facts div { padding: 0 var(--s-6); row-gap: var(--s-2); border-left: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); }
 .gx .gx-facts div:first-child { padding-left: 0; border-left: 0; }
 .gx .gx-facts div::before { content: none; }
 .gx .gx-facts dt { color: rgba(255, 255, 255, .62); }
@@ -45,7 +52,7 @@ html[data-v2]:not([data-v3]):not(#ds) body .gx-h1 { letter-spacing: -.02em !impo
 @property --kc { syntax: "<color>"; inherits: true; initial-value: #c10030; }
 .gx-paint { display: grid; justify-items: end; }
 .gx-pk { display: flex; align-items: center; gap: var(--s-5); }
-.gx-pt { order: -1; display: grid; row-gap: var(--s-1); justify-items: end; text-align: right; }
+.gx-pt { order: -1; display: grid; row-gap: var(--s-2); justify-items: end; text-align: right; }
 .gx-sw { --kw: 64px; position: relative; display: flex; padding: 4px; border-radius: 999px; overflow: hidden; isolation: isolate;
   background: linear-gradient(180deg, #070707, #151515);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 1px 0 rgba(255, 255, 255, .07);
@@ -109,7 +116,7 @@ html.rm .gx-st { position: relative; }
   .gx .gx-facts div:nth-child(n+3) { display: none; }
   /* the paint on a phone: the name over the chips, the first chip's edge on the column line */
   .gx-pk { flex-direction: column; align-items: flex-start; gap: var(--s-1); }
-  .gx-pt { justify-items: start; text-align: left; grid-auto-flow: column; column-gap: var(--s-2); align-items: baseline; }
+  .gx-pt { justify-items: start; text-align: left; grid-auto-flow: column; column-gap: var(--s-3); align-items: baseline; }
   .gx-pz { display: none; }
   .gx-poster { object-fit: none; object-position: 50% 50%; width: 100%; }
 }

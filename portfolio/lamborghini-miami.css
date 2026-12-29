@@ -1,0 +1,182 @@
+/* Lamborghini Miami, case page, direction A "Sul giradischi" (2026-12-29; plan: portfolio/_src/lambo/PLAN.md).
+   The project album: a caption above a large picture, repeated; light and dark bands alternate (the client's black, white,
+   #181818). Square corners (Lamborghini is angular), hairline frames, no shadow, no glow, no tracking.
+   ONE FRAME: every caption, recording, capture, the phone row and the close stand on the same two lines (--W).
+   Full bleed only for photographs and the client's films (04, 06, the two films).
+   The peak motion: the turntable rows of 04. Round 3 adds entrances, exits and parallax (script section 5, CSS at the foot).
+   Nothing runs under our fixed header: each section is cut at the header's line (--st, written by the script). */
+
+@font-face { font-family: 'LM Flex'; src: url('media/case/lamborghini-miami/font/roboto-flex-caps-700.woff2') format('woff2');
+  font-weight: 700; font-stretch: 25% 100%; font-display: block; }
+
+:root {
+  --lm-ink: #000; --lm-ink2: #181818; --lm-white: #fff;
+  --hdr: 64px;
+  --edge-lm: var(--s-5);
+  --W: calc(100% - 2 * var(--s-5));
+  --pad: var(--s-8);
+  --e-settle: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 768px) { :root { --W: min(100% - 2 * max(64px, 8vw), (100svh - var(--hdr) - 2 * var(--s-7)) * 1.6, 1600px); --pad: var(--s-9); } }
+@media (min-width: 992px) { :root { --hdr: 94px; } }
+
+html:has(.lm), html .lm-body { height: auto !important; overflow: visible !important; }
+html:has(.lm) { background: var(--lm-ink); scroll-padding-top: var(--hdr); }
+body.lm-body { background: var(--lm-ink); color: #fff; overflow-x: clip; }
+.lm { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
+.lm :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
+.lm :where(ul, ol) { list-style: none; }
+.lm-body .mast { position: fixed; }
+
+/* Lenis (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* nothing crosses our header: each section is cut at the header's line in its own box (hard edge, no gradient) */
+html.js .lm-sec { --hl: calc(var(--hdr) - var(--st, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
+  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+
+/* ---------- grounds ---------- */
+.lm-sec { position: relative; padding-block: var(--pad); }
+.lm-sec[data-ground="ink"] { background: var(--lm-ink); color: #fff; }
+.lm-sec[data-ground="ink2"] { background: var(--lm-ink2); color: #fff; }
+.lm-sec[data-ground="white"] { background: var(--lm-white); color: #000; }
+.lm-W { width: var(--W); margin-inline: auto; }
+
+/* ---------- type (round 2: presence, the artlebedev scale; sentence case, no tracking) ----------
+   label 16/500 muted (phone 14/500); caption 28/36 at 1440 in full white / black, 26ch (phone 20/28) */
+.lm { --lm-lb: 16px; --lm-lb-lh: 24px; --lm-cap: clamp(22px, 1.95vw, 32px); --lm-cap-lh: 1.2857; }
+@media (max-width: 767.98px) { .lm { --lm-lb: 14px; --lm-lb-lh: 20px; --lm-cap: 20px; --lm-cap-lh: 1.4; } }
+.lm-lb { font: 500 var(--lm-lb)/var(--lm-lb-lh) var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums;
+  text-transform: none; letter-spacing: 0; }
+[data-ground="white"] .lm-lb { color: rgba(0, 0, 0, .62); }
+.lm-text { font: 400 var(--lm-cap)/var(--lm-cap-lh) var(--font-text); color: #fff; max-width: 18.5em; letter-spacing: 0; text-wrap: pretty; }   /* 26 average words: about 520 px at 28 */
+[data-ground="white"] .lm-text { color: #000; }
+.lm-say { display: grid; row-gap: var(--s-4); }
+.lm-say + * { margin-top: var(--s-7); }
+
+/* the H1: the client's display voice (Roboto Flex, the site's Lambotype stand-in), caps, condensed, 56/52 on two lines */
+.lm-h1 { font: 700 clamp(40px, 3.889vw, 68px)/.9286 'LM Flex', 'Archivo', sans-serif; font-stretch: 25%; text-transform: uppercase; letter-spacing: 0;
+  color: #fff; white-space: nowrap; }
+.lm-h1 span { display: block; }
+html.lm-pre .lm-h1 { font-stretch: 100%; }
+html.lm-go .lm-h1 { transition: font-stretch 900ms var(--e-settle); }
+
+/* ---------- the caption row (01, 03): the car tile on the left line, the words to its right, one top line ---------- */
+.lm-open { padding-top: calc(var(--hdr) + var(--s-7)); }
+.lm-cap { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: start; }
+@media (min-width: 768px) { .lm-cap { grid-template-columns: minmax(0, min(512px, 48%)) minmax(0, 1fr); column-gap: var(--s-8); } }
+.lm-cap-w { display: grid; row-gap: var(--s-6); align-content: start; }
+.lm-cap-w.lm-say { row-gap: var(--s-4); }
+.lm-cap + * { margin-top: var(--s-7); }
+
+/* ---------- the car tile: the dealer's own turntable photo, 4:3, whole, never cropped, no frame ---------- */
+.lm-car--one { max-width: 512px; }
+.lm-car--one img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.lm-car--one .lm-car-n { white-space: normal; }
+[data-ground^="ink"] .lm-car-n { color: var(--tx-muted); }
+
+/* ---------- 05 the search's own first row: three tiles exactly W, gaps 4 ---------- */
+.lm-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); }
+.lm-three .lm-car--one { max-width: none; }
+.lm-three + .lm-long { margin-top: var(--s-7); }
+@media (max-width: 767.98px) { .lm-three { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); } }
+
+/* ---------- 09, 10 the pairs: desktop page and its phone page on one top and foot line (844 x 528 + 244 x 528 at W 1136) ---------- */
+.lm-pair { display: grid; grid-template-columns: minmax(0, 3.4615fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+.lm-pair--rev { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4615fr); }
+@media (max-width: 767.98px) { .lm-pair, .lm-pair--rev { grid-template-columns: minmax(0, 1fr); } .lm-only-d { display: none; } }
+
+/* ---------- recordings: a hairline frame, radius 0, the site's own header is the top of each ---------- */
+.lm-rec, .lm-ph, .lm-long { position: relative; background: #0b0b0b; }
+.lm-rec { aspect-ratio: 16 / 10; }
+.lm-rec video, .lm-ph video, .lm-film-box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lm-rec::after, .lm-ph::after, .lm-long::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); pointer-events: none; }
+[data-ground="white"] :is(.lm-rec, .lm-ph, .lm-long)::after { border-color: rgba(0, 0, 0, .16); }
+.lm-only-m { display: none; }
+@media (max-width: 767.98px) {
+  .lm-rec { aspect-ratio: 780 / 1688; }
+  .lm-long { display: none; }
+  .lm-only-m { display: block; }
+}
+.lm-rec video { cursor: pointer; }
+
+/* ---------- 04 the turntable rows: the peak ---------- */
+.lm-stock { padding-top: calc(var(--pad) + var(--s-10)); overflow: hidden; }
+.lm-rows { margin-top: var(--s-7); display: grid; row-gap: var(--s-7); }
+.lm-row { --tw: clamp(300px, 30.5vw, 512px); display: flex; gap: var(--s-1); width: max-content; will-change: transform;
+  transform: translate3d(var(--x, 0px), 0, 0); }
+.lm-car { flex: none; width: var(--tw); }
+.lm-car img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.lm-car-n { margin-top: var(--s-3); font: 500 var(--lm-lb)/var(--lm-lb-lh) var(--font-text); color: rgba(0, 0, 0, .62);
+  white-space: nowrap; overflow: hidden; }
+@media (max-width: 767.98px) {
+  .lm-row { --tw: 240px; }
+  .lm-car--one .lm-car-n { white-space: normal; }
+  .lm-car-n span { display: block; }
+  .lm-car-n span:first-child { color: #000; }
+}
+
+/* ---------- 05 the long capture: the whole search page, plain scroll past it ---------- */
+.lm-long img { display: block; width: 100%; height: auto; }
+
+/* ---------- 06 one car every angle, full bleed ---------- */
+.lm-walk { margin-top: var(--s-7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-1); }
+.lm-walk img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+@media (max-width: 767.98px) { .lm-walk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- 08 four bare phones ---------- */
+.lm-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.lm-ph { aspect-ratio: 780 / 1688; }
+@media (max-width: 767.98px) { .lm-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+
+/* ---------- the client's films, full bleed 16:9, straight loops, nothing over them ---------- */
+.lm-film { padding: 0; }
+.lm-film-box { aspect-ratio: 16 / 9; background: #000; }
+.lm-film--lab { padding-top: var(--pad); }
+.lm-film--lab .lm-W { padding-bottom: var(--s-7); }
+@media (max-width: 767.98px) { .lm-film-box { aspect-ratio: 9 / 16; } }
+
+/* ---------- 11 archive: native sizes only ---------- */
+.lm-arch { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--s-4); align-items: start; }
+.lm-arch li { max-width: 640px; }
+.lm-arch li:not(.lm-arch-lead) { max-width: 320px; }
+.lm-arch img { display: block; width: 100%; height: auto; }
+.lm-arch .lm-lb { margin-top: var(--s-3); max-width: 36ch; }
+.lm-arch .lm-lb b { display: block; font-weight: 500; color: #000; margin-bottom: var(--s-1); }
+@media (max-width: 991.98px) { .lm-arch { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lm-arch-lead { grid-column: 1 / -1; } }
+@media (max-width: 767.98px) { .lm-arch { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }
+
+/* ---------- close ---------- */
+.lm-end { padding-bottom: var(--s-9); }
+.lm-facts { margin-top: var(--s-4); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--s-6);
+  padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.lm-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.lm-facts dd { margin-top: var(--s-3); font: 500 var(--t-label)/var(--t-foot-lh) var(--font-text); color: #fff; }
+.lm-built { margin-top: var(--s-7); display: grid; row-gap: var(--s-3); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); }
+.lm-next { margin-top: var(--s-9); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--s-6);
+  padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.lm-next-a { display: inline-flex; align-items: baseline; gap: var(--s-4); flex: none; white-space: nowrap; color: #fff; text-decoration: none; }
+.lm-next-a b { font: 500 var(--t-next)/1.1 var(--font-text); }
+.lm-back { flex: none; white-space: nowrap; font: 500 var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; text-decoration: none;
+  padding: var(--s-3) var(--s-5); border: 1px solid var(--line-frame); }
+.lm-next-a:hover b, .lm-next-a:focus-visible b { color: #FFC000; }
+.lm-back:hover, .lm-back:focus-visible { background: #fff; color: #000; }
+@media (max-width: 991.98px) { .lm-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479.98px) { .lm-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- motion (round 3, Alex 2026-12-29: "podlet teksta, kartinok, raskrytija, parallax, ulet teksta") ----------
+   The script (section 5) owns every value; this only holds the first frame and draws the cover.
+   html.lm-m is set by the inline head script only when motion can run (not under reduced motion, not without JS), and
+   is taken off after 2.5 s if the script never took over: nothing can stay hidden. */
+html.lm-m :is(.lm-h1 span, .lm-say > *, .lm-film--lab .lm-lb, .lm-car--one, .lm-car--one .lm-car-n, .lm-rec, .lm-long, .lm-ph,
+  .lm-arch li, .lm-arch .lm-lb, .lm-walk li, #lm-end-h, .lm-facts > div, .lm-built, .lm-next) { opacity: 0; }
+/* the cover: a plate of the section's own ground over the still (poster / photo), its leading edge cut on the diagonal;
+   it lifts off upward, so the picture fills its frame from the foot, the right corner first. Never over a playing film:
+   the recording waits for the cover to clear. */
+.lm-cvb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.lm-car--one, .lm-arch li, .lm-walk li { position: relative; }
+.lm-cv { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + var(--cvd, 64px)); background: var(--cvc, #000);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cvd, 64px)), 0 100%); will-change: transform; }

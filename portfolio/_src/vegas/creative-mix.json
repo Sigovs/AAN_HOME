@@ -1,0 +1,186 @@
+{
+ "project": "AAN portfolio, Vegas Auto Gallery case page",
+ "date": "2026-12-28",
+ "plan": "portfolio/_src/vegas/PLAN.md",
+ "spent_kinds": [
+  "client's live world as ground + floating frames (Prestige Marine)",
+  "dossier template, one mounted screen + decision line, sticky index (Pagani of Miami)",
+  "configurator object scrubbed + long capture + buyer's path with fake pointer (FPR G)"
+ ],
+ "directions": [
+  {
+   "id": "A",
+   "name": "Multiview (the wall of screens)",
+   "score": 8.5,
+   "selected": true,
+   "different_by": "simultaneity instead of sequence: all pages play at once in one field; the scroll takes one to program; peak is a 3x3 composite on one beat",
+   "reason": "true of this client's offer (every job under one roof), Las Vegas without a prop, directed recordings with holds and cuts fix the dull-scroll problem, unused by the other four cases"
+  },
+  {
+   "id": "B",
+   "name": "Held line, cut picture",
+   "score": 6.5,
+   "selected": false,
+   "different_by": "the brand line held huge for the whole page, full-screen straight cuts under it",
+   "reason_killed": "type over site recordings, a film more than a case (Pagani's Arrivo in a new costume), the client's slogan as the decoration",
+   "carried": "the 2 s beat for every cut and hold; the site's H1 as the opening's first hold"
+  },
+  {
+   "id": "C",
+   "name": "The Wall (the lot as the page)",
+   "score": 6,
+   "selected": false,
+   "different_by": "the dealer's slatted photo wall as the ground, cars swapping in registration like a flipbook",
+   "reason_killed": "the photographs are the dealer's, not our work; imperfect registration and baked caption plates; mascot over the case",
+   "carried": "Buy chapter holds on SRP rows of the one wall; sold inventory feed in the peak"
+  }
+ ],
+ "mix_estimate": {
+  "composition": 35,
+  "image_treatment": 10,
+  "typography": 10,
+  "interaction": 15,
+  "motion": 25,
+  "surface": 5
+ },
+ "must_not_inherit": [
+  "living WebGL ground (PM)",
+  "dossier with sticky index and decision line (Pagani)",
+  "desktop to phone recomposition chapter (Pagani)",
+  "long capture scrolled in a column (FPR G)",
+  "fake pointer travelling the screen (FPR G)",
+  "ring or circle reveal, phone strip (PM)",
+  "devices, tilted plane, effects on footage, broadcast graphics"
+ ],
+ "resources": [
+  {
+   "name": "lapz.io (vault 3)",
+   "status": "INSPIRATION",
+   "note": "program + live screens in one field"
+  },
+  {
+   "name": "oilstainlab.com (vault 3)",
+   "status": "INSPIRATION",
+   "note": "frames hold, picture cuts on a beat"
+  },
+  {
+   "name": "semlerpremium.dk showroom (vault 3)",
+   "status": "DISCOVERED",
+   "note": "consent wall in headless capture; not used"
+  },
+  {
+   "name": "lenis",
+   "status": "SELECTED"
+  },
+  {
+   "name": "gsap Flip",
+   "status": "EVALUATED",
+   "note": "technique offer 1, the take"
+  },
+  {
+   "name": "remotion (tools/remotion)",
+   "status": "EVALUATED",
+   "note": "technique offer 2, the 3x3 composite"
+  }
+ ],
+ "round2": {
+  "date": "2026-12-28",
+  "kept": "A, Wall of screens",
+  "rebuilt_from_idea": true,
+  "governing": "the page builds the wall one job at a time (1, 2, 3, 4 screens), then after the Strip break the whole wall of 14 readable screens cuts on one beat",
+  "chapter_kinds": [
+   "the cut (opening)",
+   "diptych",
+   "bay of phones",
+   "bank (mixed formats, light)",
+   "street break (film)",
+   "the wall (peak)",
+   "kit + showroom film"
+  ],
+  "killed": [
+   "pinned stage words-left/screen-right",
+   "thumbnail row",
+   "the take (FLIP)",
+   "04 light sheet",
+   "peak collage",
+   "Big Shoulders case title",
+   "44/44 statement"
+  ],
+  "resources": [
+   {
+    "name": "remotion (tools/remotion)",
+    "status": "SELECTED",
+    "note": "one composite per group, one clock"
+   },
+   {
+    "name": "gsap Flip",
+    "status": "REJECTED",
+    "note": "the take is killed"
+   },
+   {
+    "name": "lenis",
+    "status": "SELECTED"
+   }
+  ]
+ },
+ "round_5": {
+  "date": "2026-12-29",
+  "idea": "CREATIVE-r5.md",
+  "plan": "PLAN-r5.md",
+  "directions": [
+   {
+    "id": "A",
+    "name": "The Gallery",
+    "score": 8.3,
+    "selected": true,
+    "chosen_by": "Alex",
+    "different_by": "exhibition hang: one page to a wall on a cool white wall, a fixed museum label of facts, the client's night film whole in one black projection room",
+    "reason": "answers both 1/10s: Las Vegas enters as the client's own film in its own room (r3: no Vegas), luxury from restraint, nothing drawn (r4: kindergarten); from the client's own name"
+   },
+   {
+    "id": "B",
+    "name": "The Feature",
+    "score": 6.8,
+    "selected": false,
+    "reason_killed": "text-led chapter/caption template, invites invented claims, fails specificity"
+   },
+   {
+    "id": "C",
+    "name": "Face and Movement",
+    "score": 6.6,
+    "selected": false,
+    "reason_killed": "no Las Vegas, drawn calibre layer is decoration",
+    "carried": "the label as a fixed system (Lange)"
+   }
+  ],
+  "mix": {
+   "recordings_of_the_work": 70,
+   "client_film": 20,
+   "type": 10,
+   "3d": 0,
+   "generated": 0,
+   "third_party_components": 0
+  },
+  "resources": {
+   "inspiration": [
+    "Gagosian",
+    "Hauser & Wirth",
+    "A. Lange & Sohne",
+    "Aman",
+    "Wynn Las Vegas",
+    "RM Sotheby's",
+    "Rolls-Royce (vault 3)",
+    "Oil Stain Lab (vault 3)",
+    "Semler Premium (vault 3)"
+   ],
+   "selected": [
+    "Lenis"
+   ],
+   "rejected": [
+    "Bungee",
+    "GSAP camera of r4",
+    "any WebGL"
+   ]
+  }
+ }
+}

@@ -1,0 +1,191 @@
+/* Vegas Auto Gallery, case page, "the album" (2026-12-29; source portfolio/_src/vegas/album/). The Lamborghini Miami view and
+   motion, copied for Vegas (Alex's choice): a caption above a large picture, repeated; the client's ink, a second ink and a light
+   ground alternate. Square corners, hairline frames, no shadow, no glow, no tracking, no dash before a label.
+   ONE FRAME: every caption, recording, car, the phone row and the close stand on the same two lines (--W).
+   Full bleed only for the dealer's film, its lit showroom and the wall of 03.
+   The peak: 03, the dealer's cars side by side along its wall, walked past with the scroll (script section 3).
+   Nothing runs under our fixed header: each section is cut at the header's line (--st, written by the script). */
+
+:root {
+  --va-ink: #0B0F14; --va-ink2: #151A21; --va-light: #F4F3F6;
+  --hdr: 64px;
+  --W: calc(100% - 2 * var(--s-5));
+  --Wv: calc(100vw - 2 * var(--s-5));   /* the same line in vw, for sizes set inside the wall's strip (a % there is the strip's) */
+  --pad: var(--s-8);
+  --e-settle: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 768px) { :root { --W: min(100% - 2 * max(64px, 8vw), (100svh - var(--hdr) - 2 * var(--s-7)) * 1.6, 1600px);
+  --Wv: min(100vw - 2 * max(64px, 8vw), (100svh - var(--hdr) - 2 * var(--s-7)) * 1.6, 1600px); --pad: var(--s-9); } }
+@media (min-width: 992px) { :root { --hdr: 94px; } }
+
+html:has(.va), html .va-body { height: auto !important; overflow: visible !important; }
+html:has(.va) { background: var(--va-ink); scroll-padding-top: var(--hdr); }
+body.va-body { background: var(--va-ink); color: #fff; overflow-x: clip; }
+.va { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
+.va :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
+.va :where(ul, ol) { list-style: none; }
+.va-body .mast { position: fixed; }
+
+/* Lenis (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* nothing crosses our header: each section is cut at the header's line in its own box (a hard stop, no fade) */
+html.js .va-sec { --hl: calc(var(--hdr) - var(--st, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
+  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+
+/* ---------- grounds ---------- */
+.va-sec { position: relative; padding-block: var(--pad); }
+.va-sec[data-ground="ink"] { background: var(--va-ink); color: #fff; }
+.va-sec[data-ground="ink2"] { background: var(--va-ink2); color: #fff; }
+.va-sec[data-ground="light"] { background: var(--va-light); color: var(--va-ink); }
+.va-W { width: var(--W); margin-inline: auto; }
+
+/* ---------- type: label 16/500 muted (phone 14/500); caption 28/36 at 1440 (phone 20/28); sentence case, no tracking ---------- */
+.va { --va-lb: 16px; --va-lb-lh: 24px; --va-cap: clamp(22px, 1.95vw, 32px); --va-cap-lh: 1.2857; }
+@media (max-width: 767.98px) { .va { --va-lb: 14px; --va-lb-lh: 20px; --va-cap: 20px; --va-cap-lh: 1.4; } }
+.va-lb { font: 500 var(--va-lb)/var(--va-lb-lh) var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums;
+  text-transform: none; letter-spacing: 0; }
+[data-ground="light"] .va-lb { color: rgba(11, 15, 20, .66); }
+.va-text { font: 400 var(--va-cap)/var(--va-cap-lh) var(--font-text); color: #fff; max-width: 18.5em; letter-spacing: 0; text-wrap: pretty; }
+[data-ground="light"] .va-text { color: var(--va-ink); }
+.va-say { display: grid; row-gap: var(--s-4); }
+.va-say + * { margin-top: var(--s-7); }
+
+/* the H1: the client's own display voice (Oswald, the site's headline face), caps, set large: one line across the content
+   width (two on the phone), its moment after the opening */
+.va-h1 { font: 500 calc(var(--Wv) / 8.1)/.95 'Oswald', 'Archivo', sans-serif; text-transform: uppercase; letter-spacing: 0;
+  color: #fff; white-space: nowrap; }
+.va-h1 + * { margin-top: var(--s-8); }
+@media (max-width: 767.98px) { .va-h1 { font-size: calc(var(--Wv) / 4.75); } .va-h1 span { display: block; } }
+
+/* ---------- the opening, a presentation: the dealer's film on the whole screen, our nav on it (no plate); one cut into the
+   site's own home page at the film's scale; the scroll sets the site back into its frame (script section 6).
+   The landed layout is the still for reduced motion and no-JS. ---------- */
+.va-hero { padding: 0; }
+html.js .va-sec.va-hero { -webkit-mask-image: none; mask-image: none; }
+.va-hero-st { position: relative; height: 100svh; overflow: hidden; background: var(--va-ink);
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl2, 0px), #000 var(--hl2, 0px));
+  mask-image: linear-gradient(to bottom, transparent var(--hl2, 0px), #000 var(--hl2, 0px)); }
+.va-hero-rec { --rw: var(--Wv); --rh: calc(var(--rw) / 1.6);
+  position: absolute; left: calc((100vw - var(--rw)) / 2); top: calc(var(--hdr) + (100svh - var(--hdr) - var(--rh)) / 2);
+  width: var(--rw); height: var(--rh); margin: 0; transform-origin: 0 0; background: #05070a; }
+.va-hero-rec video { position: absolute; display: block; object-fit: cover; }
+.va-hero-r { inset: 0; width: 100%; height: 100%; }
+.va-hero-f { left: 0; top: 0; width: 100%; height: 100%; }      /* placed on the site's own film box by the script */
+.va-hero-rec::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .24); pointer-events: none; z-index: 1; }
+@media (max-width: 767.98px) { .va-hero-rec { --rw: min(var(--Wv), (100svh - var(--hdr)) * .8 * 780 / 1688); --rh: calc(var(--rw) * 1688 / 780); } }
+html.va-m .va-hero-pin { height: calc(100svh + 60svh); }
+html.va-m .va-hero-st { position: sticky; top: 0; }
+html.va-m .va-hero:not(.is-ready) .va-hero-st { visibility: hidden; }
+html.va-m .va-hero:not(.is-cut) .va-hero-r { visibility: hidden; }
+html.va-m .va-hero:not(.is-set) .va-hero-rec::after { opacity: 0; }
+html.va-m .va-hero-rec { will-change: transform, clip-path; }
+.va-hero-rec video { cursor: pointer; }
+.va-open { padding-top: var(--s-9); }
+
+/* ---------- the caption row (01, 04): the car on the left line, the words to its right, one top line ---------- */
+.va-cap { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: start; }
+@media (min-width: 768px) { .va-cap { grid-template-columns: minmax(0, min(512px, 48%)) minmax(0, 1fr); column-gap: var(--s-8); } }
+.va-cap-w { display: grid; row-gap: var(--s-6); align-content: start; }
+.va-cap-w.va-say { row-gap: var(--s-4); }
+.va-cap + * { margin-top: var(--s-7); }
+
+/* ---------- the car: the dealer's own photograph in front of its wall, whole above the site's caption plate, no frame ---------- */
+.va-car img { display: block; width: 100%; height: auto; aspect-ratio: 1848 / 1040; background: #2a2d31; }
+.va-car--one { max-width: 512px; }
+.va-car-n { margin-top: var(--s-3); font: 500 var(--va-lb)/var(--va-lb-lh) var(--font-text); color: var(--tx-muted); }
+[data-ground="light"] .va-car-n { color: rgba(11, 15, 20, .66); }
+
+/* ---------- 02 the search's own first row: three cars exactly W, gaps 4 ---------- */
+.va-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); }
+.va-three .va-car--one { max-width: none; }
+.va-three + .va-rec { margin-top: var(--s-7); }
+@media (max-width: 767.98px) { .va-three { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); } }
+
+/* ---------- 06-08 the pairs: desktop page and its phone page on one top and foot line ---------- */
+.va-pair { display: grid; grid-template-columns: minmax(0, 3.4615fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+.va-pair--rev { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4615fr); }
+@media (max-width: 767.98px) { .va-pair, .va-pair--rev { grid-template-columns: minmax(0, 1fr); } .va-only-d { display: none; } }
+
+/* ---------- recordings: a hairline frame, radius 0, the site's own header is the top of each ---------- */
+.va-rec, .va-ph, .va-still { position: relative; background: #05070a; }
+.va-rec { aspect-ratio: 16 / 10; }
+.va-rec video, .va-ph video, .va-film-box video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.va-rec::after, .va-ph::after, .va-still::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); pointer-events: none; }
+[data-ground="light"] :is(.va-rec, .va-ph)::after { border-color: rgba(11, 15, 20, .16); }
+.va-rec video { cursor: pointer; }
+@media (max-width: 767.98px) { .va-rec { aspect-ratio: 780 / 1688; } }
+
+/* ---------- 05 four bare phones ---------- */
+.va-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.va-ph { aspect-ratio: 780 / 1688; }
+@media (max-width: 767.98px) { .va-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+
+/* ---------- 09 the Golden Knights band, a still at W ---------- */
+.va-still img { display: block; width: 100%; height: auto; }
+
+/* ---------- the dealer's film and its lit showroom, full bleed 16:9, nothing over them ---------- */
+.va-film { padding: 0; }
+.va-film-box { aspect-ratio: 16 / 9; background: #000; }
+.va-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.va-film--lab { padding-top: var(--pad); }
+.va-film--lab .va-W { padding-bottom: var(--s-7); }
+@media (max-width: 767.98px) { .va-film-box:not(.va-photo) { aspect-ratio: 9 / 16; } }
+
+/* ---------- 03 the wall: the peak. A pinned stage; the scroll walks the strip of cars past, left to right, one car to the
+   next. The strip starts on the content's left line and ends on its right line; the cars stand 4 px apart, as the site sets
+   its cards. Without the script, or under reduced motion: no pin, the cars as a grid at W (nothing hidden). ---------- */
+.va-wall-sec { padding-bottom: 0; }
+.va-wall { margin-top: var(--s-7); }
+.va-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-1); width: var(--W); margin-inline: auto; padding-bottom: var(--pad); }
+@media (min-width: 992px) { .va-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .va-strip { grid-template-columns: minmax(0, 1fr); } }
+html.js:not(.rm) .va-wall { --th: min(calc((100svh - var(--hdr) - 2 * var(--s-7) - var(--va-lb-lh) - var(--s-3)) * .8), calc(var(--Wv) * 1040 / 1848));
+  height: calc(var(--shp, 60svh) + var(--trav, 0px)); }   /* --shp: the stage's height in px, measured by the script (a % in --W
+     would resolve against the height here) */
+html.js:not(.rm) .va-wall-st { position: sticky; top: calc(var(--hdr) + (100svh - var(--hdr) - var(--shp, 60svh)) / 2); height: var(--shp, 60svh); overflow: hidden; }
+html.js:not(.rm) .va-strip { display: flex; gap: var(--s-1); width: max-content; margin: 0; padding: 0 calc((100vw - var(--Wv)) / 2);
+  transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
+html.js:not(.rm) .va-strip .va-car { flex: none; width: calc(var(--th) * 1848 / 1040); }
+html.js:not(.rm) .va-strip .va-car-n { white-space: nowrap; overflow: hidden; }
+@media (max-width: 767.98px) {
+  html.js:not(.rm) .va-wall { --th: calc((100vw - 2 * var(--s-3)) * 1040 / 1386); }
+  html.js:not(.rm) .va-strip { padding: 0 var(--s-3); }
+  html.js:not(.rm) .va-strip .va-car { width: calc(var(--th) * 1386 / 1040); }
+  html.js:not(.rm) .va-strip .va-car-n { white-space: normal; padding-inline: var(--s-3); }
+  .va-strip .va-car img { aspect-ratio: 1386 / 1040; }
+}
+
+/* ---------- close ---------- */
+.va-end { padding-bottom: var(--s-9); }
+.va-facts { margin-top: var(--s-4); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--s-6);
+  padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.va-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.va-facts dd { margin-top: var(--s-3); font: 500 var(--t-label)/var(--t-foot-lh) var(--font-text); color: #fff; }
+.va-built { margin-top: var(--s-7); display: grid; row-gap: var(--s-3); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); }
+.va-next { margin-top: var(--s-9); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--s-6);
+  padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.va-next-a { display: inline-flex; align-items: baseline; gap: var(--s-4); flex: none; white-space: nowrap; color: #fff; text-decoration: none; }
+.va-next-a b { font: 500 var(--t-next)/1.1 var(--font-text); }
+.va-back { flex: none; white-space: nowrap; font: 500 var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; text-decoration: none;
+  padding: var(--s-3) var(--s-5); border: 1px solid var(--line-frame); }
+.va-next-a:hover b, .va-next-a:focus-visible b { color: #D9B45A; }
+.va-back:hover, .va-back:focus-visible { background: #fff; color: var(--va-ink); }
+@media (max-width: 991.98px) { .va-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479.98px) { .va-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- motion (the Lambo round 3, copied) ----------
+   The script (section 5) owns every value; this only holds the first frame and draws the cover.
+   html.va-m is set by the inline head script only when motion can run (not under reduced motion, not without JS), and
+   is taken off after 2.5 s if the script never took over: nothing can stay hidden. */
+html.va-m :is(.va-h1 span, .va-say > *, .va-film--lab .va-lb, .va-car--one, .va-car--one .va-car-n, .va-rec, .va-ph, .va-still,
+  [id="va-end-h"], .va-facts > div, .va-built, .va-next) { opacity: 0; }
+/* the cover: a plate of the section's own ground over the still, its leading edge cut on the diagonal; it lifts off
+   upward, so the picture fills its frame from the foot, the right corner first. A recording waits for it to clear. */
+.va-cvb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.va-car--one { position: relative; }
+.va-cv { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + var(--cvd, 64px)); background: var(--cvc, #000);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cvd, 64px)), 0 100%); will-change: transform; }

@@ -439,6 +439,39 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Car configurator (carconfigurator.ferrari.com): only 5-6 fixed "beautyshot" stills per configuration (served inside its
   session only) and a cloud-streamed 3D mode: no orbit sequence, no GLB. The best orbit sources stay the ferrari.com
   configurator films (Luce, in the hero) and the ScrollReel PNG sequences (12Cilindri in 03).
+- **FEATURED CASES, ONE PRESENTATION EACH (Alex, 2026-12-28: "vse eti featured dolzhni imetj raznij vid sborki prezentacii. okonchatelnij")**:
+  every featured case gets its own case page with its OWN kind of presentation, final, never a repeat of another's: 1 Prestige
+  Marine (done: the client's live sea, recordings floating on it), 2 Pagani of Miami (done: "Il Taccuino", portfolio/pagani-of-miami.html,
+  each chapter one screen large + one line naming the decision), 3 Ferrari of Puerto Rico (finish G: live configurator car, buyer's
+  path), 4 Vegas Auto Gallery (NEW kind), 5 Ferrari Genuine Store (NEW kind; the current page is replaced). The portfolio pile opens
+  each through CASEPAGE in portfolio/_pd_part.py (FPR -> ferrari-of-puerto-rico-g.html, Pagani -> pagani-of-miami.html).
+  A new case starts by naming the kinds already spent, so the team does not reuse one.
+  Decisions 2026-12-28: Vegas = "Wall of screens" (portfolio/_src/vegas/PLAN.md), status Live, Golden Knights footer block shown.
+  Vegas "Wall of screens" (2026-12-29, after 3 rounds of critics): 1/10. Alex named three causes: the wall-of-screens idea
+  itself, no Las Vegas in it, and the delivery/type (chapters, captions, light/dark bands read as a template). Rebuild as a
+  NEW page from its own idea; the recordings themselves were not the complaint. The page passing every critic is not the bar.
+  Vegas "Signs of the Strip" v20 (2026-12-29, after 3 critic rounds, critic 6/10): Alex 1/10, "NUUUU NEEET". Second Vegas idea
+  rejected; the critics' 6/10 meant nothing to him. Cause (Alex): it looks CHEAP, "kakoj-to detskij sad, a ne kompanija na million" (Bungee, bulbs, drawn signs, yellow).
+  The bar is a million-dollar luxury dealer: restraint, scale, real photography, the work large. Next Vegas = a NEW idea from zero, three directions for Alex to pick.
+  Vegas "The Gallery" (r5: the site hung as an exhibition, white walls, museum labels, one black projection room; after a critic
+  round that scaled the works up): Alex 2/10 (2026-12-29). Third Vegas idea rejected. Backup of the previous page: scratchpad vegas/r4-final-bak.
+  Causes (Alex): boring and dead, just screenshots; "better like Lambo": Vegas is rebuilt in the Lamborghini Miami album view WITH its motion
+  (Alex's explicit choice; this overrides the one-kind-per-case rule for Vegas).
+  FGS "Grigio" round 2 (2026-12-29): 5/10. Alex: 02 (the products table) is a sound idea but the delivery is weak:
+  polish it, make it cleaner. 04 "Shop by model": the store does not seem to have it, so replace it with a similar idea the
+  store really has. The mobile bag looks weak.
+  FPR G 05 Corso Pilota (2026-12-29): the captured Fiorano circuit drawing with its turns layer (kit/g5-plan-0/1) is 1/10,
+  "polnij pizdec": stripes through the shapes, stray lines, numbered discs scattered. Never ship a captured line drawing
+  without looking at it full size; a broken capture of a site's graphic is worse than none. Removed.
+  FGS = "Grigio" (portfolio/_src/fgs/PLAN.md) on the store's v3, Ferrari photos may be shown. FPR finish plan
+  (PLAN-finish.md: Nine cars / two screens / Every page / Amalfi peak) REJECTED: chapter ideas boring, Amalfi is not the peak.
+  The FPR facade WITH cars (site/img/home/hero-showroom-*, people and cars in front) is fine ("vot mashini tut estj"); the ban
+  is only on the EMPTY-building photos photo-facade-dusk / -day.
+  Lamborghini Miami (Prestige, site PRESTIGE_LAMBO v5, local ~/Desktop/WORK/PRESTIGE/_____LAMBO PRESTIGE/site): a NEW case page in a view
+  inspired by artlebedev.ru/web (2026-12-29). When built, add it to Featured in the portfolio pile (CASEPAGE in _pd_part.py) so it can be opened.
+  Lambo hero (turntable car + H1 + small recording): "hernja vyshla polnaja" (2026-12-29). Make the hero a PRESENTATION opening with a
+  WOW effect, built on Lamborghini's own corporate films (lamborghini.com, credited to Automobili Lamborghini S.p.A.; Alex asked for them).
+  Czinger (6th featured) stays as it is for now (Alex, 2026-12-28: "czinger poka ostavj kak estj"): the panel + test bed.
 - **DESIGN SYSTEM (Alex, 2026-12-21: approved; v2 is the main version)**: fx/tokens.css, loaded on every page through
   fx/mobile-chrome.css (tokens for all versions, the rules for v2 only). Every new page takes its type roles, controls
   and spacing from it; layout stays free (the portfolio's featured cases especially). Inventory and the approved

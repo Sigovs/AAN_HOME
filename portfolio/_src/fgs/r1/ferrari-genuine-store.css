@@ -1,0 +1,224 @@
+/* Ferrari Genuine Store, case page, direction "Grigio" (2026-12-28; plan: portfolio/_src/fgs/PLAN.md).
+   The store put every product on one grey, #EDEDEF; the case stands on that grey. The objects are the large, still things; the
+   store's screens grow out of the ground around them (the signature: .fg-ob is the object's area of the store's own frame,
+   clipped; .fg-ui is the same frame with that area knocked out; the interface arrives, the object never moves).
+   Grounds: grey #EDEDEF (00 to 03, 05, 07) and the store's Grey 900 #181818 (04, 06, the close). Our header always stands on
+   Grey 900 (every section is cut at the header's line, --st, as on the other case pages), so on the grey the header reads as
+   the store's own dark bar over its light page. Text on the grey takes the DS's light-ground tokens (--tx-ink*, --line-ink-*).
+   ONE FRAME: every recording (desktop) has the same width and the same top and foot lines: 16:10, as large as the 9-column
+   cell and the screen under our header allow, its right edge on the content edge, centred in the screen under the header.
+   Motion (Ferrari): stillness, a fast attack, a long damped settle; fade and slide only (16 px); no effects on the footage.
+   Reduced motion and no script: no pins, no moves; every frame shows the store's still (object and interface together). */
+
+:root {
+  --fg-grey: #ededef;          /* the store's photographic ground (SOURCES.md: 237 237 239), the case's ground */
+  --fg-ink: #181818;           /* the store's Grey 900 (own.json palette) */
+  --hdr: 64px;
+  --fg-gap: var(--s-5);
+  --fg-S: calc(100svh - var(--hdr));                         /* the screen under our header */
+  --e-in: cubic-bezier(0, 0, .38, 1);                        /* entering: fast attack, long settle */
+  --e-out: cubic-bezier(.62, 0, 1, 1);                       /* leaving */
+}
+@media (min-width: 992px) { :root { --hdr: 94px; --fg-gap: var(--s-6); } }
+
+html:has(.fg), html .fg-body { height: auto !important; overflow: visible !important; }
+html:has(.fg) { background: var(--fg-ink); }
+body.fg-body { background: var(--fg-ink); color: #fff; overflow-x: clip; }
+.fg { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
+.fg :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
+.fg :where(ul, ol) { list-style: none; }
+.fg-body .mast { position: fixed; }
+
+@font-face { font-family: 'Ferrari Sans'; src: url(media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansRegular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Ferrari Sans'; src: url(media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansMedium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Ferrari Sans'; src: url(media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansBold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+/* grounds */
+.fg-sec { position: relative; }
+.fg-sec[data-ground="grey"] { background: var(--fg-grey); color: var(--tx-ink); }
+.fg-sec[data-ground="ink"] { background: var(--fg-ink); color: #fff; }
+
+/* nothing crosses our header: each section is cut at the header's line in its own box (--st: its top on screen) */
+html.js .fg-sec { --hl: calc(var(--hdr) - var(--st, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
+  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+
+/* Lenis (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- the page width and the row: words (3 columns) | the work (9 columns) ---------- */
+.fg-w { width: min(100% - 2 * var(--side, 24px), 1792px); margin-inline: auto; }
+@media (min-width: 992px) { .fg-w { width: min(100% - 2 * var(--edge, 64px), 1792px); } }
+.fg-row { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); padding-block: var(--s-8); }
+.fg-s0 .fg-row { padding-top: calc(var(--hdr) + var(--s-7)); }
+@media (min-width: 992px) {
+  .fg-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--fg-gap); align-items: center; align-content: center;
+    min-height: 100vh; min-height: 100svh; padding-block: calc(var(--hdr) + var(--s-7)) var(--s-7); }
+  .fg-s0 .fg-row { padding-top: calc(var(--hdr) + var(--s-7)); }
+  .fg-row > .fg-words { grid-column: 1 / span 3; grid-row: 1; align-self: center; }
+  .fg-row > .fg-fr, .fg-row > .fg-pair, .fg-row > .fg-kit { grid-column: 4 / -1; grid-row: 1; }
+  .fg-row > .fg-fr { justify-self: end; width: min(100%, calc((100svh - var(--hdr) - 2 * var(--s-7)) * 1.6)); }
+}
+
+/* ---------- type ---------- */
+.fg-lb { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums; }
+[data-ground="grey"] .fg-lb { color: var(--tx-ink-muted); }
+.fg-name { margin-top: var(--s-4); font: 500 var(--t-store-name)/1.05 'Ferrari Sans', var(--font-text); text-transform: uppercase; color: var(--tx-ink); max-width: 9em; text-wrap: balance; }
+.fg-st { margin-top: var(--s-4); font: var(--t-statement-w) var(--t-statement)/var(--t-statement-lh) var(--font-text); letter-spacing: -.02em; }
+.fg-st span { display: block; }
+.fg-st span + span { color: var(--tx-muted); }
+[data-ground="grey"] .fg-st { color: var(--tx-ink); }
+[data-ground="grey"] .fg-st span + span { color: var(--tx-ink-muted); }
+.fg-text { margin-top: var(--s-5); font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); max-width: 36ch; }
+[data-ground="grey"] .fg-text { color: var(--tx-ink-read); }
+
+/* facts: label above value on a hairline */
+.fg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); margin-top: var(--s-7); }
+.fg-facts > div { padding-top: var(--s-3); border-top: 1px solid var(--line-ink-rule); }
+.fg-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-ink-muted); }
+.fg-facts dd { margin-top: var(--s-2); font: 400 var(--t-small)/var(--t-small-lh) var(--font-text); color: var(--tx-ink); }
+@media (min-width: 992px) { .fg-s0 .fg-facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* ---------- the frame (a desktop recording, 16:10; a phone recording below 601 px, 390:844) ---------- */
+.fg-fr { position: relative; aspect-ratio: 16 / 10; width: 100%; }
+.fg-fr > :is(img, video), .fg-ph > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fg-fr::after { content: ""; position: absolute; inset: 0; z-index: 4; border: 1px solid var(--line-ink-rule); pointer-events: none; transition: opacity .6s var(--e-in); }
+[data-ground="ink"] .fg-fr::after { border-color: var(--line-rule); }
+.fg-fr--plain { background: #fff; }
+[data-ground="ink"] .fg-fr--plain { background: #0b0b0b; }
+@media (max-width: 600px) { .fg-fr { aspect-ratio: 390 / 844; width: min(100%, calc((100svh - var(--hdr) - 2 * var(--s-5)) * 390 / 844)); margin-inline: auto; } }
+
+/* the signature's layers: the object (the store's frame clipped to the object's area), the interface around it, the recording */
+.fg-ob { z-index: 1; }
+.fg-ui { z-index: 2; }
+.fg-v { z-index: 3; cursor: pointer; }
+.fg-v:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+[data-sig] .fg-v { opacity: 0; transition: opacity .4s var(--e-in); }
+[data-sig].is-v .fg-v { opacity: 1; }
+html.fg-anim [data-sig] .fg-ob { clip-path: var(--clip, none); }
+html.fg-anim [data-sig]:not(.is-ui) .fg-ui { opacity: 0; translate: 0 16px; }
+html.fg-anim [data-sig]:not(.is-ui)::after { opacity: 0; }
+html.fg-anim [data-sig] .fg-ui { transition: opacity .4s var(--e-out), translate .4s var(--e-out); }
+html.fg-anim [data-sig].is-ui .fg-ui { transition: opacity .6s var(--e-in), translate 1s var(--e-in); }
+
+/* a bare phone screen: the screen's own corner, no device body (the clip-path holds a playing video too) */
+.fg-ph { position: relative; aspect-ratio: 390 / 844; clip-path: inset(0 round 11% / 5.08%); background: #fff; }
+.fg-ph::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 11% / 5.08%; border: 1px solid var(--line-ink-rule); pointer-events: none; }
+[data-ground="ink"] .fg-ph::after { border-color: var(--line-rule); }
+.fg-ph[data-sig] { background: none; }
+html.fg-anim .fg-ph[data-sig]:not(.is-ui)::after { opacity: 0; }
+.fg-ph::after { transition: opacity .6s var(--e-in); }
+
+/* =========================================================================================== 01 one grey: a pair, same height */
+.fg-pair { display: flex; align-items: flex-end; justify-content: center; gap: var(--s-9); height: min(46vh, 440px, 32vw); }
+.fg-pair img { height: 100%; width: auto; display: block; }
+@media (max-width: 991px) { .fg-pair { height: auto; gap: var(--s-6); } .fg-pair img { height: min(42vh, 320px); } }
+@media (max-width: 600px) { .fg-pair { flex-direction: column; align-items: center; gap: var(--s-7); } .fg-pair img { height: 34svh; } }
+
+/* =========================================================================================== pinned runs (desktop, motion) */
+.fg-stage { position: relative; }
+html.fg-mo .fg-run--2 { height: 330vh; height: 330svh; }
+html.fg-mo .fg-run--3 { height: 220vh; height: 220svh; }
+html.fg-mo .fg-run--6 { height: 200vh; height: 200svh; }
+html.fg-mo .fg-run > .fg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+html.fg-mo .fg-run > .fg-stage > .fg-row { height: 100%; min-height: 0; }
+/* the side words of a pinned chapter come in from the left and leave the way they came (JS writes --wx, --wo) */
+html.fg-mo [data-side] { translate: var(--wx, 0px) 0; opacity: var(--wo, 1); will-change: translate, opacity; }
+
+/* 02 the peak: the still life lies over the stage, in the content box under our header */
+.fg-life { position: absolute; z-index: 5; pointer-events: none; display: none; }
+html.fg-mo .fg-life, html.fg-life-on .fg-life { display: block; }
+.fg-life img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; display: block; max-width: none; }
+.fg-life .fg-dept { position: absolute; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-ink-muted); white-space: nowrap; will-change: opacity; }
+
+/* below 992 the peak still pins (the stage holds the words, then the still life, then the shop) */
+@media (max-width: 991px) {
+  html.fg-mo .fg-run--2 { height: 300vh; height: 300svh; }
+  html.fg-mo .fg-run--2 .fg-row--2 { position: absolute; inset: var(--hdr) 0 0; width: auto; padding: 0 var(--side, 24px); display: block; }
+  html.fg-mo .fg-run--2 .fg-words--2 { position: absolute; left: var(--side, 24px); right: var(--side, 24px); top: var(--s-6); }
+  html.fg-mo .fg-run--2 .fg-words--2 .fg-text { display: none; }
+  html.fg-mo .fg-run--2 .fg-fr { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100% - 2 * var(--side, 24px), calc((100svh - var(--hdr) - 2 * var(--s-5)) * 1.6)); }
+  html.fg-mo .fg-run--3, html.fg-mo .fg-run--6 { height: auto; }
+  html.fg-mo .fg-run--3 > .fg-stage, html.fg-mo .fg-run--6 > .fg-stage { position: relative; height: auto; overflow: visible; }
+  html.fg-mo .fg-run--3 [data-side] { translate: none; opacity: 1; }
+}
+@media (max-width: 600px) {
+  html.fg-mo .fg-run--2 .fg-fr { width: min(100% - 2 * var(--side, 24px), calc((100svh - var(--hdr) - 2 * var(--s-5)) * 390 / 844)); }
+}
+
+/* =========================================================================================== 04 on the car */
+.fg-s4 .fg-row { padding-bottom: var(--s-8); }
+.fg-cars { padding-bottom: var(--s-9); }
+.fg-cars-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--fg-gap); align-items: end; }
+@media (min-width: 601px) { .fg-cars-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .fg-cars-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.fg-car { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s-3); width: 100%; cursor: pointer; }
+.fg-car img { width: calc(100% * var(--h, 1)); height: auto; aspect-ratio: .78; object-fit: cover; display: block; opacity: .4; transition: opacity .6s var(--e-in); }
+.fg-car span { font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-muted); min-height: calc(3 * var(--t-foot-lh)); }
+.fg-car b { display: block; font-weight: 500; color: #fff; }
+.fg-car.is-lit img, .fg-car:hover img { opacity: 1; }
+.fg-car:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 4px; }
+@media (min-width: 992px) { .fg-cars { padding-top: 0; } }
+
+/* =========================================================================================== 05 checkout: the phone on the foot line */
+.fg-ph--5 { display: none; }
+@media (min-width: 992px) {
+  .fg-words--5 { align-self: start !important; }
+  .fg-s5 .fg-row > .fg-fr { grid-row: 1; }
+  /* the phone stands on the frame's own foot line and straddles its left edge (left/top set by the script from the frame) */
+  .fg-s5 .fg-row { position: relative; }
+  .fg-ph--5 { display: block; position: absolute; left: var(--p5x, 0); top: var(--p5y, 0); z-index: 6; height: var(--p5h, 340px); }
+  .fg-s5 .fg-row.no-ph .fg-ph--5 { display: none; }
+  html:not(.fg-p5) .fg-ph--5 { display: none; }  /* placed by the script; without it the phone would stand over the words */
+}
+
+/* =========================================================================================== 06 phone (desktop only) */
+.fg-s6 { display: none; }
+@media (min-width: 992px) {
+  .fg-s6 { display: block; }
+  .fg-row--6 > .fg-ph { grid-column: 1 / -1; grid-row: 1; justify-self: center; height: calc(100svh - var(--hdr) - 2 * var(--s-7)); }
+}
+
+/* =========================================================================================== 07 kit */
+.fg-kit { display: grid; gap: var(--s-7); }
+.fg-aa { display: flex; flex-wrap: wrap; gap: var(--s-6) var(--s-9); }
+.fg-aa p { display: flex; flex-direction: column; gap: var(--s-3); }
+.fg-aa-g { font: 400 clamp(72px, 7vw, 128px)/1 'Ferrari Sans', var(--font-text); color: var(--tx-ink); }
+.fg-aa-g--b { font-weight: 700; }
+.fg-pal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--fg-gap); }
+@media (min-width: 768px) { .fg-pal { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.fg-pal li { display: flex; flex-direction: column; gap: var(--s-2); font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-ink-muted); font-variant-numeric: tabular-nums; }
+.fg-pal b { margin-top: var(--s-2); font-weight: 500; color: var(--tx-ink); }
+.fg-pal-c { display: block; aspect-ratio: 4 / 3; background: var(--c); }
+.fg-pal-gr .fg-pal-c { box-shadow: inset 0 0 0 1px var(--line-ink-rule); }
+.fg-facts--kit { margin-top: 0; }
+@media (min-width: 768px) { .fg-facts--kit { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fg-credit { font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-ink-muted); }
+@media (min-width: 992px) { .fg-row--7 > .fg-words { align-self: start; } }
+
+/* =========================================================================================== close */
+.fg-end { padding: var(--s-9) 0 calc(var(--foot-h, 72px) + var(--s-7)); }
+@media (min-width: 992px) { .fg-end { padding-top: var(--s-10); } }
+.fg-next { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+.fg-next-n { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; font: inherit; }
+.fg-next-n .fg-lb { color: var(--tx-muted); }
+.fg-next-n a { font: 500 var(--t-next, 28px)/1.15 var(--font-text); color: #fff; white-space: nowrap; text-decoration: none; }
+.fg-next-n a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.fg-next-n a:focus-visible, .fg-back:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 4px; }
+.fg-back { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame);
+  color: #fff; text-decoration: none; font: 500 var(--t-small)/1 var(--font-text); transition: background .3s var(--e-in), color .3s var(--e-in); }
+.fg-back:hover { background: #fff; color: var(--fg-ink); }
+.fg-body > .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
+
+/* =========================================================================================== entrances (timed, once) */
+html.fg-anim [data-say] { transition: opacity .6s var(--e-in), translate 1s var(--e-in); }
+html.fg-anim [data-say]:not(.in) { opacity: 0; translate: -32px 0; }
+
+/* reduced motion: the stills, whole; a click plays a recording. The peak's still life stands above the shop, laid out once. */
+html.rm [data-sig].is-v .fg-v { opacity: 1; }
+html.fg-life-on:not(.fg-mo) .fg-run--2 .fg-stage { display: flex; flex-direction: column; }
+html.fg-life-on:not(.fg-mo) .fg-life { position: relative; order: -1; width: var(--life-w); height: var(--life-h); margin: calc(var(--hdr) + var(--s-7)) auto 0; }
+html.fg-anim:not(.fg-mo) [data-sig="shop"] .fg-ob { clip-path: none; }

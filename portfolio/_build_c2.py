@@ -212,7 +212,7 @@ JS = r'''
     grid.appendChild(a); items.push({ a: a, fig: a.querySelector('figure'), cats: p.cats, img: p.img, name: p.name, href: p.href, slug: p.slug });
   });
   // the heap: a copy of every screen over the first screen, the Ferrari four on top and larger, with their plates
-  var FPOS = [[.52,.27,-6],[.74,.23,4],[.93,.34,-3],[.6,.54,3],[.82,.6,-5],[.66,.76,2]];
+  var FPOS = [[.52,.27,-6],[.74,.23,4],[.93,.34,-3],[.6,.54,3],[.82,.6,-5],[.66,.76,2],[.95,.8,-4]];   // 07 Lamborghini Miami (2026-12-29)
   items.forEach(function(it){
     var c = document.createElement('a'); it.top = it.fer && it.k < FPOS.length; c.className = 'pf2-card' + (it.top ? ' is-fer' : ''); c.href = it.href; c.dataset.slug = it.slug; c.tabIndex = -1;
     c.innerHTML = '<div class="in"><img alt="" src="' + it.img + '"' + (it.top ? '' : ' loading="lazy"') + '><span class="pf2-tag">' + (it.top ? '<span class="no">0' + (it.k + 1) + '</span>' : '') + '<span class="nm">' + it.name + '</span></span></div>';

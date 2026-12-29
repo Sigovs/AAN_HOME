@@ -1,0 +1,68 @@
+{
+ "project": "AAN portfolio, Ferrari Genuine Store case page (replaces portfolio/ferrari-genuine-store.html)",
+ "date": "2026-12-28",
+ "plan": "portfolio/_src/fgs/PLAN.md",
+ "governing_sentence": "The store put a suspension corner and a cashmere beanie on the same grey; the case stands on that grey, the objects large and still, and the store's screens grow out of the ground around them.",
+ "signature": "the ground holds: a still object on the page's #EDEDEF, the store's interface arrives around it out of the same grey; nothing scales, the object never moves",
+ "peak": "02 Catalogue: 19 cut-outs as one still life, held, then the ground breaks into the shop grid (gutters open, objects slide to their tiles, the shop UI fades in)",
+ "directions": [
+  {
+   "id": "A",
+   "name": "Grigio (one ground)",
+   "score": 8.5,
+   "selected": true,
+   "different_by": "light studio ground shared by page and screens, objects as the dominant mass, no films, no devices; screens grow around still objects",
+   "reason": "built on a fact of AAN's own work (one ground #EDEDEF, ratio 0.78, SOURCES.md); Ferrari's calm register; unlike every spent kind (sea, dark dossier, configurator car)"
+  },
+  {
+   "id": "B",
+   "name": "Banco (shop the case)",
+   "score": 5.5,
+   "selected": false,
+   "different_by": "interaction-led: the visitor operates the store's finder, shelf and bag on the case page",
+   "reason_killed": "repeats FPR G 02 ('eto prosto sajt'); every price is a placeholder, so shopping shows fake numbers or blanks",
+   "carried": "one real interaction in 04: the visitor may switch the finder's model"
+  },
+  {
+   "id": "C",
+   "name": "Per la tua Ferrari (by model)",
+   "score": 5,
+   "selected": false,
+   "different_by": "content structure by the owner's car",
+   "reason_killed": "only 10 of 25 products fit a model; car-led, close to FPR; thin chapters",
+   "carried": "04 Fits your Ferrari on ink with the six on-car part photos"
+  }
+ ],
+ "mix_estimate": {
+  "composition": 35,
+  "image_treatment": 30,
+  "typography": 10,
+  "interaction": 5,
+  "motion": 15,
+  "surface": 5
+ },
+ "must_not_inherit": [
+  "client sea / live ground shader (Prestige Marine)",
+  "brand slider, phone strip, device desk (Prestige Marine)",
+  "sticky dossier with one-line decision per chapter (Pagani)",
+  "configurator car scrubbed by scroll, whole-home long capture, buyer's path (FPR G)",
+  "framed recording + uppercase title + caption per chapter, boutique film shutters, press-to-add peak, phone row (old FGS page)",
+  "device bodies, tilted planes, fake pointer drama, effects on video, glow, light sweep"
+ ],
+ "resources": [
+  {"name": "store.ferrari.com (home, PDP)", "status": "INSPIRATION", "note": "object as dominant mass; the bar"},
+  {"name": "teenage.engineering/store", "status": "INSPIRATION", "note": "catalogue rhythm that changes"},
+  {"name": "pensatori-irrazionali.com (vault 3)", "status": "INSPIRATION", "note": "quiet facts beside a dominant mass"},
+  {"name": "organimo.com (vault 3)", "status": "INSPIRATION", "note": "one product in its own world"},
+  {"name": "lenis", "status": "SELECTED"},
+  {"name": "gsap Flip + ScrollTrigger", "status": "EVALUATED", "note": "technique offer 1 (peak)"},
+  {"name": "scroll-linked gutter mask (CSS clip-path/mask)", "status": "EVALUATED", "note": "technique offer 2 (peak)"},
+  {"name": "Ferrari SoHo boutique films", "status": "REJECTED", "note": "spent on the old page; the kind uses no films"},
+  {"name": "Blender device bodies", "status": "REJECTED", "note": "bare screens only"}
+ ],
+ "risks": [
+  "page grey vs decoded video grey in Chrome/Safari (PLAN §8): signature runs on lossless stills, video only inside white-edged rects",
+  "image rights for Ferrari Store / ferrari.com photos (Alex)",
+  "store kickers carry the banned red rule before labels (U28) inside recordings (Alex)"
+ ]
+}

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../fx/mobile-chrome.css?v=23">
 <link rel="preload" as="font" type="font/woff2" href="media/case/ferrari-of-puerto-rico/fonts/Ferrari-SansMedium.woff2" crossorigin>
 <link rel="preload" as="image" href="media/case/ferrari-of-puerto-rico/kit/fcom-amalfi-sea.webp">
-<link rel="stylesheet" href="ferrari-of-puerto-rico-g.css?v=25b4aee7">
+<link rel="stylesheet" href="ferrari-of-puerto-rico-g.css?v=c0a3a5bd">
 </head>
 <body class="pf-body ex-body">
 <script>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');</script>
@@ -63,7 +63,8 @@
         </div>
         <div class="ex-w gx-in">
           <div class="gx-top">
-            <h1 class="gx-h1" id="ex-h1"><span class="ex-ln"><span>Ferrari of</span></span><span class="ex-ln"><span>Puerto Rico</span></span></h1>
+            <h1 class="gx-h1" id="ex-h1"><span class="ex-ln"><span>Ferrari of
+Puerto Rico</span></span></h1>
             <p class="gx-sub">The website of the official Ferrari dealer in San&nbsp;Juan. Design and development: All&nbsp;Auto&nbsp;Network.</p>
           </div>
           <div class="gx-top gx-top2" aria-hidden="true">
@@ -115,60 +116,224 @@
       </div>
       <figure class="g2-shot" role="img" aria-label="The Ferrari of Puerto Rico home page, top to footer, at 1440 pixels wide"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-0.webp?v=1" width="2880" height="3064" alt="" decoding="async"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-1.webp?v=1" width="2880" height="3064" alt="" decoding="async"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-2.webp?v=1" width="2880" height="3064" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-3.webp?v=1" width="2880" height="3064" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-4.webp?v=1" width="2880" height="3064" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/d-5.webp?v=1" width="2880" height="3064" alt="" decoding="async" loading="lazy"></figure>
     </div>
+    <div class="g2-mrun"><div class="g2-mst">
     <figure class="g2-flat" role="img" aria-label="The Ferrari of Puerto Rico home page on a phone, top to footer"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-0.webp?v=1" width="780" height="3322" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-1.webp?v=1" width="780" height="3322" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-2.webp?v=1" width="780" height="3322" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-3.webp?v=1" width="780" height="3322" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-4.webp?v=1" width="780" height="3322" alt="" decoding="async" loading="lazy"><img src="media/case/ferrari-of-puerto-rico/kit/g-home-long/m-5.webp?v=1" width="780" height="3320" alt="" decoding="async" loading="lazy"></figure>
+    </div></div>
   </section>
 
-  <!-- 03 ONE BUYER'S PATH (2026-12-28, Alex chose "put' odnogo pokupatelja"): one car, the 12Cilindri, from the card on the
-       home page to the test drive form. A pointer (the buyer) moves with the scroll: it finds the card (the site's own hover),
-       clicks the name and the car's own page on ferrari.com opens over it (Ferrari's 12Cilindri film, scrubbed by the scroll),
-       closes back, then it clicks "Schedule test drive" and the site's drawer slides in with the car, its photo and the
-       message already filled in; the same form on the phone rises beside it. All frames are the dealer site captured at
-       1440 x 900 (kit/g3-*.webp); the static .g3-flat is the page without script, in reduced motion and below 992 px. -->
-  <section class="g3" aria-labelledby="g3-h">
+  <!-- 03 ONE CAR, FROM THE CARD TO THE TEST DRIVE (new 03, 2026-12-28, art director's plan _src/fpr-g/g3-plan.md; the
+       pointer version scored 3/10 and is gone). The 12Cilindri is the one thing that never leaves the screen: the interfaces
+       change around the same red car. The card's photo lifts out of the live home page and grows (never past ~1.6x the
+       card: the photo is 924 px); a hard vertical edge sweeps right to left across the same box and Ferrari's own film of
+       the car takes it (never both half-seen), the box opens to full bleed and only then the film plays, a loop of the part
+       where the whole car is in frame (kit/g-12c.mp4, frames 40-160; title: g-12c-t.mp4, frames 100-190). Later the
+       playing film closes to the frame, shrinks onto the photo at the head of the test drive drawer and the same edge hands
+       over to the capture. Captures: the dealer site at 1600 x 900 @2 (tools/path3.js); the form screen is cropped 16:9
+       above the Submit button (the site's drawer runs past the screen). Rects: the card photo and the drawer photo in % of
+       each capture. The default starts on Ferrari's own title frame (?film=loop starts on the whole-car loop instead) (logotype on, the whole 16:9 frame, never the mark
+       alone) instead of the matched three-quarter frame.
+       Desktop with motion (>= 992 px): .g3-run, one CSS-sticky stage driven by ch3.js. Everything else (no script, reduced
+       motion, tablet, phone): .g3-flat, the same three steps in sequence; on the phone three windows that stack. -->
+  <section class="g3" aria-labelledby="g3-h" data-card="36.0273 25.5243 25.625 45.5556" data-drawer="46.1642 0 13.5935 15.9091">
+    <div class="g3-lead">
+      <p class="g3-lab"><span class="g3-ln"><span>03 / 2026 range</span></span></p>
+      <h2 class="g3-h" id="g3-h"><span class="g3-ln"><span>One car, from the card to the test drive.</span></span></h2>
+    </div>
     <div class="g3-run">
       <div class="g3-st">
-        <div class="g3-col">
-          <div class="g3-top">
-            <div class="g3-tag"><p class="g3-lab">03 / 2026 range</p><h2 class="g3-h" id="g3-h">One car, from the card to the test drive.</h2></div>
-          </div>
-          <div class="g3-fr" role="img" aria-label="The Ferrari of Puerto Rico home page: the pointer opens the 12Cilindri card, then its test drive form">
-            <img class="g3-l g3-off" src="media/case/ferrari-of-puerto-rico/kit/g3-card-off.webp?v=1" width="2880" height="1800" alt="" decoding="async" loading="lazy">
-            <img class="g3-l g3-on" src="media/case/ferrari-of-puerto-rico/kit/g3-card-on.webp?v=1" width="2880" height="1800" alt="" decoding="async" loading="lazy">
-            <img class="g3-l g3-td" src="media/case/ferrari-of-puerto-rico/kit/g3-card-td.webp?v=1" width="2880" height="1800" alt="" decoding="async" loading="lazy">
-            <img class="g3-l g3-dim" src="media/case/ferrari-of-puerto-rico/kit/g3-form-dim.webp?v=1" width="1440" height="1800" alt="" decoding="async" loading="lazy">
-            <img class="g3-l g3-dr" src="media/case/ferrari-of-puerto-rico/kit/g3-form-drawer.webp?v=1" width="1440" height="1800" alt="" decoding="async" loading="lazy">
-            <div class="g3-reel"><canvas class="g3-cv"></canvas></div>
-            <span class="g3-pt"><i></i></span>
-          </div>
-          <div class="g3-foot">
-          <div class="g3-caps">
-            <p>Ten models on the home page. Each card offers a test drive.</p>
-            <p>The name opens the car's page on ferrari.com. The film is Ferrari's.</p>
-            <p>The form opens on the same page, the car and the message filled in.</p>
-          </div>
-          <ol class="g3-route" aria-label="The path"><li><span class="g3-n">1</span><span class="g3-t">The card</span></li><li><span class="g3-n">2</span><span class="g3-t">Ferrari's page</span></li><li><span class="g3-n">3</span><span class="g3-t">The test drive</span></li></ol>
-          </div>
+        <div class="g3-ghost" aria-hidden="true"></div>
+        <div class="g3-fr" role="img" aria-label="The Ferrari of Puerto Rico home page, the 2026 range with the 12Cilindri card, then the test drive form for that car">
+          <img class="g3-scr g3-a" src="media/case/ferrari-of-puerto-rico/kit/g3-card-off.webp?v=2" width="3200" height="1800" alt="" decoding="async" loading="lazy">
+          <img class="g3-scr g3-b" src="media/case/ferrari-of-puerto-rico/kit/g3-form.webp?v=3" width="2972" height="1672" alt="" decoding="async" loading="lazy">
+          <span class="g3-dim"></span>
         </div>
-        <div class="g3-ph"><div class="g3-dv"><div class="g3-scr"><img src="media/case/ferrari-of-puerto-rico/kit/g-ph-12c-form.webp?v=1" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div></div>
+        <div class="g3-car" aria-hidden="true">
+          <img class="g3-photo" src="media/case/ferrari-of-puerto-rico/kit/g3-12c-photo.webp?v=1" width="924" height="924" alt="" decoding="async" loading="lazy">
+          <video class="g3-film" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/g-12c.webp?v=1" data-film="media/case/ferrari-of-puerto-rico/kit/g-12c.mp4?v=2" data-film-t="media/case/ferrari-of-puerto-rico/kit/g-12c-t.mp4?v=1" data-poster-t="media/case/ferrari-of-puerto-rico/kit/g-12c-title.webp?v=1" width="1920" height="1080"></video>
+        </div>
+        <div class="g3-ph" aria-hidden="true"><div class="g3-dv"><div class="g3-dvs"><img src="media/case/ferrari-of-puerto-rico/kit/g-ph-12c-form.webp?v=1" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div></div>
+        <div class="g3-caps">
+          <div class="g3-cap"><p class="g3-cn">1 / The card</p><p class="g3-ct">Ten models on the home page. Each card offers a test drive.</p></div>
+          <div class="g3-cap"><p class="g3-cn">2 / Ferrari's page</p><p class="g3-ct">The name opens the car's page on ferrari.com. The film is Ferrari's.</p></div>
+          <div class="g3-cap"><p class="g3-cn">3 / The test drive</p><p class="g3-ct">The form opens on the same page, the car and the message filled in.</p></div>
+        </div>
+        <button class="g3-pp" type="button" tabindex="-1">Pause</button>
       </div>
     </div>
-    <div class="g3-flat ex-w">
-      <p class="g3-lab">03 / 2026 range</p>
-      <h2 class="g3-h">One car, from the card to the test drive.</h2>
-      <ol class="g3-steps">
-        <li><p class="g3-sn"><span class="g3-n">1</span>The card</p><p class="g3-sx">Ten models on the home page. Each card names the car and offers a test drive.</p>
-          <img class="g3-d" src="media/case/ferrari-of-puerto-rico/kit/g3-card-on.webp?v=1" width="2880" height="1800" alt="The 2026 range on the home page, the pointer on the 12Cilindri card" loading="lazy" decoding="async">
-          <div class="g3-m g3-dv"><div class="g3-scr"><img src="media/case/ferrari-of-puerto-rico/kit/g-ph-12c-card.webp?v=1" width="780" height="1688" alt="The 12Cilindri card in the range on the phone" loading="lazy" decoding="async"></div></div></li>
-        <li><p class="g3-sn"><span class="g3-n">2</span>Ferrari's page</p><p class="g3-sx">The name opens the car's own page on ferrari.com. The film is Ferrari's, from that page.</p>
-          <img class="g3-w" src="media/case/ferrari-of-puerto-rico/kit/g-12c/140.webp?v=1" width="1920" height="1080" alt="The Ferrari 12Cilindri in Ferrari's film on its ferrari.com page" loading="lazy" decoding="async"></li>
-        <li><p class="g3-sn"><span class="g3-n">3</span>The test drive</p><p class="g3-sx">Schedule test drive opens a form on the same page: the car, its photo and the message already filled in.</p>
-          <img class="g3-d" src="media/case/ferrari-of-puerto-rico/kit/g3-form.webp?v=1" width="2880" height="1800" alt="The test drive form open over the home page, Ferrari 12Cilindri and the message already filled in" loading="lazy" decoding="async">
-          <div class="g3-m g3-dv"><div class="g3-scr"><img src="media/case/ferrari-of-puerto-rico/kit/g-ph-12c-form.webp?v=1" width="780" height="1688" alt="The test drive form on the phone, the Ferrari 12Cilindri already named" loading="lazy" decoding="async"></div></div></li>
-      </ol>
-    </div>
+    <ol class="g3-flat">
+      <li class="g3-s g3-s1">
+        <div class="g3-wb">
+          <div class="g3-win">
+            <img class="g3-d" src="media/case/ferrari-of-puerto-rico/kit/g3-card-off.webp?v=2" width="3200" height="1800" alt="The 2026 range on the Ferrari of Puerto Rico home page, the 12Cilindri card in the middle" loading="lazy" decoding="async">
+            <img class="g3-m" src="media/case/ferrari-of-puerto-rico/kit/g3m-card.webp?v=2" width="744" height="1116" alt="The 12Cilindri card in the range on the phone" loading="lazy" decoding="async">
+          </div>
+          <div class="g3-cap"><p class="g3-cn">1 / The card</p><p class="g3-ct">Ten models on the home page. Each card offers a test drive.</p></div>
+        </div>
+      </li>
+      <li class="g3-s g3-s2">
+        <div class="g3-wb">
+          <div class="g3-win g3-fw ex-pic">
+            <video muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/g-12c.webp?v=1" data-poster-m="media/case/ferrari-of-puerto-rico/kit/g-12c-m.webp?v=2" data-src="media/case/ferrari-of-puerto-rico/kit/g-12c.mp4?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g-12c-m.mp4?v=2" data-src-t="media/case/ferrari-of-puerto-rico/kit/g-12c-t.mp4?v=1" data-src-mt="media/case/ferrari-of-puerto-rico/kit/g-12c-t-m.mp4?v=1" data-poster-t="media/case/ferrari-of-puerto-rico/kit/g-12c-title.webp?v=1" data-poster-mt="media/case/ferrari-of-puerto-rico/kit/g-12c-m-title.webp?v=2" aria-label="Ferrari's film of the 12Cilindri, from its ferrari.com page" width="1920" height="1080"></video>
+          </div>
+          <div class="g3-cap"><p class="g3-cn">2 / Ferrari's page</p><p class="g3-ct">The name opens the car's page on ferrari.com. The film is Ferrari's.</p></div>
+        </div>
+      </li>
+      <li class="g3-s g3-s3">
+        <div class="g3-wb">
+          <div class="g3-win">
+            <img class="g3-d" src="media/case/ferrari-of-puerto-rico/kit/g3-form.webp?v=3" width="2972" height="1672" alt="The test drive form open over the home page, the Ferrari 12Cilindri and the message already filled in" loading="lazy" decoding="async">
+            <img class="g3-m" src="media/case/ferrari-of-puerto-rico/kit/g3m-form.webp?v=2" width="780" height="1250" alt="The test drive form on the phone, the Ferrari 12Cilindri already named" loading="lazy" decoding="async">
+            <div class="g3-ph g3-phs" aria-hidden="true"><div class="g3-dv"><div class="g3-dvs"><img src="media/case/ferrari-of-puerto-rico/kit/g-ph-12c-form.webp?v=1" width="780" height="1688" alt="" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="g3-cap"><p class="g3-cn">3 / The test drive</p><p class="g3-ct">The form opens on the same page, the car and the message filled in.</p></div>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <!-- NEXT: the chapters below are rebuilt one at a time once the opening is approved -->
+  <!-- 04-08 THE FINISH, round 2 + 3 (PLAN-finish-2.md R1-R12, Round 3 amendment R3.1-R3.6): ONE held stage the height of the screen, cut by the wheel.
+       Each chapter is a layer (.fc) of stills; the scroll steps them (fixed px per change, the gear) and every change is a
+       straight cut between images that are already decoded, capped at 3 per second. Chapter changes are cuts in place;
+       only 04's white top moves (the stage rising over 03's ink). The one moving picture is 07's chase.
+       Without the stage (reduced motion, no script) each chapter is one screen in flow with its one decisive still (.fk). -->
+  <section class="gfin" aria-label="Owners, Corso Pilota, the grid, XX Programme and the calendar">
+    <div class="gfin-run"><div class="gfin-st">
+
+      <!-- 04 OWNERS, gear 1: one object on paper, four real states of the Hybrid Recharge Guide on a bare phone screen -->
+      <div class="fc fc4" data-ch="4" aria-labelledby="f4-h">
+        <div class="fb">
+          <div class="fw f4-w" style="--wd: 700ms">
+            <p class="fw-lab"><span class="fl"><span>04 / Owners</span></span></p>
+            <h2 class="fw-h" id="f4-h"><span class="fl"><span>After the keys.</span></span></h2>
+            <p class="fw-tx"><span class="fl"><span>The eManettino's four modes, on the dealer's Hybrid Recharge Guide.</span></span></p>
+          </div>
+          <div class="f4-c"><div class="f4-s slot" data-slot="0">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g4-s0.webp?v=1" width="780" height="1688" alt="The Hybrid Recharge Guide on the phone: Four modes, one selector, with the eManettino" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g4-s1.webp?v=1" width="780" height="1688" alt="The guide's eDrive mode" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g4-s2.webp?v=1" width="780" height="1688" alt="The guide's Performance mode" decoding="async">
+            <img class="fk" src="media/case/ferrari-of-puerto-rico/kit/g4-s3.webp?v=1" width="780" height="1688" alt="The guide's Qualify mode" loading="lazy" decoding="async">
+          </div></div>
+        </div>
+      </div>
+
+      <!-- 05 CORSO PILOTA, gear 2: Ferrari's photographs in a 4:5 window, the circuit's four figures and the words (the drawing was removed, Alex 1/10) -->
+      <div class="fc fc5" data-ch="5" aria-labelledby="f5-h">
+        <div class="fb">
+          <div class="fw f5-w" style="--wd: 500ms">
+            <p class="fw-lab"><span class="fl"><span>05 / Corso Pilota</span></span></p>
+            <h2 class="fw-h" id="f5-h"><span class="fl"><span>Fiorano first.</span></span></h2>
+            <p class="fw-tx"><span class="fl"><span>Photographs: Ferrari S.p.A.</span></span></p>
+          </div>
+          <div class="f5-fr">
+            <div class="f5-wn slot" data-slot="0">
+              <img class="fk" src="media/case/ferrari-of-puerto-rico/kit/g5-w0.webp?v=1" width="880" height="1100" alt="A Corso Pilota Ferrari 308 on the wet circuit" loading="lazy" decoding="async">
+              <img data-src="media/case/ferrari-of-puerto-rico/kit/g5-w1.webp?v=1" width="933" height="1167" alt="A Corso Pilota Ferrari 296 seen from above" decoding="async">
+              <img data-src="media/case/ferrari-of-puerto-rico/kit/g5-w2.webp?v=1" width="864" height="1080" alt="A Corso Pilota Ferrari 296 before a white house with red shutters" decoding="async">
+              <img data-src="media/case/ferrari-of-puerto-rico/kit/g5-w3.webp?v=2" width="920" height="1150" alt="A yellow Ferrari 296 Challenge on a wet track" decoding="async">
+            </div>
+          </div>
+          <dl class="f5-fig">
+            <div><dt>Location</dt><dd>Fiorano</dd></div>
+            <div><dt>Inaugurated</dt><dd>1972</dd></div>
+            <div><dt>Length of circuit</dt><dd>3021m</dd></div>
+            <div><dt>Best lap time</dt><dd>1' 17&rdquo;309</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- 06 THE GRID, gear 3: split, Ferrari's racing on the left bleeding off the edge (six cuts, 160 px each), the dealer's
+           programme pages on the right (three, 320 px each; the Modificata held with the last two). Below 992 px: one 9:16
+           frame, every third state a programme page. -->
+      <div class="fc fc6" data-ch="6" aria-labelledby="f6-h">
+        <div class="f6-t slot" data-slot="0" aria-hidden="true">
+          <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t0.webp?v=1" width="720" height="1080" alt="" decoding="async">
+          <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t1.webp?v=1" width="720" height="1080" alt="" decoding="async">
+          <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t2.webp?v=1" width="720" height="1080" alt="" decoding="async">
+          <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t3.webp?v=1" width="720" height="1080" alt="" decoding="async">
+          <img class="fk" src="media/case/ferrari-of-puerto-rico/kit/g6-t5.webp?v=1" width="720" height="1080" alt="" loading="lazy" decoding="async">
+          <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t6.webp?v=1" width="720" height="1080" alt="" decoding="async">
+        </div>
+        <div class="fb">
+          <div class="f6-r">
+            <div class="fw f6-w" style="--wd: 350ms; --dir: 1">
+              <p class="fw-lab"><span class="fl"><span>06 / The grid</span></span></p>
+              <h2 class="fw-h" id="f6-h"><span class="fl"><span>Four ways onto the track.</span></span></h2>
+            </div>
+            <div class="f6-pc"><div class="f6-p slot" data-slot="1">
+              <img class="fk" src="media/case/ferrari-of-puerto-rico/kit/g6-pg0.webp?v=1" width="1920" height="1200" alt="The dealer's Ferrari Challenge page" loading="lazy" decoding="async">
+              <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-pg2.webp?v=1" width="1920" height="1200" alt="The dealer's Club Competizioni GT page" decoding="async">
+              <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-pg3.webp?v=1" width="1920" height="1200" alt="The dealer's 296 GT Modificata page" decoding="async">
+            </div></div>
+            <div class="fcap f6-c"><p class="slot" data-slot="2"><b class="fk">Ferrari Challenge</b><b>Club Competizioni GT</b><b>296 GT Modificata</b></p><p class="fcap-cr">Track film and photograph: Ferrari S.p.A.</p></div>
+          </div>
+          <div class="f6-mc"><div class="f6-m slot" data-slot="0">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t0.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t1.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img class="fk f6-mp" src="media/case/ferrari-of-puerto-rico/kit/g6-pg0-m.webp?v=1" loading="lazy" data-src="media/case/ferrari-of-puerto-rico/kit/g6-pg0-m.webp?v=1" width="780" height="1688" alt="The dealer's Ferrari Challenge page on the phone" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t2.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t3.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img class="f6-mp" data-src="media/case/ferrari-of-puerto-rico/kit/g6-pg2-m.webp?v=1" width="780" height="1688" alt="The dealer's Club Competizioni GT page on the phone" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t5.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g6-t6.webp?v=1" width="720" height="1080" alt="" decoding="async">
+            <img class="f6-mp" data-src="media/case/ferrari-of-puerto-rico/kit/g6-pg3-m.webp?v=1" width="780" height="1688" alt="The dealer's 296 GT Modificata page on the phone" decoding="async">
+          </div></div>
+          <p class="fcap f6-mt"><span class="slot" data-slot="1"><b>Track film: Ferrari S.p.A.</b><b>Track film: Ferrari S.p.A.</b><b class="fk">Ferrari Challenge</b><b>Track film: Ferrari S.p.A.</b><b>Track film: Ferrari S.p.A.</b><b>Club Competizioni GT</b><b>Track film: Ferrari S.p.A.</b><b>Photograph: Ferrari S.p.A.</b><b>296 GT Modificata</b></span></p>
+        </div>
+      </div>
+
+      <!-- 07 PEAK, XX PROGRAMME (R3, R4): full bleed, the whole stage. Build: four stills, 110 px each (two below 992 px), every
+           car whole and an XX car. Stop: two FXX-K Evo at Portimao (below 992 px a white FXX-K Evo, Le Castellet), 940 px.
+           Words stand through build and stop on frames chosen so their corners stay dark (no scrim); when the chase starts
+           they leave upward and the film runs alone, looping on a straight cut until the chapter ends. -->
+      <div class="fc fc7" data-ch="7" aria-labelledby="f7-h">
+        <div class="f7-b">
+          <div class="slot f7-i" data-slot="0" aria-hidden="true">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g7y-b0.webp?v=1" data-src-s="media/case/ferrari-of-puerto-rico/kit/g7y-b0-s.webp?v=1" width="1456" height="820" alt="" decoding="async">
+            <img class="f7-ns" data-src="media/case/ferrari-of-puerto-rico/kit/g7y-b1.webp?v=1" width="1456" height="820" alt="" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g7y-b2.webp?v=1" data-src-s="media/case/ferrari-of-puerto-rico/kit/g7y-b2-s.webp?v=1" width="1456" height="820" alt="" decoding="async">
+            <img class="f7-ns" data-src="media/case/ferrari-of-puerto-rico/kit/g7y-b3.webp?v=1" width="1456" height="820" alt="" decoding="async">
+            <picture class="fk"><source media="(max-width: 991px)" srcset="media/case/ferrari-of-puerto-rico/kit/g7y-b3-s.webp?v=1" width="462" height="820"><img src="media/case/ferrari-of-puerto-rico/kit/g7x-stop.webp?v=2" data-src="media/case/ferrari-of-puerto-rico/kit/g7x-stop.webp?v=2" data-src-s="media/case/ferrari-of-puerto-rico/kit/g7y-b3-s.webp?v=1" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g7y-chase.webp?v=1" data-src-s="media/case/ferrari-of-puerto-rico/kit/g7y-chase-s.webp?v=1" width="1456" height="820" alt="" decoding="async">
+          </div>
+          <video class="f7-v" muted loop playsinline preload="none" data-v="media/case/ferrari-of-puerto-rico/kit/g7z-chase.mp4?v=1" data-v-s="media/case/ferrari-of-puerto-rico/kit/g7z-chase-s.mp4?v=1" aria-hidden="true"></video>
+          <button class="f7-pp" type="button" aria-label="Pause the XX Programme film">Pause the film</button>
+          <p class="f7-sr">Ferrari's XX Programme: FXX-K and FXX-K Evo at Spa-Francorchamps and Le Castellet, two FXX-K Evo at Portimão (a white FXX-K Evo at Le Castellet on the phone), then the chase: FXX-K, FXX-K Evo and a 599XX at Spa, Monza and Le Castellet.</p>
+        </div>
+        <div class="fw f7-w" style="--wd: 250ms; --dir: 1">
+          <p class="fw-lab"><span class="fl"><span>07 / XX Programme</span></span></p>
+          <h2 class="fw-h" id="f7-h"><span class="fl"><span>Launched 2005. Requested from San Juan.</span></span></h2>
+        </div>
+        <div class="fw f7-c" style="--wd: 250ms; --dir: -1">
+          <p class="fw-cr"><span class="fl"><span>XX Programme. Films and photograph: Ferrari S.p.A.</span></span></p>
+        </div>
+      </div>
+
+      <!-- 08 ONE CALENDAR, gear down: the ledger. The site's calendar on the case's white, one sheet: its own Programme filter
+           steps through the rows, then the interest form with Programme and Event filled by the XX row's arrow. -->
+      <div class="fc fc8" data-ch="8" aria-labelledby="f8-h">
+        <div class="fb">
+          <div class="fw f8-w" style="--wd: 700ms">
+            <p class="fw-lab"><span class="fl"><span>08 / One calendar</span></span></p>
+            <h2 class="fw-h" id="f8-h"><span class="fl"><span>Two weeks <span class="h8-l">at <span class="nw">The Thermal Club.</span></span><!-- [DRAFT] for Alex: below 370 px "The Thermal Club." at 28 px (323 px) is wider than the column (312), so the phone reads the venue's state from the sheet --><span class="h8-s">in California.</span></span></span></h2>
+            <p class="fw-tx"><span class="fl"><span>Per the site's 2027 schedule, read 28 Dec 2026; Ferrari's dates may change.</span></span></p>
+          </div>
+          <div class="f8-cc"><div class="f8-c slot" data-slot="0">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g8z-c0.webp?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g8z-c0-m.webp?v=2" data-ring="652,85,90" data-ring-m="294,24" width="2000" height="1800" alt="The site’s 2027 calendar, all programmes: the six March dates at The Thermal Club" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g8z-c1.webp?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g8z-c1-m.webp?v=2" data-ring="180,229,81" data-ring-m="354,208" width="2000" height="1800" alt="The pointer on 2 to 3 March, Corso Pilota Sport, its arrow in keyboard focus" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g8z-c2.webp?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g8z-c2-m.webp?v=2" data-ring="190,538,59" data-ring-m="354,198" width="2000" height="1800" alt="The pointer on 10 to 14 March, Ferrari Challenge North America round 1" decoding="async">
+            <img data-src="media/case/ferrari-of-puerto-rico/kit/g8z-c3.webp?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g8z-c3-m.webp?v=2" data-ring="190,616,61" data-ring-m="354,326" width="2000" height="1800" alt="The pointer on 12 to 14 March, the XX Programme" decoding="async">
+            <picture class="fk"><source media="(max-width: 991px)" srcset="media/case/ferrari-of-puerto-rico/kit/g8z-c4-m.webp?v=2" width="780" height="1040"><img src="media/case/ferrari-of-puerto-rico/kit/g8z-c4.webp?v=2" data-src="media/case/ferrari-of-puerto-rico/kit/g8z-c4.webp?v=2" data-src-m="media/case/ferrari-of-puerto-rico/kit/g8z-c4-m.webp?v=2" data-ring="780,442" data-ring-m="294,409" width="2000" height="1800" alt="The interest form, Programme set to XX Programme and Event to The Thermal Club by the XX row’s arrow" loading="lazy" decoding="async"></picture>
+          </div><span class="f8-ring" aria-hidden="true"></span></div>
+        </div>
+      </div>
+
+    </div></div>
+    <!-- 08's foot: inside the stage on the desktop (fin.js moves it into .f8-w), after the stage below 992 px -->
+    <div class="gfin-after"><div class="f8-ft">
+      <p class="fw-tx">The dealer keeps two pages: Event Recaps and the Gallery. The rest stands on its own.</p>
+      <p class="fw-cr">Films and photographs: Ferrari S.p.A. (the Ferrari Luce configurator film, the 12Cilindri film, the Corso Pilota photographs, the Club Competizioni GT film, the XX Programme films of <span class="nw">Spa-Francorchamps</span>, <span class="nw">Le Castellet</span> and Monza 2025, the FXX-K Evo at Portimão, the Amalfi coast). Screens and recordings: AAN's build of the dealer's site.</p>
+    </div></div>
+  </section>
 </main>
 
 <!-- THE END: the sea again, the next case set small on it, the footer lying on the film -->
@@ -509,80 +674,336 @@
 })();
 </script>
 <script>
-/* G 03: one buyer's path. Live only from 992 px with motion allowed (class g3-live); otherwise the static .g3-flat stands.
-   The scroll p (0..1 over the run) drives: the pointer to the card (the site's hover), a click on the name, Ferrari's
-   page rising over it (the 12Cilindri film, kit/g-12c/001..284.webp, scrubbed), closing back, the pointer to "Schedule
-   test drive", a click, the drawer sliding in, the phone rising. Points are in % of the 1440 x 900 captures. */
+/* G 03: one car, from the card to the test drive. Live only from 992 px with motion allowed (class g3-live); otherwise
+   the static .g3-flat stands. The stage is CSS-sticky; this maps the scroll (b = vh scrolled into the run) to transforms,
+   clip-path and opacity. Holds (vh): S1 the card 0-40, S2 the carry-over 40-120, S3 Ferrari's film 120-200, S4 into the
+   form 200-270, S5 form and phone 270-330; then the exit as the stage leaves (phone 1.30, frame 1.12, caption 0.88).
+   Ferrari's film is never scrubbed: it waits on its start frame while it is carried, and plays by itself only once the
+   box is fully open. The hand-overs (photo to film, film to the capture's photo) are one hard edge, never a dissolve. */
 (function () {
   'use strict';
   var s = document.querySelector('.g3'); if (!s) return;
   var root = document.documentElement, RM = root.classList.contains('rm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var run = s.querySelector('.g3-run'), st = s.querySelector('.g3-st'), fr = s.querySelector('.g3-fr'), cv = s.querySelector('.g3-cv'), ph = s.querySelector('.g3-ph');
-  var lis = [].slice.call(s.querySelectorAll('.g3-route li')), caps = [].slice.call(s.querySelectorAll('.g3-caps p'));
-  var N = 284, BASE = 'media/case/ferrari-of-puerto-rico/kit/g-12c/', imgs = new Array(N);
-  var F0 = 21, F1 = 261, NAME = [21.2, 60.1], TD = [21.2, 65.6], FROM = [74, 104];
+  var PHONE = matchMedia('(max-width: 600px)').matches;
+  var TITLE = !/[?&]film=loop\b/.test(location.search); // default: the title start (decided 2026-12-28); ?film=loop = the whole-car loop
+  // the film: a loop of the part where the whole car is in frame. Default g-12c.mp4 = frames 40-160, starting on frame 140
+  // (the 12Cilindri in three-quarter as on the card, facing the other way: Ferrari's film is never mirrored). ?film=title:
+  // g-12c-t.mp4 = frames 100-190, starting on Ferrari's own title frame 112, shown whole (no zoom).
+  var T0 = (TITLE ? 12.5 : 100.5) / 24, Z0 = TITLE ? 1 : 1.33, FX = .49, FY = TITLE ? .5 : .6;
+  // full bleed on a screen narrower than 16:9 cuts the film's sides: cut only its right side (the logotype slides in at
+  // its left edge, the car ends at ~82 % of its width), unless that would cut the car; then cut both sides evenly
+  function fxFull() { var v = (innerWidth / innerHeight) / (16 / 9); return v >= 1 ? FX : v >= .84 ? 0 : FX; }
+  var $$ = function (q, c) { return [].slice.call((c || document).querySelectorAll(q)); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
-  var sm = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-  var mix = function (a, b, t) { return a + (b - a) * t; };
+  function bez(x1, y1, x2, y2) { return function (t) { if (t <= 0) return 0; if (t >= 1) return 1; var u = t; for (var i = 0; i < 8; i++) { var xu = 3 * x1 * u * (1 - u) * (1 - u) + 3 * x2 * u * u * (1 - u) + u * u * u - t, d = 3 * x1 * (1 - u) * (1 - u) + 6 * (x2 - x1) * u * (1 - u) + 3 * (1 - x2) * u * u; if (Math.abs(d) < 1e-6) break; u = clamp(u - xu / d, 0, 1); } return 3 * y1 * u * (1 - u) * (1 - u) + 3 * y2 * u * u * (1 - u) + u * u * u; }; }
+  var eLaunch = bez(.16, 1, .3, 1), eShift = bez(.76, 0, .24, 1);
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  function lr(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]; }
+
+  // ?film=title: the sequence's film and posters follow the film's start
+  if (TITLE) $$('.g3-flat video', s).forEach(function (v) {
+    v.poster = (PHONE && v.getAttribute('data-poster-mt')) || v.getAttribute('data-poster-t');
+    v.setAttribute('data-src', v.getAttribute('data-src-t')); v.setAttribute('data-src-m', v.getAttribute('data-src-mt'));
+  });
+  // the film in the sequence starts where its poster is
+  $$('.g3-flat video', s).forEach(function (v) { v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); if (v.currentTime < .05) try { v.currentTime = T0; } catch (e) {} }); });
+
+  // below 992 px the header is fixed: the chapter fades out under its foot line
+  var mast = document.querySelector('.mast-row'), mq = matchMedia('(max-width: 991px)'), mraf = 0;
+  function mtop() { mraf = 0; if (!mq.matches) return; var h = mast ? mast.getBoundingClientRect().bottom : 64, r = s.getBoundingClientRect(), v = (r.top < h + 24 && r.bottom > 0) ? (h - r.top).toFixed(1) + 'px' : '-100px'; if (s.__mt !== v) { s.__mt = v; s.style.setProperty('--mt', v); } }
+  addEventListener('scroll', function () { if (!mraf) mraf = requestAnimationFrame(mtop); }, { passive: true }); addEventListener('resize', mtop); mtop();
+
+  // the lead-in: its lines rise once, as soon as it comes in
+  var lead = s.querySelector('.g3-lead');
+  if (RM || !('IntersectionObserver' in window)) lead.classList.add('in');
+  else { var lio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { lead.classList.add('in'); lio.disconnect(); } }, { rootMargin: '0px 0px -6% 0px' }); lio.observe(lead); }
+
   function live() { return !RM && innerWidth >= 992; }
   function setLive() { s.classList.toggle('g3-live', live()); }
-  setLive(); addEventListener('resize', setLive);
+  setLive();
   if (RM) return;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) s.classList.add('in'); }, { threshold: .05 }).observe(s); else s.classList.add('in');
-  // the film's frames: coarse first, when the chapter comes near
-  var q = [], busy = 0, started = false, dirty = 1;
-  function pad(i) { return ('00' + (i + 1)).slice(-3); }
-  function pump() { while (busy < 6 && q.length) { var i = q.shift(); if (imgs[i]) continue; busy++; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { busy--; dirty = 1; pump(); }; im.src = BASE + pad(i) + '.webp?v=1'; imgs[i] = im; } }
-  function start() { if (started) return; started = true; var seen = {}; [16, 8, 4, 2, 1].forEach(function (k) { for (var i = F0; i <= F1; i += k) if (!seen[i]) { seen[i] = 1; q.push(i); } }); pump(); }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting && live()) start(); }, { rootMargin: '150% 0px' }).observe(s); else start();
-  function got(im) { return im && im.complete && im.naturalWidth; }
-  function nearest(i) { for (var d = 0; d < N; d++) { if (got(imgs[i - d])) return imgs[i - d]; if (got(imgs[i + d])) return imgs[i + d]; } return null; }
-  var W = 0, H = 0, dpr = 1, key = '';
-  function size() { if (!live()) return; dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); key = ''; dirty = 1; place(); }
-  function draw(i) {
-    var im = nearest(clamp(i, F0, F1)); if (!im || !W) return; var k = im.src + W + 'x' + H; if (k === key) return; key = k;
-    var x = cv.getContext('2d'), FW = im.naturalWidth, FH = im.naturalHeight, sc = Math.max(W / FW, H / FH), w = FW * sc, h = FH * sc;
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+
+  var run = s.querySelector('.g3-run'), st = s.querySelector('.g3-st'), ghost = s.querySelector('.g3-ghost'), fr = s.querySelector('.g3-fr'),
+    car = s.querySelector('.g3-car'), photo = s.querySelector('.g3-photo'), film = s.querySelector('.g3-film'),
+    ph = s.querySelector('.g3-st .g3-ph'), caps = s.querySelector('.g3-caps'), cap = $$('.g3-cap', caps), pp = s.querySelector('.g3-pp');
+  var CARD = s.getAttribute('data-card').split(' ').map(Number), DRAWER = s.getAttribute('data-drawer').split(' ').map(Number);
+  if (TITLE) film.poster = film.getAttribute('data-poster-t');
+
+  var G = null;
+  function measure() {
+    var a = st.getBoundingClientRect(), g = ghost.getBoundingClientRect();
+    var gx = g.left - a.left, gy = g.top - a.top, gw = g.width, gh = g.height;
+    var card = [gx + CARD[0] / 100 * gw, gy + CARD[1] / 100 * gh, CARD[2] / 100 * gw, CARD[3] / 100 * gh];
+    // the photo grows to ~1.6x the card and no further (924 px source); the box takes the film's 16:9 on the way
+    var bw = Math.min(card[2] * 1.6, gw * .6), bh = bw * 9 / 16;
+    G = { vw: a.width, vh: a.height, gy: gy, gh: gh, card: card, box: [gx + (gw - bw) / 2, gy + (gh - bh) / 2, bw, bh], full: [0, 0, a.width, a.height],
+      frame: [gx, gy, gw, gh], drawer: [gx + DRAWER[0] / 100 * gw, gy + DRAWER[1] / 100 * gh, DRAWER[2] / 100 * gw, DRAWER[3] / 100 * gh] };
+    s.__G = G;
   }
-  // the phone: over the frame's lower left corner, its foot a little below the frame's foot
-  function place() {
-    s.classList.toggle('g3-tight', fr.offsetWidth < 1000);
-    var a = fr.getBoundingClientRect(), b = st.getBoundingClientRect(), pw = clamp(a.height * .36, 150, 240);
-    ph.style.setProperty('--pw', pw.toFixed(1) + 'px');
-    ph.style.setProperty('--phx', (a.left - b.left - pw * .42).toFixed(1) + 'px');
-    ph.style.setProperty('--phy', (a.bottom - b.top - pw * 147.6 / 71.6).toFixed(1) + 'px'); /* its foot on the frame's foot line */
-  }
-  addEventListener('resize', size); size();
-  var cur = 0, lastP = -1, step = -1;
-  function set(e, k, v) { e.style.setProperty(k, typeof v === 'number' ? v.toFixed(4) : v); }
-  (function frame() {
-    requestAnimationFrame(frame);
+  var cache = {};
+  function set(el, k, v) { var key = (el.__id || (el.__id = Math.random())) + k; if (cache[key] !== v) { cache[key] = v; el.style.setProperty(k, v); } }
+  function f4(v) { return v.toFixed(4); }
+
+  // the film: loaded as the chapter comes near, seeked to its start frame while nobody sees it play
+  var loaded = false, user = false, atStart = false;
+  function load() { if (loaded) return; loaded = true; film.src = film.getAttribute(TITLE ? 'data-film-t' : 'data-film'); film.preload = 'auto'; film.addEventListener('loadedmetadata', function () { seekStart(); }); film.load(); }
+  function seekStart() { if (film.readyState < 1) return; try { film.currentTime = T0; atStart = true; } catch (e) {} }
+  function play() { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+  function plate() { var on = !film.paused; pp.textContent = on ? 'Pause' : 'Play'; pp.setAttribute('aria-label', (on ? 'Pause' : 'Play') + " Ferrari's film of the 12Cilindri"); st.classList.toggle('pp-held', user && film.paused); }
+  film.addEventListener('play', plate); film.addEventListener('pause', plate);
+  function toggle() { if (film.paused) { user = false; play(); } else { user = true; film.pause(); } st.classList.add('pp-show'); clearTimeout(st.__t); st.__t = setTimeout(function () { st.classList.remove('pp-show'); }, 1500); }
+  car.addEventListener('click', toggle); pp.addEventListener('click', toggle); plate();
+
+  // a picture scaled from its natural size (nw x nh) to cover R, zoom z about its focus (fx, fy) -> [x, y, scale]
+  function cover(R, nw, nh, z, fx, fy) { var a = nw / nh, w = (R[2] / R[3] > a ? R[2] : R[3] * a) * z, h = w / a; return [R[0] + R[2] * fx - w * fx, R[1] + R[3] * fy - h * fy, w / nw]; }
+  function tf(el, c) { el.style.transform = 'translate3d(' + c[0].toFixed(2) + 'px,' + c[1].toFixed(2) + 'px,0) scale(' + c[2].toFixed(5) + ')'; }
+  // an edge at stage x = e: keep the element's part left of it ('l') or right of it ('r'), in its own (unscaled) px
+  function edge(c, nw, e, keep) { var lx = clamp((e - c[0]) / c[2], 0, nw); return keep === 'l' ? 'inset(0 ' + (nw - lx).toFixed(2) + 'px 0 0)' : 'inset(0 0 0 ' + lx.toFixed(2) + 'px)'; }
+
+  var step = -1, landed = false, raf = 0;
+  function tick() {
+    raf = 0;
     if (!s.classList.contains('g3-live')) return;
-    if (!W) size();
-    var rr = run.getBoundingClientRect(), p = clamp(-rr.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1);
-    // the film runs while Ferrari's page is open
-    var t = F0 + clamp((p - .25) / .33, 0, 1) * (F1 - F0); cur += (t - cur) * .16; if (Math.abs(t - cur) < .05) cur = t;
-    if (dirty || cur !== t || p !== lastP) { draw(Math.round(cur)); dirty = 0; }
-    if (p === lastP) return; lastP = p;
-    // 1, the card: the pointer comes in, finds the name, the card answers (the site's hover), a click
-    var u1 = sm((p - .03) / .12), u3 = sm((p - .665) / .06), px, py, po;
-    if (p < .4) { px = mix(FROM[0], NAME[0], u1); py = mix(FROM[1], NAME[1], u1); po = sm((p - .02) / .04) * (1 - sm((p - .215) / .02)); }
-    else { px = mix(NAME[0], TD[0], u3); py = mix(NAME[1], TD[1], u3); po = sm((p - .64) / .025) * (1 - sm((p - .79) / .03)); }
-    var c1 = clamp((p - .175) / .05, 0, 1), c2 = clamp((p - .735) / .05, 0, 1);
-    set(fr, '--px', px); set(fr, '--py', py); set(fr, '--po', po);
-    set(fr, '--ck', Math.sin(Math.PI * Math.max(c1 < 1 ? c1 : 0, c2 < 1 ? c2 : 0)));
-    set(fr, '--cr', c1 > 0 && c1 < 1 ? c1 : c2 > 0 && c2 < 1 ? c2 : 0);
-    set(fr, '--on', sm((p - .13) / .035));
-    // 2, Ferrari's page rises over it and goes back down
-    set(fr, '--rl', 1 - sm((p - .205) / .06) + sm((p - .595) / .055));
-    // 3, back on the card, the button, the drawer, the phone
-    set(fr, '--td', sm((p - .70) / .03));
-    set(fr, '--dr', sm((p - .775) / .08));
-    set(ph, '--ph', sm((p - .86) / .09));
-    set(st, '--f1', sm((p - .18) / .05)); set(st, '--f2', sm((p - .6) / .06));
-    var n = p < .225 ? 0 : p < .63 ? 1 : 2;
-    if (n !== step) { step = n; lis.forEach(function (e, i) { e.classList.toggle('on', i <= n); e.classList.toggle('cur', i === n); }); caps.forEach(function (e, i) { e.classList.toggle('on', i === n); }); }
-  })();
+    if (!G) measure();
+    var vh = innerHeight, rr = run.getBoundingClientRect();
+    if (rr.top > vh * 2.5 || rr.bottom < -vh * 1.5) { if (!film.paused) film.pause(); return; }
+    load();
+    var U = vh / 100, b = clamp(-rr.top / U, 0, 330), stTop = rr.top > 0 ? rr.top : Math.min(0, rr.bottom - vh);
+    set(s, '--st', stTop.toFixed(1) + 'px');
+    set(s, '--hb', (mast ? mast.getBoundingClientRect().bottom : 0).toFixed(1) + 'px');
+    // S1 entrance: the frame rises with the page and fills from its foot, done before it reaches its place
+    var fTop = stTop + G.gy; set(fr, '--r', f4(eLaunch(clamp((vh - fTop) / (vh * .55), 0, 1))));
+    var p2 = clamp((b - 40) / 80, 0, 1), p4 = clamp((b - 200) / 70, 0, 1), p5 = clamp((b - 270) / 60, 0, 1);
+    var R, z = Z0, rad = 0, po = 0, vo = 0, dim = 0, fy = 0, fo = 1, sa = 1, sb = 0, pc = 'none', vc = 'none', open = false;
+    var cp, cv;
+    if (p4 > 0) {
+      // S4: the playing film closes to the frame, then shrinks inside the frame's lines onto the photo at the head of the
+      // drawer; the form screen comes up only in the last quarter of that, so the film never slides over its title; on
+      // landing the same hard edge hands over to the capture's own photo
+      var k1 = eLaunch(clamp(p4 / .35, 0, 1)), k2 = eShift(clamp((p4 - .35) / .5, 0, 1)), fx4 = p4 < .35 ? lerp(fxFull(), FX, k1) : FX;
+      R = p4 < .35 ? lr(G.full, G.frame, k1) : lr(G.frame, G.drawer, k2); z = 1; vo = 1; open = true;
+      sa = 0; sb = 1; fo = clamp((p4 - .64) / .21, 0, 1);
+      cv = cover(R, 1920, 1080, 1, fx4, FY); tf(film, cv);
+      var h4 = eShift(clamp((p4 - .87) / .13, 0, 1));
+      if (h4 > 0) { vc = edge(cv, 1920, R[0] + R[2] * (1 - h4), 'l'); if (h4 >= 1) vo = 0; }
+    } else if (p2 > .62) {
+      // S2 end + S3: the box opens to full bleed, the dimmed screen falls away; the film plays once it is fully open
+      var o = eShift(clamp((p2 - .62) / .38, 0, 1));
+      R = lr(G.box, G.full, o); z = lerp(Z0, 1, o); rad = lerp(12, 0, o); vo = 1; open = o >= 1;
+      dim = .65; fy = o * .04 * G.gh; fo = 1 - o;
+      cv = cover(R, 1920, 1080, z, lerp(FX, fxFull(), o), FY); tf(film, cv);
+    } else {
+      // S1 / S2: the photo lifts out of its card and grows to the box; the screen dims to 35 %. Then one hard vertical
+      // edge runs right to left across the box: Ferrari's film opens behind it, the photo leaves ahead of it
+      var g2 = eLaunch(clamp(p2 / .5, 0, 1)), u2 = eShift(clamp(p2 / .5, 0, 1)), w = eShift(clamp((p2 - .5) / .12, 0, 1));
+      R = lr(G.card, G.box, g2); rad = 12 * g2; po = clamp(p2 / .08, 0, 1); dim = .65 * u2;
+      cp = cover(R, 924, 924, 1, .5, .48); tf(photo, cp);
+      if (w > 0) {
+        var e = R[0] + R[2] * (1 - w); vo = 1;
+        cv = cover(R, 1920, 1080, Z0, FX, FY); tf(film, cv);
+        vc = edge(cv, 1920, e, 'r'); pc = edge(cp, 924, e, 'l');
+        if (w >= 1) po = 0;
+      }
+    }
+    set(car, '--clip', 'inset(' + R[1].toFixed(2) + 'px ' + (G.vw - R[0] - R[2]).toFixed(2) + 'px ' + (G.vh - R[1] - R[3]).toFixed(2) + 'px ' + R[0].toFixed(2) + 'px round ' + rad.toFixed(1) + 'px)');
+    set(car, '--po', f4(po)); set(car, '--vo', f4(vo)); set(photo, '--pc', pc); set(film, '--vc', vc);
+    set(fr, '--dim', f4(dim)); set(fr, '--fo', f4(fo)); set(fr, '--sa', f4(sa)); set(fr, '--sb', f4(sb));
+    // S5: the phone comes up from below (1.16 of the scroll), lands on the foot line and settles once
+    var q = eLaunch(clamp(p5 / .6, 0, 1));
+    // the exit: the stage leaves straight up, its layers part (phone 1.30, frame 1.12, caption 0.88, gone by 45vh)
+    var d = Math.max(0, -stTop), D = vh * .45;
+    set(ph, '--pho', p5 > 0 ? '1' : '0'); set(ph, '--py', ((1 - q) * .75 * vh * 1.16 - .30 * d).toFixed(1) + 'px');
+    if (q >= .999 && !landed) { landed = true; ph.classList.remove('landed'); void ph.offsetWidth; ph.classList.add('landed'); } else if (q < .98 && landed) { landed = false; ph.classList.remove('landed'); }
+    set(fr, '--fy', (fy - .12 * d).toFixed(1) + 'px');
+    set(caps, '--cy', (.12 * d).toFixed(1) + 'px'); set(st, '--cy', (.12 * d).toFixed(1) + 'px'); set(caps, '--co', f4(1 - clamp((d - D * .7) / (D * .3), 0, 1)));
+    // the caption for the step on screen, swapped in time
+    var n = rr.top > vh * .75 ? -1 : b < 40 + 80 * .62 ? 0 : b < 200 ? 1 : 2;
+    if (n !== step) { step = n; cap.forEach(function (c, i) { c.classList.toggle('on', i === n); }); }
+    // the film plays by itself once the box is fully open; while it is carried it waits on its start frame
+    var seen = rr.top < vh && rr.bottom > 0;
+    st.classList.toggle('g3-fa', open && vo > .5 && seen); pp.tabIndex = open && vo > .5 && seen ? 0 : -1;
+    if (open && vo > 0 && seen) { if (!user && film.paused) play(); atStart = false; }
+    else if (!open || vo <= 0 || !seen) { if (!film.paused) film.pause(); if (vo === 0 && p4 === 0 && !atStart) { user = false; seekStart(); } /* only while nobody sees it */ }
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(tick); }
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', function () { setLive(); G = null; req(); });
+  addEventListener('load', function () { G = null; req(); });
+  if (window.ResizeObserver) new ResizeObserver(function () { G = null; req(); }).observe(document.body);
+  req();
+})();
+</script>
+<script>
+/* G 04-08, rounds 2 + 3 (PLAN-finish-2.md R1, Round 3 amendment): ONE held stage cut by the wheel. Every chapter has a fixed scroll distance per
+   change (the gear, x0.75 below 992 px); a change is a straight cut to stills that are already decoded (img.decode() first,
+   so a cut never shows a blank). Any cut fires at most 3 times a second (WCAG 2.3.1): a faster wheel jumps straight to the
+   state it asks for once the 333 ms have passed, never through the ones between, so a flick shows no strobe.
+   07's chase is the one moving picture: it starts at 0 on its cut, plays once to its last frame and holds it, and plays
+   only while it is the state on screen.
+   Also here: the phone masks under the fixed header (the finish and 02) and 02's phone window (2.5x). */
+(function () {
+  'use strict';
+  var root = document.documentElement, RM = root.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var NARROW = matchMedia('(max-width: 991px)'), SQ = matchMedia('(max-width: 600px)'), TINY = matchMedia('(max-width: 399px)');
+  // DNA79: under reduced motion nothing is hidden. The parts that only exist for motion (the opening's timer line, its
+  // second line that replaces the name as the doors open, 03's scroll stage) are not made at all, so the still page is whole.
+  if (RM) $$('.gx-kt, .gx-top2, .g3-run').forEach(function (n) { n.parentNode.removeChild(n); });
+  function set(el, k, v) { if (el.__c === undefined) el.__c = {}; if (el.__c[k] !== v) { el.__c[k] = v; el.style.setProperty(k, v); } }
+  function tf(el, v) { if (el.__tf !== v) { el.__tf = v; el.style.transform = v; } }
+
+  var fin = $('.gfin'), run = fin && $('.gfin-run', fin), FC = {};
+  if (fin) $$('.fc', fin).forEach(function (f) { FC[f.getAttribute('data-ch')] = f; });
+  var foot = fin && $('.f8-ft', fin), after = fin && $('.gfin-after', fin), w8 = fin && $('.f8-w', fin);
+  var band = fin && $('.f7-b', fin), vid = band && $('.f7-v', band), pp = band && $('.f7-pp', band);
+  var STAGE = !!fin && !RM;
+  if (STAGE) root.classList.add('gfin-on');
+
+  // ---------- which file each still wants at this width (07: square crops up to 600 px; 08: the phone captures below 992 px)
+  function want(im) { return (NARROW.matches && (im.getAttribute('data-src-s') || im.getAttribute('data-src-m'))) || im.getAttribute('data-src') || im.getAttribute('src'); }
+  function ensure(im) {
+    if (im.tagName === 'PICTURE') im = im.querySelector('img');
+    if (!im || im.tagName !== 'IMG') return true;
+    if (NARROW.matches && im.classList.contains('f7-ns')) return true;   // 07's build stills the 9:16 crops leave out
+    var w = want(im);
+    if (im.__w !== w) { im.__w = w; im.__ok = 0; if (im.getAttribute('src') !== w) im.src = w; im.loading = 'eager';
+      var done = function () { if (im.__w === w) { im.__ok = 1; req(); } };
+      if (im.decode) im.decode().then(done, done); else if (im.complete) done(); else im.addEventListener('load', done, { once: true }); }
+    return !!im.__ok;
+  }
+  // 08's foot: in the stage on the desktop, after it below 992 px (and without the stage)
+  function placeFoot() { if (!foot) return; var inStage = !NARROW.matches && !!w8; var to = inStage ? w8 : after; if (foot.parentNode !== to) to.appendChild(foot); }
+  placeFoot();
+
+  // ---------- the gears
+  function rep(n, v) { var a = []; for (var i = 0; i < n; i++) a.push(v); return a; }
+  var L = [], total = 0, CH = [];
+  function build() {
+    // R3.2 gears, px per change at 1:1 (timed at 324 px/s, the 3-a-second cap never binds); below 992 px x 0.75
+    var m = NARROW.matches, k = m ? .75 : 1, sq = SQ.matches, i;
+    var s6 = [], l6 = [], PG = [0, 0, 1, 1, 2, 2];
+    if (m) { for (i = 0; i < 9; i++) { s6.push([i, i]); l6.push((i % 3 === 2 ? 320 : 160) * k); } }
+    else for (i = 0; i < 6; i++) { s6.push([i, PG[i], PG[i]]); l6.push(160); }
+    var b7 = m ? [0, 2] : [0, 1, 2, 3], s7 = b7.map(function (n) { return [n]; }).concat([[4], [5]]);
+    var s5 = [[0], [1], [2], [3]];
+    CH = [
+      { ch: '4', slots: ['.f4-s'], st: [[0], [1], [2], [3]], len: rep(4, 520 * k) },
+      { ch: '5', slots: ['.f5-wn'], st: s5, len: rep(s5.length, 260 * k) },
+      { ch: '6', slots: m ? ['.f6-m', '.f6-mt .slot'] : ['.f6-t', '.f6-p', '.f6-c .slot'], st: s6, len: l6 },
+      { ch: '7', slots: ['.f7-i'], st: s7, len: rep(b7.length, 110 * k).concat([940 * k, 1800 * k]), chase: b7.length + 1 },
+      { ch: '8', slots: ['.f8-c'], st: [[0], [1], [2], [3], [4]], len: rep(5, 260 * k) }
+    ];
+    L = []; total = 0;
+    CH.forEach(function (c, ci) {
+      var f = FC[c.ch]; c.el = f; c.sl = c.slots.map(function (s) { return [].slice.call($(s, f).children); });
+      c.st.forEach(function (st, si) { L.push({ c: ci, s: si, a: total, b: total + c.len[si] }); total += c.len[si]; });
+    });
+    set(fin, '--run', Math.round(total) + 'px');
+    fin.__L = L.map(function (e) { return [CH[e.c].ch, e.s, e.a, e.b]; });   // read by the QA scripts
+  }
+  function ready(i) { var e = L[i], c = CH[e.c], ok = true; c.st[e.s].forEach(function (k, j) { var el = c.sl[j][k]; if (el && !ensure(el)) ok = false; }); return ok; }
+  function preload(ci) { for (var j = Math.max(0, ci - 1); j <= Math.min(CH.length - 1, ci + 2); j++) CH[j].sl.forEach(function (a) { a.forEach(ensure); });
+    if (vid && ci >= 1 && ci <= 4) { var w = (NARROW.matches && vid.getAttribute('data-v-s')) || vid.getAttribute('data-v'); if (vid.__w !== w) { vid.__w = w; vid.src = w; vid.preload = 'auto'; } } }
+
+  // ---------- 07's chase: plays only while it is the state on screen; a click on the band (or the focus-only button) pauses it
+  var chase = false;
+  function play() { if (!vid || vid.__user) return; if (!vid.__w) preload(3); var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+  function label() { if (!pp) return; var on = vid && !vid.paused && !vid.ended; pp.textContent = on ? 'Pause the film' : 'Play the film'; pp.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the XX Programme film'); }
+  if (vid) {
+    vid.addEventListener('playing', function () { if (chase || RM) band.classList.add('vp'); label(); });
+    vid.addEventListener('ended', label);
+    vid.addEventListener('pause', label);
+    var toggle = function (e) { if (e) e.stopPropagation(); if (!chase && !RM) return;
+      if (vid.paused) { vid.__user = 0; if (vid.ended) try { vid.currentTime = 0; } catch (x) {} if (!vid.__w) { vid.__w = (NARROW.matches && vid.getAttribute('data-v-s')) || vid.getAttribute('data-v'); vid.src = vid.__w; } var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      else { vid.__user = 1; vid.pause(); } };
+    band.addEventListener('click', toggle); pp.addEventListener('click', toggle); label();
+  }
+  function words(fc, on) { $$('.fw', fc).forEach(function (w) { if (!on) { w.classList.remove('in'); return; } w.classList.remove('in'); void w.offsetWidth; w.classList.add('in'); }); }
+
+  // ---------- 08's pointer: the buyer's ring travels to the row each state is about (its place is in the capture's CSS px)
+  var rg = fin && $('.f8-ring', fin), cc8 = fin && $('.f8-c', fin);
+  function ring(el) {
+    if (!rg || !el) return; var im = el.tagName === 'PICTURE' ? el.querySelector('img') : el;
+    var d = (NARROW.matches ? im.getAttribute('data-ring-m') : im.getAttribute('data-ring')) || ''; d = d.split(',').map(Number);
+    var nw = NARROW.matches ? 390 : 1000, nh = NARROW.matches ? 520 : 900, bw = cc8.offsetWidth, bh = cc8.offsetHeight;
+    var s = Math.min(bw / nw, bh / nh), ox = cc8.offsetLeft + (bw - nw * s) / 2, oy = cc8.offsetTop;
+    // between the date and the name the ring keeps clear of both: its size is the gap less 6 px a side (44 px at most)
+    var dm = d[2] ? Math.max(28, Math.min(44, d[2] * s - 12)) : 44; rg.style.width = rg.style.height = dm + 'px'; rg.style.margin = (22 - dm / 2) + 'px 0 0 ' + (22 - dm / 2) + 'px';
+    rg.style.transform = 'translate3d(' + (ox + d[0] * s).toFixed(1) + 'px,' + (oy + d[1] * s).toFixed(1) + 'px,0)';
+  }
+  // ---------- apply a state: chapter cut in place, then one still per slot
+  var C = -1, last = 0, wait = 0;
+  function apply(i) {
+    var e = L[i], c = CH[e.c], p = C >= 0 ? L[C] : null, pc = p ? CH[p.c] : null;
+    if (!p || p.c !== e.c) {
+      if (pc) pc.el.classList.remove('on');
+      c.el.classList.add('on');
+      words(c.el, true);
+    }
+    c.st[e.s].forEach(function (k, j) { c.sl[j].forEach(function (el, n) { el.classList.toggle('on', n === k); }); });
+    if (c.win) c.el.classList.toggle('m-win', !!c.win[e.s]); else c.el.classList.remove('m-win');
+    var now7 = c.ch === '7' && e.s === c.chase;
+    if (now7 && !chase) { chase = true; FC['7'].classList.add('chase'); if (vid) { vid.__user = 0; try { vid.currentTime = 0; } catch (x) {} play(); } }
+    else if (!now7 && chase) { chase = false; FC['7'].classList.remove('chase'); if (vid) { vid.pause(); band.classList.remove('vp'); } }
+    if (c.ch === '8') ring(c.sl[0][c.st[e.s][0]]);
+    C = i; last = performance.now();
+  }
+  function stage(force) {
+    var vh = innerHeight, r = run.getBoundingClientRect();
+    if (!force && (r.top > vh * 3 || r.bottom < -vh)) { if (chase && vid && !vid.paused) vid.pause(); return; }
+    var top = NARROW.matches ? (parseFloat(getComputedStyle($('.gfin-st', fin)).top) || 0) : 0, p = top - r.top, T = 0;
+    for (var i = 0; i < L.length; i++) { T = i; if (p < L[i].b) break; }
+    preload(L[T].c);
+    if (T === C) { if (chase && vid && vid.paused && !vid.ended && !vid.__user && r.bottom > 0) play(); return; }
+    if (force || C < 0) { ready(T); apply(T); return; }      // the first state (and after a resize) is shown at once
+    if (!ready(T)) return;                                   // ensure() re-ticks when its decode lands
+    var dt = performance.now() - last;
+    if (C >= 0 && dt < 333) { if (!wait) wait = setTimeout(function () { wait = 0; req(); }, 334 - dt); return; }
+    apply(T);
+  }
+
+  // ---------- below 992 px the header is fixed with no plate: the finish and 02 fade out under its foot line
+  var mq = NARROW, mcols = [fin, $('.g2')].filter(Boolean), mast = $('.mast');
+  function masks() { if (!mq.matches) return; var mr = mast && $('.mast-row', mast), hb = mr ? mr.getBoundingClientRect().bottom : 64;
+    mcols.forEach(function (c) { var r = c.getBoundingClientRect(), v = (r.top < hb + 24 && r.bottom > 0) ? (hb - r.top) + 'px' : '-100px'; set(c, '--mt', v); }); }
+
+  // ---------- 02 on the phone: the long capture runs in a window under the header at 2.5x the scroll
+  var g2 = $('.g2'), mrun = g2 && $('.g2-mrun', g2), mst = mrun && $('.g2-mst', mrun), flat = mst && $('.g2-flat', mst), phq = matchMedia('(max-width: 767px)');
+  function phone2() {
+    if (!flat) return; var on = phq.matches && !RM;
+    root.classList.toggle('g2-run', on);
+    if (!on) { tf(flat, ''); mrun.style.height = ''; return; }
+    var wh = mst.offsetHeight, fh = flat.offsetHeight, travel = Math.max(0, fh - wh), runH = Math.round(wh + travel / 2.5);
+    if (mrun.__h !== runH) { mrun.__h = runH; mrun.style.height = runH + 'px'; }
+    var r = mrun.getBoundingClientRect(), top = parseFloat(getComputedStyle(mst).top) || 0, p = clamp((top - r.top) / Math.max(1, runH - wh), 0, 1);
+    tf(flat, 'translate3d(0,' + (-p * travel).toFixed(1) + 'px,0)');
+  }
+
+  // the paint's name keeps the width of the longest name without a hidden copy lying under it
+  var pz = $('.gx-pz');
+  if (pz) (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { var w = pz.offsetWidth; if (w) { pz.parentNode.style.minWidth = w + 'px'; pz.style.display = 'none'; } });
+
+  // ---------- 03 on the phone: a step the next one has slid over hides its caption (the cover is opaque, but its words
+  // would still sit under the next step's)
+  var g3s = $$('.g3-flat > .g3-s'), ph3 = matchMedia('(max-width: 600px)');
+  function cover3() { for (var i = 0; i < g3s.length; i++) { var cap = $('.g3-cap', g3s[i]); if (!cap) continue;
+    var nx = g3s[i + 1], hide = !!(ph3.matches && !RM && nx && nx.getBoundingClientRect().top < cap.getBoundingClientRect().bottom + 8);
+    if (cap.__h !== hide) { cap.__h = hide; cap.style.visibility = hide ? 'hidden' : ''; } } }
+
+  var raf = 0;
+  function tick() { raf = 0; if (STAGE) stage(); masks(); phone2(); cover3(); }
+  function req() { if (!raf) raf = requestAnimationFrame(tick); }
+  var mode = '';
+  function remode() { var m = (NARROW.matches ? 'n' : 'd') + (SQ.matches ? 's' : '') + (TINY.matches ? 't' : ''); placeFoot(); if (m === mode) return; mode = m;
+    if (STAGE) { var keep = C >= 0 ? L[C] : null; build(); if (keep) { CH.forEach(function (c) { c.el.classList.remove('on'); }); C = -1; chase = false; FC['7'].classList.remove('chase'); if (vid) { vid.pause(); band.classList.remove('vp'); } } stage(true); }
+    else $$('img[data-src-m], img[data-src-s]', fin || document).forEach(function (im) { if (im.classList.contains('fk')) { var w = want(im); if (im.getAttribute('src') !== w) im.src = w; } }); }
+  remode();
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', function () { remode(); if (C >= 0 && CH[L[C].c].ch === '8') ring(CH[L[C].c].sl[0][CH[L[C].c].st[L[C].s][0]]); req(); });
+  addEventListener('load', req);
+  if (flat) $$('img', flat).forEach(function (im) { if (phq.matches && !RM) im.loading = 'eager'; im.addEventListener('load', req); });
+  req();
 })();
 </script>
 <script src="../fx/mobile-chrome.js?v=5" defer></script>

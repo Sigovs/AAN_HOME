@@ -1,0 +1,290 @@
+/* Pagani of Miami, case page, direction A "Il Taccuino" (2026-12-28; plan: portfolio/_src/pagani/PLAN.md, Round 2).
+   The art large, the science in the margin. Every chapter has its own shape, so the page reads as six different shapes at
+   thumbnail size: 01 a mounted figure (ink mat), 02 a contact sheet + a pair, 03 one wide frame with the words after it,
+   04 four held stops on ink (the peak), 05 a frame that changes shape (the signature), 06 one large frame and a pair, then the next case's
+   own footage with the footer lying on it.
+   Grounds: Pagani's ink #131417 (hero, 04, 06, close) and aluminium #E7E8E9 (the dossier, 03, 05). Text and lines on
+   aluminium take the DS's light-ground tokens (--tx-ink*, --line-ink-*). No glow, no shadow, radius from the DS (0).
+   One page width for every section: the header's own lines. Nothing runs under our fixed header: every section fades out at
+   the header's line (--st, its top on screen, written by the script; the Prestige Marine rule).
+   Reduced motion and no script: no pins, no grow, everything in place as designed stills; a click plays a film. */
+
+:root {
+  --pg-ink: #131417; --pg-alu: #e7e8e9;
+  --pg-gap: var(--s-4); --pg-mat: var(--s-5);
+  --hdr: 64px;                                   /* our fixed header's foot line (the script measures it) */
+  /* ONE FRAME: every chapter outside the dossier (03, 04, 05, 06) shows its work in the same width, the column capped so a
+     16:10 frame plus its caption fits one screen under our header; the words stand on the same left line */
+  --Fh: calc((100svh - var(--hdr) - 2 * var(--s-7) - 36px) * 1.6);
+  --e-settle: cubic-bezier(.22, 1, .36, 1); --e-launch: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 992px) { :root { --pg-gap: var(--s-6); --pg-mat: var(--s-8); --hdr: 94px; } }
+
+html:has(.pg), html .pg-body { height: auto !important; overflow: visible !important; }
+html:has(.pg) { background: var(--pg-ink); }
+body.pg-body { background: var(--pg-ink); color: #fff; overflow-x: clip; }
+.pg { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
+.pg :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol, figcaption) { margin: 0; padding: 0; }
+.pg :where(ul, ol) { list-style: none; }
+.pg-w { width: min(100% - 2 * var(--side, 24px), 1792px); margin-inline: auto; }
+@media (min-width: 992px) { .pg-w { width: min(100% - 2 * var(--edge, 64px), 1792px); } }
+.pg-F { width: min(100% - 2 * var(--side, 24px), var(--Fh), 1792px); margin-inline: auto; }
+@media (min-width: 992px) { .pg-F { width: min(100% - 2 * var(--edge, 64px), var(--Fh), 1792px); } }
+.pg-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+@media (min-width: 992px) {
+  .pg-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pg-gap); }
+  .pg-grid > :first-child { grid-column: 1 / span 4; }
+  .pg-grid > :last-child { grid-column: 5 / -1; }
+}
+@media (min-width: 1200px) {
+  .pg-grid > :first-child { grid-column: 1 / span 3; }
+  .pg-grid > :last-child { grid-column: 4 / -1; }
+}
+
+/* our header stays fixed and on top at every scroll position (below 992 the shared chrome already fixes it; Prestige Marine's rule) */
+.pg-body .mast { position: fixed; }
+
+/* nothing crosses our header: each section is cut cleanly at the header's line, in its own box (--st: its top on screen), so the
+   header stands on plain ink like an opaque plate; a hard edge, no visible gradient (Alex on FPR: no gradient on the header) */
+html.js .pg-sec { --hl: calc(var(--hdr) - var(--st, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
+  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+
+/* Lenis (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- type: labels, the H1, facts, captions ---------- */
+.pg-lb { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums; text-transform: none; }
+[data-ground="light"] .pg-lb { color: var(--tx-ink-muted); }
+.pg-h1 { margin-top: var(--s-5); font: 300 var(--t-h1)/var(--t-h1-lh) var(--font-display); text-transform: uppercase; color: #fff; }
+.pg-h1 b { font-weight: 900; }
+.pg-text { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-read); max-width: 52ch; }
+[data-ground="light"] .pg-text { color: var(--tx-ink-read); }
+.pg-st { max-width: 24em; }
+.pg-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-5); margin-top: var(--s-4);
+  font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums; }
+[data-ground="light"] .pg-cap { color: var(--tx-ink-read); }
+.pg-cap--ink { color: var(--tx-muted); }
+
+/* facts: one row of four label/value pairs on hairline tops (2 x 2 on a phone); the hero opens with them, the close repeats the shape */
+.pg-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--pg-gap); margin-top: var(--s-6); }
+.pg-facts > div { padding-top: var(--s-3); border-top: 1px solid var(--line-rule); }
+.pg-facts dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-muted); }
+.pg-facts dd { margin-top: var(--s-2); font: 400 var(--t-small)/var(--t-small-lh) var(--font-text); color: #fff; }
+@media (min-width: 992px) { .pg-facts { grid-template-columns: repeat(12, minmax(0, 1fr)); } .pg-facts > div { grid-column: span 3; } }
+
+/* ---------- screens ---------- */
+.pg-fig + .pg-fig { margin-top: var(--s-8); }
+.pg-mat { background: var(--pg-ink); padding: var(--pg-mat); }
+.pg-scr { position: relative; overflow: clip; aspect-ratio: 16 / 10; background: #0b0b0b; border-radius: var(--radius, 0); }
+.pg-scr > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-scr--line::after, .pg-scr--hl::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); border-radius: inherit; pointer-events: none; }
+[data-ground="light"] .pg-scr--hl::after { border-color: var(--line-ink-frame); }
+.pg-v { cursor: pointer; }
+.pg-v:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -2px; }
+/* a phone shows the phone's own recording at the phone's proportion, never a crop of the desktop one */
+@media (max-width: 600px) { .pg-scr--m { aspect-ratio: 390 / 844; width: min(100%, 300px); margin-inline: auto; } }
+
+/* =========================================================================================== 00 hero, ink */
+.pg-hero { position: relative; background: var(--pg-ink); }
+.pg-hero-st { position: relative; padding-top: calc(var(--hdr) + var(--s-7)); }
+.pg-hero-fr { position: relative; margin: var(--s-7) auto 0; overflow: clip; background: #0b0b0b; width: min(100% - 2 * var(--side, 24px), 1792px); aspect-ratio: 390 / 844; }
+.pg-hero-fr::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-frame); opacity: var(--hl, 1); pointer-events: none; }
+.pg-hero-fr .pg-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+/* phone: the phone recording at the column's width (height from the width), held under our header while the dossier slides over */
+@media (max-width: 600px) {
+  .pg-hero-st::after { content: ""; display: block; height: 25svh; }
+  .pg-hero-fr { position: sticky; top: var(--hdr); }
+  .pg-hero-fr::after { display: none; }
+  .pg-hero + .pg-dos { margin-top: -25svh; }
+}
+@media (min-width: 601px) { .pg-hero-fr { aspect-ratio: 16 / 10; } .pg-hero-st { padding-bottom: var(--s-9); } }
+@media (min-width: 992px) { .pg-hero-fr { width: min(100% - 2 * var(--edge, 64px), 1792px); } }
+/* desktop with motion: a 300vh run, the stage held for 200vh; over the first 100vh the frame grows to the full width with its top
+   on our header's line, whole (min(100vw, (100svh - header) x 1.6), ink beside it), held briefly, then the dossier (pulled up by
+   100vh) slides over it */
+html.pg-mo .pg-hero-run { height: 250vh; height: 250svh; }
+html.pg-mo .pg-hero-st { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; padding-bottom: 0; }
+html.pg-mo .pg-hero-fr { transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--sc, 1)); transform-origin: 50% 50%; will-change: transform; z-index: 1; }
+html.pg-mo .pg-hero-words > [data-part] { translate: 0 var(--wy, 0px); opacity: var(--wo, 1); will-change: translate, opacity; }
+html.pg-mo .pg-hero + .pg-dos { margin-top: -100vh; margin-top: -100svh; }
+/* the entrance, once: the label, the name and the facts rise in turn (whole lines, never cut by a mask), the frame opens from its foot */
+html.pg-anim:not(.pg-done) .pg-hero-words > [data-part] { transition: opacity .9s var(--e-settle), transform 1.1s var(--e-launch); }
+html.pg-anim:not(.pg-done) .pg-hero-words > .pg-h1 { transition-delay: .08s; }
+html.pg-anim:not(.pg-done) .pg-hero-words > .pg-facts { transition-delay: .16s; }
+html.pg-anim .pg-hero-fr { transition: clip-path 1.3s var(--e-settle) .24s; }
+html.pg-anim:not(.pg-in) .pg-hero-words > [data-part] { opacity: 0; transform: translateY(24px); }
+html.pg-anim:not(.pg-in) .pg-hero-fr { clip-path: inset(100% 0 0 0); }
+
+/* =========================================================================================== the dossier, aluminium (01, 02) */
+.pg-dos { position: relative; z-index: 2; background: var(--pg-alu); color: var(--tx-ink); padding: var(--s-8) 0 var(--s-9); }
+@media (min-width: 992px) { .pg-dos { padding: var(--s-9) 0 var(--s-10); } }
+.pg-side-in > * + * { margin-top: var(--s-6); }
+.pg-side-name { max-width: none; }
+.pg-ix ol { border-top: 1px solid var(--line-ink-rule); }
+.pg-ix a { display: flex; align-items: center; gap: var(--s-3); min-height: 40px; padding: var(--s-3) 0; border-bottom: 1px solid var(--line-ink-rule);
+  font: 500 var(--t-small)/var(--t-small-lh) var(--font-text); color: var(--tx-ink-muted); text-decoration: none; transition: color .3s ease; }
+.pg-ix a span { font-variant-numeric: tabular-nums; min-width: 2ch; }
+.pg-ix a:hover, .pg-ix a.is-on { color: var(--tx-ink); }
+.pg-ix a:focus-visible { outline: 2px solid var(--tx-ink); outline-offset: 2px; }
+@media (max-width: 991px) { .pg-ix ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); } .pg-ix a { min-height: var(--hit); } }
+/* the side column is held beside 01 and 02, then released with the dossier */
+@media (min-width: 992px) {
+  .pg-side { align-self: stretch; }
+  .pg-side-in { position: sticky; top: calc(var(--hdr) + var(--s-6)); }
+  .pg-ix a { min-height: 36px; }
+}
+.pg-ch + .pg-ch { margin-top: var(--s-9); }
+@media (min-width: 992px) { .pg-ch + .pg-ch { margin-top: var(--s-10); } }
+.pg-ch > .pg-st { margin-top: var(--s-4); }
+.pg-ch > .pg-st + .pg-fig, .pg-ch > .pg-lb + .pg-fig { margin-top: var(--s-7); }
+.pg-ch > .pg-lb + .pg-sheet-fig { margin-top: var(--s-5); }
+
+/* 02.1: the contact sheet straight on the aluminium, the statement in its twelfth cell */
+.pg-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); align-items: start; }
+@media (min-width: 768px) { .pg-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1400px) { .pg-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pg-sheet li { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.pg-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0b0b0b; outline: 1px solid var(--line-ink-frame); outline-offset: -1px; }
+.pg-sheet li > span { font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-ink-read); }
+.pg-sheet-st .t-statement { max-width: none; }
+@media (max-width: 767px) { .pg-sheet-st { grid-column: 1 / -1; order: -1; padding-bottom: var(--s-3); } }
+
+/* 02.2: a pair across the column, the caption and its one line on the left, foot to foot with the film on the right */
+.pg-duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+.pg-duo-cap { display: flex; flex-direction: column; gap: var(--s-3); }
+.pg-cap--tight { margin-top: 0; display: block; }
+@media (min-width: 768px) {
+  .pg-duo { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pg-gap); align-items: end; }
+  .pg-duo > .pg-scr { grid-column: 5 / -1; grid-row: 1; }
+  .pg-duo-cap { grid-column: 1 / span 4; grid-row: 1; }
+  .pg-duo-cap .pg-text { max-width: 22ch; }
+}
+
+/* =========================================================================================== 03 one wide frame, aluminium */
+.pg-wide { position: relative; z-index: 2; background: var(--pg-alu); color: var(--tx-ink); padding: 0 0 var(--s-9); }
+@media (min-width: 992px) { .pg-wide { padding-bottom: var(--s-10); } }
+.pg-wide .pg-st { margin-top: var(--s-4); }
+.pg-wide .pg-st + .pg-fig { margin-top: var(--s-7); }
+@media (max-width: 600px) { .pg-wide-fig .pg-scr--m { width: 100%; } }
+
+/* =========================================================================================== 04 Grandi Complicazioni, ink, the peak */
+.pg-gc { position: relative; z-index: 2; background: var(--pg-ink); }
+.pg-gc-words { display: flex; flex-direction: column; justify-content: center; min-height: 40vh; min-height: 40svh; padding-block: var(--s-8); }
+.pg-gc-words .pg-st { margin-top: var(--s-4); }
+/* the held stops (script on, motion allowed): 4 stops on one held stage; the frame is the shared width (--F), the recording whole */
+.pg-gc-run { display: none; }
+html.pg-anim .pg-gc-run { display: block; height: 500vh; height: 500svh; }
+.pg-gc-st { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: var(--hdr); display: grid; align-content: center; }
+.pg-gc-fig { width: 100%; }
+.pg-gc-film { position: relative; overflow: clip; aspect-ratio: 16 / 9; background: #0b0b0b; }
+.pg-gc-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; }
+.pg-gc-v.is-on { opacity: 1; }
+.pg-gc-t { z-index: 2; transition: opacity .16s linear; }
+.pg-nw { white-space: nowrap; }
+/* upright screens (phones, a tablet held upright): the phone recordings at the phone's proportion, on the column's lines, 16 px clear of
+   the header and of the screen's foot, the caption a constant two lines so nothing moves between stops; shorter stops */
+@media (max-width: 600px), (max-width: 991px) and (orientation: portrait) {
+  html.pg-anim .pg-gc-run { height: 200vh; height: 200svh; }
+  .pg-gc-st { padding: calc(var(--hdr) + var(--s-4)) 0 var(--s-4); }
+  .pg-gc-fig { width: min(100%, (100svh - var(--hdr) - 2 * var(--s-4) - var(--s-4) - 40px) * 390 / 844); margin-inline: auto; }
+  .pg-gc-film { aspect-ratio: 390 / 844; }
+  .pg-gc-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; min-height: 40px; }
+}
+/* the stills (reduced motion, no script) */
+.pg-gc-stills { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--pg-gap); padding-bottom: var(--s-9); }
+@media (min-width: 768px) { .pg-gc-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pg-gc-stills li { display: flex; flex-direction: column; gap: var(--s-3); }
+.pg-gc-stills img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0b0b; }
+.pg-gc-stills span { font: 400 var(--t-label)/var(--t-foot-lh) var(--font-text); color: var(--tx-muted); }
+html.pg-anim .pg-gc-stills { display: none; }
+/* the stage opens from its foot as it arrives (timed, once) */
+html.pg-anim .pg-gc-film { transition: clip-path 1.4s var(--e-settle); }
+html.pg-anim .pg-gc-film:not(.in) { clip-path: inset(100% 0 0 0); }
+
+/* =========================================================================================== 05 phone, aluminium, the signature */
+.pg-ph { position: relative; z-index: 2; background: var(--pg-alu); color: var(--tx-ink); padding: var(--s-9) 0; overflow-x: clip; }
+.pg-ph .pg-st { margin-top: var(--s-4); }
+.pg-ph-words { margin-bottom: var(--s-7); }
+/* still layout (phone, tablet, reduced motion, no script): the desktop still at the column's width, then three phone screens */
+.pg-ph-desk { position: relative; aspect-ratio: 16 / 10; background: #0b0b0b; margin-inline: auto; }
+
+.pg-ph-desk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-ph-desk::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-ink-frame); pointer-events: none; }
+.pg-ph-row { display: flex; gap: var(--s-4); margin-top: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+.pg-ph-row::-webkit-scrollbar { display: none; }
+.pg-ph-row > * { flex: none; scroll-snap-align: start; }
+.pg-phone { width: 280px; aspect-ratio: 390 / 844; }
+.pg-sig > :is(.pg-sig-d, .pg-sig-m) { display: none; }
+@media (max-width: 600px) { .pg-ph-row { margin-inline: calc(-1 * var(--side, 24px)); padding-inline: var(--side, 24px); scroll-padding-inline: var(--side, 24px); } }
+@media (min-width: 601px) {
+  .pg-ph-row { justify-content: center; overflow: visible; }
+  .pg-phone { width: min(280px, (100% - 2 * var(--s-4)) / 3); }
+}
+.pg-ph-cap { margin-top: var(--s-4); }
+@media (min-width: 601px) { html:not(.pg-mo) .pg-ph-cap { justify-content: center; column-gap: var(--s-6); } }
+/* desktop with motion: one held stage under our header. Two frames, never one morphing box: the desktop frame (16:10, whole)
+   steps down and aside, the phone frame (its own upright photograph, whole) rises beside it on the same foot line, the two
+   hold side by side, then the desktop leaves and two more phones join. Every frame's picture fills its frame at every moment:
+   no bars, no crop. The script writes each frame's size and place (--w --h --x --y --o). */
+@media (min-width: 992px) {
+  html.pg-mo .pg-ph { padding-bottom: 0; }
+  html.pg-mo .pg-ph-words { margin-bottom: 0; }
+  html.pg-mo .pg-ph-run { height: 340vh; height: 340svh; }
+  html.pg-mo .pg-ph-st { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: var(--hdr); display: flex; align-items: center; }
+  html.pg-mo .pg-ph-stage { position: relative; height: calc(var(--Fh) / 1.6); }
+  html.pg-mo .pg-ph-row { display: block; position: absolute; inset: 0; margin: 0; overflow: visible; }
+  html.pg-mo :is(.pg-ph-desk, .pg-ph-row > *) { position: absolute; left: 50%; top: 50%; margin: 0; aspect-ratio: auto;
+    width: var(--w, 300px); height: var(--h, 650px); translate: calc(-50% + var(--x, 0px)) calc(-50% + var(--y, 0px)); opacity: var(--o, 0); }
+  html.pg-mo .pg-ph-desk { opacity: var(--o, 1); }
+  html.pg-mo .pg-sig { background: #0b0b0b; }
+  html.pg-mo .pg-sig > .pg-sig-d { display: none; }
+  html.pg-mo .pg-sig > :is(.pg-sig-m, .pg-sig-v) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  html.pg-mo .pg-sig > .pg-sig-v { opacity: 0; }
+  html.pg-mo .pg-sig.is-v > .pg-sig-v { opacity: 1; }
+  html.pg-mo .pg-ph-cap { position: relative; }
+}
+
+/* =========================================================================================== 06 Miami, ink: one large frame and a pair */
+.pg-mia { position: relative; z-index: 2; background: var(--pg-ink); padding: var(--s-9) 0; }
+@media (min-width: 992px) { .pg-mia { padding: var(--s-10) 0 var(--s-9); } }
+.pg-mia .pg-st { margin-top: var(--s-4); }
+.pg-mia .pg-st + .pg-fig { margin-top: var(--s-7); }
+.pg-mia .pg-fig + .pg-fig { margin-top: var(--s-7); }
+.pg-mia .pg-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (min-width: 768px) { .pg-mia .pg-pair { gap: var(--s-5); } }
+.pg-pair > .pg-scr { width: 100%; }
+
+/* =========================================================================================== close, ink: credits, then the next case */
+.pg-end { position: relative; z-index: 2; background: var(--pg-ink); padding-top: var(--s-8); border-top: 1px solid var(--line-rule); }
+@media (min-width: 992px) { .pg-end { padding-top: var(--s-9); } }
+.pg-facts--end { margin-top: var(--s-5); }
+.pg-next { position: relative; margin-top: var(--s-9); height: 70vh; height: 70svh; min-height: 440px; overflow: clip; background: #0b0b0b; }
+.pg-next-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-next::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(19, 20, 23, .92) 0%, rgba(19, 20, 23, .78) 30%, rgba(19, 20, 23, 0) 62%); }   /* the foot darkened for the words and the footer (AA on the composite), no glow */
+.pg-next-a { position: absolute; inset: 0; z-index: 1; }
+.pg-next-a:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: -6px; }
+.pg-next-row { position: absolute; left: 0; right: 0; bottom: calc(var(--foot-h, 72px) + var(--s-7)); z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); pointer-events: none; }
+.pg-next-n { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.pg-next-n .pg-lb { color: #fff; }
+.pg-next-n b { font: 500 var(--t-next, 28px)/1.15 var(--font-text); color: #fff; white-space: nowrap; }
+.pg-back { pointer-events: auto; flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 var(--btn-pad); border: 1px solid var(--line-frame);
+  background: rgba(19, 20, 23, .35); font: 500 var(--t-small)/1 var(--font-text); color: #fff; text-decoration: none; transition: background-color .3s ease, color .3s ease; }
+.pg-back:hover { background: #fff; color: var(--pg-ink); }
+.pg-back:focus-visible { outline: 2px solid var(--gold, #edb000); outline-offset: 4px; }
+/* the footer lies on the foot of the band: no plate, no gap */
+.pg-body > .foot { position: relative; z-index: 3; margin-top: calc(-1 * var(--foot-h, 72px)); background: none; border-top: 0; }
+
+/* =========================================================================================== entrances (timed, once) */
+html.pg-anim [data-say] { transition: opacity .8s var(--e-settle), translate .9s var(--e-settle); }
+html.pg-anim [data-say]:not(.in) { opacity: 0; translate: 0 16px; }
+html.pg-anim [data-win] { transition: translate 1.1s var(--e-settle); }
+html.pg-anim [data-win]:not(.in) { translate: 0 24px; }
+html.pg-anim [data-win] :is(.pg-scr, .pg-sheet img, .pg-tri > *) { transition: clip-path 1.2s var(--e-settle) .08s; }
+html.pg-anim [data-win]:not(.in) :is(.pg-scr, .pg-sheet img, .pg-tri > *) { clip-path: inset(100% 0 0 0); }
+html.pg-anim [data-win]:not(.in) .pg-sheet-st { opacity: 0; }
+html.pg-anim .pg-sheet-st { transition: opacity .8s var(--e-settle) .2s; }

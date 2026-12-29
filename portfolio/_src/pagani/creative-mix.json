@@ -1,0 +1,99 @@
+{
+ "project": "AAN portfolio, Pagani of Miami case page",
+ "date": "2026-12-28",
+ "plan": "portfolio/_src/pagani/PLAN.md",
+ "directions": [
+  {
+   "id": "A",
+   "name": "Il Taccuino (the notebook)",
+   "score": 8.5,
+   "selected": true,
+   "different_by": "case as a system: sticky dossier, two-line statements (what you see / the decision), mounted recordings, aluminium light run between ink hero and ink close",
+   "reason": "shows the work at full size with the engineering note; becomes AAN's case template; fits Pagani art + science"
+  },
+  {
+   "id": "B",
+   "name": "Arrivo (the arrival)",
+   "score": 6,
+   "selected": false,
+   "different_by": "narrative cut on the client's films, each chapter a film growing to full bleed",
+   "reason_killed": "client films take the stage from our work; one device repeated; rights open",
+   "carried": "open and close on the client's world"
+  },
+  {
+   "id": "C",
+   "name": "Famiglia (the Hypercars index)",
+   "score": 5,
+   "selected": false,
+   "different_by": "page organised by the four Pagani families like the site's drawer",
+   "reason_killed": "eleven same-structure pages read as a catalogue; Zonda near empty",
+   "carried": "the volume figure of all model pages + drawer"
+  }
+ ],
+ "mix_estimate": {
+  "composition": 35,
+  "image_treatment": 25,
+  "typography": 15,
+  "interaction": 5,
+  "motion": 15,
+  "surface": 5
+ },
+ "must_not_inherit": [
+  "car carried across interfaces (FPR G)",
+  "device scene / tilted plane (Czinger, PM)",
+  "ring or circle reveal (PM)",
+  "sea (PM)",
+  "scroll-driven phone strip (PM 06)",
+  "fake pointer"
+ ],
+ "resources": [
+  {
+   "name": "konrad.design/work/vidmo",
+   "status": "INSPIRATION"
+  },
+  {
+   "name": "morningstar.ventures (vault 3)",
+   "status": "INSPIRATION"
+  },
+  {
+   "name": "lenis",
+   "status": "SELECTED"
+  },
+  {
+   "name": "gsap Flip",
+   "status": "EVALUATED",
+   "note": "technique offer 1"
+  },
+  {
+   "name": "02-gsap-scroll-clip-path",
+   "status": "EVALUATED",
+   "note": "technique offer 2"
+  },
+  {
+   "name": "unitedcarriers.com carried object",
+   "status": "REJECTED",
+   "note": "spent in FPR G"
+  }
+ ],
+ "round2": {
+  "date": "2026-12-28",
+  "plan_section": "PLAN.md Round 2",
+  "decisions": {
+   "chapters": "one composition each: 01 mounted, 02 sheet + pair, 03 wide frame no mat, 04 held stops, 05 shape change, 06 triptych",
+   "hero": "start on Huayra script frame, AAN header always on top, crop only at foot",
+   "peak": "four held stops, site's own wipe played in time, contain, not edge to edge (house rule kept)",
+   "signature": "aluminium ground, desktop picture contain never cropped, swap at 1:1, R9c first frame = R10b, phones same size",
+   "close": "each fact once, end on Czinger Miami film band with small one-line name, footer on it",
+   "r6": "re-cut 18 s story with holds",
+   "drawer_tile": "cut"
+  },
+  "killed": [
+   "scheme repeated with small variations",
+   "full-bleed site recording at the peak",
+   "silver #BEC0C2 ground",
+   "1972/1999 pair",
+   "drawer tile",
+   "table-and-word ending"
+  ]
+ }
+}

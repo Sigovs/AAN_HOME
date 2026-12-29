@@ -29,6 +29,16 @@
   --t-foot: 14px;
   --t-foot-lh: 20px;
   --t-floor: 14px;                                /* nothing functional is set smaller */
+  --t-statement: clamp(28px, 1.25rem + 1.67vw, 44px); /* a case chapter's two-line statement (added 2026-12-28, Pagani of Miami
+                                                     case): Archivo 500, sentence case; line 1 in the lead colour, line 2
+                                                     muted. 44 / 48 at 1440, 28 / 32 at 390; -0.02em optical tightening only */
+  --t-statement-lh: 1.09;
+  --t-statement-w: 500;
+  --t-next: clamp(24px, 1rem + .56vw, 28px);       /* a case page's next-case name, one line, Archivo 500 (added 2026-12-28,
+                                                     Pagani of Miami Round 2: never display size; 28 at 1440, 24 on a phone) */
+  --t-store-name: clamp(30px, 1.1rem + 1.4vw, 44px); /* a client store's own name set in the store's own face, uppercase, on a
+                                                     case page (added 2026-12-28, Ferrari Genuine Store case "Grigio": Ferrari
+                                                     Sans 500; calm, never display size: the object is the one large thing) */
   --ls: 0;
 
   /* spacing: one scale, 4 px base */
@@ -51,6 +61,16 @@
   /* lines: two, by role. The site has 15 white alphas today; the clean-up brings them onto these two */
   --line-frame: rgba(255, 255, 255, 0.4);   /* the edge of a control: plates, line buttons, field underline (about 3.7:1) */
   --line-rule: rgba(255, 255, 255, 0.16);   /* a quiet divider between rows and sections */
+
+  /* LIGHT GROUNDS (added 2026-12-28 for the Pagani of Miami case, the first light run on our dark site): the same three
+     text colours and two lines, in ink, for text set on a light ground (aluminium #E7E8E9, silver #BEC0C2). Same roles
+     and alphas as the white set above. Measured on #E7E8E9: ink 15.0:1, read 8.7:1, muted 4.8:1; on #BEC0C2: ink 10.1:1, read 6.6:1,
+     muted 4.1:1, so on silver the muted role is for large type only and small text there uses --tx-ink-read. */
+  --tx-ink: #131417;                         /* headings, labels that lead, controls */
+  --tx-ink-read: rgba(19, 20, 23, 0.8);      /* reading text */
+  --tx-ink-muted: rgba(19, 20, 23, 0.62);    /* the quiet line: captions, labels, a statement's second line */
+  --line-ink-frame: rgba(19, 20, 23, 0.4);   /* the edge of a control on a light ground */
+  --line-ink-rule: rgba(19, 20, 23, 0.16);   /* a quiet divider on a light ground */
 
   /* controls: all square */
   --radius: 0;
@@ -86,6 +106,7 @@ html[data-v2]:not([data-v3]):not(#ds) body .ch-txt .pm-name { letter-spacing: -.
 html[data-v2]:not([data-v3]):not(#ds) body .pm-next b { letter-spacing: -.015em !important; }
 html[data-v2]:not([data-v3]):not(#ds) body .coty-card b { letter-spacing: -.01em !important; }
 html[data-v2]:not([data-v3]):not(#ds) body .c-s2-t { letter-spacing: -.026em !important; }
+html[data-v2]:not([data-v3]):not(#ds) body .t-statement { letter-spacing: -0.02em !important; }   /* the statement role: optical tightening, large display only */
 
 /* ---------- the roles, applied (v2) ---------- */
 /* H1: one size on every page. 03 Digital keeps its own until its headline is shortened (Alex to give the words). */
@@ -105,6 +126,15 @@ html[data-v2]:not([data-v3]):not(#ds) :is(.dx-kicker-of, .dx-svc-name, .svc-clos
   .pf2-tag .nm, .pf2-plate .pf2-pname, .sx-band-r em, .le-note-open span) {
   font-family: var(--font-text); font-size: var(--t-label); font-weight: var(--t-label-w); line-height: var(--t-label-lh);
   text-transform: none; font-variant-numeric: tabular-nums; }
+
+/* the statement: a case chapter's two lines (what you see / the decision behind it). Archivo 500, sentence case. The first line
+   takes the lead colour, the second the muted one; on a light ground the ink set (--tx-ink, --tx-ink-muted) */
+html[data-v2]:not([data-v3]) .t-statement { font-family: var(--font-text); font-size: var(--t-statement); line-height: var(--t-statement-lh);
+  font-weight: var(--t-statement-w); text-transform: none; text-wrap: balance; color: var(--tx); }
+html[data-v2]:not([data-v3]) .t-statement > span { display: block; }
+html[data-v2]:not([data-v3]) .t-statement > span + span { color: var(--tx-muted); }
+html[data-v2]:not([data-v3]) [data-ground="light"] .t-statement { color: var(--tx-ink); }
+html[data-v2]:not([data-v3]) [data-ground="light"] .t-statement > span + span { color: var(--tx-ink-muted); }
 
 /* reading text: 16 / 26 (02 SEO was 17) */
 html[data-v2]:not([data-v3]):not(#ds) .dx.sx .dx-facts p { font-size: var(--t-text) !important; line-height: var(--t-text-lh) !important; }

@@ -1,0 +1,259 @@
+<!doctype html>
+<html data-v2="inner" lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrari Genuine Store, case study | All Auto Network</title>
+<meta name="robots" content="noindex">
+<!-- CASE PAGE, Ferrari Genuine Store, direction "Grigio" (2026-12-28; plan: portfolio/_src/fgs/PLAN.md; sources and tools:
+     portfolio/_src/fgs/tools/). One idea: the store put a suspension corner and a cashmere beanie on the same grey; the case
+     stands on that grey, the objects large and still, and the store's screens grow out of the ground around them.
+     Signature ("the ground holds"): an object stands still on the page's #EDEDEF; the store's interface arrives around it out of
+     the same grey (fade, 16 px, fast attack, long settle); nothing scales, the object never moves. Three times, each larger:
+     00 home, 03 product, 02 the whole catalogue (the peak). Recordings made frame by frame from the store's v3 (Chrome, 2x,
+     30 fps, the page clock stepped), placeholder prices and copy hidden. The previous page is ferrari-genuine-store-old.html. -->
+<link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
+<link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
+<script src="../fx/arrive.js?v=1"></script>
+<link rel="stylesheet" href="../services/services.css?v=27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts-new/v2-fonts.css?v=53">
+<link rel="stylesheet" href="../fx/mobile-chrome.css?v=25">
+<link rel="preload" as="font" type="font/woff2" href="media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansMedium.woff2" crossorigin>
+<link rel="preload" as="image" href="media/case/ferrari-genuine-store/g-home-still.webp?v=1">
+<link rel="stylesheet" href="ferrari-genuine-store.css?v=2">
+</head>
+<body class="pf-body fg-body">
+<script>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');</script>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="../index_v2.html"><img src="../wp-content/themes/hello-elementor/assets/images/brand-logo.svg" alt="All Auto Network home" width="149" height="51"></a>
+    <a class="mast-tel" href="tel:8477820300" aria-label="Call (847) 782-0300"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index_v2.html">Home</a></li>
+        <li><a href="index_v2.html" aria-current="page">Portfolio</a></li>
+        <li><a href="../services/index_v2.html">Services</a></li>
+        <li><a data-off aria-disabled="true">About</a></li>
+        <li><a data-off aria-disabled="true">Contact</a></li>
+      </ul>
+      <div class="tools">
+        <a class="plate plate--line" href="tel:8477820300" aria-label="Call (847) 782-0300">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="plate plate--blue" href="../login/index_v2.html">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="fg" id="case">
+
+  <!-- 00 STORE, grey. The name, small, on the left; the store's home on the right: the duffle, the Enzo and the cap stand on the
+       grey first, the home arrives around them (on load), then the recording takes over in the same rect. -->
+  <section class="fg-sec fg-s0" aria-labelledby="fg-h1" data-ground="grey">
+    <div class="fg-w fg-row">
+      <div class="fg-words" data-say>
+        <p class="fg-lb">Case / 2026</p>
+        <h1 class="fg-name" id="fg-h1">Ferrari Genuine Store</h1>
+        <dl class="fg-facts">
+          <div><dt>Client</dt><dd>Cauley Ferrari of Detroit</dd></div>
+          <div><dt>Category</dt><dd>Online store</dd></div>
+          <div><dt>Platform</dt><dd>WooCommerce</dd></div>
+          <div><dt>Status</dt><dd>Approved for build</dd></div>
+        </dl>
+      </div>
+      <figure class="fg-fr" data-sig="home" data-load>
+        <img class="fg-ui" src="media/case/ferrari-genuine-store/g-home-ui.webp?v=1" data-m="media/case/ferrari-genuine-store/g-home-m-ui.webp?v=1" alt="" width="1920" height="1200">
+        <img class="fg-ob" src="media/case/ferrari-genuine-store/g-home-still.webp?v=1" data-m="media/case/ferrari-genuine-store/g-home-m-still.webp?v=1" alt="The store's home page: the Genuine Store banner, the duffle bag, the Enzo model and the cap on the store's grey" width="1920" height="1200">
+        <video class="fg-v" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the store's home page: the banner, the four departments, New in. Click to pause."
+          data-src="media/case/ferrari-genuine-store/g-home.mp4?v=1" data-src-m="media/case/ferrari-genuine-store/g-home-m.mp4?v=1"></video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 ONE GREY, grey: two objects only, the same height on the same floor, and the one line that states the rule -->
+  <section class="fg-sec fg-s1" id="ch-01" aria-labelledby="ch-01-h" data-ground="grey">
+    <div class="fg-w fg-row">
+      <div class="fg-words" data-say>
+        <p class="fg-lb">01 / One grey</p>
+        <h2 class="fg-st" id="ch-01-h"><span>One grey.</span> <span>Every photograph.</span></h2>
+        <p class="fg-text">Every product in the store, Ferrari&rsquo;s parts included, stands on one grey, #EDEDEF, at one ratio, 0.78.</p>
+      </div>
+      <div class="fg-pair" aria-label="A front suspension corner for the Purosangue and a cashmere beanie, shown at the same height">
+        <img src="media/case/ferrari-genuine-store/g-obj/suspension.webp?v=1" alt="Front suspension corner, take-off, for Purosangue" width="705" height="1000" data-o="suspension">
+        <img src="media/case/ferrari-genuine-store/g-obj/beanie.webp?v=1" alt="Cashwool beanie with Prancing Horse motif" width="834" height="650" data-o="beanie">
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CATALOGUE, grey, the peak. The launch catalogue's eighteen cut-outs as one still life (held), then the ground breaks into
+       the shop: the first row's objects slide to their tiles, the others step back, the shop arrives around them, its recording
+       plays (All, Collectibles, All). Desktop pins it for 3 screens; the phone shows ten objects and the shop's two columns. -->
+  <section class="fg-sec fg-s2" id="ch-02" aria-labelledby="ch-02-h" data-ground="grey">
+    <div class="fg-run fg-run--2">
+      <div class="fg-stage">
+        <div class="fg-w fg-row fg-row--2">
+          <div class="fg-words fg-words--2" data-side>
+            <p class="fg-lb">02 / Catalogue</p>
+            <h2 class="fg-st" id="ch-02-h"><span>Four departments,</span> <span>one ground.</span></h2>
+            <p class="fg-text">Parts, Accessories, Apparel, Collectibles: the shop filters them in place, without leaving the page.</p>
+          </div>
+          <figure class="fg-fr" data-sig="shop">
+            <img class="fg-ui" src="media/case/ferrari-genuine-store/g-shop-ui.webp?v=1" data-m="media/case/ferrari-genuine-store/g-shop-m-ui.webp?v=1" alt="" width="1920" height="1200" loading="lazy">
+            <img class="fg-ob" src="media/case/ferrari-genuine-store/g-shop-still.webp?v=1" data-m="media/case/ferrari-genuine-store/g-shop-m-still.webp?v=1" alt="The shop, All products: the department chips and the first row of products" width="1920" height="1200" loading="lazy">
+            <video class="fg-v" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the shop: All products, then Collectibles, then All again. Click to pause."
+              data-src="media/case/ferrari-genuine-store/g-shop.mp4?v=1" data-src-m="media/case/ferrari-genuine-store/g-shop-m.mp4?v=1"></video>
+          </figure>
+        </div>
+        <div class="fg-life" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PRODUCT, grey. The quilted jacket alone; its page grows around it; then the recording: Add to bag, the bag beside it. -->
+  <section class="fg-sec fg-s3" id="ch-03" aria-labelledby="ch-03-h" data-ground="grey">
+    <div class="fg-run fg-run--3">
+      <div class="fg-stage">
+        <div class="fg-w fg-row">
+          <div class="fg-words" data-side>
+            <p class="fg-lb">03 / Product</p>
+            <h2 class="fg-st" id="ch-03-h"><span>The object first.</span> <span>Then its page.</span></h2>
+            <p class="fg-text">Add to bag opens the bag beside the product; the visitor stays where the object is.</p>
+          </div>
+          <figure class="fg-fr" data-sig="pdp">
+            <img class="fg-ui" src="media/case/ferrari-genuine-store/g-pdp-ui.webp?v=1" data-m="media/case/ferrari-genuine-store/g-pdp-m-ui.webp?v=1" alt="" width="1920" height="1200" loading="lazy">
+            <img class="fg-ob" src="media/case/ferrari-genuine-store/g-pdp-still.webp?v=1" data-m="media/case/ferrari-genuine-store/g-pdp-m-still.webp?v=1" alt="The product page of the Quilted Hooded Down Jacket: the photograph, the name, In stock, Add to bag" width="1920" height="1200" loading="lazy">
+            <video class="fg-v" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the product page: Add to bag, the bag drawer opens beside the product, closed again. Click to pause."
+              data-src="media/case/ferrari-genuine-store/g-pdp.mp4?v=1" data-src-m="media/case/ferrari-genuine-store/g-pdp-m.mp4?v=1"></video>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 FITS YOUR FERRARI, ink: the six parts that were not shot on the grey, because they are shown on the car. The parts
+       department recording (each part names its model, one part's page, Request information) and the six photographs on one
+       foot line; choosing one lights it (the 296 GTB part is the one the recording opens). -->
+  <section class="fg-sec fg-s4" id="ch-04" aria-labelledby="ch-04-h" data-ground="ink">
+    <div class="fg-w fg-row">
+      <div class="fg-words" data-say>
+        <p class="fg-lb">04 / Fits your Ferrari</p>
+        <h2 class="fg-st" id="ch-04-h"><span>Each part</span> <span>names its car.</span></h2>
+        <p class="fg-text">The parts that fit one model are shown on that car. A part that is not listed goes to the Cauley parts team as a request.</p>
+      </div>
+      <figure class="fg-fr fg-fr--plain">
+        <video class="fg-v is-on" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the Parts department: every part names its model; the 296 GTB carbon fibre part's page; Request information filled in. Click to pause."
+          poster="media/case/ferrari-genuine-store/g-parts.webp?v=1" data-poster-m="media/case/ferrari-genuine-store/g-parts-m.webp?v=1"
+          data-src="media/case/ferrari-genuine-store/g-parts.mp4?v=1" data-src-m="media/case/ferrari-genuine-store/g-parts-m.mp4?v=1"></video>
+      </figure>
+    </div>
+    <div class="fg-w fg-cars">
+      <ul class="fg-cars-row" aria-label="Parts shown on the car">
+        <li><button type="button" class="fg-car is-lit" aria-pressed="true" style="--h:1"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-carbon-fibre-front-aero-296gtb.jpg" alt="" width="907" height="1163" loading="lazy"><span><b>296 GTB</b> Carbon fibre front aerodynamic appendages</span></button></li>
+        <li><button type="button" class="fg-car" aria-pressed="false" style="--h:.82"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-carbon-fibre-front-spoiler-sf90.jpg" alt="" width="780" height="1000" loading="lazy"><span><b>SF90 Stradale</b> Carbon fibre front spoiler</span></button></li>
+        <li><button type="button" class="fg-car" aria-pressed="false" style="--h:.92"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-carbon-fibre-filter-boxes-12cilindri.jpg" alt="" width="780" height="1000" loading="lazy"><span><b>12Cilindri</b> Carbon fibre filter boxes</span></button></li>
+        <li><button type="button" class="fg-car" aria-pressed="false" style="--h:.76"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-carbon-fibre-overmats-296gts.jpg" alt="" width="780" height="1000" loading="lazy"><span><b>296 GTS</b> Carbon fibre overmats</span></button></li>
+        <li><button type="button" class="fg-car" aria-pressed="false" style="--h:.88"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-metallic-flag-logo-roma-amalfi.jpg" alt="" width="908" height="1164" loading="lazy"><span><b>Roma / Amalfi</b> Metallic &ldquo;Flag&rdquo; logo</span></button></li>
+        <li><button type="button" class="fg-car" aria-pressed="false" style="--h:.8"><img src="media/case/ferrari-genuine-store/site/assets/img/products/part-titanium-tailpipes-f8.jpg" alt="" width="780" height="1000" loading="lazy"><span><b>F8 Tributo</b> Titanium tailpipes</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 CHECKOUT, grey: the bag, Delivery (FedEx or UPS), Payment (the Stripe card form), Order confirmed, on the desktop; the
+       phone's checkout as a bare screen on the same foot line. -->
+  <section class="fg-sec fg-s5" id="ch-05" aria-labelledby="ch-05-h" data-ground="grey">
+    <div class="fg-w fg-row">
+      <div class="fg-words fg-words--5" data-say>
+        <p class="fg-lb">05 / Checkout</p>
+        <h2 class="fg-st" id="ch-05-h"><span>Four steps,</span> <span>no account.</span></h2>
+        <p class="fg-text">Bag, Delivery, Payment, Confirmation. FedEx or UPS, a Stripe card form, shipping across the United States, Alaska and Hawaii included.</p>
+      </div>
+      <figure class="fg-fr fg-fr--plain fg-fr--ck">
+        <video class="fg-v is-on" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the checkout on the desktop: the bag, Delivery with UPS Next Day Air, Payment with the card form, Order confirmed. Click to pause."
+          poster="media/case/ferrari-genuine-store/g-checkout.webp?v=1" data-poster-m="media/case/ferrari-genuine-store/g-checkout-m.webp?v=1"
+          data-src="media/case/ferrari-genuine-store/g-checkout.mp4?v=1" data-src-m="media/case/ferrari-genuine-store/g-checkout-m.mp4?v=1"></video>
+      </figure>
+      <figure class="fg-ph fg-ph--5">
+        <video class="fg-v is-on" data-film data-desk muted loop playsinline preload="none" tabindex="0" aria-label="Recording of the checkout on a phone, the same four steps. Click to pause."
+          poster="media/case/ferrari-genuine-store/g-checkout-m.webp?v=1" data-src="media/case/ferrari-genuine-store/g-checkout-m.mp4?v=1"></video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 06 PHONE, ink, desktop only (the phone itself already shows every chapter on a phone): one bare phone screen, large and
+       centred; the cap alone on its grey, the phone's product page grows around it, then Add to bag and the drawer. -->
+  <section class="fg-sec fg-s6" id="ch-06" aria-labelledby="ch-06-h" data-ground="ink">
+    <div class="fg-run fg-run--6">
+      <div class="fg-stage">
+        <div class="fg-w fg-row fg-row--6">
+          <div class="fg-words" data-side>
+            <p class="fg-lb">06 / Phone</p>
+            <h2 class="fg-st" id="ch-06-h"><span>One hand.</span> <span>The same store.</span></h2>
+            <p class="fg-text">Add to bag stays at the thumb, in a bar at the foot of the screen, on every product page.</p>
+          </div>
+          <figure class="fg-ph fg-ph--6" data-sig="journey" data-phone>
+            <img class="fg-ui" src="media/case/ferrari-genuine-store/g-journey-ui.webp?v=1" alt="" width="780" height="1688" loading="lazy">
+            <img class="fg-ob" src="media/case/ferrari-genuine-store/g-journey-still.webp?v=1" alt="The cap's product page on a phone" width="780" height="1688" loading="lazy">
+            <video class="fg-v" data-film muted loop playsinline preload="none" tabindex="0" aria-label="Recording on a phone: the cap's page, Add to bag, the bag drawer. Click to pause."
+              data-src="media/case/ferrari-genuine-store/g-journey.mp4?v=1"></video>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 KIT, grey: Ferrari Sans in two weights, the store's four colours and the ground, the facts -->
+  <section class="fg-sec fg-s7" id="ch-07" aria-labelledby="ch-07-h" data-ground="grey">
+    <div class="fg-w fg-row fg-row--7">
+      <div class="fg-words" data-say>
+        <p class="fg-lb">07 / Kit</p>
+        <h2 class="fg-st" id="ch-07-h"><span>Ferrari Sans,</span> <span>four colours, one ground.</span></h2>
+      </div>
+      <div class="fg-kit" data-say>
+        <div class="fg-aa">
+          <p><span class="fg-aa-g" aria-hidden="true">Aa</span><span class="fg-lb">Ferrari Sans Regular</span></p>
+          <p><span class="fg-aa-g fg-aa-g--b" aria-hidden="true">Aa</span><span class="fg-lb">Ferrari Sans Bold</span></p>
+        </div>
+        <ul class="fg-pal" aria-label="The store's colours">
+          <li style="--c:#181818"><span class="fg-pal-c"></span><b>Grey 900</b><span>#181818</span></li>
+          <li style="--c:#DA291C"><span class="fg-pal-c"></span><b>Red 600</b><span>#DA291C</span></li>
+          <li style="--c:#F7F7F7"><span class="fg-pal-c"></span><b>Grey 050</b><span>#F7F7F7</span></li>
+          <li style="--c:#8F8F8F"><span class="fg-pal-c"></span><b>Grey 500</b><span>#8F8F8F</span></li>
+          <li class="fg-pal-gr" style="--c:#EDEDEF"><span class="fg-pal-c"></span><b>The ground</b><span>#EDEDEF</span></li>
+        </ul>
+        <dl class="fg-facts fg-facts--kit">
+          <div><dt>Flow</dt><dd>Shop, Product, Bag, Checkout</dd></div>
+          <div><dt>Typeface</dt><dd>Ferrari Sans</dd></div>
+          <div><dt>Platform</dt><dd>WooCommerce</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+        <p class="fg-credit">Product photography &copy; Ferrari S.p.A. (Ferrari Store, ferrari.com)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE, ink: the next case, small, on one line; All work; the footer lies on the same ground -->
+  <section class="fg-sec fg-end" aria-labelledby="fg-end-h" data-ground="ink">
+    <div class="fg-w fg-next">
+      <h2 class="fg-next-n"><span class="fg-lb" id="fg-end-h">Next case</span><a href="prestige-marine.html">Prestige Marine</a></h2>
+      <a class="fg-back" href="index_v2.html">All work</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+    <div class="wrap foot-row">
+      <p><span class="foot-legal">&copy; 2026 All Auto Network. All Rights Reserved.</span><span class="foot-sep"> | </span><a data-off aria-disabled="true">Privacy Policy</a> | <a data-off aria-disabled="true">Sitemap</a></p>
+      <a class="foot-tel" href="tel:8477820300"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (847) 782-0300</a>
+    </div>
+  </footer>
+
+<script src="ferrari-genuine-store.js?v=2"></script>
+<script src="../fx/mobile-chrome.js?v=5" defer></script>
+</body>
+</html>

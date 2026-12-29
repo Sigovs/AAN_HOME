@@ -281,7 +281,7 @@ html.ex-mo .ex-ix-in { height: 100%; padding-top: var(--ex-hdr); }
 .ex-end-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .66) 0, rgba(0, 0, 0, .2) 40%, rgba(0, 0, 0, .1) 100%); }
 .ex-end-in { position: absolute; left: 0; right: 0; bottom: calc(var(--s-9) + 40px); display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
 .ex-next { display: inline-flex; align-items: baseline; gap: var(--s-4); min-height: var(--hit); color: #fff; text-decoration: none; white-space: nowrap; flex-wrap: wrap; }
-.ex-next .ex-lb { color: rgba(255, 255, 255, .8); }
+.ex-next .ex-lb { color: #fff; }   /* 4.39:1 at 80% on the worst sea frame; white clears 4.5 */
 .ex-next-n { display: inline-flex; align-items: baseline; gap: var(--s-4); white-space: nowrap; }
 .ex-next b { font: 500 clamp(22px, 2vw, 32px)/1.2 var(--ex-fer); position: relative; }
 .ex-next b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--ex-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-settle); }
@@ -368,6 +368,9 @@ html:not(.ex-mo) .ex-readout { display: none; }
   html.ex-mo .ex-eve-c { grid-column: 9 / 13; grid-row: 3; margin-top: -24svh; z-index: 3; }
   html.ex-mo :is(.ex-eve-b, .ex-eve-c) .ex-pic { box-shadow: 0 0 0 var(--s-2) #fff; }
 }
+/* the narrowest phones: the next case stays on one line inside the margins (Ferrari Sans is wide) */
+@media (max-width: 420px) { .ex-next b { font-size: 20px; } .ex-next-n { gap: var(--s-2); } }
+@media (max-width: 600px) { .ex-end-film::after { background: linear-gradient(0deg, rgba(0, 0, 0, .8) 0, rgba(0, 0, 0, .56) 45%, rgba(0, 0, 0, .16) 100%); } }   /* R3: the close at 390 measured 3.66-3.91 */
 
 
 /* =========================================================================== G: THE CAR, LIVE (the opening)
@@ -385,25 +388,32 @@ html:not(.ex-mo) .ex-readout { display: none; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .gx.on .gx-poster { visibility: hidden; }
 .gx-b { opacity: 0; }
+/* the words' sideways travel never takes them past the screen's edge: 56 px, on the phone the margin less 8 px */
+.gx { --gxt: min(56px, var(--ex-pad) - var(--s-2)); }
 .gx-in { position: relative; z-index: 3; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-block: calc(var(--ex-hdr) + var(--s-7)) var(--s-7);
-  opacity: calc(1 - var(--out, 0)); transform: translate3d(calc(var(--out, 0) * -56px), 0, 0); }
+  opacity: calc(1 - var(--out, 0)); transform: translate3d(calc(var(--out, 0) * var(--gxt) * -1), 0, 0); }
 .gx-top { grid-row: 1; grid-column: 1; display: grid; row-gap: var(--s-5); align-content: start; }
 /* the name stands by the car's nose, then leaves sideways as the car turns (its roof would reach the words); when the doors
    are open, one line takes its place */
-.gx-top:not(.gx-top2) { --h: clamp(0, (var(--p, 0) - .1) * 6, 1); opacity: calc(1 - var(--h)); transform: translate3d(calc(var(--h) * -56px), 0, 0); }
-.gx-top2 { --s: clamp(0, (var(--p, 0) - .8) * 8, 1); opacity: var(--s); transform: translate3d(calc((1 - var(--s)) * -56px), 0, 0); row-gap: var(--s-4); }
+.gx-top:not(.gx-top2) { --h: clamp(0, (var(--p, 0) - .1) * 6, 1); opacity: calc(1 - var(--h)); transform: translate3d(calc(var(--h) * var(--gxt) * -1), 0, 0); }
+.gx-top2 { --s: clamp(0, (var(--p, 0) - .8) * 8, 1); opacity: var(--s); transform: translate3d(calc((1 - var(--s)) * var(--gxt) * -1), 0, 0); row-gap: var(--s-4); }
 .gx-say { font: 500 clamp(22px, 1.6vw, 30px)/1.15 var(--ex-fer); color: #fff; max-width: 22em; text-wrap: balance; }
 html.rm .gx-top2 { display: none; }
 /* the name at Ferrari's own calm scale: the car is the one large thing on this screen (2026-12-28: 120 px was too big) */
 .gx-h1 { font: 500 clamp(40px, 3.6vw, 68px)/1.02 var(--ex-fer); color: #fff; text-transform: none; }
 html[data-v2]:not([data-v3]):not(#ds) body .gx-h1 { letter-spacing: -.02em !important; }
+/* each line's mask holds the whole glyph and the two masks never overlap */
+/* the name is one text, broken where the source breaks it, risen as one: its mask is a clip-path that reaches past the
+   box, so no glyph is cut */
+.gx-h1 .ex-ln { overflow: visible; padding-block: 0; margin-block: 0; clip-path: inset(-.24em -.5em); }
+.gx-h1 .ex-ln > span { white-space: pre-line; }
 .gx-sub { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: rgba(255, 255, 255, .8); max-width: 34ch; }
 /* the foot: one hairline across the column, facts and paint on one line under it (2026-12-28: the per-fact lines and the
    wide display face in the values read "1999"; Alex: "more sophisticated") */
 .gx-foot { grid-row: 3; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6) var(--s-7); flex-wrap: wrap; padding-top: var(--s-5); }
 .gx-foot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--line-rule, rgba(255, 255, 255, .16)); transform-origin: 0 50%; }
 .gx .gx-facts { display: flex; gap: 0; max-width: none; }
-.gx .gx-facts div { padding: 0 var(--s-6); row-gap: var(--s-1); border-left: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); }
+.gx .gx-facts div { padding: 0 var(--s-6); row-gap: var(--s-2); border-left: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); }
 .gx .gx-facts div:first-child { padding-left: 0; border-left: 0; }
 .gx .gx-facts div::before { content: none; }
 .gx .gx-facts dt { color: rgba(255, 255, 255, .62); }
@@ -416,7 +426,7 @@ html[data-v2]:not([data-v3]):not(#ds) body .gx-h1 { letter-spacing: -.02em !impo
 @property --kc { syntax: "<color>"; inherits: true; initial-value: #c10030; }
 .gx-paint { display: grid; justify-items: end; }
 .gx-pk { display: flex; align-items: center; gap: var(--s-5); }
-.gx-pt { order: -1; display: grid; row-gap: var(--s-1); justify-items: end; text-align: right; }
+.gx-pt { order: -1; display: grid; row-gap: var(--s-2); justify-items: end; text-align: right; }
 .gx-sw { --kw: 64px; position: relative; display: flex; padding: 4px; border-radius: 999px; overflow: hidden; isolation: isolate;
   background: linear-gradient(180deg, #070707, #151515);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 1px 0 rgba(255, 255, 255, .07);
@@ -480,7 +490,7 @@ html.rm .gx-st { position: relative; }
   .gx .gx-facts div:nth-child(n+3) { display: none; }
   /* the paint on a phone: the name over the chips, the first chip's edge on the column line */
   .gx-pk { flex-direction: column; align-items: flex-start; gap: var(--s-1); }
-  .gx-pt { justify-items: start; text-align: left; grid-auto-flow: column; column-gap: var(--s-2); align-items: baseline; }
+  .gx-pt { justify-items: start; text-align: left; grid-auto-flow: column; column-gap: var(--s-3); align-items: baseline; }
   .gx-pz { display: none; }
   .gx-poster { inset: auto; left: -17.5%; top: 50%; width: 135%; height: auto; transform: translateY(-50%); }
 }
@@ -526,80 +536,349 @@ html[data-v2]:not([data-v3]):not(#ds) body .g2-h { letter-spacing: -.02em !impor
 @media (max-width: 767px) {
   .g2 { padding-block: var(--s-9) 0; }
   .g2-shot { display: none; }
-  .g2-flat { display: block; margin-top: var(--s-6); }
+  .g2-flat { display: block; }
+  .g2-mrun { margin-top: var(--s-6); }
+}
+/* the phone with motion: the capture runs inside a window under the header at 2.5x the scroll (fin.js sets the run's
+   height to the window + the capture's travel / 2.5 and moves the capture) */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  html.g2-run .g2-mst { position: sticky; top: var(--ex-hdr); height: calc(100svh - var(--ex-hdr)); overflow: hidden; }
+  html.g2-run .g2-flat { will-change: transform; }
 }
 /* a short screen: the held column must fit it whole (the paragraph goes, the column rises) */
 @media (min-width: 992px) and (max-height: 860px) { .g2-hold { top: var(--s-7); row-gap: var(--s-4); } .g2-tx { display: none; } }
 
 
-/* =========================================================================== G 03: ONE BUYER'S PATH
-   One car from the card to the test drive. Above the frame: the chapter's name and the route 1-2-3 in the site's own label
-   language (red number, a line that fills as the path goes on). In the frame (the site at one screen, 16:10): the pointer,
-   the card, Ferrari's page rising over it, the drawer sliding in. Under it: one line per step. The column is as wide as
-   the frame, so name, frame and line share one left and one right edge. */
-.g3 { position: relative; background: var(--ex-ink); color: #fff; }
-.g3-run { position: relative; height: 580svh; display: none; }
-.g3-st { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: size; }
-.g3-col { --fw: min(100cqw - 2 * var(--ex-pad), var(--ex-max), (100cqh - var(--ex-hdr) - var(--s-6) - 64px - var(--s-5) - var(--s-4) - 46px - var(--s-5)) * 1.6);
-  position: absolute; left: 50%; top: calc(var(--ex-hdr) + var(--s-6)); width: var(--fw); transform: translateX(-50%); display: grid; row-gap: var(--s-5); }
-.g3-top { display: flex; align-items: flex-end; min-height: 64px; }
-.g3-top .g3-h { white-space: nowrap; }
-.g3-foot { display: flex; align-items: flex-start; justify-content: space-between; column-gap: var(--s-7); }
-.g3-foot .g3-caps { flex: 1 1 auto; min-width: 0; }
-.g3-foot .g3-route { flex: none; padding-top: 2px; }
-.g3-tag { display: grid; row-gap: var(--s-3); }
-.g3-lab { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .8); }
-.g3-h { font: 500 clamp(22px, 1.9vw, 34px)/1.14 var(--ex-fer); color: #fff; text-wrap: balance; }
-html[data-v2]:not([data-v3]):not(#ds) body .g3-h { letter-spacing: -.015em !important; }
-/* the route: 1 ---- 2 ---- 3, the line between two steps fills red as the buyer moves on */
-.g3-route { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
-.g3-route li { display: flex; align-items: center; column-gap: var(--s-3); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .62); white-space: nowrap; transition: color .5s var(--e-settle); }
-.g3-route li + li::before { content: ""; width: clamp(32px, 4vw, 72px); height: 1px; margin-inline: var(--s-3) 0; background: linear-gradient(90deg, var(--ex-red) calc(var(--f, 0) * 100%), rgba(255, 255, 255, .24) 0); }
-.g3-route li:nth-child(2) { --f: var(--f1, 0); } .g3-route li:nth-child(3) { --f: var(--f2, 0); }
-.g3-route li.on { color: #fff; }
-/* a narrow frame (a short screen): the steps not current keep only their number */
-.g3-tight .g3-route li:not(.cur) .g3-t { display: none; }
-.g3-tight .g3-route li + li::before { width: var(--s-6); }
-.g3-n { color: var(--ex-red); font-variant-numeric: tabular-nums; }
-/* the frame: the site at one screen */
-.g3-fr { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--ex-r); overflow: hidden; background: #171717; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); isolation: isolate; }
-.g3-l { position: absolute; top: 0; height: 100%; width: 100%; left: 0; object-fit: cover; display: block; }
-.g3-on { opacity: var(--on, 0); } .g3-td { opacity: var(--td, 0); }
-.g3-dim { width: 50%; opacity: var(--dr, 0); }
-.g3-dr { width: 50%; left: 50%; transform: translate3d(calc((1 - var(--dr, 0)) * 100%), 0, 0); will-change: transform; }
-.g3-reel { position: absolute; inset: 0; z-index: 2; background: #000; transform: translate3d(0, calc(var(--rl, 1) * 100%), 0); will-change: transform; }
-.g3-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.g3-fr::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); pointer-events: none; }
-/* the pointer: the buyer. A clear ring; a click sends a second ring out */
-.g3-pt { position: absolute; z-index: 3; left: calc(var(--px, 70) * 1%); top: calc(var(--py, 96) * 1%); width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, .92); background: rgba(255, 255, 255, .18); opacity: var(--po, 0); transform: scale(calc(1 - var(--ck, 0) * .22)); pointer-events: none; }
-.g3-pt i { position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid #fff; opacity: calc(var(--cr, 0) * (1 - var(--cr, 0)) * 4); transform: scale(calc(1 + var(--cr, 0) * 1.6)); }
-/* one line per step; it comes in from the side and leaves the way it came */
-.g3-caps { display: grid; min-height: 46px; }
-.g3-caps p { grid-area: 1 / 1; max-width: 46ch; font: 400 16px/1.4 var(--font-text); color: rgba(255, 255, 255, .8); opacity: 0; transform: translate3d(-40px, 0, 0); transition: opacity .45s var(--e-settle), transform .6s var(--e-launch); }
-.g3-caps p.on { opacity: 1; transform: none; transition-delay: .12s; }
-/* the same form on the phone, rising over the frame's lower left corner at the last step */
-.g3-ph { position: absolute; z-index: 5; left: var(--phx, 0px); top: var(--phy, 0px); width: var(--pw, 190px); opacity: var(--ph, 0); transform: translate3d(0, calc((1 - var(--ph, 0)) * 48svh), 0) rotate(calc(-3deg - (1 - var(--ph, 0)) * 4deg)); will-change: transform; }
-.g3-dv { position: relative; width: 100%; aspect-ratio: 71.6 / 147.6; container-type: inline-size; }
-.g3-scr { position: absolute; inset: 3.9cqw; clip-path: inset(0 round 13cqw); background: #000; overflow: hidden; }
-.g3-scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.g3-dv::after { content: ""; position: absolute; inset: -1.5cqw; background: url(media/case/ferrari-of-puerto-rico/kit/dev-phone.webp) center / 100% 100% no-repeat; pointer-events: none; }
-/* the page without the live path: the three steps one under the other (no script, reduced motion, below 992 px) */
-.g3-flat { display: grid; row-gap: var(--s-4); padding-block: var(--s-9); }
-.g3-flat .g3-h { margin-bottom: var(--s-6); }
-.g3-steps { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--s-8); }
-.g3-steps li { display: grid; row-gap: var(--s-4); justify-items: start; }
-.g3-sn { display: flex; column-gap: var(--s-3); font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; }
-.g3-sx { max-width: 62ch; font: 400 16px/1.4 var(--font-text); color: rgba(255, 255, 255, .8); }
-.g3-steps .g3-d, .g3-steps .g3-w { display: block; width: 100%; height: auto; border-radius: var(--ex-r); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.g3-steps .g3-m { display: none; width: min(260px, 70vw); justify-self: center; }
-@media (max-width: 767px) { .g3-steps .g3-d { display: none; } .g3-steps .g3-m { display: block; } }
-.g3.g3-live .g3-run { display: block; }
-.g3.g3-live .g3-flat { display: none; }
-/* the entrance: the name and the route slide in from the side as the chapter comes in */
+/* =========================================================================== G 03: ONE CAR, FROM THE CARD TO THE TEST DRIVE
+   The 12Cilindri never leaves the screen; the interfaces change around it. One frame (--FW x --FH, 16:9) shared by every
+   step: it is as wide as the content box until the screen gets short, then the screen's height sets it, so frame +
+   caption always fit with --s-6 above and below, centred in the screen. Below 992 px the header is fixed and the
+   frame keeps clear of it (--g3-hdr); on the desktop the header stays at the top of the page and is never over this
+   chapter, so no band is kept empty for it. The words before it (label + title) stand on the frame's left edge, which
+   is also 02's content edge whenever the frame is as wide as the content box. Ground black, continuous with 02. */
+.g3 { --g3-cap: 56px; --g3-hdr: var(--ex-hdr);
+  --FW: min(100vw - 2 * var(--ex-pad), var(--ex-max), (100svh - var(--g3-hdr) - 2 * var(--s-6) - var(--s-5) - var(--g3-cap)) * 16 / 9);
+  --FH: calc(var(--FW) * 9 / 16);
+  --T: calc(var(--g3-hdr) + (100svh - var(--g3-hdr) - var(--FH) - var(--s-5) - var(--g3-cap)) / 2);
+  position: relative; background: #000; color: #fff; }
+.g3-lab, .g3-cn { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); }
+.g3-lab { color: rgba(255, 255, 255, .62); }
+.g3-h { font: 500 clamp(28px, 2.4vw, 44px)/1.08 var(--ex-fer); color: #fff; text-wrap: balance; }
+@media (min-width: 992px) { .g3 { --g3-hdr: 0px; } }
+html[data-v2]:not([data-v3]):not(#ds) body .g3-h { letter-spacing: -.02em !important; }
+/* S0, the lead-in: not pinned; it scrolls away before the stage holds. Each line rises out of its own mask once. */
+.g3-lead { width: var(--FW); margin-inline: auto; display: grid; row-gap: var(--s-4); padding-block: var(--s-9) var(--s-7); }
+.g3-ln { display: block; overflow: hidden; padding-block: .1em; margin-block: -.1em; }
+.g3-ln > span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  html.js .g3-live .g3-tag, html.js .g3-live .g3-route { opacity: 0; transform: translate3d(-48px, 0, 0); transition: opacity .6s var(--e-settle), transform .9s var(--e-launch); }
-  html.js .g3-live .g3-route { transform: translate3d(48px, 0, 0); }
-  html.js .g3-live.in .g3-tag, html.js .g3-live.in .g3-route { opacity: 1; transform: none; }
-  html.js .g3-live.in .g3-route { transition-delay: .12s; }
+  html.js .g3-ln > span { transition: transform .7s var(--e-settle); }
+  html.js .g3-lead:not(.in) .g3-ln > span { transform: translate3d(0, 110%, 0); }
+  html.js .g3-lead .g3-h .g3-ln > span { transition-delay: 80ms; }
 }
+/* the caption: "n / step" over one line; plain words, no plate. Over Ferrari's film it is white and 500 (DS: reading text
+   over moving footage). */
+.g3-cap { display: grid; row-gap: var(--s-4); align-content: start; }
+.g3-cn { color: #fff; }
+.g3-ct { font: 500 var(--t-text)/1.4 var(--font-text); color: #fff; max-width: 70ch; }
+
+/* ---------------------------------------------------------------- the live stage (>= 992 px, motion allowed; ch3.js)
+   One CSS-sticky stage. The script maps the scroll to transforms, clip-path and opacity only. The stage fades out under
+   the header's foot line, the line tied to the screen through --st (the stage's own top on screen). The mask is that
+   rule, not atmosphere: while the desktop header sits at the top of the page, --hb is above the screen and it is off. */
+.g3-run { display: none; position: relative; height: calc(100svh + 330vh); }
+.g3.g3-live .g3-run { display: block; }
+/* black after the stage, so the caption (0.88 on the way out) has faded before the end sea is within --s-7 of it */
+.g3.g3-live { padding-bottom: var(--s-9); }
+.g3.g3-live .g3-flat { display: none; }
+.g3-st { position: sticky; top: 0; height: 100svh; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--hb, 94px) - var(--st, 0px)), #000 calc(var(--hb, 94px) - var(--st, 0px) + var(--s-5)));
+          mask-image: linear-gradient(to bottom, transparent calc(var(--hb, 94px) - var(--st, 0px)), #000 calc(var(--hb, 94px) - var(--st, 0px) + var(--s-5))); }
+.g3-ghost, .g3-fr { position: absolute; left: calc((100% - var(--FW)) / 2); top: var(--T); width: var(--FW); height: var(--FH); }
+.g3-ghost { visibility: hidden; pointer-events: none; }
+/* the client's screen: never full bleed. It rises with the page and fills from its foot as it comes in (--r), dims and
+   drifts back while the photo lifts out of it (--dim, --fs), falls away as the film opens (--fy, --fo) */
+.g3-fr { border-radius: var(--ex-r); overflow: hidden; background: #181818; isolation: isolate;
+  opacity: var(--fo, 1); transform: translate3d(0, var(--fy, 0px), 0) scale(var(--fs, 1));
+  clip-path: inset(calc((1 - var(--r, 1)) * 100%) 0 0 0 round var(--ex-r)); }
+.g3-fr::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); pointer-events: none; }
+.g3-scr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.g3-a { opacity: var(--sa, 1); } .g3-b { opacity: var(--sb, 0); }
+.g3-dim { position: absolute; inset: 0; z-index: 2; background: #000; opacity: var(--dim, 0); }
+/* the carry-over: one window (clip-path, in stage px) through which the card photo, then Ferrari's film, is seen. The
+   photo and the film are scaled whole (transform from their natural size); nothing is ever cut out of them. */
+.g3-car { position: absolute; inset: 0; z-index: 2; clip-path: var(--clip, inset(50% 50% 50% 50%)); pointer-events: none; }
+.g3-photo, .g3-film { position: absolute; left: 0; top: 0; display: block; max-width: none; transform-origin: 0 0; }
+/* the hand-overs are one hard vertical edge (--pc / --vc, in each element's own px), never two pictures half-seen */
+.g3-photo { width: 924px; height: 924px; opacity: var(--po, 0); clip-path: var(--pc, none); }
+.g3-film { width: 1920px; height: 1080px; opacity: var(--vo, 0); clip-path: var(--vc, none); background: #000; }
+.g3-fa .g3-car { pointer-events: auto; cursor: pointer; }
+/* the phone: the same form on the phone, over the dimmed home page at the frame's lower left, never over the drawer and
+   clear of the capture's range label above it; it stands on the frame's foot line (the bezel art's own transparent foot
+   cancels its 1.5 % overhang, so the box's foot is the visible foot) */
+.g3-st .g3-ph { --phh: calc(var(--FH) * .74); --phw: calc(var(--phh) * 71.6 / 147.6);
+  position: absolute; z-index: 3; width: var(--phw); left: calc((100% - var(--FW)) / 2 + var(--FW) * .07);
+  top: calc(var(--T) + var(--FH) - var(--phh));
+  opacity: var(--pho, 0); transform: translate3d(0, var(--py, 75svh), 0); transform-origin: 50% 100%; }
+.g3-st .g3-ph.landed { animation: g3-rock .52s var(--e-settle); }
+@keyframes g3-rock { 0% { rotate: .6deg; } 45% { rotate: -.15deg; } 100% { rotate: 0deg; } }
+.g3-dv { position: relative; width: 100%; aspect-ratio: 71.6 / 147.6; container-type: inline-size; }
+.g3-dvs { position: absolute; inset: 3.9cqw; clip-path: inset(0 round 13cqw); background: #000; overflow: hidden; }
+.g3-dvs img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.g3-dv::after { content: ""; position: absolute; inset: -1.5cqw; background: url(media/case/ferrari-of-puerto-rico/kit/dev-phone.webp) center / 100% 100% no-repeat; pointer-events: none; }
+/* the captions sit under the frame on its left edge; they swap in time (never half-risen at a stop) */
+.g3-caps { position: absolute; z-index: 4; left: calc((100% - var(--FW)) / 2); top: calc(var(--T) + var(--FH) + var(--s-5)); width: var(--FW);
+  display: grid; opacity: var(--co, 1); transform: translate3d(0, var(--cy, 0px), 0); pointer-events: none; }
+.g3-caps .g3-cap { grid-area: 1 / 1; opacity: 0; transform: translate3d(0, var(--s-3), 0); transition: opacity .3s ease, transform .7s var(--e-settle); }
+.g3-caps .g3-cap.on { opacity: 1; transform: none; transition-delay: .12s; }
+/* the film's Pause / Play (P5): a click on the film, or this button; on the caption's line at the frame's right edge, so it
+   never meets the caption */
+.g3-pp { position: absolute; z-index: 5; right: calc((100% - var(--FW)) / 2); top: calc(var(--T) + var(--FH) + var(--s-5)); min-width: 44px; min-height: 44px; padding: 0 var(--s-4);
+  border: 0; border-radius: 4px; background: rgba(24, 24, 24, .72); color: #fff; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text);
+  opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s .24s; cursor: pointer; transform: translate3d(0, var(--cy, 0px), 0); }
+.g3-fa .g3-pp { visibility: visible; transition: opacity .24s ease; }
+.g3-fa.pp-show .g3-pp, .g3-fa.pp-held .g3-pp, .g3-fa .g3-pp:focus-visible { opacity: 1; }
+@media (hover: hover) { .g3-fa:has(.g3-car:hover) .g3-pp, .g3-fa .g3-pp:hover { opacity: 1; } }
+.g3-pp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- the three steps in sequence (no script, reduced motion,
+   below 992 px): card screen, Ferrari's film full bleed at the frame's height (a click plays it), the form with the phone
+   at its lower left. On the phone (< 768): three windows, 4:5, that stack under the header. */
+.g3-flat { list-style: none; margin: 0; padding: 0 0 var(--s-10); display: grid; row-gap: var(--s-9); }
+.g3-wb { width: var(--FW); margin-inline: auto; display: grid; row-gap: var(--s-5); }
+.g3-win { position: relative; aspect-ratio: 16 / 9; border-radius: var(--ex-r); overflow: hidden; background: #181818; container-type: inline-size; }
+.g3-win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); pointer-events: none; }
+.g3-win > img, .g3-win video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.g3-win > .g3-m { display: none; }
+.g3-s2 .g3-wb { width: 100%; }
+.g3-s2 .g3-win { aspect-ratio: auto; height: var(--FH); border-radius: 0; background: #000; }
+.g3-s2 .g3-win::after { content: none; }
+.g3-s2 .g3-win video { object-position: 50% 60%; }
+.g3-s2 .g3-cap { width: var(--FW); margin-inline: auto; }
+.g3-phs { position: absolute; z-index: 1; left: 7cqw; bottom: 0; width: 20.2cqw; }
+/* below 992 px the header is fixed and has no plate: the chapter fades out under its foot line (--mt, set by ch3.js) */
+@media (max-width: 991px) {
+  html.js .g3 { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + var(--s-4)));
+                        mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 calc(var(--mt, -100px) + var(--s-4))); }
+}
+/* the phone (to 600 px; from 601 the 16:9 sequence above, which fits the screen): three windows of one width, the car
+   at about the same height in each; the form window is taller so the drawer reads from its photo to the first field */
+@media (max-width: 600px) {
+  .g3-lead { width: auto; margin-inline: var(--ex-pad); padding-block: var(--s-8) var(--s-6); }
+  .g3-flat { row-gap: var(--s-8); padding-bottom: var(--s-8); }
+  .g3-wb, .g3-s2 .g3-wb { width: auto; margin-inline: var(--ex-pad); row-gap: var(--s-4); }
+  .g3-win, .g3-s2 .g3-win { aspect-ratio: 2 / 3; height: auto; border-radius: var(--ex-r); background: #181818; }
+  .g3-s3 .g3-win { aspect-ratio: 780 / 1250; }
+  .g3-s2 .g3-win::after { content: ""; }
+  .g3-s2 .g3-win video { object-position: 50% 50%; }
+  .g3-s2 .g3-cap { width: auto; }
+  .g3-ct { min-height: 2.8em; }
+  .g3-win > .g3-d, .g3-win > .g3-phs { display: none; }
+  .g3-win > .g3-m { display: block; }
+  /* the mobile carry-over: all three hold under the header line in one stack; each next one slides over the last after
+     its run (the runs are the next window's top margin, the last one's is the list's foot), and they leave together */
+  @media (prefers-reduced-motion: no-preference) {
+    .g3-flat { row-gap: 0; }
+    .g3-flat::after { content: ""; display: block; height: 60svh; }   /* the last window's run: content, not padding (a sticky box only travels inside its container's content box) */
+    .g3-s { position: sticky; top: calc(var(--ex-hdr) + var(--s-5)); background: #000; padding-bottom: var(--s-5); }
+    .g3-s2 { margin-top: 60svh; } .g3-s3 { margin-top: 80svh; }
+  }
+}
+
+/* =========================================================================== G 04-08: THE FINISH, rounds 2 + 3 (PLAN-finish-2.md R1-R12, R3.1-R3.6)
+   One held stage the height of the screen, cut by the wheel (fin.js). Each chapter (.fc) is a layer of stacked stills; a
+   state shows one still per slot (.on), and a change is a straight cut. No transitions on any picture.
+   ONE FRAME: every chapter lays out in the same box (.fb): --F wide, centred, from --bt to the foot line --bb.
+   Stage mode = html.gfin-on (set by fin.js: script, motion allowed). Otherwise each chapter is one screen in flow showing
+   its decisive still (.fk), the same composition, no cuts. */
+.gfin { position: relative; background: #000; color: #fff;
+  --F: min(100vw - 2 * var(--ex-pad), var(--ex-max)); --bx: calc((100vw - var(--F)) / 2);
+  --cw: calc((var(--F) - 11 * var(--ex-gap)) / 12);
+  --SH: 100svh; --bt: var(--s-8); --bb: var(--s-8); --FH: calc(var(--SH) - var(--bt) - var(--bb)); }
+@media (max-width: 991px) { .gfin { --SH: calc(100svh - var(--ex-hdr)); --bt: var(--s-5); --bb: var(--s-6); } }
+
+/* the stage */
+.gfin-st { position: relative; }
+.fc { position: relative; height: var(--SH); min-height: 520px; overflow: hidden; background: #000; color: #fff;
+  --tx: #fff; --tx-2: rgba(255, 255, 255, .8); --tx-3: rgba(255, 255, 255, .62); --hl: rgba(255, 255, 255, .16); }
+.fc4, .fc8, .gfin-after { background: #fff; color: var(--ex-ink); --tx: var(--ex-ink); --tx-2: #4d4d4d; --tx-3: #595959; --hl: rgba(24, 24, 24, .16); }
+html.gfin-on .gfin-run { height: calc(var(--run, 0px) + var(--SH)); }
+html.gfin-on .gfin-st { position: sticky; top: 0; height: var(--SH); overflow: hidden; }
+@media (max-width: 991px) { html.gfin-on .gfin-st { top: var(--ex-hdr); } }
+html.gfin-on .fc { position: absolute; inset: 0; height: auto; min-height: 0; visibility: hidden; }
+html.gfin-on .fc.on { visibility: visible; }
+
+/* slots: stacked pictures, one shown. Flow mode shows the decisive still; stage mode shows the state's (.on). */
+.slot { position: relative; }
+.slot > img, .slot > picture, .slot > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* opacity, never visibility, so a hidden chapter (.fc, visibility) hides everything in it */
+.slot > :not(.fk) { opacity: 0; }
+html.gfin-on .slot > .fk { opacity: 0; }
+html.gfin-on .slot > .on { opacity: 1; }
+.fcap .slot > b { display: none; font-weight: inherit; }
+.fcap .slot > b.fk { display: inline; }
+html.gfin-on .fcap .slot > b.fk { display: none; }
+html.gfin-on .fcap .slot > b.on { display: inline; }
+
+/* the box */
+.fb { position: absolute; left: var(--bx); width: var(--F); top: var(--bt); bottom: var(--bb); container-type: size; }
+
+/* words: label + H2 (+ a line). In stage mode they slide in from their column's side on the chapter's cut (--wd: the gear) */
+.fw { display: grid; row-gap: var(--s-4); align-content: start; }
+.fw-lab, .fw-cr, .fcap { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-3); }
+.fw-h { font: 500 clamp(28px, 2.4vw, 44px)/1.08 var(--ex-fer); color: var(--tx); text-wrap: balance; max-width: 22ch; }
+html[data-v2]:not([data-v3]):not(#ds) body .fw-h { letter-spacing: -.02em !important; }
+.fw-tx { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-2); max-width: 46ch; }
+/* the slide never takes a word past the screen's edge or under a clip: a short travel and a fade, like the opening's */
+.fl { display: block; }
+.fl > span { display: block; }
+.fw { --tr: min(48px, var(--ex-pad) - var(--s-2)); }
+html.gfin-on .fw:not(.in) .fl > span { opacity: 0; transform: translate3d(calc(var(--tr) * var(--dir, -1)), 0, 0); }
+html.gfin-on .fw.in .fl > span { transition: transform var(--wd, .5s) var(--e-launch), opacity var(--wd, .5s) var(--e-launch); }
+html.gfin-on .fw.in .fw-h .fl > span { transition-delay: calc(var(--wd, .5s) * .1); }
+html.gfin-on .fw.in :is(.fw-tx, .fw-cr) .fl > span { transition-delay: calc(var(--wd, .5s) * .2); }
+.fcap b { color: var(--tx); }
+
+/* ---------- 04 OWNERS: a bare phone screen, top and foot on the box lines, its left edge at the centre + s6 */
+.f4-w { position: absolute; left: 0; bottom: 0; width: calc(5 * var(--cw) + 4 * var(--ex-gap)); }
+.f4-c { position: absolute; inset: 0; }
+.f4-s { position: absolute; top: 0; left: calc(50% + var(--s-6)); height: 100%; aspect-ratio: 780 / 1688;
+  border-radius: 6cqh; overflow: hidden; outline: 1px solid #8c8c8c; outline-offset: 0; background: #fff; }
+/* #8c8c8c on #fff = 3.36:1 (R3.5: the screen's edge is a UI boundary, at least 3:1) */
+
+/* ---------- 05 CORSO PILOTA: Ferrari's photographs in one 4:5 window on the right, on both box lines; the words and the
+   circuit's four figures one block on the foot line at the left */
+.f5-fr { display: contents; }
+.fc5 { --ww: min(7 * var(--cw) + 6 * var(--ex-gap), var(--FH) * .8); }
+.fc5 .fb { display: grid; grid-template-columns: minmax(0, 1fr) var(--ww); grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--cw) + 2 * var(--ex-gap)); row-gap: var(--s-7); }
+/* (round 2 sized the window with 80cqh in this template: on .fb itself cqh is the ancestor's, i.e. the screen, so it ran wide) */
+.f5-w { grid-column: 1; grid-row: 2; }
+.f5-wn { grid-column: 2; grid-row: 1 / 4; align-self: start; aspect-ratio: 4 / 5; border-radius: var(--ex-r); overflow: hidden; background: #111; }
+.f5-fig { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; column-gap: var(--s-7); row-gap: var(--s-4);
+  padding-top: var(--s-4); border-top: 1px solid var(--hl); }
+.f5-fig > div { display: grid; row-gap: var(--s-1); }
+.f5-fig dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-3); }
+.f5-fig dd { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx); }
+
+/* ---------- 06 THE GRID: track on the left from the screen's edge to the end of column 5, the page in columns 6-12 */
+.f6-t { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--bx) + 4 * var(--cw) + 3 * var(--ex-gap)); background: #111; }
+.f6-r { position: absolute; top: 0; bottom: 0; right: 0; width: calc(8 * var(--cw) + 7 * var(--ex-gap));
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.f6-pc { position: relative; container-type: size; margin-top: var(--s-7); }
+.f6-p { position: absolute; right: 0; bottom: 0; height: min(100cqh, 100cqw / 1.6); aspect-ratio: 16 / 10;
+  border-radius: var(--ex-r); overflow: hidden; box-shadow: 0 0 0 1px var(--hl); background: #111; }
+.f6-p > img { object-position: 50% 0; }
+.f6-c { margin-top: var(--s-7); display: grid; row-gap: var(--s-4); }
+/* wide screens: the page takes nine columns so it fills the column's height (at 1920 eight left 176 px empty) */
+@media (min-width: 1600px) { .f6-t { width: calc(var(--bx) + 3 * var(--cw) + 2 * var(--ex-gap)); } .f6-r { width: calc(9 * var(--cw) + 8 * var(--ex-gap)); } }
+.f6-c > p { margin: 0; }
+.fcap-cr { color: var(--tx-3); }
+.f6-mc, .f6-mt { display: none; }
+
+/* ---------- 07 XX PROGRAMME (R3.1): full bleed, the whole stage, every picture cut so its car is whole (16:10-ish bakes on the
+   desktop, 9:16 on the phone). No scrim and no glow: the frames were chosen so the words' corners stay dark (>= 4.5:1).
+   The label and H2 stand lower left on the box's foot line from the chapter's first cut; the credit small, lower right. */
+.f7-b { position: absolute; inset: 0; overflow: hidden; background: #000; cursor: pointer; }
+.f7-i { position: absolute; inset: 0; }
+.f7-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.f7-b.vp .f7-v { opacity: 1; }
+/* the words' floor: the build stills and the stop carry white lines and kerbs at the foot, so the foot of the picture is
+   darkened under the words (measured at p5 over 1024-1920); it lifts when the chase starts and the words leave */
+.f7-b::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .62) 0, rgba(0, 0, 0, .56) 32%, rgba(0, 0, 0, .2) 48%, rgba(0, 0, 0, 0) 62%);
+  transition: opacity .6s var(--e-settle); }
+.fc7.chase .f7-b::after { opacity: 0; }
+.f7-pp { position: absolute; left: var(--s-4); top: var(--s-4); z-index: 2; padding: var(--s-2) var(--s-3); border: 0; border-radius: 4px;
+  background: rgba(24, 24, 24, .72); color: #fff; font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text);
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.f7-pp:focus-visible { clip-path: none; width: auto; height: auto; outline: 2px solid #fff; outline-offset: 2px; }
+.f7-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.f7-w { position: absolute; left: var(--bx); bottom: var(--bb); width: calc(8 * var(--cw) + 7 * var(--ex-gap)); }
+.f7-w .fw-h { max-width: none; }
+.f7-c { position: absolute; right: var(--bx); bottom: var(--bb); text-align: right; }
+.fc7 .fw-lab, .fc7 .fw-cr { color: #fff; }
+html.gfin-on .fc7.chase .fw.in .fl > span { opacity: 0; transform: translate3d(0, calc(-1 * var(--tr)), 0);
+  transition: transform .45s var(--e-launch), opacity .3s var(--e-launch); transition-delay: 0s; }
+
+/* ---------- 08 ONE CALENDAR: the site's calendar on the case's white, one sheet; a hairline at its sides only */
+/* the sheet 7 columns (less a block's worth), the words the rest, a block (48) from the sheet: the venue's name holds one line */
+.fc8 { --c8: min(7 * var(--cw) + 6 * var(--ex-gap) - (var(--s-7) - var(--ex-gap)), 120cqh); }
+.f8-w { position: absolute; left: 0; bottom: 0; right: calc(var(--c8) + var(--s-7)); }
+.fc8 .fw-h .nw { display: block; }   /* "Two weeks at" / "The Thermal Club." */
+.h8-s { display: none; }
+@media (max-width: 369px) { .h8-l { display: none; } .h8-s { display: inline; } }
+.f8-cc { position: absolute; top: 0; right: 0; bottom: 0; width: var(--c8);
+  border-inline: 1px solid var(--hl); }
+.f8-c { position: absolute; inset: 0; }
+.f8-c img, .f8-c > picture > img { object-fit: contain; object-position: 50% 0; }   /* the sheet whole at every width: no baked line cut at an edge */
+.f8-ft { display: grid; row-gap: var(--s-4); }
+/* the buyer's pointer (03's ring): 44 px, ink on the white sheet; it travels to the row each state is about */
+.f8-ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; z-index: 2; pointer-events: none;
+  border: 2px solid var(--ex-ink); background: rgba(24, 24, 24, .1); transition: transform .6s var(--e-settle); }
+html:not(.gfin-on) .f8-ring { display: none; }
+.f8-w .f8-ft { margin-top: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--hl); }
+.gfin-after { padding: var(--s-7) var(--ex-pad) var(--s-9); }
+.gfin-after:not(:has(.f8-ft)) { display: none; }
+.gfin-after .f8-ft { width: min(100%, var(--ex-max)); margin-inline: auto; }
+.nw { white-space: nowrap; }
+
+/* ---------- below 992 px: words at the top of the box, one picture under them, the foot under it */
+@media (max-width: 991px) {
+  .fc .fb { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--s-7); }
+  .fc4 .fb, .fc8 .fb { grid-template-rows: auto minmax(0, 1fr); }
+  /* without the stage each chapter is a screen in flow under the fixed header */
+  html:not(.gfin-on) .fc { height: 100svh; }
+  html:not(.gfin-on) .fc .fb { top: calc(var(--ex-hdr) + var(--bt)); }
+  .fc .fb > * { position: relative; inset: auto; width: auto; grid-column: 1; }
+  .fw { grid-row: 1; }
+  .fw-h { font-size: 28px; }
+  /* 04: the screen centred, 78% of the width or what the height allows */
+  .f4-c { grid-row: 2; container-type: size; }
+  .f4-s { left: 50%; transform: translateX(-50%); height: min(100cqh, 78cqw * 1688 / 780); }
+  /* 05: the 4:5 window centred under the words; the figures 2 x 2 under it */
+  .f5-fr { display: block; grid-row: 2; container-type: size; }
+  .f5-wn { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, 100cqw * 1.25); aspect-ratio: 4 / 5; }
+  .fc5 .fb { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 0; }
+  .f5-w { grid-row: 1; }
+  .f5-fig { grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-4); }
+  /* 06: one 9:16 frame under the words, its name under it */
+  .f6-t, .f6-pc, .f6-c { display: none; }
+  .f6-r { display: contents; }
+  .f6-mc { display: block; grid-row: 2; container-type: size; }
+  .f6-m { position: absolute; top: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, 100cqw * 16 / 9); aspect-ratio: 9 / 16;
+    border-radius: var(--ex-r); overflow: hidden; background: #111; }
+  .f6-m > .f6-mp { object-position: 50% 0; }
+  .f6-mt { display: block; grid-row: 3; }
+  .f6-w { --dir: -1; }
+  /* 07: full screen under the header; the words lower left, the credit on the foot line under them */
+  .f7-w { left: var(--ex-pad); right: var(--ex-pad); width: auto; bottom: calc(var(--bb) + 2 * 17.5px + var(--s-7)); }   /* the credit takes up to two lines; the words stand a block (48) above it */
+  .f7-c { right: var(--ex-pad); left: var(--ex-pad); }
+  /* 08: the site's phone calendar full width, white continuous */
+  .f8-cc { grid-row: 2; container-type: size; border: 0; }
+  .f8-c { inset: 0 calc(-1 * var(--ex-pad)) 0; }
+  .f8-c img, .f8-c > picture > img { object-fit: contain; }
+  .gfin-after { padding-top: var(--s-6); }
+}
+/* R3.5: a short phone (360 x 640) gets its own composition: 04's screen as tall as two lines of words leave (73% of the stage),
+   05 the window and the 2 x 2 figures (the drawing goes below 400 px wide) */
+@media (max-width: 991px) and (max-height: 700px) {
+  .fc4 .fw-tx { display: none; } .fc5 .f5-fig { display: none; } .fc5 .fb { grid-template-rows: auto minmax(0, 1fr); }   /* short phones: the window takes the facts' room */
+  .f4-s { height: min(100cqh, 78cqw * 1688 / 780); }   /* 73% of the stage at 360 x 640: the capture at 0.50 of its pixels (70% gave 0.46) */
+}
+/* below 992 px the header is fixed and has no plate: the finish (and 02) fade out under its foot line (--mt, fin.js) */
+@media (max-width: 991px) {
+  /* a hard edge on the line (a fade under it read as a grey band over the white chapters) */
+  html.js .gfin, html.js .g2 { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 var(--mt, -100px));
+                                       mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 var(--mt, -100px)); }
+}
+/* the case's films show no Play / Pause label anywhere (AAN has no pause buttons): the plate stays for the keyboard only */
+.ex .ex-pp, .ex .pp-show > .ex-pp, .ex .pp-held > .ex-pp { opacity: 0 !important; }
+@media (hover: hover) { .ex [role="button"]:hover > .ex-pp { opacity: 0 !important; } }
+.ex [role="button"]:focus-visible > .ex-pp { opacity: 1 !important; }
+/* below 400 px the drawing is gone: the window shows in flow too (reduced motion, no script) */
+/* the phone's stop: the picture sits on its foot, so the FXX-K Evo's nose stays above the words on short screens */
+@media (max-width: 600px) { .f7-i > .fk { object-position: 50% 100%; } }
+.f7-c .fw-cr { text-wrap: balance; }
+.f8-ft .fw-cr, .f8-ft .fw-tx { max-width: 65ch; }
+/* 07 on the phone: the lines span the column, so they rise into place instead of sliding (no word outside the box lines) */
+@media (max-width: 991px) { html.gfin-on .fc7 .fw:not(.in) .fl > span { transform: translate3d(0, var(--tr), 0); } }
