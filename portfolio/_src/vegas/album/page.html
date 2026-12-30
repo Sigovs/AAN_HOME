@@ -8,8 +8,8 @@
 <!-- CASE PAGE, Vegas Auto Gallery, "the album" (2026-12-29; Alex chose the Lamborghini Miami view with its motion for Vegas,
      after The Gallery scored 2/10; the opening is a presentation of its own, not Lambo's). Built by portfolio/_src/vegas/album/build.py from this file. A caption, a large picture,
      repeat. Between the screens stand the dealer's own cars, shot in front of its striped wall under its shield, beside the
-     screen that shows them; the night is the dealer's own film and its lit showroom. The peak: 03, the wall, the dealer's cars
-     side by side along its wall, walked past with the scroll. -->
+     screen that shows them; the night is the dealer's own film and its lit showroom. 03: seven cars from the live stock with
+     their prices, set unevenly down the page and walked past with the normal scroll. -->
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/uploads/fbrfg/favicon-32x32.png">
 <link rel="stylesheet" href="../fonts-new/fonts.css?v=1">
 <script src="../fx/arrive.js?v=1"></script>
@@ -72,15 +72,17 @@
     </div>
   </section>
 
-  <!-- 03 THE WALL, ink: THE PEAK. The dealer's cars side by side along its own wall; the scroll walks past them. -->
-  <section class="va-sec va-wall-sec" data-ground="ink" aria-labelledby="e03">
+  <!-- 03 IN STOCK, ink (rebuilt 2026-12-30; the sideways wall strip was 0.5/10, "used Honda dealer"). Seven cars from the
+       live stock, the dearest first, title and price exactly as the site prints them (ledger:
+       _src/vegas/album/prices-2026-12-30.json). Each photograph is cut to the car itself, in its own proportion (the lead 21:9,
+       the others 4:5, 3:2, 1:1), so the dealer's wall and shield drop away; the cards are set unevenly down the page, big to
+       small, the cheaper card tucked under the corner of the dearer one, two of them turned a little. The price is the type
+       signature. Each card opens its own page on the site. -->
+  <section class="va-sec va-stock-sec" data-ground="ink" aria-labelledby="e03">
     <div class="va-W">
-      <header class="va-say"><h2 class="va-lb" id="e03">03 / The wall</h2><p class="va-text">The dealer photographs its cars in front of its own wall, under its shield.</p></header>
-    </div>
-    <div class="va-wall" data-wall>
-      <div class="va-wall-st">
-        <ul class="va-strip" role="list">{{WALL}}</ul>
-      </div>
+      <header class="va-say"><h2 class="va-lb" id="e03">03 / In stock</h2><p class="va-text">Seven cars. $699,800 to $924,999.</p></header>
+      <ol class="va-stock" role="list">{{STOCK}}</ol>
+      <p class="va-stock-note">Prices as listed on 30 December 2026.</p>
     </div>
   </section>
 
@@ -149,14 +151,15 @@
     </div>
   </section>
 
-  <!-- 09 GOLDEN KNIGHTS, ink: the home page's last band, a still at W -->
+  <!-- 09 GOLDEN KNIGHTS, ink2: the home's last band recorded on the live site, its own reveal playing
+       (the players come in from the sides, the shield drops), on into the footer's numbers and hours. Was a still: 0.5/10. -->
   <section class="va-sec" data-ground="ink2" aria-labelledby="e09">
     <div class="va-W">
       <header class="va-say"><h2 class="va-lb" id="e09">09 / Golden Knights</h2><p class="va-text">The home ends on its partner: the Vegas Golden Knights.</p></header>
-      <figure class="va-still">
-        <picture><source media="(max-width: 767.98px)" srcset="{{M}}/m-gk.webp?v={{V:m-gk.webp}}" width="684" height="460">
-        <img src="{{M}}/d-gk.webp?v={{V:d-gk.webp}}" width="2784" height="690" loading="lazy" decoding="async" alt="The home page band: official luxury car partner of the Vegas Golden Knights"></picture>
-      </figure>
+      <div class="va-pair">
+        {{REC:gk:the home page's Golden Knights band and footer}}
+        {{PH:m-gk:the home page's Golden Knights band and footer:va-only-d}}
+      </div>
     </div>
   </section>
 

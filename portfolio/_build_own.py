@@ -92,7 +92,7 @@ TEXT = {
     'vegas-auto-gallery': 'Curated exotic, luxury and collector vehicles in Las Vegas: buying, selling and consigning, service, vehicle sourcing and a VIP experience.',
     'zt-automotive': 'The luxury and exotic house of ZT Automotive: one portal for McLaren, Rolls-Royce, Ferrari, Koenigsegg and Czinger, with showrooms in Charlotte and Minneapolis.',
 }
-STATUS = {'czinger-miami': 'Handed to developers', 'dupont-registry-select': 'Client approved', 'ferrari-purosangue-agt': 'Classiche client approved',
+STATUS = {'czinger-miami': 'Live', 'dupont-registry-select': 'Client approved', 'ferrari-purosangue-agt': 'Classiche client approved',
           'gunther-werks-miami': 'Approved direction', 'karma-of-fuquay': 'Client approved', 'pagani-of-miami': 'Handed to developers',
           'prestige-marine': 'Client approved', 'tarmac-motors': 'Client approved', 'vegas-auto-gallery': 'In preview', 'zt-automotive': 'In client review'}
 FIX = {('dupont-registry-select', 'Location'): 'Southern California · Naples · Miami',
@@ -121,7 +121,7 @@ if r:
                   ['Screens', '%02d' % len(r['shots'])], ['In portfolio since', r['year']], ['Status', 'Design preview']],
         'pal': r['pal'], 'palsrc': 'sampled'}
 
-if 'czinger-miami' in E: E['czinger-miami']['films'] = [{"src": "media/case/czinger-miami/film-b", "label": "Film"}, {"label": "Phone, tablet, phone", "word": "Czinger", "bg": "media/case/czinger-miami/stage-bg-placeholder.webp", "devices": [{"src": "media/case/czinger-miami/home-phone", "kind": "phone", "label": "home page on a phone", "at": "left:0;bottom:-6%;--z:80px;--bob:6s;--ph:0s;z-index:2"}, {"src": "media/case/czinger-miami/home-tablet-l", "kind": "tabletl", "label": "home page on a tablet", "at": "left:10%;top:4%;--z:0px;--bob:7.2s;--ph:-3s;z-index:1"}, {"src": "media/case/czinger-miami/spyder-phone", "kind": "phone", "label": "21C Spyder page on a phone", "at": "right:0;top:18%;--z:150px;--bob:6s;--ph:-6s;z-index:3"}]}, {"src": "media/case/czinger-miami/spyder-scroll", "label": "Scroll, 21C Spyder page"}]   # film B (two directors) + a plain scroll of the Spyder page (Alex, 2026-12-17)
+# Czinger's panel films (film B, the device scene, the Spyder scroll) retired 2026-12-30: the case has its own page (czinger-miami.html)
 
 # hand-made entries with no featured/<slug>/entry.json (Lamborghini Miami, 2026-12-29) are kept from the current own.json
 if os.path.exists('own.json'):

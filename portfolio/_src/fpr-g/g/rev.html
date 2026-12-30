@@ -1,0 +1,175 @@
+  <!-- 03-07: THE SHOT AND THE REVERSE SHOT (art director's plan _src/fpr-g/PLAN-03-08.md, 2026-12-30; One buyer's path and the
+       gear stage are gone). Each chapter shows a picture Ferrari made, alone and full screen, then cuts to the page AAN built on
+       that same picture, whole and working. The page scrolls normally from here to the footer: nothing is written from the
+       scroll position. Films play by themselves on screen (time, not scroll), words enter once (IntersectionObserver), the one
+       held frame is 06's CSS sticky. Phones are real phone screens: status bar on top, browser bar at the foot, the recording
+       (390 x 715) only between them, so no page pixel is under a rounded corner. Recordings: tools/rec2/ (clips.mjs). -->
+  <svg class="gp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="gp-sb" viewBox="0 0 390 47">
+      <text x="54" y="31" text-anchor="middle" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Archivo, sans-serif" font-weight="600" font-size="16" fill="currentColor">9:41</text>
+      <g fill="currentColor"><rect x="290" y="27" width="3.2" height="4.4" rx="1"/><rect x="295" y="24.6" width="3.2" height="6.8" rx="1"/><rect x="300" y="22.2" width="3.2" height="9.2" rx="1"/><rect x="305" y="19.8" width="3.2" height="11.6" rx="1"/></g>
+      <path fill="currentColor" d="M322.5 20.2c3.3 0 6.3 1.3 8.5 3.4l1.4-1.5c-2.6-2.5-6.1-4-9.9-4s-7.3 1.5-9.9 4l1.4 1.5c2.2-2.1 5.2-3.4 8.5-3.4zm0 4.1c2.2 0 4.1.8 5.6 2.2l1.4-1.5c-1.9-1.7-4.3-2.8-7-2.8s-5.1 1.1-7 2.8l1.4 1.5c1.5-1.4 3.4-2.2 5.6-2.2zm0 4.1c1 0 2 .4 2.7 1.1l-2.7 2.9-2.7-2.9c.7-.7 1.7-1.1 2.7-1.1z"/>
+      <rect x="340.5" y="20.5" width="24" height="11.4" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+      <rect x="342.6" y="22.6" width="19.8" height="7.2" rx="2" fill="currentColor"/>
+      <path d="M366.2 24.4v3.8c.8-.3 1.4-1 1.4-1.9s-.6-1.6-1.4-1.9z" fill="currentColor" fill-opacity=".45"/>
+    </symbol>
+    <symbol id="gp-bb" viewBox="0 0 390 82">
+      <path d="M26 18l-7 8 7 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 18l7 8-7 8" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="76" y="8" width="298" height="36" rx="12" fill="currentColor" fill-opacity=".12"/>
+      <path d="M137.6 24.4v-2.2a3.4 3.4 0 016.8 0v2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="135.8" y="24.2" width="10.4" height="7.8" rx="1.6" fill="currentColor"/>
+      <text x="153" y="31" text-anchor="start" textLength="150" lengthAdjust="spacingAndGlyphs" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Archivo, sans-serif" font-weight="400" font-size="15" fill="currentColor">ferraripuertorico.com</text>
+      <rect x="128" y="70" width="134" height="5" rx="2.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- 03 SHOT: Ferrari's 12Cilindri film, full bleed, plays by itself on screen. Re-cut 2026-12-30 from the film's own frames
+       140-250 only (the orbit and the dive, after the projected 12Cilindri logotype has gone), slowed 2x with motion
+       interpolation, 12-frame dissolve at the seam, 8.6 s: no lettering is ever animated. The phone takes the same file. -->
+  <section class="gsh gsh-12c" aria-label="Ferrari's film of the 12Cilindri">
+    <div class="gsh-pic">
+      <video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/g-12c.webp?v=3" data-v="media/case/ferrari-of-puerto-rico/kit/g-12c.mp4?v=3" width="1920" height="1080" aria-label="The 12Cilindri, Ferrari's film"></video>
+    </div>
+    <div class="ex-w gsh-in"><p class="gsh-cr">12Cilindri. Film: Ferrari&nbsp;S.p.A.</p></div>
+  </section>
+
+  <!-- 03 REVERSE, a spread: label and title on the left, the line on the right on the title's foot, the screen under them -->
+  <section class="grv grv-ink grv-3" aria-labelledby="g3-h">
+    <div class="ex-w grv-in">
+      <div class="grv-w">
+        <div class="grv-hd"><p class="grv-lb gw">03 / The 2026 range</p>
+        <h2 class="grv-h gw" id="g3-h">Ten models, one row.</h2></div>
+        <p class="grv-tx gw">Each card names the car and offers a test drive.</p>
+      </div>
+      <div class="gs gs-d">
+        <video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-range-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-range-2.mp4?v=1" width="1920" height="1200" aria-label="The 2026 range on the Ferrari of Puerto Rico home page: the 12Cilindri, then the ten models one page at a time with the site&#39;s arrows"></video>
+      </div>
+      <div class="gp-one gs-m">
+        <div class="gp" style="--sb:#181818;--bb:#181818;--bbc:#fff">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-range-phone-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-range-phone-2.mp4?v=1" width="780" height="1430" aria-label="The 2026 range on the phone, one model at a time"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SHOT: Ferrari's photograph on the Ferrari Approved page -->
+  <section class="gsh gsh-appr" aria-label="Ferrari Approved, Ferrari's photograph">
+    <div class="gsh-pic"><img src="media/case/ferrari-of-puerto-rico/kit/g-sh-approved.webp?v=1" width="1920" height="1080" alt="A red Ferrari 488 Pista with white stripes at speed on a motorway" loading="lazy" decoding="async"></div>
+    <div class="ex-w gsh-in"><p class="gsh-cr">Ferrari Approved. Photograph: Ferrari&nbsp;S.p.A.</p></div>
+  </section>
+
+  <!-- 04 REVERSE: the SRP screen first; under it the words on the left and one car's page on the phone at the right, both on
+       the phone's foot line -->
+  <section class="grv grv-white grv-4" data-tone="light" aria-labelledby="g4-h">
+    <div class="ex-w grv-in">
+      <div class="gs gs-d">
+        <video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-srp-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-srp-2.mp4?v=1" width="1920" height="1200" aria-label="The Ferrari Approved page, then the pre-owned inventory sorted by price"></video>
+      </div>
+      <div class="gp-one gs-m">
+        <div class="gp" style="--sb:#181818;--bb:#f2f2f2;--bbc:#181818">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-srp-phone-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-srp-phone-2.mp4?v=1" width="780" height="1430" aria-label="The Ferrari Approved page, then the pre-owned inventory on the phone"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+      </div>
+      <div class="grv-pair">
+        <div class="grv-w">
+          <p class="grv-lb gw">04 / Ferrari Approved</p>
+          <h2 class="grv-h gw" id="g4-h">Every car, its own page.</h2>
+          <p class="grv-tx gw">Nine cars, read from the dealer's stock in October 2026, each on its own page with its specification and an enquiry.</p>
+        </div>
+        <div class="gp-one gp-vdp">
+          <div class="gp" style="--sb:#181818;--bb:#181818;--bbc:#fff">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-vdp-phone-2.webp?v=2" data-v="media/case/ferrari-of-puerto-rico/kit/rec-vdp-phone-2.mp4?v=2" width="780" height="1430" aria-label="The 2024 Ferrari Roma&#39;s page on the phone: the car, the price with Inquire and Schedule test drive, the overview"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 SHOT: Ferrari's photograph from the 296 Smart Guide, the Hybrid Recharge Guide's hero -->
+  <section class="gsh gsh-hy" aria-label="Hybrid recharge, Ferrari's photograph">
+    <div class="gsh-pic"><img src="media/case/ferrari-of-puerto-rico/kit/g-sh-hybrid.webp?v=1" width="1920" height="1120" alt="A hand opening the charging flap of a green Ferrari, the yellow cable plugged in" loading="lazy" decoding="async"></div>
+    <div class="ex-w gsh-in"><p class="gsh-cr">Recharge, from Ferrari's 296 Smart Guide. Photograph: Ferrari&nbsp;S.p.A.</p></div>
+  </section>
+
+  <!-- 05 REVERSE: the words on the left on the phones' top line, the two phones at the right -->
+  <section class="grv grv-ink grv-5" aria-labelledby="g5-h">
+    <div class="ex-w grv-in">
+      <div class="grv-w">
+        <p class="grv-lb gw">05 / Owners</p>
+        <h2 class="grv-h gw" id="g5-h">After the keys.</h2>
+        <p class="grv-tx gw">The Hybrid Recharge Guide and Ferrari's seven Smart Guides, on the dealer's own pages.</p>
+      </div>
+      <div class="gp-two">
+        <div class="gp" style="--sb:#181818;--bb:#181818;--bbc:#fff">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-hybrid-phone-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-hybrid-phone-2.mp4?v=1" width="780" height="1430" aria-label="The Hybrid Recharge Guide on the phone: its hero, then the eManettino&#39;s four modes"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+        <div class="gp" style="--sb:#181818;--bb:#181818;--bbc:#fff">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" data-lag="600" poster="media/case/ferrari-of-puerto-rico/kit/rec-manuals-phone-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-manuals-phone-2.mp4?v=1" width="780" height="1430" aria-label="Owner&#39;s Manuals on the phone: Ferrari&#39;s Smart Guides, one model family after another"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 THE PEAK. Ferrari's XX footage held full screen (CSS sticky, the browser's own scroll), letterboxed in its own scope
+       shape; it starts from its first frame when the hold reaches the top and holds one screen alone. Then the Event
+       Schedule's own hero photograph (the F2002, Ferrari's) passes up over it while the held film dims under it (a CSS
+       view timeline on the photo; no script). The credit sits inside the film's own box, clear of its edge. -->
+  <section class="gpk" aria-label="Ferrari's XX Programme film">
+    <div class="gpk-run">
+      <span class="gpk-mark" aria-hidden="true"></span>
+      <div class="gpk-st">
+        <div class="gpk-f">
+          <video class="gv gpk-v" muted loop playsinline preload="none" data-peak data-poster-rm="media/case/ferrari-of-puerto-rico/kit/g7x-stop.webp?v=1" data-poster-rm-m="media/case/ferrari-of-puerto-rico/kit/g-pk-stop-s.webp?v=1" poster="media/case/ferrari-of-puerto-rico/kit/g7z-chase.webp?v=1" data-poster-m="media/case/ferrari-of-puerto-rico/kit/g7z-chase-s.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/g7z-chase.mp4?v=1" data-v-m="media/case/ferrari-of-puerto-rico/kit/g7z-chase-s.mp4?v=1" width="1456" height="820" aria-label="FXX-K and FXX-K Evo on track, Ferrari's XX Programme film"></video>
+          <div class="ex-w gsh-in"><p class="gsh-cr">XX Programme. Film: Ferrari&nbsp;S.p.A.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="gsh gsh-ev gsh-over" aria-label="The Event Schedule's photograph, Ferrari's">
+    <div class="gsh-pic"><img src="media/case/ferrari-of-puerto-rico/kit/g-sh-events.webp?v=1" width="2560" height="1707" alt="Rubens Barrichello's Ferrari F2002 on track at a Ferrari Corse Clienti event at Portimão" loading="lazy" decoding="async"></div>
+    <div class="ex-w gsh-in"><p class="gsh-cr">F2002, Corse Clienti, Portimão. Photograph: Ferrari&nbsp;S.p.A.</p></div>
+  </section>
+
+  <!-- 06 REVERSE: no title (the recording says it); the screen, then the label and one line on its foot as its caption -->
+  <section class="grv grv-white grv-6" data-tone="light" aria-label="06 / Racing: the Event Schedule">
+    <div class="ex-w grv-in">
+      <div class="gs gs-d">
+        <video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-schedule-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-schedule-2.mp4?v=1" width="1920" height="1200" aria-label="The Event Schedule: its hero, the 2027 calendar filtered to the XX Programme, then the interest form with the programme and the event filled in"></video>
+      </div>
+      <div class="gp-one gs-m">
+        <div class="gp" style="--sb:#181818;--bb:#f2f2f2;--bbc:#181818">
+          <svg class="gp-sb" aria-hidden="true"><use href="#gp-sb"/></svg>
+          <div class="gp-pg"><video class="gv" muted loop playsinline preload="none" poster="media/case/ferrari-of-puerto-rico/kit/rec-schedule-phone-2.webp?v=1" data-v="media/case/ferrari-of-puerto-rico/kit/rec-schedule-phone-2.mp4?v=1" width="780" height="1430" aria-label="The Event Schedule on the phone, to the filled interest form"></video></div>
+          <svg class="gp-bb" aria-hidden="true"><use href="#gp-bb"/></svg>
+        </div>
+      </div>
+      <div class="grv-w">
+        <p class="grv-lb gw">06 / Racing</p>
+        <p class="grv-tx gw">Corso Pilota, Ferrari Challenge, Club Competizioni GT and the XX Programme; each date opens the form.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CLOSE: one line, the credits, then the sea -->
+  <section class="gcl" aria-label="Credits">
+    <div class="ex-w gcl-in">
+      <p class="gcl-ln gw">40 pages in the build, from the 2026 range to the 2027 calendar.</p>
+      <dl class="gcl-cr gw">
+        <div><dt>Films and photographs</dt><dd>Ferrari S.p.A.: the Luce configurator film, the 12Cilindri film, the XX Programme film and the Amalfi film; the Ferrari Approved, Smart Guide and Corse Clienti photographs.</dd></div>
+        <div><dt>Calendar</dt><dd>The site's 2027 calendar as recorded in December 2026; Ferrari's dates may change.</dd></div>
+        <div><dt>Screens</dt><dd>Recordings of AAN's build of the Ferrari of Puerto Rico website, December 2026, with the dealer's photographs and Ferrari's images as the site uses them.</dd></div>
+        <div><dt>Design and development</dt><dd>All Auto Network</dd></div>
+      </dl>
+    </div>
+  </section>

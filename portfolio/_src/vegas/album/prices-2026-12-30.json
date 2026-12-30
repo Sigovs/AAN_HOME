@@ -1,0 +1,15 @@
+{
+  "source": "https://www.vegasautogallery.com/used-inventory/ and each vehicle page, read with Playwright (Chromium, 1440x900) on 2026-12-30",
+  "rule": "Title exactly as the inventory card prints it; price exactly as the card and the vehicle page print it (both checked, they match). Photo = the vehicle page's main photograph, cropped 1848x1040 at x 36, y 0 (above the caption plate the site prints into the photo).",
+  "cars": [
+    { "title": "1993 Jaguar XJ220", "price": "$924,999", "stock": "C220752", "vdp": "https://www.vegasautogallery.com/used-vehicle-1993-jaguar-xj220-c-6798/", "photo": "media/case/vegas-auto-gallery/cars/c03-*.webp" },
+    { "title": "2016 Lamborghini Aventador LP750-4 SuperVeloce", "price": "$894,999", "stock": "STKA04270", "vdp": "https://www.vegasautogallery.com/used-vehicle-2016-lamborghini-aventador-lp750-4-superveloce-c-6801/", "photo": "media/case/vegas-auto-gallery/cars/c05-*.webp" },
+    { "title": "2009 Ferrari F430 Scuderia", "price": "$749,800", "stock": "V166313", "vdp": "https://www.vegasautogallery.com/used-vehicle-2009-ferrari-f430-scuderia-c-6883/", "photo": "media/case/vegas-auto-gallery/cars/c07-*.webp (captured 2026-12-30 from the vehicle page main photo, which is 1536x1024 with a different plate position: cropped 1440x810 at x 0, y 0, the 1848 file upscaled 1.28x)" },
+    { "title": "2025 Ferrari SF90 Spider Base", "price": "$739,800", "stock": "V317144", "vdp": "https://www.vegasautogallery.com/used-vehicle-2025-ferrari-sf90-spider-base-c-6934/", "photo": "media/case/vegas-auto-gallery/cars/c08-*.webp" },
+    { "title": "2025 Lamborghini Revuelto Base", "price": "$724,788", "stock": "VA02682", "vdp": "https://www.vegasautogallery.com/used-vehicle-2025-lamborghini-revuelto-base-c-6893/", "photo": "media/case/vegas-auto-gallery/cars/c09-*.webp" },
+    { "title": "2022 McLaren 765LT Base", "price": "$709,999", "stock": "V765018", "vdp": "https://www.vegasautogallery.com/used-vehicle-2022-mclaren-765lt-base-c-6580/", "photo": "media/case/vegas-auto-gallery/cars/c11-*.webp" },
+    { "title": "2019 Porsche 911 GT2 RS", "price": "$699,800", "stock": "155169A", "vdp": "https://www.vegasautogallery.com/used-vehicle-2019-porsche-911-gt2-rs-c-6702/", "photo": "media/case/vegas-auto-gallery/cars/c12-*.webp" }
+  ],
+  "photos_verified": "c03, c05, c08, c09, c11, c12 matched by eye and by pixel offset against today's main photos (same shots).",
+  "left_out": "2018 Mercedes-Benz G 65 AMG, 2020 Ferrari 488 Pista Base, 2020 Ford GT (already shown in 01 and 02), 2023 Ferrari 812 GTS Base (04), 2026 Rolls-Royce Cullinan Base (studio turntable photo, not the dealer's wall), 2019 Ferrari 488 Pista Base (Sold)."
+}

@@ -1,0 +1,154 @@
+/* =========================================================================== G 03-07: THE SHOT AND THE REVERSE SHOT
+   (PLAN-03-08.md). A SHOT is Ferrari's picture, full bleed, one screen, in flow, with only its credit; a REVERSE SHOT is the
+   dealer's page built on that picture, on the chapter's ground (ink / white, hard edges). Normal scrolling: nothing here is
+   driven by the scroll position; the only held frame is 06's CSS sticky.
+   ONE FRAME: every reverse shot is one block, as wide as its screen (--W: the content width, or less where the screen's
+   height has to fit one screen under the header, --FH), centred; words and screen share its left and right lines. */
+.gp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.gsh, .grv, .gpk, .gcl { --FH: calc(100svh - var(--ex-hdr) - 2 * var(--s-6));
+  --C: min(100vw - 2 * var(--ex-pad), var(--ex-max)); }
+/* the shared header mask (e/script.js, below 992 px) never touches these columns: nothing here is written from the scroll */
+.ex .ex-w:is(.gsh-in, .grv-in, .gcl-in) { -webkit-mask-image: none; mask-image: none; }
+
+/* ---------- the shot: Ferrari's picture, full bleed, its credit lower left on the page column, 24 px above the foot */
+.gsh { position: relative; height: max(100svh, 560px); background: #000; overflow: hidden; }
+.gsh-pic, .gsh-pic picture { position: absolute; inset: 0; display: block; }
+.gsh-pic :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gsh-12c .gsh-pic video { object-position: 50% 60%; }
+.gsh-ev .gsh-pic img { object-position: 50% 22%; }   /* ultra-wide: the F2002's helmet stays below the header line */
+.gsh-in { position: absolute; left: 0; right: 0; bottom: var(--s-5); pointer-events: none; }
+.gsh-cr { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: #fff; max-width: 60ch; width: fit-content; }
+/* Approved only: the grey motorway under the credit measured 3.4-3.6:1 for white and 3.5-3.6:1 for ink at every width and
+   every position the photo's crop allows, so this one credit sits on the case's plate (.ex-pp language); the other four
+   credits stand bare on their pictures (measured 6.6-21:1). */
+.gsh-appr .gsh-cr { padding: var(--s-1) var(--s-2); border-radius: 4px; background: rgba(24, 24, 24, .72); }
+
+/* ---------- the reverse shot: the words on the page column, each chapter composed its own way */
+.grv { position: relative; padding-block: var(--s-9); }
+.grv-ink { background: var(--ex-ink); color: #fff; }
+.grv-white { background: #fff; color: var(--ex-ink); }
+.grv-in { display: grid; row-gap: var(--s-7); }
+.grv-w, .grv-hd { display: grid; row-gap: var(--s-4); justify-items: start; align-content: start; }
+.grv-lb { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: var(--tx-3); }
+.grv-h { font: 500 clamp(28px, 2.4vw, 44px)/1.08 var(--ex-fer); color: var(--tx); text-wrap: balance; }
+html[data-v2]:not([data-v3]):not(#ds) body .grv-h { letter-spacing: -.02em !important; }
+.grv-tx { font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: var(--tx-2); max-width: 52ch; text-wrap: pretty; }
+
+/* the desktop screen: 16:10, the recording whole, a hairline; capped by the screen's height, centred, so its two edges are
+   one declared line inside the column */
+.gs { position: relative; width: min(100%, var(--FH) * 1.6); justify-self: center; aspect-ratio: 16 / 10; border-radius: var(--ex-r); overflow: hidden; background: var(--pic); isolation: isolate; }
+.gs::after, .gp::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hair-f); pointer-events: none; z-index: 2; }
+.grv-ink { --hair-f: var(--line-frame, rgba(255, 255, 255, .4)); }
+.grv-white { --hair-f: rgba(24, 24, 24, .12); }
+.gs video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- a real phone screen (§11): 390 x 844; status bar 47, the page 715, the browser bar 82; the corner radius
+   (47/390 of the width) equals the status bar's height, so no page pixel is ever under a rounded corner. --sb is the colour
+   of the recording's own top row (measured #181818 on every phone clip). */
+.gp { --ph: min(var(--FH), (var(--C) - var(--s-8)) / 2 * 844 / 390); position: relative; height: var(--ph); aspect-ratio: 390 / 844; width: auto; display: grid;
+  grid-template-rows: calc(47 / 844 * 100%) calc(715 / 844 * 100%) 1fr; border-radius: calc(var(--ph) * 47 / 844); overflow: hidden;
+  background: var(--bb, #181818); isolation: isolate; }
+.gp-sb { display: block; width: 100%; height: 100%; background: var(--sb, #181818); color: var(--sbc, #fff); }
+.gp-pg { position: relative; overflow: hidden; background: var(--sb, #181818); }
+.gp-pg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gp-bb { display: block; width: 100%; height: 100%; background: var(--bb, #181818); color: var(--bbc, #fff); }
+.gp-one { display: flex; justify-content: center; }
+.gp-one.gs-m { display: none; }
+.gp-two { display: flex; justify-content: center; column-gap: var(--s-8); }
+
+/* 03, a spread: label + title on the left, the line on the right standing on the title's foot; the screen under them */
+.grv-3 .grv-w { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); align-items: end; justify-items: stretch; }
+.grv-3 .grv-tx { justify-self: end; max-width: 40ch; }
+/* 04: the screen first; under it the words on the left and the car's page on the phone at the right, one foot line */
+.grv-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-8); align-items: end; }
+.grv-pair .gp-one { justify-content: flex-end; }
+/* 05: the words on the left on the phones' top line, the two phones at the right */
+@media (min-width: 1200px) {
+  .grv-5 .grv-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-8); align-items: start; }
+  .grv-5 .gp-two { justify-content: flex-end; }
+}
+/* 06: no title; the screen, then the label and the line under it as its caption */
+.grv-6 .grv-in { row-gap: var(--s-6); }
+.grv-5 { padding-bottom: var(--s-10); }
+
+/* ---------- 06 the peak: the film held one screen alone (sticky), letterboxed on ink in its own shape; then the next picture
+   passes up over it while the held film dims (a CSS view timeline on that picture, so the two tracks never meet as two
+   equal pieces). Run 300svh: hold alone 100svh, the photograph rides over it 100svh, then both leave together. */
+*:has(> .gpk) { timeline-scope: --g6-over; }
+.gpk { position: relative; background: #000; }
+.gpk-run { position: relative; height: 300svh; }
+.gpk-mark { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+.gpk-st { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; }
+/* the film keeps a black band of at least 64 px above and below it (cropping a few per cent of its height on short screens),
+   and its credit sits in the lower band, 24 px under the film's edge: white on black, never over a frame of the film */
+.gpk-f { position: relative; width: 100%; height: min(100vw * 820 / 1456, 100svh - 2 * var(--s-8)); }
+.gpk-v { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.gpk-f .gsh-in { top: calc(100% + var(--s-5)); bottom: auto; }
+.gpk-st::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.gsh-over { margin-top: -100svh; z-index: 2; view-timeline: --g6-over block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gpk-st::after { animation: g6-dim linear both; animation-timeline: --g6-over; animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes g6-dim { from { opacity: 0; } to { opacity: .8; } }
+
+/* ---------- 07 the close */
+.gcl { background: var(--ex-ink); color: #fff; padding-block: var(--s-9) var(--s-10); }
+.gcl-in { display: grid; row-gap: var(--s-7); }
+.gcl-ln { font: 400 clamp(24px, 2vw, 34px)/1.25 var(--ex-fer); color: #fff; max-width: 34ch; text-wrap: balance; }
+.gcl-cr { display: grid; row-gap: var(--s-5); border-top: 1px solid var(--line-rule, rgba(255, 255, 255, .16)); padding-top: var(--s-6); max-width: 72ch; }
+.gcl-cr div { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr); column-gap: var(--s-6); }
+.gcl-cr dt { font: var(--t-label-w) var(--t-label)/var(--t-label-lh) var(--font-text); color: rgba(255, 255, 255, .62); }
+.gcl-cr dd { margin: 0; font: 400 var(--t-text)/var(--t-text-lh) var(--font-text); color: rgba(255, 255, 255, .8); }
+
+/* films and recordings are buttons (click pauses, P5); the plate stays for the keyboard only */
+.gv-box { cursor: pointer; }
+.gv-box:focus-visible { outline: 2px solid var(--ex-red); outline-offset: 4px; }
+
+/* ---------- the words enter once, 600 ms, settling 16 px down into place inside their own box. The last line settles
+   first and the label last, so a gap between two lines only ever opens while they move, and the gap to the screen below
+   starts at 64 and closes to 48: nothing ever comes nearer than at rest (measured first, middle and last frame). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.rm) .gw { opacity: 0; transform: translate3d(0, -16px, 0); transition: opacity .6s var(--e-settle), transform .6s var(--e-settle); }
+  html.js:not(.rm) .in .gw, html.js:not(.rm) .gw.in { opacity: 1; transform: none; }
+  html.js:not(.rm) .in .gw:nth-last-child(2) { transition-delay: .08s; }
+  html.js:not(.rm) .in .gw:nth-last-child(3) { transition-delay: .16s; }
+  /* 06's caption stands under its screen: it rises 16 px from below instead, the label first, so its gap to the screen only
+     ever opens while it moves */
+  @media (min-width: 768px) {
+    html.js:not(.rm) .grv-6 .gw { transform: translate3d(0, 16px, 0); }
+    html.js:not(.rm) .grv-6 .in .gw { transform: none; transition-delay: 0s; }
+    html.js:not(.rm) .grv-6 .in .gw + .gw { transition-delay: .08s; }
+  }
+}
+
+/* ---------- 768-1023: the desktop composition at the content width */
+@media (max-width: 1023px) { .gcl-cr div { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); } }
+
+/* ---------- the phone (below 768): every desktop screen becomes its phone recording on a real phone screen, 78% of the
+   column, centred, words first. The shots are cut at the photograph's own resolution (a box no taller than half the
+   source's pixels, so a 2x screen never upscales): 12C 540, Approved 540, Recharge 560, the F2002 400 (the whole car). */
+@media (max-width: 767px) {
+  .gs-d { display: none; }
+  .gp-one.gs-m { display: flex; }
+  .gp, .gp-two .gp { --ph: calc((100vw - 2 * var(--ex-pad)) * .78 * 844 / 390); }
+  .gp-two { flex-direction: column; align-items: center; row-gap: var(--s-8); }
+  .grv-3 .grv-w { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  .grv-3 .grv-tx { justify-self: start; }
+  .grv-pair { display: contents; }
+  .grv-4 .grv-w { order: -1; }
+  .grv-4 .gp-vdp { order: 2; margin-top: calc(var(--s-8) - var(--s-7)); justify-content: center; }
+  .grv-6 .grv-w { order: -1; }
+  .grv-6 .grv-in { row-gap: var(--s-7); }
+  .gsh-12c, .gsh-appr { height: 540px; }
+  .gsh-hy { height: 560px; }
+  .gsh-ev { height: 400px; }
+  .gsh-12c .gsh-pic video { object-position: 50% 50%; }
+  .gsh-ev .gsh-pic img { object-position: 44% 50%; }
+  .gsh-hy .gsh-pic img { object-position: 58% 50%; }
+  .gsh-appr .gsh-pic img { object-position: 66% 50%; }
+  .gpk-run { height: 250svh; }
+  .gpk-f { height: min(100vw * 1280 / 720, 100svh - 2 * var(--s-8)); }
+  .gsh-over { margin-top: -50svh; }   /* 250svh run: the film alone 100svh, then the photograph rides over it */
+}

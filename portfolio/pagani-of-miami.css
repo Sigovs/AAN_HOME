@@ -42,13 +42,11 @@ body.pg-body { background: var(--pg-ink); color: #fff; overflow-x: clip; }
 }
 
 /* our header stays fixed and on top at every scroll position (below 992 the shared chrome already fixes it; Prestige Marine's rule) */
-.pg-body .mast { position: fixed; }
+.pg-body .mast { position: absolute; }
 
 /* nothing crosses our header: each section is cut cleanly at the header's line, in its own box (--st: its top on screen), so the
    header stands on plain ink like an opaque plate; a hard edge, no visible gradient (Alex on FPR: no gradient on the header) */
-html.js .pg-sec { --hl: calc(var(--hdr) - var(--st, 0px));
-  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
-  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+/* header mask removed (Alex, 2026-12-30: no solid header on portfolio pages); the header scrolls away with the page */
 
 /* Lenis (fx/mobile-chrome.js builds it) */
 html.lenis, html.lenis body { height: auto; }

@@ -141,7 +141,7 @@
   measure(); req();
 
   // ---------- the phone header has no plate: each column's mask starts at the header's foot line (CSS: --mt, below 992 px)
-  var mast = $('.mast'), mcols = $$('.ex .ex-w, .ex-end .ex-w'), mraf = 0;
+  var mast = $('.mast'), mcols = $$('.ex .ex-w, .ex-end .ex-w').filter(function (c) { return !c.matches('.gsh-in, .grv-in, .gcl-in'); }), mraf = 0;   // G 03-07's columns (.gsh-in, .grv-in, .gcl-in) are never written from the scroll
   function masks() { mraf = 0; if (!mq.matches) return; var h2 = mast ? $('.mast-row', mast).getBoundingClientRect().bottom : 64;
     mcols.forEach(function (c) { var r = c.getBoundingClientRect(), v = (r.top < h2 + 24 && r.bottom > 0) ? (h2 - r.top) + 'px' : '-100px'; if (c.__mt !== v) { c.__mt = v; c.style.setProperty('--mt', v); } }); }
   addEventListener('scroll', function () { if (!mraf) mraf = requestAnimationFrame(masks); }, { passive: true }); addEventListener('resize', masks); masks();

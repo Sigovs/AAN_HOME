@@ -10,7 +10,7 @@ rd = lambda p: open(p, encoding='utf8').read()
 hero_css = rd(G + 'hero.css').replace(
   '  .gx-poster { object-fit: none; object-position: 50% 50%; width: 100%; }',
   '  .gx-poster { inset: auto; left: -17.5%; top: 50%; width: 135%; height: auto; transform: translateY(-50%); }')
-css = rd(E + 'e.css') + '\n' + hero_css + '\n' + rd(G + 'home.css') + '\n' + rd(G + 'ch3.css') + ''.join('\n' + rd(G + n) for n in ('fin.css',))
+css = rd(E + 'e.css') + '\n' + hero_css + '\n' + rd(G + 'home.css') + ''.join('\n' + rd(G + n) for n in ('rev.css', 'keep.css'))
 CV = hashlib.md5(css.encode('utf8')).hexdigest()[:8]
 
 head = rd(E + 'head.html')
@@ -22,7 +22,7 @@ head = head.replace('ferrari-of-puerto-rico-d.css?v=13', 'ferrari-of-puerto-rico
 head = head.replace('<body class="pf-body rs-body">', '<body class="pf-body ex-body">')
 script = rd(E + 'script.js')
 tail = '<script src="../fx/mobile-chrome.js'
-script = script.replace(tail, rd(G + 'hero.js') + rd(G + 'home.js') + rd(G + 'ch3.js') + rd(G + 'fin.js') + tail, 1)
+script = script.replace(tail, rd(G + 'hero.js') + rd(G + 'home.js') + rd(G + 'rev.js') + rd(G + 'keep.js') + tail, 1)
 import re
 main = re.sub(r'  <!-- @include ([^>]*?) \(build_g.py\) -->', lambda m: '\n'.join(rd(G + n).rstrip('\n') for n in m.group(1).split()), rd(G + 'main.html'))
 html = head + rd(E + 'header.html') + '\n' + main + '\n' + rd(E + 'footer.html') + '\n\n' + script

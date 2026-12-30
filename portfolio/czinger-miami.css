@@ -1,0 +1,204 @@
+/* Czinger Miami, case page, "Under the skin" (2026-12-30; plan: portfolio/_src/czinger/PLAN.md).
+   Skin first, then what is under it: the site's hero photograph over its x-ray, the bench over its redrawn outlines, the
+   turntable over its 36 frames. Grounds alternate the client's own: ink #0A0A0A and bench grey #CED0D1 (never white: the film melts only into ink).
+   ONE FRAME: every caption, recording, phone and the close stand on the same two lines (--W). Full bleed only for the hero
+   photograph, the turntable's studio and the Miami film. Square corners, hairline frames, no shadow, no glow, no tracking. */
+
+:root {
+  --cz-ink: #0A0A0A; --cz-grey: #CED0D1; --cz-gold: #F2CB8E; --cz-white: #fff;
+  --hdr: 64px;
+  --W: calc(100% - 2 * var(--s-5));
+  --pad: var(--s-8);
+  --gap: var(--s-5);
+  --on-l: rgba(0, 0, 0, .62);          /* quiet words on the grey and the white (4.9:1 on #CED0D1, 5.9:1 on #FFF) */
+}
+@media (min-width: 768px) { :root { --W: min(100% - 2 * max(64px, 8vw), (100svh - var(--hdr) - 2 * var(--s-7)) * 1.6, 1600px); --pad: var(--s-9); --gap: var(--s-6); } }
+@media (min-width: 992px) { :root { --hdr: 94px; } }
+
+html:has(.cz), html .cz-body { height: auto !important; overflow: visible !important; }
+html:has(.cz) { background: var(--cz-ink); scroll-padding-top: var(--hdr); }
+body.cz-body { background: var(--cz-ink); color: #fff; overflow-x: clip; }
+.cz { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
+.cz :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
+.cz :where(ul, ol) { list-style: none; }
+.cz-body .mast { position: fixed; }
+
+/* Lenis (fx/mobile-chrome.js builds it) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- grounds ---------- */
+.cz-sec { position: relative; padding-block: var(--pad); }
+[data-ground="ink"] { background: var(--cz-ink); color: #fff; }
+[data-ground="light"] { background: var(--cz-grey); color: #000; }
+[data-ground="white"] { background: var(--cz-white); color: #000; }
+.cz-W { width: var(--W); margin-inline: auto; container-type: inline-size; }
+
+/* ---------- type: label Archivo 14/500 muted, sentence case; the chapter's one line 28/36 at 1440 (phone 20/28) ---------- */
+.cz { --cz-tx: clamp(22px, 1.95vw, 32px); --cz-tx-lh: 1.2857; }
+@media (max-width: 767.98px) { .cz { --cz-tx: 20px; --cz-tx-lh: 1.4; } }
+.cz-lb { font: var(--t-label-w) var(--t-label)/1.43 var(--font-text); color: var(--tx-muted); font-variant-numeric: tabular-nums; text-transform: none; letter-spacing: 0; }
+:is([data-ground="light"], [data-ground="white"]) .cz-lb { color: var(--on-l); }
+.cz-tx { font: 400 var(--cz-tx)/var(--cz-tx-lh) var(--font-text); color: #fff; max-width: 24em; letter-spacing: 0; text-wrap: pretty; }
+:is([data-ground="light"], [data-ground="white"]) .cz-tx { color: #000; }
+.cz-say { display: grid; row-gap: var(--s-4); }
+.cz-say + * { margin-top: var(--s-7); }
+
+/* ---------- recordings: a hairline frame, radius 0; the site's own header is the top of each ---------- */
+.cz-rec { position: relative; aspect-ratio: 16 / 10; background: #0b0b0b; }
+.cz-rec video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.cz-rec::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); pointer-events: none; }
+:is([data-ground="light"], [data-ground="white"]) .cz-rec::after { border-color: rgba(0, 0, 0, .16); }
+
+/* ---------- a real phone: the Blender body (screen 1066 x 2303 at 67, 67 in 1200 x 2437); a status bar above the page ---------- */
+.cz-ph { position: relative; aspect-ratio: 1200 / 2437; container-type: inline-size; }
+.cz-ph-body { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.cz-ph-scr { position: absolute; left: 5.583%; top: 2.749%; width: 88.833%; height: 94.502%; z-index: 1; overflow: hidden;
+  border-radius: 11.4cqi; clip-path: inset(0 round 11.4cqi); background: #000; display: flex; flex-direction: column; }
+.cz-ph-sb { position: relative; flex: none; height: 10.4cqi; display: flex; align-items: center; justify-content: space-between;
+  padding: 1cqi 7.2cqi 0 9cqi; color: #fff; background: #000; font: 600 4.2cqi/1 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+.cz-ph-sb svg { width: 15cqi; height: 3.4cqi; fill: currentColor; }
+.cz-ph-isl { position: absolute; left: 50%; top: 2.4cqi; width: 26cqi; height: 7cqi; margin-left: -13cqi; border-radius: 3.5cqi; background: #000; box-shadow: 0 0 0 1px #151515; }
+.cz-ph-scr video { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; cursor: pointer; }
+
+/* ---------- 01 home: the recording on 8 of 12 columns, the phone on its foot line, its top lower than the frame's ---------- */
+.cz-duo { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gap); align-items: end; }
+.cz-duo > .cz-ph { justify-self: end; width: calc((100cqi - var(--gap)) * 8 / 12 * 10 / 16 * .86 * 1200 / 2437); }
+@media (max-width: 767.98px) {
+  .cz-duo { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  .cz-duo > .cz-ph { justify-self: center; width: min(62%, 240px); }
+}
+
+/* ---------- 02 the bench: the recording at full frame width, the site's outlines under its foot ---------- */
+/* 02 the bench: the words in the left column (label on the frame's top line, the sentence on its foot line), the recording on 9 */
+.cz-bench { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); align-items: stretch; }
+.cz-say--side { align-content: space-between; }
+.cz-say--side + * { margin-top: 0; }
+.cz-say--side .cz-tx { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.33; }
+@media (max-width: 991.98px) { .cz-bench { grid-template-columns: minmax(0, 1fr); } .cz-say--side + * { margin-top: var(--s-7); } .cz-say--side .cz-tx { font-size: var(--cz-tx); line-height: var(--cz-tx-lh); } }
+
+/* ---------- 03 the 360, the peak: the studio's own grey, full bleed, pinned; scroll + drag turn it ---------- */
+.cz-spin { position: relative; height: 400svh; background: var(--cz-grey); color: #000; }
+.cz-spin-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: var(--cz-grey); }
+.cz-spin-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; }
+.cz-spin-cv:active { cursor: grabbing; }
+.cz-spin-cv:focus-visible { box-shadow: inset 0 0 0 2px #000; }
+.cz-spin-still { display: none; }
+.cz-spin-top { position: absolute; left: 0; right: 0; top: calc(var(--hdr) + var(--s-6)); margin-inline: auto; z-index: 1; pointer-events: none; }
+.cz-spin-foot { position: absolute; left: 0; right: 0; bottom: var(--s-7); margin-inline: auto; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-6); }
+.cz-spin-l { display: grid; row-gap: var(--s-4); }
+.cz-spin-tag { font: 400 var(--cz-tx)/var(--cz-tx-lh) var(--font-text); color: #000; min-height: calc(var(--cz-tx) * var(--cz-tx-lh)); }
+.cz-spin-names { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.cz-spin-names button { font: 500 var(--t-label)/1 var(--font-text); color: var(--on-l); background: none; border: 1px solid transparent;
+  padding: var(--s-3) var(--s-4); cursor: pointer; white-space: nowrap; transition: color .3s ease, border-color .3s ease; }
+.cz-spin-names button[aria-pressed="true"] { color: #000; border-color: rgba(0, 0, 0, .5); }
+.cz-spin-names button:hover { color: #000; }
+.cz-spin-names button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.cz-spin-r { display: flex; align-items: baseline; gap: var(--s-5); font: 500 var(--t-label)/1.43 var(--font-text); color: var(--on-l); white-space: nowrap; }
+.cz-spin-n { font-variant-numeric: tabular-nums; color: #000; min-width: 5ch; text-align: right; }
+@media (max-width: 767.98px) {
+  .cz-spin { height: 340svh; }
+  .cz-spin-foot { bottom: var(--s-6); flex-direction: column; align-items: stretch; gap: var(--s-4); }
+  .cz-spin-r { justify-content: space-between; }
+  .cz-spin-names button { padding: var(--s-3); }
+}
+
+/* ---------- 05 the Miami film, full bleed; its words on its foot over a soft scrim, then one long melt into 06's ink ---------- */
+.cz-film { position: relative; background: #000; }
+.cz-film-box { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+/* the film also comes out of 04's ink at its top, by the same long eased gradient: no edge between the two */
+.cz-film::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.97) 8%, rgba(10, 10, 10, 0.9) 16%, rgba(10, 10, 10, 0.78) 25%, rgba(10, 10, 10, 0.62) 34%, rgba(10, 10, 10, 0.45) 43%, rgba(10, 10, 10, 0.29) 52%, rgba(10, 10, 10, 0.16) 61%, rgba(10, 10, 10, 0.07) 70%, rgba(10, 10, 10, 0.02) 78%, rgba(10, 10, 10, 0) 86%); }
+.cz-film-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cz-film-box::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .58) 30%, rgba(0, 0, 0, 0)); }
+.cz-film-box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.97) 8%, rgba(10, 10, 10, 0.9) 16%, rgba(10, 10, 10, 0.78) 25%, rgba(10, 10, 10, 0.62) 34%, rgba(10, 10, 10, 0.45) 43%, rgba(10, 10, 10, 0.29) 52%, rgba(10, 10, 10, 0.16) 61%, rgba(10, 10, 10, 0.07) 70%, rgba(10, 10, 10, 0.02) 78%, rgba(10, 10, 10, 0) 86%); }
+.cz-film-say { position: absolute; left: 0; right: 0; bottom: calc(14% + var(--s-6)); margin-inline: auto; z-index: 3; display: grid; row-gap: var(--s-4); }
+.cz-film-say .cz-lb { color: var(--tx-read); }
+.cz-after-film { padding-top: var(--s-7); }
+
+/* ---------- 06 model pages: the three pages large, hung uneven (left, right, left) on 9 of 12 columns ---------- */
+.cz-three { display: grid; row-gap: var(--s-8); }
+.cz-three > .cz-rec { width: calc((100cqi - 11 * var(--gap)) * 9 / 12 + 8 * var(--gap)); }
+.cz-three > .cz-rec:nth-child(2) { justify-self: end; }
+@media (max-width: 767.98px) { .cz-three { row-gap: var(--s-6); } .cz-three > .cz-rec { width: 100%; } }
+
+/* ---------- 07 three phones, same scale, one top and foot line ---------- */
+.cz-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); justify-items: center; }
+.cz-phones .cz-ph { width: min(100%, (100svh - var(--hdr) - 2 * var(--s-7)) * 1200 / 2437, 320px); }
+@media (max-width: 767.98px) { .cz-phones { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); } .cz-phones .cz-ph { width: min(72%, 300px); } }
+
+/* ---------- 08 kit and close ---------- */
+.cz-kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: end; }
+.cz-faces { display: flex; gap: var(--s-8); }
+.cz-face { display: grid; row-gap: var(--s-4); }
+.cz-aa { font-size: clamp(80px, 8.4vw, 144px); line-height: 1; color: #fff; }
+.cz-face--sans .cz-aa { font-family: 'Instrument Sans', var(--font-text); font-weight: 500; letter-spacing: -.02em; }
+.cz-face--mono .cz-aa { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; }
+.cz-fn { font: 500 var(--t-label)/1.43 var(--font-text); color: var(--tx-muted); }
+.cz-pal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: clamp(180px, 16vw, 260px); border: 1px solid var(--line-rule); }
+.cz-pal li { background: var(--c); display: flex; flex-direction: column; justify-content: flex-end; row-gap: var(--s-1); padding: var(--s-4); color: #fff;
+  font: 500 var(--t-label)/1.43 var(--font-text); font-variant-numeric: tabular-nums; }
+.cz-pal li.is-l { color: #000; }
+.cz-pal li span { white-space: nowrap; }
+@media (max-width: 1199.98px) { .cz-pal { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(96px, 1fr); height: auto; } }
+.cz-pal li span:last-child { opacity: .72; }
+.cz-facts { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5) var(--gap); padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.cz-facts dt { font: var(--t-label-w) var(--t-label)/1.43 var(--font-text); color: var(--tx-muted); }
+.cz-facts dd { margin-top: var(--s-3); font: 500 var(--t-label)/1.43 var(--font-text); color: #fff; }
+.cz-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-frame); text-underline-offset: 3px; }
+.cz-credit { margin-top: var(--s-7); font: 400 var(--t-text, 16px)/1.5 var(--font-text); color: var(--tx-read); }
+.cz-next { margin-top: var(--s-9); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--s-6);
+  padding-top: var(--s-5); border-top: 1px solid var(--line-rule); }
+.cz-next-a { display: inline-flex; align-items: baseline; gap: var(--s-4); flex: none; white-space: nowrap; color: #fff; text-decoration: none; }
+.cz-next-a b { font: 500 var(--t-next)/1.1 var(--font-text); }
+.cz-back { flex: none; white-space: nowrap; font: 500 var(--t-label)/1.43 var(--font-text); color: #fff; text-decoration: none; padding: var(--s-3) var(--s-5); border: 1px solid var(--line-frame); }
+.cz-next-a:hover b, .cz-next-a:focus-visible b { color: var(--cz-gold); }
+.cz-back:hover, .cz-back:focus-visible { background: #fff; color: #000; }
+@media (max-width: 991.98px) { .cz-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cz-kit { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); } }
+@media (max-width: 479.98px) { .cz-facts { grid-template-columns: minmax(0, 1fr); } .cz-faces { gap: var(--s-7); } .cz-pal li { padding: var(--s-4); } }
+
+/* ---------- OPENING: slide 02 live, one screen; the marks in the dark wall above the car; the photograph melts into 01's ink ---------- */
+.cz-op { position: relative; background: var(--cz-ink); }
+.cz-op-stage { position: relative; height: calc(100svh + var(--s-10)); min-height: calc(600px + var(--s-10)); overflow: hidden; background: var(--cz-ink); }
+.cz-op-gl, .cz-op-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cz-op-still { object-fit: cover; object-position: 50% 30%; }
+html.js:not(.rm):not(.cz-nogl) .cz-op-still { visibility: hidden; }
+html.rm .cz-op-gl, html.cz-nogl .cz-op-gl, html:not(.js) .cz-op-gl { display: none; }
+.cz-op-melt { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.97) 8%, rgba(10, 10, 10, 0.9) 16%, rgba(10, 10, 10, 0.78) 25%, rgba(10, 10, 10, 0.62) 34%, rgba(10, 10, 10, 0.45) 43%, rgba(10, 10, 10, 0.29) 52%, rgba(10, 10, 10, 0.16) 61%, rgba(10, 10, 10, 0.07) 70%, rgba(10, 10, 10, 0.02) 78%, rgba(10, 10, 10, 0) 86%); }
+.cz-op-say { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--hdr) + var(--s-7)); display: grid; justify-items: center; text-align: center; padding-inline: var(--s-5); }
+.cz-op-mark { display: grid; justify-items: center; font: inherit; }
+.cz-op-lk { display: block; height: clamp(76px, 11svh, 116px); width: auto; }
+.cz-op-pi { display: block; margin-top: var(--s-5); width: clamp(104px, 9vw, 136px); height: auto; }
+.cz-op-cs { margin-top: var(--s-6); font: 500 14px/1.43 var(--font-text); color: var(--tx-read); }
+.cz-op-tx { margin-top: var(--s-3); font: 400 18px/1.45 var(--font-text); color: #fff; white-space: nowrap; }
+@keyframes cz-op-up { from { opacity: 0; transform: translateY(56px); clip-path: inset(100% 0 -20% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+html.cz-m .cz-op-say :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { opacity: 0; }
+html.cz-m .cz-op-say.is-in :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { animation: cz-op-up 1.6s cubic-bezier(.19, 1, .22, 1) both; }
+html.cz-m .cz-op-say.is-in .cz-op-pi { animation-delay: .2s; }
+html.cz-m .cz-op-say.is-in .cz-op-cs { animation-delay: .44s; }
+html.cz-m .cz-op-say.is-in .cz-op-tx { animation-delay: .58s; }
+/* 01's words sit on the photograph's foot, in the melt (the Lambo 03 rule): no band between the two */
+.cz-after-op { margin-top: calc(-1 * var(--s-10)); padding-top: 0; z-index: 3; background: transparent; }
+@media (max-width: 767.98px) {
+  .cz-op-say { top: auto; bottom: calc(var(--s-10) + var(--s-8)); }
+  .cz-op-lk { height: 84px; }
+  .cz-op-tx { white-space: normal; font-size: 16px; max-width: 30ch; }
+  .cz-op-still { inset: auto; position: absolute; object-fit: fill; max-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); width: 154vw; height: auto; left: -26.23vw; top: calc(30% - 154vw * .75 * .61); }
+}
+html.rm .cz-spin { height: auto; }
+html.rm .cz-spin-stage { position: relative; height: 100svh; }
+
+/* ---------- motion hooks: the script owns every value; this only holds the first frame ---------- */
+html.cz-m [data-w], html.cz-m [data-f] { opacity: 0; }
+.cz-body .mast { transition: transform .5s cubic-bezier(.19, 1, .22, 1); }
+html.cz-nav-off .cz-body .mast { transform: translateY(-100%); }
+/* the fixed nav over a grey or white section turns to ink (the real ink logo file, never a filter) so it reads with no plate */
+html.cz-light .cz-body .mast .nav a:not([aria-current]), html.cz-light .cz-body .mast .mast-tel, html.cz-light .cz-body .mast .burger { color: #000; }
+html.cz-light .cz-body .mast .nav li::before { background: rgba(0, 0, 0, .3); border-color: rgba(0, 0, 0, .3); }
+html.cz-light .cz-body .mast .plate--line, html.cz-light .cz-body .mast .mast-tel, html.cz-light .cz-body .mast .burger { color: #000; border-color: rgba(0, 0, 0, .4); }
+.cz-body .mast .nav a, .cz-body .mast .plate--line, .cz-body .mast .mast-tel, .cz-body .mast .burger { transition: color .3s ease, border-color .3s ease; }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-US" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lamborghini Miami, home hero (copy for the case page)</title>
+<!-- A copy of the dealer site's home hero (site/index_v5.html), written by portfolio/_src/lambo/tools/hero_copy.py.
+     Shown inside the case page as live layers; #l= picks the layer. Not a page of its own. -->
+<script>(function (r) { var m = /[#&]l=(\w+)/.exec(location.hash); r.dataset.l = m ? m[1] : 'all'; })(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/tokens_v4.css">
+<link rel="stylesheet" href="css/main_v4.css">
+<link rel="stylesheet" href="css/promo_bar.css">
+<style>
+/* the copy is a picture of the work inside the case page: nothing in it scrolls, takes focus or answers the pointer */
+html, body { overflow: hidden !important; scrollbar-gutter: auto !important; }
+body { pointer-events: none; }
+/* one layer per document: every other part keeps its box (visibility), so the layers line up to the pixel */
+html:not([data-l="all"]):not([data-l="film"]), html:not([data-l="all"]):not([data-l="film"]) body,
+html:not([data-l="all"]):not([data-l="film"]) .hero, html:not([data-l="all"]):not([data-l="film"]) .hero__slide { background: transparent !important; }
+html:not([data-l="all"]) body * { visibility: hidden; }
+html[data-l="film"] :is(.hero__media, .hero__media *, .hero__scrim),
+html[data-l="copy"] :is(.hero__copy, .hero__copy *),
+html[data-l="ctrl"] :is(.hero__actions, .hero__actions *, .hero__controls, .hero__controls *),
+html[data-l="promo"] :is(.promo, .promo *),
+html[data-l="head"] :is(.site-header, .site-header *) { visibility: visible; }
+/* the film layer carries the hero's own black ground and the slide's two vignettes */
+html[data-l="film"] .hero__video { transition: none; }
+/* the current slide's bar runs on the slide's own hold, as on the site */
+@keyframes lm-dot { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero__dot[aria-current="true"] .hero__dot-fill { animation: lm-dot 8.8s linear infinite; }
+html.lm-still .hero__dot[aria-current="true"] .hero__dot-fill { animation: none; transform: scaleX(.62); }
+</style>
+</head>
+<body inert>
+<svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+</svg>
+
+<a class="promo">
+    <span class="promo__text">One Pay Lease Options for All Models, 12-24 Month Options Available</span>
+    <span class="promo__cta"><span class="promo__more">Learn more</span><svg class="promo__icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span>
+</a>
+
+
+<header class="site-header" data-header>
+    <div class="site-header__bar container">
+        <div class="site-header__start">
+            <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                <span>Menu</span>
+            </button>
+            <nav class="site-header__nav" aria-label="Primary">
+                <a class="site-header__link">New</a>
+                <a class="site-header__link">Pre-owned</a>
+                <a class="site-header__link">Service</a>
+            </nav>
+        </div>
+
+        <a class="site-header__brand dealer-mark" aria-label="Lamborghini Miami — home">
+            <img class="dealer-mark__bull" src="img/bull.svg" width="57" height="59" alt="">
+            <span class="dealer-mark__name" aria-hidden="true">Lamborghini Miami</span>
+        </a>
+
+        <div class="site-header__end">
+            <a class="site-header__phone" aria-label="Call sales, (833) 290-5147">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                <span class="site-header__phone-num">(833) 290-5147</span>
+            </a>
+            <a class="site-header__link site-header__contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-roledescription="carousel" aria-label="Lamborghini Miami: the dealership" data-hero>
+    <div class="hero__slides" data-hero-track>
+        <article class="hero__slide is-active hero__slide--model hero__slide--film hero__slide--bleed" data-slide data-hold="8800" aria-roledescription="slide" aria-label="10 of 10: Lifestyle" id="hero-slide-10">
+            <div class="hero__inner container">
+                <div class="hero__group">
+                    <div class="hero__copy">
+                        <p class="hero__eyelet t-eyelet" data-hero-line style="--i:0">Lifestyle by Lamborghini</p>
+                        <h2 class="hero__title hero__title--claim hero__title--long t-display-xl"><span class="hero__line" data-hero-line style="--i:1">Enjoy the ultimate</span> <span class="hero__line" data-hero-line style="--i:2">owner’s experience</span></h2>
+                        <p class="hero__place" data-hero-line style="--i:3">Explore the world of private launches, Bull Run rallies <span class="nowrap">and more.</span></p>
+                    </div>
+                    <div class="hero__actions" data-hero-line style="--i:4">
+                        <a class="btn btn--primary"><span>Join our mailing list</span><svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        <a class="btn btn--secondary"><span>See our past events</span><svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
+                </div>
+                <div class="hero__media">
+                    <picture>
+                        <source media="(max-width: 1199.98px) and (orientation: portrait)" srcset="video/revuelto-launch-poster-m.webp">
+                        <img class="hero__img hero__poster" src="video/revuelto-launch-poster-d.webp" width="1920" height="1080" decoding="async"
+                             alt="The Revuelto unveiling at Lamborghini Miami: a presenter on stage in front of a covered car.">
+                    </picture>
+                    <video class="hero__img hero__video" muted playsinline loop preload="auto" aria-hidden="true" data-hero-video
+                           data-src-d="video/revuelto-launch-loop-d.mp4" data-src-m="video/revuelto-launch-loop-m.mp4"></video>
+                </div>
+                <div class="hero__scrim" aria-hidden="true"></div>
+            </div>
+        </article>
+    </div>
+
+    <div class="hero__controls container" data-hero-controls>
+        <ol class="hero__dots" role="list">
+                <li><button class="hero__dot" type="button" data-go="0" aria-label="Slide 1 of 10: Lamborghini Financial Services"><span class="hero__dot-num">01</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="1" aria-label="Slide 2 of 10: Lamborghini Miami"><span class="hero__dot-num">02</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="2" aria-label="Slide 3 of 10: Temerario Spyder"><span class="hero__dot-num">03</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="3" aria-label="Slide 4 of 10: In the showroom"><span class="hero__dot-num">04</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="4" aria-label="Slide 5 of 10: Temerario"><span class="hero__dot-num">05</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="5" aria-label="Slide 6 of 10: Service and parts"><span class="hero__dot-num">06</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="6" aria-label="Slide 7 of 10: Prestige Imports"><span class="hero__dot-num">07</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="7" aria-label="Slide 8 of 10: Revuelto SV"><span class="hero__dot-num">08</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="8" aria-label="Slide 9 of 10: Urus SE Performante"><span class="hero__dot-num">09</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+                <li><button class="hero__dot" type="button" data-go="9" aria-label="Slide 10 of 10: Lifestyle" aria-current="true"><span class="hero__dot-num">10</span><span class="hero__dot-bar" aria-hidden="true"><span class="hero__dot-fill"></span></span></button></li>
+            </ol>
+        <button class="hero__toggle" type="button" data-toggle aria-label="Pause slideshow">
+            <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+        <div class="hero__arrows">
+            <button class="hero__arrow hero__arrow--prev" type="button" data-prev aria-label="Previous slide">
+                    <svg class="hero__hex" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 1.5 45.5 14v24L24 50.5 2.5 38V14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <svg class="icon hero__arrow-icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+            <button class="hero__arrow hero__arrow--next" type="button" data-next aria-label="Next slide">
+                    <svg class="hero__hex" viewBox="0 0 48 52" aria-hidden="true"><path d="M24 1.5 45.5 14v24L24 50.5 2.5 38V14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <svg class="icon hero__arrow-icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+        </div>
+    </div>
+    
+</section>
+</main>
+</body>
+</html>

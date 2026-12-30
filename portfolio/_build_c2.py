@@ -2,7 +2,8 @@
 # "nash stil' budesh derzhat'? posmotri na SERVICES PAGES"; C kept as the base: "prikol'no, veselo, ostav' kak bazu").
 # The kicker plate, the two-weight headline, the gold "Choose yours!" plate, the lanes with slashes under one rule (as the
 # services index), the scene counter, the facts (gold rule, heading, paragraph), the ring button. Run: python _build_c2.py
-import io, json
+import io, json, hashlib
+_v = lambda f: hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
 from _pd_part import PD_CSS, PD_JS, pd_html
 
 P = json.load(open('projects.json', encoding='utf-8'))
@@ -304,6 +305,7 @@ out = (HEAD + hdr + '\n<main class="pf2" id="service">\n' + BODY + '\n' + ftr + 
        + ', ARCH = ' + json.dumps([{'slug': p['slug'], 'name': p['name'], 'cats': p['cats'], 'href': p['href'], 'img': p['img']} for p in ARCH])
        + ', PD = ' + json.dumps(PD, ensure_ascii=False, separators=(',', ':')) + ', PDO = ' + json.dumps(list(PD.keys()))
        + ', LABEL = ' + json.dumps(LABEL) + ', CHEV = ' + json.dumps(CHEV) + ';</script>\n<script>' + JS + '</script>\n<script>' + PD_JS + '</script>\n'
+       + '<script src="czinger-miami-hero.js?v=' + _v('czinger-miami-hero.js') + '"></script>\n<script src="czinger-card.js?v=' + _v('czinger-card.js') + '" defer></script>\n'   # Czinger's featured card: slide 02 live (2026-12-30)
        + '<script src="../fx/mobile-chrome.js?v=4" defer></script>\n</body>\n</html>\n')
 io.open('concept-c2.html', 'w', encoding='utf-8', newline='').write(out)
 for n in ('index.html', 'index_v2.html', 'index_v3.html'):      # the portfolio's own address IS Pile 2 (a redirect would drop the page transition)

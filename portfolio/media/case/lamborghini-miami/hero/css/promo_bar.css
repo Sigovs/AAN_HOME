@@ -1,0 +1,71 @@
+/* ---------- Promo bar: One Pay Lease (client ticket, Dec 2026) ----------
+   A thin bar above the header, on every page except the campaign page itself.
+   Wording is the client's, verbatim (Lamborghini approves every word).
+   It sits in the flow and scrolls away; the header turns from fixed to sticky,
+   so it rides under the bar at the top and then holds at 0, as before.
+   main is pulled up by the header's height so the hero still starts under the
+   header, and the hero's first screen is shortened by the bar's height. */
+
+:root { --promo-h: 4rem; }                         /* 64px: two lines on phones */
+@media (min-width: 768px) { :root { --promo-h: 3rem; } }     /* 48px: one line */
+
+.promo {
+    position: relative;
+    z-index: calc(var(--z-header) + 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;   /* the offer on the MENU edge, the action on the CONTACT edge (Alex, 9 Dec) */
+    gap: var(--sp-16);
+    min-height: var(--promo-h);
+    padding: var(--sp-4) max(var(--page-gutter), calc((100% - var(--container-max)) / 2));
+    background: var(--accent-dark);   /* brand yellow field, black type: the client found the black bar too subtle (Kirsten, 18 Dec) */
+    color: var(--grey-11);
+    font-size: var(--fs-16);
+    line-height: var(--lh-24);
+    font-weight: var(--wght-bold);
+    font-variation-settings: "wdth" var(--wdth-cnd), "wght" var(--wght-bold);
+    letter-spacing: 0;            /* sentence case, untracked: the client's line stays two lines on a phone */
+    text-align: left;
+    text-decoration: none;
+}
+.promo__text { text-wrap: balance; }
+.promo__cta { flex: none; display: inline-flex; align-items: center; gap: var(--sp-8); }
+@media (max-width: 767.98px) { .promo__more { display: none; } }   /* phones: the arrow alone, the line needs the width */
+.promo__icon { flex: none; width: 1.25rem; height: 1.25rem; transition: transform var(--dur-fast) var(--ease-out); }
+.promo:hover .promo__text, .promo:hover .promo__more, .promo:focus-visible .promo__text, .promo:focus-visible .promo__more { text-decoration: underline; text-underline-offset: 0.25em; }
+.promo:hover .promo__icon, .promo:focus-visible .promo__icon { transform: translateX(var(--sp-4)); }
+.promo:focus-visible { outline: 2px solid var(--grey-11); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+    .promo__icon { transition: none; }
+    .promo:hover .promo__icon, .promo:focus-visible .promo__icon { transform: none; }
+}
+
+/* the header rides under the bar, then holds at the top */
+.promo ~ .site-header { position: sticky; top: 0; }
+.promo ~ main { margin-top: calc(-1 * var(--header-h)); }
+.promo ~ main .hero__slide { min-height: calc(100vh - var(--promo-h)); min-height: calc(100svh - var(--promo-h)); }
+/* the menu's own bar lines up with the header wherever it is when the menu opens (main_v4.js sets --menu-top) */
+.promo ~ .menu .menu__bar { margin-top: var(--menu-top, 0px); }
+
+/* Portrait phones and tablets: the hero is a scene sized in svh (photo field on top,
+   copy below). The bar would push its controls below the fold, so the scene is
+   lifted by the bar's height instead: photo and copy move up together and only
+   the strip of photograph that sat under the header is lost. */
+@media (max-width: 1199.98px) and (orientation: portrait) {
+    .promo ~ main .hero__inner { --hero-top: calc(var(--hero-scene-h) * var(--photo-k) - var(--promo-h)); }
+    .promo ~ main .hero__media { top: calc(-1 * var(--promo-h)); }
+    .promo ~ main .hero__slide--full-m .hero__media { height: calc(100% + var(--promo-h)); }
+}
+
+/* The other pages' first screens (model pages, lifestyle, service): as the home hero, they give up the bar's height */
+@media not ((max-width: 767.98px) and (orientation: portrait)) {
+    .promo ~ main .mbig { min-height: calc(100svh - var(--promo-h)); }
+}
+.promo ~ main .lhero { min-height: calc(100svh - var(--promo-h)); }
+@media (min-width: 1200px), (min-width: 768px) and (orientation: landscape) {
+    .promo ~ main .subhero { min-height: calc(max(var(--svc-hero-min), var(--svc-hero-h)) - var(--promo-h)); }
+}
+/* model pages on phones upright: the photo band lifts under the header, as on the home page */
+@media (max-width: 767.98px) and (orientation: portrait) {
+    .promo ~ main .mbig__media { margin-top: calc(-1 * var(--promo-h)); }
+}

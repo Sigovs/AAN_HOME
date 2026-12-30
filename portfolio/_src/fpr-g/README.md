@@ -1,72 +1,54 @@
 # Ferrari of Puerto Rico case, variant G: sources
 
-`portfolio/ferrari-of-puerto-rico-g.html` and `.css` are BUILT from these parts. Edit here, then:
+`portfolio/ferrari-of-puerto-rico-g.html` and `.css` are BUILT from these parts. Edit here, then, from the repo root:
 
-    python portfolio/_src/fpr-g/build_g.py
+    python3 portfolio/_src/fpr-g/build_g.py
 
 - `e/`: E's header, footer, base styles (`e.css`) and generic script, shared by G.
-- `g/`: G's own chapters. `hero.*` = 01 Luce opening, `home.*` = 02 Home (the long capture), `ch3.*` + `g3.html` = 03 One car,
-  from the card to the test drive (the carry-over, plan in `g3-plan.md`; Ferrari's film starts on its title frame by default, `?film=loop` gives the whole-car loop). `main.html` is the whole `<main>` (the g3 block is pasted into it from `g3.html`).
-- The CSS link gets `?v=<md5 of the css>` on every build, so a browser never keeps an old file.
+- `g/`: G's own chapters.
+  - `hero.*` = 01 Luce opening (the configurator car), `home.*` = 02 Home (the long capture). Both untouched by the 03-07 rebuild.
+  - `rev.html` / `rev.css` / `rev.js` = 03 to the close, plan `PLAN-03-08.md` ("shot / reverse shot"): each chapter is
+    Ferrari's picture full bleed with its credit on the frame's left line, then the dealer page built on that picture
+    (label, H2, one line, the recordings in real phone screens and 16:10 desktop frames).
+    03 The 2026 range, 04 Pre-owned (SRP + VDP), 05 After the keys (Hybrid guide, Smart Guides), 06 the peak (XX Programme
+    film held by CSS sticky, the Corse Clienti photo passes over it) and the calendar, 07 the close (page count, credits).
+    Layouts differ per chapter on the shared lines: 03 a spread above the screen, 04 the screen then words + the VDP phone on
+    one foot line, 05 words beside the phones on their top line, 06 no title, a caption under the screen. Words, credits and the
+    close sit on the page column (`.ex-w`); only the 16:10 screen is capped by the screen height and centred.
+    06's run is 300svh (250svh with a -50svh overlap below 768): the film holds alone one screen, then the F2002 photo rides
+    over it while a CSS view timeline dims the held film; its credit sits in the black band under the film.
+    Normal scrolling: no script writes style from the scroll position; `rev.js` only uses IntersectionObserver (word
+    entrances, load / play / pause of films, the peak film restarts when its run comes in). The only held frame is 06's sticky.
+    Phone screens are a status bar (`#gp-sb`), the 390x715 recording and a browser bar (`#gp-bb`, the dealer's domain), so no
+    page pixel sits under a rounded corner.
+  - `keep.css` / `keep.js` = small rules for 01/02 carried over from the retired finish (reduced-motion removals, 02's phone
+    mask and run, the paint name width, label hiding).
+  - `main.html` = the whole `<main>`; `rev.html` is included at `<!-- @include rev.html (build_g.py) -->`.
+- CSS = `e.css` + `hero` + `home` + `rev` + `keep`; JS = `hero` + `home` + `rev` + `keep`. The CSS link gets `?v=<md5>` on every
+  build. Every re-cut film or picture gets a new `?v=` on its URL in `rev.html`.
 - `motion-plan.md`: the Ferrari motion plan (stillness, fast attack, long damped settle).
-- `tools/`: helpers. They still have absolute Windows paths at the top; change them before running on another machine.
-  - `nocache_server.py <root> 8791`: local review server with no-store and byte ranges (the film scrub needs ranges).
-  - `path3.js`: captures the dealer site for chapter 03 (relative paths; serve `media/case/ferrari-of-puerto-rico/site/` on :8797,
-    `PW_CHANNEL=chrome NODE_PATH=<node_modules with playwright> node path3.js <out>`); prints the card and drawer photo rects.
-  - 03's film: `kit/g-12c.mp4` (frames 16-281 of `kit/g-12c/`, 24 fps, H.264 High yuv420p, +faststart) and `kit/g-12c-m.mp4`
-    (1080x1350 crop on the car, ~2 Mbps); posters `g-12c(-m)(-title).webp` = frames 140 / 112.
-  - `long.js`: the long home capture in 4000 px parts (02).
-  - `frames.py`: cuts the Luce films into webp frames (needs the ferrari.com films, local only, not in git).
-  - `site_copy.py`: copies the dealer site into `media/case/ferrari-of-puerto-rico/site/`.
-  - `shoot8.js`: QA screenshots + geometry, overflow and error check for 03.
+- `tools/`:
+  - `nocache_server.py <root> <port>`: review server with no-store and byte ranges (review on 8791 from the repo root).
+  - `rec2/`: the recorder for 03-06. Serve the dealer v3 build (`~/Desktop/WORK/FERRARI PROJECTS/FERRARI OF PUERTO RICO/site/v3`)
+    with `nocache_server.py . 8797`, then `OUT=<frames dir> node tools/rec2/rec.mjs <clip>` (clips in `clips.mjs`), then
+    `python3 tools/rec2/encode.py`. Frame-stepped virtual clock (`clock.js`), smooth scrolls animated on that clock, snap off,
+    CDP captures at 2x; desktop 1440x900 -> 1920x1200, phone 390x715 -> 780x1430; H.264 High yuv420p CRF 18, +faststart;
+    12-frame loop dissolve; a frame-jump detector (`--fadespikes` dissolves an instant swap over 0.2 s); webp poster from frame 1.
+    The SRP phone clip injects `.pr-srp__layout{grid-template-columns:minmax(0,1fr)}` (the site's grid overflows 390).
+    The SRP stops on row 1: the 296 GTB card in row 2 carries the feed's placeholder colour.
+    Record one clip at a time.
+  - `long.js`: the long home capture in 4000 px parts (02). `frames.py`: cuts the Luce films (ferrari.com films, local only).
+  - `site_copy.py`: copies the dealer site into `media/case/ferrari-of-puerto-rico/site/` (02). `seam.py`, `path3.js`,
+    `shoot8.js`: older helpers, kept.
+- Kit used by 03-07 (`portfolio/media/case/ferrari-of-puerto-rico/kit/`): `g-12c.mp4` + `.webp` (re-cut 2026-12-30 from
+  `kit/g-12c/` frames 140-250 only, after the projected 12Cilindri logotype has gone: slowed 2x with ffmpeg minterpolate
+  (mci), 12-frame dissolve at the seam, 8.6 s at 24 fps; the phone plays the same file in a 540 px band), `rec-range-2`,
+  `rec-range-phone-2`, `rec-srp-2`, `rec-srp-phone-2`, `rec-vdp-phone-2`, `rec-hybrid-phone-2`, `rec-manuals-phone-2`,
+  `rec-schedule-2`, `rec-schedule-phone-2` (`.mp4` + `.webp`), `g-sh-approved`, `g-sh-hybrid`, `g-sh-events` (one file per
+  photograph: on the phone each shot is a band no taller than half the source's pixel height, so nothing is upscaled),
+  `g7z-chase.mp4` / `-s.mp4` with posters, `g7x-stop.webp`, `g-pk-stop-s.webp`.
+  `rec-range-phone.mp4` and the other 780x1688 phone recordings stay: variants D/E/F use them.
 
-## 04-08, the finish, round 2 (PLAN-finish-2.md R0-R12), 2026-12-28
-
-- ONE held stage, cut by the wheel. Markup `g/fin.html` (pulled into `g/main.html` at `<!-- @include fin.html
-  (build_g.py) -->`), styles `g/fin.css`, script `g/fin.js`. Round 1's g4-g8 .html/.css are gone (copies in the
-  scratchpad, fprg-r2/killed/src/).
-- How it works: `.gfin-run` is as tall as the gears add up (`--run`, set by fin.js) plus one screen; `.gfin-st` is sticky;
-  each chapter `.fc[data-ch]` is a layer; each `.slot` stacks its stills and shows one (`.on`, opacity, no transition).
-  The gear table lives in `build()` in fin.js (desktop px per change; x0.75 below 992 px). Every cut waits for
-  img.decode() and fires at most every 333 ms (a fast wheel jumps to the asked state, never through the ones between).
-  Chapter changes are cuts in place; only the stage's arrival (04's white top over 03) moves. 07's chase (g7-chase.mp4,
-  square g7-chase-s.mp4 up to 600 px) starts at 0 on its cut and plays only in that state; a click on the band pauses it;
-  the pause button is visible on keyboard focus only.
-- Without the stage (reduced motion, no script) each chapter is one screen in flow showing its `.fk` still.
-- Image sources: `data-src` (desktop), `data-src-m` (below 992 px: 08's phone captures), `data-src-s` (up to 600 px: 07's
-  square crops). 08's foot (dealer line + credits) sits in `.f8-w` on the desktop and after the stage below 992 px
-  (fin.js moves it).
-- Media in `kit/`, all ?v=1: g4-s0..s3, g5-plan-0/1, g5-p0..p3, g6-t0..t7, g6-pg0..pg3(-m), g7-b0..b5(-s), g7-stop(-s),
-  g7-chase(-s).mp4/.webp, g8-c0..c4(-m). Round 1's media moved to the scratchpad (fprg-r2/killed/).
-- Tools (scratchpad, not in git): fprg-r2/scripts/cap*.js (2x state captures from the site v3, served on 8805),
-  make.py (stills), chase.py (the chase cut), qa2.js / geo.py (one shot per state + ONE FRAME / air measurements);
-  fprg-finish/scripts/jumps.py (frame-jump check).
-
-## 04-08, round 3 (PLAN-finish-2.md, Round 3 amendment R3.1-R3.6), 2026-12-28
-
-- **Gears** (fin.js build(), px per change; below 992 px x 0.75): 04 4 x 520 · 05 5 x 260 (below 400 px wide the drawing
-  is dropped: four photo states) · 06 six track cuts x 160 with three pages x 320 (Challenge, Club Competizioni GT,
-  Modificata held with the last two) · 07 build 4 x 110 (1 on the phone), stop 940, chase 1800 · 08 5 x 260. The page
-  exposes the table as `.gfin.__L` for the QA scripts.
-- **07 full bleed, XX only.** Stills g7x-b0..b3 (1456x820 bakes at their own crop: Spa 30.9 FXX-K, Monza 10.3 FXX-K Evo,
-  Spa 39.5 FXX-K Evo from above, Le Castellet 30.3 FXX-K + FXX-K Evo); phone g7x-b0-s (462x820). Stop g7x-stop (1920x1080
-  from g7-fxxk, crop 200,360 2360x1327, chosen by scanning crops against the words' boxes at six screens) and g7x-stop-s.
-  Chase g7x-chase.mp4 (Le Castellet 36.9-37.76, 47.8-48.84, Spa 62.0-62.5; 1456x820) and g7x-chase-s.mp4 (Le Castellet
-  36.9-37.76, Spa 61.95-62.6, a panning 462 crop that keeps the car whole); plays once and holds its last frame. No scrim:
-  every frame measured >= 5.4:1 (P90 under each text box, words hidden) at 1920-1024 and the phones.
-- **08**: the Thermal Club fortnight, filter at All (g8x-c0..c4, desktop 1000x900 CSS at 2x, phone 390x640 at 2x).
-  The site's rows have no hover style; the three middle states show the arrow's keyboard focus, the real state.
-  The decisive still is a `<picture>` so a phone without script gets the phone capture.
-- 05 window 4:5 by its width (`--ww`, no cqh in the template); g5-p1b from activity-p-1152 (no plate).
-- Scratchpad tools for this round: fprg-r3/ (chase3.py, bake.py, best.py, stopscan.py, cap4.js, c07.py).
-
-### Round 4 (2026-12-28)
-- 07: build stills g7y-b0..b3 (+ -s 9:16 crops, used below 992 with states b0, b2 only), stop g7x-stop.webp (desktop) / g7y-b3-s.webp (below 992, the white FXX-K Evo whole). Label and credit full white. Chase g7y-chase.mp4 (4.92 s, 8 straight cuts, Spa / Le Castellet / Monza incl. the yellow 599XX at Monza 82.8, 3.13 MB) and g7y-chase-s.mp4 (1.85 s, 638 KB) loop; when the chase state starts the words leave upward.
-- 08: captures g8y-c0..c4 (+ -m); .f8-ring is 03's 44 px pointer ring, placed per state from data-ring / data-ring-m (capture CSS px); phones show the sheet whole (contain, top).
-- Spacing: 05 window on the top and foot lines (4:5, up to 7 columns); 06 page on the right line; blocks 48 apart; below 992 04 and 08 end on the foot line; no-JS chapters start under the fixed header; short phones drop 05's facts (window 255 x 318 at 360 x 640).
-- Unused g7x / g8x files moved out of the repo.
-
-### Round 5 (2026-12-28)
-- 07: a foot darkening (.f7-b::after, gradient, lifts with the chase) under the words; p5 measured 1024-2560 and on the phones.
-- Chase g7z-chase.mp4 (1456x820, 9 shots, 5.36 s, no duplicated frames; the source's picture is 820 lines, so 1920 wide is not possible) and g7z-chase-s.mp4 (720x1280, 6 shots, 3.44 s). Cut list: scratchpad r5/chase5.py.
-- 08: captures g8z-c0..c4 (+ -m), the chosen row framed in the site's own focus style (base.css: 2px ink, offset 3px) as well as the site's focus on its arrow; desktop ring between date and name (sized to the gap), phone ring on the row's arrow, filter and form rings in empty field space.
+Facts used in 03-07 (checked against the v3 build, Dec 2026): nine pre-owned car pages (inventory.json, read 22 Oct 2026; three
+still without photographs, three without a price, so the copy claims neither); 40 HTML pages in the build (the README's sitemap
+lists 39 linked files). Chapter 01's facts still say "Pages 77": not verified, left as it is because 01 was out of scope.

@@ -220,10 +220,19 @@ function livery() {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
   m.onBeforeCompile = function (sh) {
     sh.uniforms.tRound = { value: decalTex('roundel.png') }; sh.uniforms.tSill = { value: decalTex('sill.png') };
+    // ?livery=aan08 (2026-12-30): AAN's own livery on the 997 RSR (3D AAN CAR/updated/unnamed.jpg, 3D AAN CAR's
+    // aan texture.psd): a white car, the rear quarter blue breaking into a checker towards the door, the big AAN logo on the
+    // door (AA grey, N and the name blue), a black 5 ahead of it. Partner logos left out (no sponsor logos).
+    const A08 = Q.get('livery') === 'aan08';
+    sh.uniforms.tLogo = { value: decalTex(A08 ? 'logo-a08.png' : 'roundel.png') };
+    sh.uniforms.tFive = { value: decalTex(A08 ? 'five-a08.png' : 'roundel.png') };
+    sh.uniforms.tPart = { value: decalTex(A08 ? 'partners-a08.png' : 'roundel.png') };
+    sh.uniforms.tFront = { value: decalTex(A08 ? 'front-a08.png' : 'roundel.png') };
+    if (A08) { sh.defines = sh.defines || {}; sh.defines.A08 = 1; }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCar;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCar = vec3(position.x, -position.z, position.y);');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', [
-      '#include <common>', 'varying vec3 vCar; uniform sampler2D tRound, tSill;',
+      '#include <common>', 'varying vec3 vCar; uniform sampler2D tRound, tSill, tLogo, tFive, tPart, tFront;',
       'vec4 dec(sampler2D t, vec2 uv){ if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0); return texture2D(t, uv); }'
     ].join('\n')).replace('#include <color_fragment>', [
       '#include <color_fragment>',
@@ -239,6 +248,23 @@ function livery() {
       '  vec4 t = dec(tRound, vec2(sx * (Y + 0.15) / 0.56 + 0.5, (Z - 0.62) / 0.56 + 0.5)); c = mix(c, t.rgb, t.a * side);',
       '  t = dec(tRound, vec2(X / 0.6 + 0.5, (Y + 1.45) / 0.6 + 0.5)); c = mix(c, t.rgb, t.a * smoothstep(0.6, 0.7, Z));',
       '  t = dec(tSill, vec2(sx * (Y + 0.2) / 1.4 + 0.5, (Z - 0.3) / (1.4 * 192.0 / 2048.0) + 0.5)); c = mix(c, t.rgb, t.a * side);',
+      '#ifdef A08',
+      '  { float d = Y - (0.68 + (Z - 0.38) * 0.72);',
+      // the 2008 checker: big squares (about the stroke of the 5) in a band some five columns wide along the whole diagonal,
+      // thinning out column by column towards the door; each square decided at its centre, so it is whole, never a ragged edge
+      '    const float CS = 0.105; vec2 cell = floor(vec2(Y, Z) / CS); float par = mod(cell.x + cell.y, 2.0);',
+      '    vec2 cc = (cell + 0.5) * CS; float dc = cc.x - (0.68 + (cc.y - 0.38) * 0.72);',
+      '    float rnd = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);',
+      '    float chk = par * step(rnd, 1.15 * smoothstep(-0.56, -0.02, dc)) * step(dc, 0.0) * step(-0.56, dc);',
+      '    c = mix(white, blue, max(step(0.0, d), chk));',
+      '    vec4 L = dec(tLogo, vec2(sx * (Y - 0.12) / 0.86 + 0.5, (Z - 0.72) / (0.86 * 704.0 / 2048.0) + 0.5)); c = mix(c, L.rgb, L.a * side);',
+      '    L = dec(tFive, vec2(sx * (Y + 0.52) / 0.21 + 0.5, (Z - 0.62) / 0.2625 + 0.5)); c = mix(c, L.rgb, L.a * side);',
+      // the partners as printed in 2008 (white-ground strips from the psd, multiplied onto the paint)
+      '    vec2 u = vec2(sx * (Y - 0.08) / 1.45 + 0.5, (Z - 0.31) / (1.45 * 38.0 / 408.0) + 0.5);',
+      '    if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) c *= mix(vec3(1.0), texture2D(tPart, u).rgb, side);',
+      '    u = vec2(sx * (Y + 0.78) / 0.13 + 0.5, (Z - 0.74) / (0.13 * 82.0 / 66.0) + 0.5);',
+      '    if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) c *= mix(vec3(1.0), texture2D(tFront, u).rgb, side); }',
+      '#endif',
       '  diffuseColor.rgb = c; }'
     ].join('\n'));
   };
@@ -279,6 +305,9 @@ gltfL.load(ROOT + 'media/models/' + (Q.get('car') === 'orig' ? 'manthey_gt3rs.gl
     const c = g.boundingBox.getCenter(new THREE.Vector3());
     let mat = o.material; const mn = mat.name || '';
     if (mn.indexOf('Material.005') === 0) mat = MAT.livery;
+    // aan08: the Manthey's own decal meshes (GT3 RS script, bonnet and bumper stripes) take the body's livery, so only the
+    // 2008 design shows
+    else if (Q.get('livery') === 'aan08' && (mn.indexOf('Coloured') >= 0 || mn.indexOf('Paint_Material') >= 0)) mat = MAT.livery;
     else if (mn.indexOf('Coloured') >= 0 || mn.indexOf('Paint_Material') >= 0) mat = MAT.navy;
     else if (mn.indexOf('LightA') >= 0) {
       if (c.z < -1.5) { mat = MAT.tail; tailPts.push(c); } else if (c.z > 1.4) { mat = MAT.head; headPts.push(c); }

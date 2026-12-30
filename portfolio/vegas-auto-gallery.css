@@ -2,8 +2,8 @@
    motion, copied for Vegas (Alex's choice): a caption above a large picture, repeated; the client's ink, a second ink and a light
    ground alternate. Square corners, hairline frames, no shadow, no glow, no tracking, no dash before a label.
    ONE FRAME: every caption, recording, car, the phone row and the close stand on the same two lines (--W).
-   Full bleed only for the dealer's film, its lit showroom and the wall of 03.
-   The peak: 03, the dealer's cars side by side along its wall, walked past with the scroll (script section 3).
+   Full bleed only for the dealer's film and its lit showroom.
+   03: seven cars from the live stock with their prices, set unevenly down the page, walked past with the normal scroll.
    Nothing runs under our fixed header: each section is cut at the header's line (--st, written by the script). */
 
 :root {
@@ -24,7 +24,7 @@ body.va-body { background: var(--va-ink); color: #fff; overflow-x: clip; }
 .va { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
 .va :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
 .va :where(ul, ol) { list-style: none; }
-.va-body .mast { position: fixed; }
+.va-body .mast { position: absolute; }
 
 /* Lenis (fx/mobile-chrome.js builds it) */
 html.lenis, html.lenis body { height: auto; }
@@ -32,9 +32,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* nothing crosses our header: each section is cut at the header's line in its own box (a hard stop, no fade) */
-html.js .va-sec { --hl: calc(var(--hdr) - var(--st, 0px));
-  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
-  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+/* header mask removed (Alex, 2026-12-30: no solid header on portfolio pages); the header scrolls away with the page */
 
 /* ---------- grounds ---------- */
 .va-sec { position: relative; padding-block: var(--pad); }
@@ -135,28 +133,69 @@ html.va-m .va-hero-rec { will-change: transform, clip-path; }
 .va-film--lab .va-W { padding-bottom: var(--s-7); }
 @media (max-width: 767.98px) { .va-film-box:not(.va-photo) { aspect-ratio: 9 / 16; } }
 
-/* ---------- 03 the wall: the peak. A pinned stage; the scroll walks the strip of cars past, left to right, one car to the
-   next. The strip starts on the content's left line and ends on its right line; the cars stand 4 px apart, as the site sets
-   its cards. Without the script, or under reduced motion: no pin, the cars as a grid at W (nothing hidden). ---------- */
-.va-wall-sec { padding-bottom: 0; }
-.va-wall { margin-top: var(--s-7); }
-.va-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-1); width: var(--W); margin-inline: auto; padding-bottom: var(--pad); }
-@media (min-width: 992px) { .va-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767.98px) { .va-strip { grid-template-columns: minmax(0, 1fr); } }
-html.js:not(.rm) .va-wall { --th: min(calc((100svh - var(--hdr) - 2 * var(--s-7) - var(--va-lb-lh) - var(--s-3)) * .8), calc(var(--Wv) * 1040 / 1848));
-  height: calc(var(--shp, 60svh) + var(--trav, 0px)); }   /* --shp: the stage's height in px, measured by the script (a % in --W
-     would resolve against the height here) */
-html.js:not(.rm) .va-wall-st { position: sticky; top: calc(var(--hdr) + (100svh - var(--hdr) - var(--shp, 60svh)) / 2); height: var(--shp, 60svh); overflow: hidden; }
-html.js:not(.rm) .va-strip { display: flex; gap: var(--s-1); width: max-content; margin: 0; padding: 0 calc((100vw - var(--Wv)) / 2);
-  transform: translate3d(var(--x, 0px), 0, 0); will-change: transform; }
-html.js:not(.rm) .va-strip .va-car { flex: none; width: calc(var(--th) * 1848 / 1040); }
-html.js:not(.rm) .va-strip .va-car-n { white-space: nowrap; overflow: hidden; }
+/* ---------- 03 in stock: seven cars from the live stock, the dearest first, each a card that opens its page on the site.
+   The photograph is cut to the car in its own proportion (--cx --cy --cw --ch: the crop in the 1848 x 1040 source, written by
+   the build; --pc*: the phone's cut), so the wall and the shield fall away. The price is the type signature (lead 40/44, the
+   others 28/32, tabular; phone 32/36 and 24/28: not DS roles, the DS has no figure size, named in the report); the name 16/24
+   muted above it. From 992 px the cards are placed on the frame: x and width in % of W, tops in --Wv (the same line in vw)
+   plus the captions' reserved heights in px, so every relation holds at every width. The cheaper card is tucked under the
+   corner of the dearer one (6-10 % of its height), z steps down by price, cards 4 and 6 are turned 1.5 deg. Below 992: one
+   column, a full-width card (caption above it) then a narrow one tucked 24 px under it (caption below). No pin, no sideways
+   travel; reduced motion and no-JS see the same layout. ---------- */
+.va-stock { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.va-lot { position: relative; z-index: calc(10 - var(--n)); }
+.va-lot--1 { --n: 1; } .va-lot--2 { --n: 2; } .va-lot--3 { --n: 3; } .va-lot--4 { --n: 4; } .va-lot--5 { --n: 5; } .va-lot--6 { --n: 6; } .va-lot--7 { --n: 7; }
+.va-lot-a { display: flex; flex-direction: column; color: #fff; text-decoration: none; outline: none; }
+.va-lot-ph { position: relative; display: block; overflow: hidden; background: #2a2d31; aspect-ratio: var(--cw) / var(--ch); }
+.va-lot-ph img { position: absolute; display: block; max-width: none; height: auto; aspect-ratio: 1848 / 1040;
+  width: calc(1848 / var(--cw) * 100%); left: calc(var(--cx) / var(--cw) * -100%); top: calc(var(--cy) / var(--ch) * -100%);
+  transform-origin: 50% 50%; transition: transform 900ms var(--e-settle); }
+.va-lot-c { display: grid; row-gap: var(--s-1); align-content: start; justify-items: start; padding-top: var(--s-4); }
+.va-lot-n { font: 500 16px/24px var(--font-text); color: var(--tx-muted); letter-spacing: 0; text-wrap: pretty; transition: color 240ms ease; }
+.va-lot-p { font: 500 24px/28px var(--font-text); color: #fff; letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; }
+.va-lot--1 .va-lot-p { font-size: 32px; line-height: 36px; }
+.va-lot-i { display: inline-block; width: 16px; height: 16px; margin-left: var(--s-2); vertical-align: -2px; color: var(--tx-muted);
+  transition: transform 360ms var(--e-settle), color 240ms ease; }
+.va-lot-a:hover .va-lot-ph img, .va-lot-a:focus-visible .va-lot-ph img { transform: scale(1.04); }
+.va-lot-a:hover .va-lot-n, .va-lot-a:focus-visible .va-lot-n, .va-lot-a:hover .va-lot-i, .va-lot-a:focus-visible .va-lot-i { color: #D9B45A; }
+.va-lot-a:hover .va-lot-i, .va-lot-a:focus-visible .va-lot-i { transform: translate(2px, -2px); }
+.va-lot-a:focus-visible .va-lot-ph { outline: 2px solid #fff; outline-offset: 4px; }
+.va-stock-note { margin-top: var(--s-7); font: 400 var(--t-foot)/var(--t-foot-lh) var(--font-text); color: var(--tx-muted); }
+/* below 992: the full-width card (1, 3, 5, 7) carries its caption above the picture, the narrow one (2, 4, 6) tucks 24 px under it */
+@media (max-width: 991.98px) {
+  .va-lot-ph { aspect-ratio: var(--pcw) / var(--pch); }
+  .va-lot-ph img { width: calc(1848 / var(--pcw) * 100%); left: calc(var(--pcx) / var(--pcw) * -100%); top: calc(var(--pcy) / var(--pch) * -100%); }
+  .va-lot:nth-child(odd) { width: 100%; margin-top: var(--s-7); }
+  .va-lot:first-child { margin-top: 0; }
+  .va-lot:nth-child(odd) .va-lot-a { flex-direction: column-reverse; }
+  .va-lot:nth-child(odd) .va-lot-c { padding: 0 0 var(--s-4); }
+  .va-lot:nth-child(even) { width: 62%; margin-left: 38%; margin-top: calc(-1 * var(--s-5)); }
+}
 @media (max-width: 767.98px) {
-  html.js:not(.rm) .va-wall { --th: calc((100vw - 2 * var(--s-3)) * 1040 / 1386); }
-  html.js:not(.rm) .va-strip { padding: 0 var(--s-3); }
-  html.js:not(.rm) .va-strip .va-car { width: calc(var(--th) * 1386 / 1040); }
-  html.js:not(.rm) .va-strip .va-car-n { white-space: normal; padding-inline: var(--s-3); }
-  .va-strip .va-car img { aspect-ratio: 1386 / 1040; }
+  .va-lot:nth-child(odd) { width: 100vw; margin-left: calc(-1 * var(--s-5)); }
+  .va-lot:nth-child(odd) .va-lot-c { padding-inline: var(--s-5); }
+  .va-lot:nth-child(even) { width: calc(62vw); margin-left: auto; margin-right: calc(-1 * var(--s-5)); }
+  .va-lot:nth-child(even) .va-lot-c { padding-right: var(--s-5); }
+}
+@media (min-width: 768px) { .va-lot-n { font-size: 16px; } }
+@media (min-width: 992px) {
+  .va-lot-p { font-size: 28px; line-height: 32px; }
+  .va-lot--1 .va-lot-p { font-size: 40px; line-height: 44px; }
+  .va-lot:not(.va-lot--1) .va-lot-c { min-height: 100px; }   /* name up to two lines + price: the tops below count on it */
+  .va-stock { --u: var(--Wv);
+    height: calc(1.3181 * var(--u) + 248px); }   /* the foot of 7's caption, the lowest thing */
+  .va-lot { position: absolute; left: calc(var(--x) * 100%); width: calc(var(--w) * 100%); top: var(--t); margin: 0; }
+  /* h = w / ratio, in W; a caption is 88 px (lead) or 100 px; 48 px of air under a caption before the next card on that side */
+  .va-lot--1 { --x: 0;   --w: .80; --t: 0px; }                                  /* 21:9, h .3428 */
+  .va-lot--2 { --x: .74; --w: .26; --t: calc(.3168 * var(--u)); }               /* 4:5, h .325, 8 % under 1 */
+  .va-lot--3 { --x: .06; --w: .42; --t: calc(.3428 * var(--u) + 136px); }       /* 3:2, h .28 */
+  .va-lot--4 { --x: .38; --w: .24; --t: calc(.6028 * var(--u) + 136px); }       /* 1:1, h .24, 8 % under 3 */
+  .va-lot--5 { --x: .66; --w: .34; --t: calc(.6418 * var(--u) + 148px); }       /* 4:5, h .425, under 2's caption */
+  .va-lot--6 { --x: .03; --w: .29; --t: calc(.6228 * var(--u) + 284px); }       /* 1:1, h .29, under 3's caption */
+  .va-lot--7 { --x: .36; --w: .41; --t: calc(1.0448 * var(--u) + 148px); }      /* 3:2, h .2733, 8 % under 5's foot, beside 6 */
+  .va-lot--5 .va-lot-c { justify-items: end; text-align: right; margin-left: auto; max-width: 60%; }   /* clear of 7, which tucks under 5's left corner */
+  .va-lot--4 .va-lot-a { transform: rotate(1.5deg); }
+  .va-lot--6 .va-lot-a { transform: rotate(-1.5deg); }
 }
 
 /* ---------- close ---------- */
@@ -181,7 +220,7 @@ html.js:not(.rm) .va-strip .va-car-n { white-space: nowrap; overflow: hidden; }
    The script (section 5) owns every value; this only holds the first frame and draws the cover.
    html.va-m is set by the inline head script only when motion can run (not under reduced motion, not without JS), and
    is taken off after 2.5 s if the script never took over: nothing can stay hidden. */
-html.va-m :is(.va-h1 span, .va-say > *, .va-film--lab .va-lb, .va-car--one, .va-car--one .va-car-n, .va-rec, .va-ph, .va-still,
+html.va-m :is(.va-h1 span, .va-say > *, .va-film--lab .va-lb, .va-car--one, .va-car--one .va-car-n, .va-lot, .va-lot-n, .va-lot-p, .va-stock-note, .va-rec, .va-ph, .va-still,
   [id="va-end-h"], .va-facts > div, .va-built, .va-next) { opacity: 0; }
 /* the cover: a plate of the section's own ground over the still, its leading edge cut on the diagonal; it lifts off
    upward, so the picture fills its frame from the foot, the right corner first. A recording waits for it to clear. */

@@ -505,6 +505,18 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   09 held film: ONE light constant dim (black .42) from the start, never changing as content arrives; just enough to read the words.
   Case pages: no solid header plate; the Lambo nav is fixed, transparent, ink over white sections, hides reading down, returns on scroll up.
   Czinger (6th featured) stays as it is for now (Alex, 2026-12-28: "czinger poka ostavj kak estj"): the panel + test bed.
+  Czinger REBUILT as a case page (Alex, 2026-12-30): old panel not kept; hero + featured card = live hero slide 2 (photo +
+  skeleton x-ray distort shader); the 360 turn is mandatory; the trio film only with the police car cut (in-point 1.7 s).
+  Plan "Under the skin" (portfolio/_src/czinger/PLAN.md). In-progress notes from Alex: a logotype/outline index under a recording
+  with grey highlight boxes behind labels, empty columns and labels repeating the recording's own pills = "ochenj slabo i ne
+  profesionaljno"; a dark film fading into WHITE = "perehod plohoj, belij ne goditsja" (dark film melts into a dark ground only);
+  a sidebar of model marks with URL slugs as captions = "ochenj slaboje dizainerskoje reshenije" (no slugs anywhere); a form
+  recorded in its validation-error state (red borders, focus ring, empty fields) = 0.0001/10: NEVER record a form invalid,
+  empty or focused, and every recording fills its frame with no site chrome (back-to-top, pause, reCAPTCHA).
+  Hero entrance with a slanted scan line crossing the car = 1/10, "idiotskaja polosa": no added wipes/scan lines over the
+  client's picture; the hero is OUR site's own slide 2 as it plays, the words (client logo, Prestige logo smaller, like
+  the Lambo hero) rise from the foot. Hero fading into a grey fog + an empty band before the next section, and section
+  headlines written as lists of sections ("Hero, the bench, ... One page.") = "chto s toboj sluchilos'": never.
 - **DESIGN SYSTEM (Alex, 2026-12-21: approved; v2 is the main version)**: fx/tokens.css, loaded on every page through
   fx/mobile-chrome.css (tokens for all versions, the rules for v2 only). Every new page takes its type roles, controls
   and spacing from it; layout stays free (the portfolio's featured cases especially). Inventory and the approved

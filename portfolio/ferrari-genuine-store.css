@@ -28,7 +28,7 @@ body.fg-body { background: var(--fg-ink); color: #fff; overflow-x: clip; }
 .fg { font-family: var(--font-text); -webkit-font-smoothing: antialiased; position: relative; overflow-x: clip; }
 .fg :where(h1, h2, h3, p, figure, dl, dd, dt, ul, ol) { margin: 0; padding: 0; }
 .fg :where(ul, ol) { list-style: none; }
-.fg-body .mast { position: fixed; }
+.fg-body .mast { position: absolute; }
 
 @font-face { font-family: 'Ferrari Sans'; src: url(media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansRegular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Ferrari Sans'; src: url(media/case/ferrari-genuine-store/site/assets/fonts/Ferrari-SansMedium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
@@ -41,9 +41,7 @@ body.fg-body { background: var(--fg-ink); color: #fff; overflow-x: clip; }
 .fg-sec[data-ground="white"] { background: #fff; color: var(--tx-ink); }
 
 /* nothing crosses our header: each section is cut at the header's line in its own box (--st: its top on screen) */
-html.js .fg-sec { --hl: calc(var(--hdr) - var(--st, 0px));
-  -webkit-mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl));
-  mask-image: linear-gradient(to bottom, transparent var(--hl), #000 var(--hl)); }
+/* header mask removed (Alex, 2026-12-30: no solid header on portfolio pages); the header scrolls away with the page */
 
 /* Lenis (fx/mobile-chrome.js builds it) */
 html.lenis, html.lenis body { height: auto; }

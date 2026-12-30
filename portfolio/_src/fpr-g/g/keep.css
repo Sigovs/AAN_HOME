@@ -1,0 +1,10 @@
+/* G 01 and 02 support, kept from the retired gear stage's styles (fin.css, 2026-12-30). */
+/* below 992 px the header is fixed and has no plate: 02 fades out under its foot line (--mt, keep.js); a hard edge on the line */
+@media (max-width: 991px) {
+  html.js .g2 { -webkit-mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 var(--mt, -100px));
+                        mask-image: linear-gradient(to bottom, transparent var(--mt, -100px), #000 var(--mt, -100px)); }
+}
+/* the case's films show no Play / Pause label anywhere (AAN has no pause buttons): the plate stays for the keyboard only */
+.ex .ex-pp, .ex .pp-show > .ex-pp, .ex .pp-held > .ex-pp { opacity: 0 !important; }
+@media (hover: hover) { .ex [role="button"]:hover > .ex-pp { opacity: 0 !important; } }
+.ex [role="button"]:focus-visible > .ex-pp { opacity: 1 !important; }

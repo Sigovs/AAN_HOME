@@ -2,9 +2,7 @@
    1. --hdr and --st: every section is cut at our header's line, so nothing runs under it.
    2. Recordings and films: the phone file under 768 px, a source only when near the screen, playing only on it.
       Reduced motion: posters (each a composed frame); a click plays or pauses.
-   3. The peak, 03 the wall: a pinned stage; the scroll walks the strip of the dealer's cars past, from the first car on the
-      content's left line to the last on its right line (transform only, linear with the scroll). Reduced motion and no-JS:
-      no pin, the cars as a grid.
+   3. 03 In stock has no script of its own: its cards are frames of section 5 (each its own parallax depth, data-k).
    5. Entrances and exits: every caption, frame and still has its own entrance and exit, layer by layer.
       Reduced motion and no-JS: nothing hidden, nothing moves (html.va-m is never set).
    Lenis comes from fx/mobile-chrome.js (window.__lenis); this file only reads the scroll. */
@@ -51,27 +49,6 @@
     vids.forEach(function (v) { if (v.__armed) { var p = !v.paused; arm(v); if (p) play(v); } else pick(v); });
   });
 
-  /* 3. the wall */
-  var SPD = 2, wall = $('[data-wall]'), strip = wall && $('.va-strip', wall), G = null, inView = false;
-  function geo() {
-    if (!wall || RM) return;
-    strip.style.setProperty('--x', '0px');
-    var trav = Math.max(0, Math.ceil(strip.scrollWidth - innerWidth));
-    wall.style.setProperty('--trav', Math.round(trav / SPD) + 'px');                // the pin: the strip walks SPD px per px of scroll
-    var st = $('.va-wall-st', wall), car = $('.va-car', strip);
-    wall.style.setProperty('--shp', Math.ceil(car.offsetHeight) + 'px');
-    G = { trav: trav, len: Math.round(trav / SPD), top: wall.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(st).top) };
-  }
-  function paint() {
-    if (!G) return;
-    var p = G.len ? Math.max(0, Math.min(1, (scrollY - G.top) / G.len)) : 0;
-    strip.style.setProperty('--x', (-G.trav * p).toFixed(1) + 'px');
-  }
-  if (wall && !RM) {
-    geo(); paint();
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) paint(); }, { rootMargin: '10% 0px' }).observe(wall);
-  }
-
   /* 5. entrances and exits (round 3, 2026-12-29). One ticker (the frame loop below), Lenis' scroll, transform and opacity only.
      A fast attack and a hard stop, nothing floats, nothing bounces.
      - Words (label, caption, the 01 name, car names, the close): in from their column's side (left column
@@ -85,7 +62,9 @@
        foot of the page for frames that cannot get there) the shift is 0, so every edge is the layout's own.
      - Staging: inside a section things start one after another (word 90 ms, then frame 140 ms, frame to frame 70 ms).
      - The phone: shorter distances, durations x .82, no parallax. 768-1199: parallax at 60 %.
-     - The wall of 03, the film and the showroom are left alone: the wall is the peak, the others are footage. */
+     - 03 In stock: each card is a frame (the cover lifts off its photograph), its title and price are words riding with it;
+       each card has its own depth (data-k), so the uneven run parts and closes as it passes. The film and the showroom are
+       left alone: footage. */
   var MO = null;
   if (!RM && root.classList.contains('va-m')) MO = (function () {
     window.__vaM = true;
@@ -101,10 +80,11 @@
     function tok() { var m = phone.matches, mid = innerWidth < 1200;
       return { lb: m ? 20 : 40, tx: m ? 32 : 72, h1: m ? 32 : 64, rise: m ? 32 : 72, z: m ? 96 : 160, line: m ? .94 : .9,
         kf: m ? .35 : (mid ? .7 : 1), dur: m ? .82 : 1, deg: m ? 8 : 12 }; }
-    var FR = '.va-car--one, .va-rec, .va-ph, .va-still';
-    var SEL = '.va-h1, .va-h1 span, .va-say > *, .va-film--lab .va-lb, ' + FR + ', .va-car--one .va-car-n, #va-end-h, .va-facts > div, .va-built, .va-next';
+    var FR = '.va-car--one, .va-lot, .va-rec, .va-ph, .va-still';
+    var SEL = '.va-h1, .va-h1 span, .va-say > *, .va-film--lab .va-lb, ' + FR + ', .va-car--one .va-car-n, .va-lot-n, .va-lot-p, .va-stock-note, #va-end-h, .va-facts > div, .va-built, .va-next';
     var items = [], gate = Infinity, bySec = new Map();
-    function sideOf(el) { return el.closest('.va-cap-w') && !phone.matches ? 1 : -1; }
+    function sideOf(el) { var l = el.closest('.va-lot'); if (l) return l.offsetLeft + l.offsetWidth / 2 > l.parentElement.offsetWidth / 2 ? 1 : -1;   // a card's words come from its own side
+      return el.closest('.va-cap-w') && !phone.matches ? 1 : -1; }
     $$(SEL).forEach(function (el) {
       if (el.closest('[data-hero]')) return;                                   // the opening has its own move (section 6)
       var it = { el: el, sec: el.closest('.va-sec'), t0: null, done: false, s: '', o: '' };
@@ -113,10 +93,11 @@
       else if (el.matches(FR)) it.kind = 'f';
       else it.kind = 'w';
       if (it.kind === 'f') {
-        it.k = el.matches('.va-car--one') ? .3 : el.matches('.va-ph') ? -.18 : -.1;   // far (the cars) / near (the phones) / recordings and the still
+        it.k = el.dataset.k ? parseFloat(el.dataset.k) : el.matches('.va-car--one') ? .3 : el.matches('.va-ph') ? -.18 : -.1;   // far (the cars) / near (the phones) / recordings and the still
         var img = el.matches('.va-car--one') ? el.querySelector('img') : null;
         var b = document.createElement('span'), c = document.createElement('span');
-        b.className = 'va-cvb'; c.className = 'va-cv'; b.setAttribute('aria-hidden', 'true'); b.appendChild(c); el.appendChild(b);
+        b.className = 'va-cvb'; c.className = 'va-cv'; b.setAttribute('aria-hidden', 'true'); b.appendChild(c);
+        (el.matches('.va-lot') ? el.querySelector('.va-lot-ph') : el).appendChild(b);   // a card: the cover sits on its photograph
         if (img) { b.style.height = 'auto'; b.style.aspectRatio = (img.getAttribute('width') || 16) + ' / ' + (img.getAttribute('height') || 9); }
         c.style.setProperty('--cvc', getComputedStyle(it.sec).backgroundColor);
         it.cv = c; it.cvb = b; it.ty = 0;
@@ -133,6 +114,7 @@
         var el = it.el; it.h = el.offsetParent ? el.offsetHeight : 0; if (!it.h) return;
         it.top = docTop(el);
         it.dx = (it.kind === 'wo' || it.kind === 'wi' ? K.h1 : el.matches('.va-text, .va-built, .va-next') ? K.tx : K.lb) * sideOf(el);
+        if (el.closest('.va-lot')) it.dx *= .4;   // a card's words travel 16 px (24 on the way out): the cards stand close, never into a neighbour
         it.z = Math.max(24, Math.min(K.z, it.top - HDR - 8));
         if (it.kind === 'f') {
           room(it);
@@ -143,7 +125,7 @@
     }
     /* the room a frame may travel: the free space to its nearest neighbour above and below in the same section and column
        (a moving frame shares the gap in halves), keeping 16 px of air; the shift eases into that limit, never past it */
-    var NB = '.va-say > *, .va-h1, .va-say, .va-wall, .va-facts, .va-built, .va-next, .va-film--lab .va-lb';
+    var NB = '.va-say > *, .va-h1, .va-say, .va-stock-note, .va-facts, .va-built, .va-next, .va-film--lab .va-lb';
     function room(it) {
       var sec = it.sec, el = it.el, t = it.top, b = t + it.h, l = el.getBoundingClientRect(), up = t - docTop(sec) - 8, dn = docTop(sec) + sec.offsetHeight - b - 8;
       $$(NB + ', ' + FR, sec).forEach(function (o) {
@@ -295,11 +277,11 @@
   var hooked = false;
   /* run on Lenis' own scroll event too, so the header cut and the exits read the scroll of THIS frame, not the last one */
   function hook() { if (hooked || !window.__lenis || !window.__lenis.on) return; hooked = true;
-    window.__lenis.on('scroll', function () { var y = scrollY; if (y === lastY) return; lastY = y; cut(); if (inView && !RM) paint(); if (HZ) HZ.paint(); if (MO) MO.tick(performance.now()); }); }
-  function frame(now) { hook(); var y = scrollY, moved = y !== lastY; if (moved) { lastY = y; cut(); if (inView && !RM) paint(); if (HZ) HZ.paint(); } if (MO && (moved || MO.busy)) MO.tick(now || performance.now()); if (HZ && !moved && HZ.busy && HZ.busy()) HZ.paint(); requestAnimationFrame(frame); }
+    window.__lenis.on('scroll', function () { var y = scrollY; if (y === lastY) return; lastY = y; cut(); if (HZ) HZ.paint(); if (MO) MO.tick(performance.now()); }); }
+  function frame(now) { hook(); var y = scrollY, moved = y !== lastY; if (moved) { lastY = y; cut(); if (HZ) HZ.paint(); } if (MO && (moved || MO.busy)) MO.tick(now || performance.now()); if (HZ && !moved && HZ.busy && HZ.busy()) HZ.paint(); requestAnimationFrame(frame); }
   cut(); requestAnimationFrame(frame);
   var rt;
-  function again() { measure(); geo(); paint(); if (HZ) { HZ.geo(); HZ.paint(); } if (MO) MO.geo(); lastY = -1; }
+  function again() { measure(); if (HZ) { HZ.geo(); HZ.paint(); } if (MO) MO.geo(); lastY = -1; }
   addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(again, 120); });
   addEventListener('load', again);
 })();
