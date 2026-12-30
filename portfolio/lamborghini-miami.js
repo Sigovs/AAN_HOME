@@ -90,7 +90,7 @@
      Lamborghini: a fast attack and a hard stop, nothing floats, nothing bounces.
      - Words (label, caption, the 01 name, car names, archive years, the close): in from their column's side (left column
        from the left, the right-hand words of 01 / 03 from the right), the label first, the sentence 90 ms after it, each a
-       block (a title moves as one line). Out the way they came, scrubbed by the scroll, gone 8 px before our header's line.
+       block (a title moves as one line). Out straight up, scrubbed by the scroll, gone 8 px before our header's line.
      - Frames (recordings, the search capture, phones, car tiles, archive, walk-round): the frame rises 72 px and lights up,
        a plate of the section's ground with a diagonal leading edge lifts off it (the picture fills its frame from the foot,
        the right corner first). A recording never plays under the plate: it starts when the plate has cleared.
@@ -227,9 +227,10 @@
           else { if (it.cvb.style.display === 'none') it.cvb.style.display = ''; it.cv.style.transform = 'translate3d(0,' + (-100 * EASE.blade(pc)).toFixed(2) + '%,0)'; }
         } else {
           var e = it.kind === 'wi' ? 0 : cl((HDR + 8 + it.z - top) / it.z), ee = e * e;
-          var x = it.dx * (1 - EASE.strike(p)) + it.dx * 1.5 * ee, o = cl(p / .5) * cl(1 - e / K.out);
-          /* the phone's words sit 24 px off the screen's edge: they are gone (e .55, x 15 px) before they could reach it */
-          it.on = o; set(it, Math.abs(x) > .05 ? 'translate3d(' + x.toFixed(1) + 'px,0,0)' : '', o >= 1 ? '1' : o.toFixed(3));
+          /* in from the column's side; OUT STRAIGHT UP (Alex, 2026-12-30: "text uhodit ne v bok a na verh"), rising as it fades,
+             gone before our header's line */
+          var x = it.dx * (1 - EASE.strike(p)), yy = -it.z * .7 * ee, o = cl(p / .5) * cl(1 - e / K.out);
+          it.on = o; set(it, Math.abs(x) > .05 || yy < -.05 ? 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0)' : '', o >= 1 ? '1' : o.toFixed(3));
         }
       }
       MO.busy = busy;

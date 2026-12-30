@@ -122,6 +122,11 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   top (Alex had to repeat it for both Cockpits, 2026-12-16). A new design inherits it from day one.
   Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery). UPDATE 2026-12-30: the home Porsche wears AAN's
   2008 livery after 3D AAN CAR/updated/unnamed.jpg (white, blue checker rear, AAN logo, black 5); partner logos ARE allowed (Alex).
+  The aan08 livery painted in the shader by body coordinates (scene.js ?livery=aan08: blue by a diagonal, a checker of
+  cells, decal PNGs projected from the side): "vse ochenj slabo i ploho" (Alex, 2026-12-30). A livery drawn by world
+  coordinates cannot follow the panels: the checker stretches, the blue is pale baby blue, the logo grey and flat, the
+  Manthey's black bonnet stripes and black wings stay. Not to be patched further; a livery is a real texture painted on
+  the car's UV map (Blender), after the reference, and checked on the car from front, side and rear before showing.
 - **Mobile (2026-12-16)**: the old phone layout "voobshe ne goditsja". Login first ("poka toljko login page"): one screen
   inside the scene (film fixed full screen, form at the foot in thumb reach), the notice folded as a strip under the
   header that opens as a bottom sheet, never a sheet over the form on arrival. The phone header and footer live in

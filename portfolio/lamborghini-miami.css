@@ -293,3 +293,21 @@ html.lm-nav-off .lm-body .mast { transform: translateY(-100%); }
 .lm-svc.lm-sec { padding-bottom: 0; }
 .lm-svc ~ .lm-film--lab .lm-film-box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 38%; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(24, 24, 24, 1.000) 0%, rgba(24, 24, 24, 0.976) 10%, rgba(24, 24, 24, 0.905) 20%, rgba(24, 24, 24, 0.794) 30%, rgba(24, 24, 24, 0.655) 40%, rgba(24, 24, 24, 0.500) 50%, rgba(24, 24, 24, 0.345) 60%, rgba(24, 24, 24, 0.206) 70%, rgba(24, 24, 24, 0.095) 80%, rgba(24, 24, 24, 0.024) 90%, rgba(24, 24, 24, 0.000) 100%); }
+
+/* 05 Stock: the SRP's cards on one isometric plane, four rows drifting against each other */
+.lm-iso { margin-top: var(--s-7); }
+.lm-iso-stage { position: relative; height: 130svh; min-height: 800px; overflow: hidden; }
+.lm-iso-stage::before, .lm-iso-stage::after { content: ""; position: absolute; left: 0; right: 0; height: 50%; z-index: 3; pointer-events: none; }
+.lm-iso-stage::before { top: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 1.000) 0%, rgba(0, 0, 0, 0.976) 10%, rgba(0, 0, 0, 0.905) 20%, rgba(0, 0, 0, 0.794) 30%, rgba(0, 0, 0, 0.655) 40%, rgba(0, 0, 0, 0.500) 50%, rgba(0, 0, 0, 0.345) 60%, rgba(0, 0, 0, 0.206) 70%, rgba(0, 0, 0, 0.095) 80%, rgba(0, 0, 0, 0.024) 90%, rgba(0, 0, 0, 0.000) 100%); }
+.lm-iso-stage::after { bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 1.000) 0%, rgba(0, 0, 0, 0.976) 10%, rgba(0, 0, 0, 0.905) 20%, rgba(0, 0, 0, 0.794) 30%, rgba(0, 0, 0, 0.655) 40%, rgba(0, 0, 0, 0.500) 50%, rgba(0, 0, 0, 0.345) 60%, rgba(0, 0, 0, 0.206) 70%, rgba(0, 0, 0, 0.095) 80%, rgba(0, 0, 0, 0.024) 90%, rgba(0, 0, 0, 0.000) 100%); }
+.lm-iso-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: scale(calc(var(--s, 1) * .62)) rotateX(54deg) rotateZ(-36deg); }
+.isr { position: absolute; left: -2600px; top: calc((var(--r) - 3.5) * 746px + 30px); }
+.isr:nth-child(2) { left: -2900px; } .isr:nth-child(3) { left: -2450px; } .isr:nth-child(4) { left: -2750px; } .isr:nth-child(5) { left: -2350px; } .isr:nth-child(6) { left: -2850px; } .isr:nth-child(7) { left: -2500px; }
+.ist { display: flex; gap: 48px; will-change: transform; }
+.isc { flex: none; width: 422px; height: 690px; display: block; outline: 1px solid rgba(255, 255, 255, .14); }
+@media (prefers-reduced-motion: no-preference) {
+  .lm-iso.is-on .ist { animation: iso-drift 140s linear infinite; }
+  .lm-iso.is-on .isr:nth-child(even) .ist { animation-direction: reverse; animation-duration: 120s; } }
+@keyframes iso-drift { to { transform: translateX(-5170px); } } /* one set: 11 x (422 + 48) */
+@media (max-width: 767.98px) { .lm-iso-stage { height: 110svh; } }
