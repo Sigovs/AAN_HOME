@@ -7,7 +7,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.OUT || '/private/tmp/claude-501/s/021571233529/scratchpad/lambo/rec';
 const BASE = 'http://127.0.0.1:8795/';
 const name = process.argv[2]; const clip = clips[name]; if (!clip) { console.log('clips:', Object.keys(clips).join(' ')); process.exit(1); }
-const phone = !!clip.phone; const W = phone ? 390 : 1440, H = phone ? 844 : 900, FPS = 30, DT = 1000 / FPS;
+const phone = !!clip.phone; const W = phone ? 390 : 1440, H = clip.H || (phone ? 844 : 900), FPS = 30, DT = 1000 / FPS;
 const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--hide-scrollbars'] });
 const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone,

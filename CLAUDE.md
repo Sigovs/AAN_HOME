@@ -120,7 +120,8 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   Next: Alex may supply a new driver and an empty cabin as separate layers (back / driver / front) for body motion.
   EVERY login design keeps the sign-in column in the vertical centre with the notice card's top on the headline's
   top (Alex had to repeat it for both Cockpits, 2026-12-16). A new design inherits it from day one.
-  Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery); no sponsor logos.
+  Livery: follow the latest 991 with the green #5 plate (refs in MOOD!!!!/livery). UPDATE 2026-12-30: the home Porsche wears AAN's
+  2008 livery after 3D AAN CAR/updated/unnamed.jpg (white, blue checker rear, AAN logo, black 5); partner logos ARE allowed (Alex).
 - **Mobile (2026-12-16)**: the old phone layout "voobshe ne goditsja". Login first ("poka toljko login page"): one screen
   inside the scene (film fixed full screen, form at the foot in thumb reach), the notice folded as a strip under the
   header that opens as a bottom sheet, never a sheet over the form on arrival. The phone header and footer live in
@@ -436,6 +437,13 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   1-2-3 in the site's label language (red number, line fills red) beside one line per step under the frame. Facts:
   the card's name links to ferrari.com, the button opens the drawer on the same page. Static .g3-flat (three steps) for
   no script, reduced motion and below 992.
+  03 "One buyer's path" REJECTED (Alex, 2026-12-30): the "adventure" of picking a model that then turns up in a side drawer is
+  surplus; execution must be cleaner. Ferrari's video may stay, but no amateur transitions (photo-to-film carry-over, shrink into
+  the drawer): if a transition cannot be done professionally, use another way (straight cut, plain hold).
+  Same day: 04 Owners phone screen with page text cut by the screen's rounded foot 0.0001/10; 08 calendar row "highlighted" with
+  a black box, grey circle and yellow focus ring = "the worst way to show a highlighted section" (no highlight devices drawn over
+  captures); from 05 on the scroll-stepped stills (the "gear") JERK: never step pictures by wheel px; normal scroll, or soft
+  damped motion only. Everything after 02 goes to a NEW direction (PLAN-03-08.md).
   Car configurator (carconfigurator.ferrari.com): only 5-6 fixed "beautyshot" stills per configuration (served inside its
   session only) and a cloud-streamed 3D mode: no orbit sequence, no GLB. The best orbit sources stay the ferrari.com
   configurator films (Luce, in the hero) and the ScrollReel PNG sequences (12Cilindri in 03).
@@ -457,6 +465,12 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   round that scaled the works up): Alex 2/10 (2026-12-29). Third Vegas idea rejected. Backup of the previous page: scratchpad vegas/r4-final-bak.
   Causes (Alex): boring and dead, just screenshots; "better like Lambo": Vegas is rebuilt in the Lamborghini Miami album view WITH its motion
   (Alex's explicit choice; this overrides the one-kind-per-case rule for Vegas).
+  Vegas album (2026-12-30): hero 1/10, 03 "The wall" (15 dealer cars in front of the striped wall) 0.5/10. Hero causes Alex picked:
+  the SAME SCHEME as the Lambo hero (film, cut into the site, settle into a frame) and the name and its type. Two case heroes must
+  never share one scheme; each hero is its own idea.
+  03 cause (Alex): plain inventory photos the visitor is made to scroll through, "pohozhe na used honda dealer". Wanted instead:
+  the range as CARDS with the car's name and its ACTUAL price (from the live inventory, never invented), set unevenly, maybe run
+  vertically; "ja neznaju no ne eto". 09 (still of the Golden Knights band, 0.5/10): now the live band recorded with its own reveal.
   FGS "Grigio" round 2 (2026-12-29): 5/10. Alex: 02 (the products table) is a sound idea but the delivery is weak:
   polish it, make it cleaner. 04 "Shop by model": the store does not seem to have it, so replace it with a similar idea the
   store really has. The mobile bag looks weak.
@@ -471,6 +485,20 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   inspired by artlebedev.ru/web (2026-12-29). When built, add it to Featured in the portfolio pile (CASEPAGE in _pd_part.py) so it can be opened.
   Lambo hero (turntable car + H1 + small recording): "hernja vyshla polnaja" (2026-12-29). Make the hero a PRESENTATION opening with a
   WOW effect, built on Lamborghini's own corporate films (lamborghini.com, credited to Automobili Lamborghini S.p.A.; Alex asked for them).
+  Lambo hero take 2 (2026-12-30): 3/10. The CGI studio orbit was out ("plohoje video"), so it became the Revuelto "Patagonia" + tunnels
+  film full screen, the name at 118 px, nav on black with no plate, and on the first scroll a straight cut into the dealer site full
+  screen that settles into its frame. The earlier note on the site's entrance: "kakto deshevo vigljadit". Rebuild NEW, never patch.
+  Causes Alex picked: the idea itself (film then site is no presentation, no WOW move), the name and its type (a big name over
+  the film reads as a template), and the move into the site. NOT the film: the Revuelto footage itself may stay.
+  Take 3 chosen by Alex (of three): A "Esploso": black first, the dealer hero's own Lamborghini film lights in its slot, the live hero
+  comes on whole, the first scroll takes it apart in depth into its real layers (film, headline, controls, lease bar, header), held,
+  then they close and the site scrolls on as entry 01. No big name (the dealer's wordmark in its header + one 14/500 caption).
+  Lambo page, 2026-12-30: hero = one good Revuelto film, the bull + "Lamborghini Miami", the Prestige logo smaller under it, "Case study",
+  one line; everything rises from the foot. FILM INTO PAGE = 10/10 (Alex on 03: "10/10 zatemnenije i bezshovnij perehod", the reference
+  for every case): the label and line sit ON the film's foot, a soft black scrim behind them, and the film melts into the next ground by one
+  long eased gradient in plain rgba of that ground (11 stops, 1 at 0% to 0 at 86%, lamborghini-miami.css .lm-model). No seam, no band.
+  09 held film: ONE light constant dim (black .42) from the start, never changing as content arrives; just enough to read the words.
+  Case pages: no solid header plate; the Lambo nav is fixed, transparent, ink over white sections, hides reading down, returns on scroll up.
   Czinger (6th featured) stays as it is for now (Alex, 2026-12-28: "czinger poka ostavj kak estj"): the panel + test bed.
 - **DESIGN SYSTEM (Alex, 2026-12-21: approved; v2 is the main version)**: fx/tokens.css, loaded on every page through
   fx/mobile-chrome.css (tokens for all versions, the rules for v2 only). Every new page takes its type roles, controls
@@ -492,6 +520,12 @@ DNA-MOT-05 in Jarvis does not apply here. Reduced motion still stops all clips.
   press together. Label to title at least --s-4, a block to its neighbours (film, footer) at least --s-7; a button's label stays on ONE
   line (flex: none; nowrap). The next-case name is set small on one line (Ferrari PR close had a 72 px two-line name jammed between
   the film and the footer, and "All work" wrapped to two lines). Measure the gaps on the render at every QA width before showing.
+- **NEVER ANYTHING PRESSED TOGETHER, NOT EVEN IN ONE FRAME OF MOTION (Alex, 2026-12-30: "NIKOGDA nedelaj takih prilipanij,
+  dazhe v nachale kadra motion")**: a phone, frame or picture never touches or sits on a caption, hairline or another block, at
+  rest OR at any moment of its entrance/exit. Check the first, middle and last frame of every move, not only the settled one.
+- **PHONE SCREENS ARE REAL PHONES (Alex, 2026-12-30: "uzhasnoje obrezi, ne byvaet takogo na telefonah")**: a site shown in a
+  phone never has its header cut by the screen's rounded corners. The screen has a status bar (time, signal, battery) above the
+  page, the page starts below it, as on a real phone; corners only round off the status bar band.
 - **Rejected**: cheap stock ads, dealership-template looks, drop shadows on tape, a big "00 All services".
 - **V2 HOME = THE 3D PIT LANE (2026-12-22)**: index_v2.html shows the live three.js scene from ___INDEX_SCENE_3D/AAN 3 D SCENE/AAN 3D LIVE
   (scroll version, js/scene.js reads media/ through body data-root) behind the page's own header, footer, titles and service panels.

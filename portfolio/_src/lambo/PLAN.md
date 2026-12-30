@@ -266,3 +266,88 @@ W = 1136, unless noted.
    - Weight: H.264 High yuv420p, CRF 21, `-preset slower`, keyint 60, +faststart; holds cut to 2.0 s max (2.4 s on
      home). Check SSIM >= 0.98 against the CRF 18 file and look at the darkest and the finest frame (cards text) at
      100 %. Targets: home <= 5.5 MB, model / rest <= 5, story <= 4, others <= 3; page media <= 38 MB (was 69).
+
+---
+
+## Round 4: hero Esploso (2026-12-30)
+
+Alex scored the film-then-cut hero 3/10 (the idea, the big name, the cut). Direction A "Esploso" chosen from the creative
+director's three. NEW hero, nothing of the old one kept. The home recording moves down into entry 01, where it belongs.
+
+**Sentence**: the dealer's home hero, live and whole, comes apart in depth into the layers it is built from, each named
+by what it is, and goes back together.
+
+### The work on the stage
+- `media/case/lamborghini-miami/hero/index.html`, written by `tools/hero_copy.py` from `site/index_v5.html`: the site's
+  sprite, One Pay Lease bar, header and hero (slide 10 of 10, the Revuelto unveiling film, as the active slide; ten dots,
+  pause, hexagon arrows), with the site's own `tokens_v4` / `main_v4` / `promo_bar` CSS, copied as is. No site script.
+  The film is the site's own encode copied byte for byte (1920x1080 H.264 High, and the 720x848 phone cut).
+- One document, five layers: `#l=film | copy | ctrl | promo | head` shows one layer, the rest keeps its box
+  (visibility), so the five line up to the pixel. Each layer is an iframe of the stage's size: the site's media queries
+  and svh see exactly the stage, the text is real DOM (sharp), nothing is a screenshot.
+- The stage: from our header's line to the screen's foot, full width (nothing ever under our header). Black.
+
+### Shot list (desktop and landscape tablets; scroll run 240svh, pinned)
+| State | When | What is seen |
+|---|---|---|
+| 0 Black | 0 to the film's first frame (under 1 s) | black under our header. Intended: lamborghini.com opens the same way |
+| 1 Film | film playing (or 0.7 s at most, its poster) | the film layer alone lights up, 900 ms, in its real slot with the slide's two vignettes |
+| 2 Site on | 1.5 s after the light, or at the first scroll | lease bar and header fade in (500 ms), the headline and buttons glide in by the site's own entrance (48 px from the left, 750 ms, 80 ms staircase), the dot row and hexagons fade in. It is the dealer's home, whole |
+| 3 Explode | scroll p 0.02-0.22 | one tilted depth axis (rotateY 24, rotateX -10, perspective 1800): film at the back, headline, controls, lease bar, header at the front, 5 planes spread on Z; the stack scales to fit right of the notes column. Each plane gets a hairline edge (white 16 %). Fast attack (ease-out on the scroll) and a long damped settle (exponential follow, tau 0.2 s) |
+| 4 Held | p 0.22-0.55 | pin stop. Notes come in one by one (back to front), plain text on the black, each with a hairline to its plane. The film keeps playing, the dot keeps timing |
+| 5 Close | p 0.55-0.78 | the planes close back (ease-in-out), notes leave first |
+| 6 Whole | p 0.78-1 | the hero whole again, then the pin lets go and it scrolls up as a block into entry 01 |
+
+No cut, no frame settle, no distortion (transforms are rotate / translate / uniform scale only, the film keeps 16:9).
+
+### The notes (facts only; AAN's words; the source of each)
+Column on W's left line, 14/20, the layer's name 14/500 white, the fact in `--tx-read`; on black, never over the film.
+1. **Header**: The bull over Lamborghini Miami, the dealer's own lockup. (`DESIGN_SYSTEM.md`, header logo decision 30 Sep)
+2. **Lease bar**: One Pay Lease, in the client's own words, on every page but the offer's own. (`promo_bar.css` head)
+3. **Controls**: Ten slides, each on its own timer. Hexagon arrows after Lamborghini's own buttons. (`index_v5.html`
+   ten dots; `DESIGN_SYSTEM.md` hexagon decision, corporate btn-icon-special)
+4. **Headline**: Roboto Flex at its narrowest width, standing in for Lambotype. (`DESIGN_SYSTEM.md` §1.1, wdth 25)
+5. **Film**: The dealer's own film of its Revuelto unveiling, slide 10 of 10. (`_tools/encode-oct-video.sh` lifestyle,
+   client file REVUELTO-LAUNCH.mp4; the creative director's "Automobili Lamborghini S.p.A." credit was wrong for this film)
+Our one line, the H1, 14/500 sentence case, above the notes: "Lamborghini Miami · built by All Auto Network".
+
+### Phone and portrait (390): three layers, vertical
+Header + lease bar on top, the film field in the middle (clipped at its own foot), headline + buttons + dots below;
+they part vertically, scaled to fit, the H1 at the top and one note in each gap (merged texts: "Header and lease bar",
+"Film", "Headline and controls"). Same timings.
+
+### Reduced motion and no-JS
+One composed still of the exploded state (`hero/still-d.webp` landscape, `still-m.webp` portrait, captured from the live
+explode), the notes as real text placed on it, the H1 above. No iframe is created, nothing moves.
+
+### Budget
+5 iframes of one 12 KB document, CSS cached after the first; the film 1.9 MB (phone 0.7 MB). 60 fps target: transforms
+and opacity only, no filter, no backdrop blur.
+
+**Build notes (2026-12-30, after QA).** A short stage would cut the dealer's hero at its foot (the site sees our header's
+share of the screen as a shorter window): below 760 px of stage (landscape) or 840 px (portrait) the copy gets that taller
+window and is drawn scaled (1280x720: 0.82), so the hero is always whole. Notes come in only once the planes have settled
+(e > 0.74), so no note ever crosses a moving plane. The copy's anchors carry no
+href (inert picture of the work); its icon <use> links are kept.
+
+
+### Critic pass (2026-12-30, critic 4.5/10: "the peak is in the wrong place")
+The attack was the wow, the hold shrank it into a small diagram of one screenshot echoed by empty frames. Changed:
+- **Every plane is clipped to its own content** (clip-path inset from the element's rect, read in the layer's document):
+  header and lease bar full-width strips, headline its block, controls one strip (buttons, dots, arrows), the film whole.
+  Only the film keeps the hairline frame.
+- **A staircase, not a fan.** At the hold the strips lift above the film's top in the site's own order (bar, header),
+  the controls drop just clear of its foot, the headline floats in front of the film where it stands on the site;
+  Z gap 450 (1.8x), rotateX -7, rotateY -16, perspective max(4200, 4 x width) so the front planes are not blown up.
+  The stack is fitted into the field right of the notes column (up to 0.8; 1920: film 912 px wide, 1440: 616).
+- **Notes**: our line ("Lamborghini Miami · built by All Auto Network") is the column's first line; each note on the
+  height of its plane's left edge; a leader only where it reaches that edge without crossing another plane (the
+  headline's may run onto the film it floats on) and is at least 40 px long. All five notes reach opacity 1 by e = .97.
+- **Phone and portrait (390, 768x1024)**: one group at a time at scale .85-.92: film, then headline + controls, then
+  header + bar, each sliding in and out on Y; our line + that group's note show only while the group stands still.
+  The reduced-motion still lays the three apart in one frame.
+- **Entry 01 no longer repeats the hero**: rec/home.mp4 and home-m.mp4 are new recordings of the home below its slides,
+  the showroom band ("In the showroom", new, then pre-owned, prices as listed on 30 Sep 2026), CRF 19, dissolve seam.
+  The phone hero recording that section 08 needs is kept as rec/home-hero-m.mp4. Clips: clips.mjs home / home-m
+  (the old hero clips stay as home-hero / home-hero-m).
+- 390 exits (lamborghini-miami.js section 5): a word is gone by e .55 (x 15 px), never cut by the screen edge.

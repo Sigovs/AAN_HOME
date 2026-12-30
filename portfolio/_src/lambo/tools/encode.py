@@ -9,7 +9,7 @@ poster_i = int(a[a.index('--poster') + 1]) if '--poster' in a else None
 X = 12
 fr = sorted(glob.glob(os.path.join(src, '*.jpg')))
 w, h = Image.open(fr[0]).size
-tw, th = (1920, 1200) if w > 1500 else (w, h)
+tw, th = (1920, 1200) if w > 1500 and '--native' not in a else (w, h)
 tmp = src.rstrip('/') + '_enc'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
 fade = {}
 if '--fadespikes' in a:   # an instant swap inside the site (gallery arrow) gets a 0.2 s dissolve from the frame before it

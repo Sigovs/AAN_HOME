@@ -114,7 +114,7 @@
     var K;                                                                                // distances, per width
     function tok() { var m = phone.matches, mid = innerWidth < 1200;
       return { lb: m ? 20 : 40, tx: m ? 32 : 72, h1: m ? 32 : 64, rise: m ? 32 : 72, z: m ? 96 : 160, line: m ? .94 : .9,
-        kf: m ? .35 : (mid ? .7 : 1), dur: m ? .82 : 1, deg: m ? 8 : 12 }; }
+        kf: m ? .35 : (mid ? .7 : 1), dur: m ? .82 : 1, deg: m ? 8 : 12, out: m ? .55 : 1 }; }
     var FR = '.lm-car--one, .lm-rec, .lm-long, .lm-ph, .lm-arch li, .lm-walk li';
     var SEL = '.lm-h1, .lm-h1 span, .lm-say > *, .lm-film--lab .lm-lb, ' + FR + ', .lm-car--one .lm-car-n, .lm-arch .lm-lb, #lm-end-h, .lm-facts > div, .lm-built, .lm-next';
     var items = [], gate = Infinity, bySec = new Map();
@@ -227,7 +227,8 @@
           else { if (it.cvb.style.display === 'none') it.cvb.style.display = ''; it.cv.style.transform = 'translate3d(0,' + (-100 * EASE.blade(pc)).toFixed(2) + '%,0)'; }
         } else {
           var e = it.kind === 'wi' ? 0 : cl((HDR + 8 + it.z - top) / it.z), ee = e * e;
-          var x = it.dx * (1 - EASE.strike(p)) + it.dx * 1.5 * ee, o = cl(p / .5) * (1 - e);
+          var x = it.dx * (1 - EASE.strike(p)) + it.dx * 1.5 * ee, o = cl(p / .5) * cl(1 - e / K.out);
+          /* the phone's words sit 24 px off the screen's edge: they are gone (e .55, x 15 px) before they could reach it */
           it.on = o; set(it, Math.abs(x) > .05 ? 'translate3d(' + x.toFixed(1) + 'px,0,0)' : '', o >= 1 ? '1' : o.toFixed(3));
         }
       }

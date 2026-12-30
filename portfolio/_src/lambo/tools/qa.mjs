@@ -15,21 +15,21 @@ const r = await p.evaluate(() => {
   blocks.forEach(e => { const [l, r] = R(e); const k = e.className.split(' ')[0] || e.tagName; (L[l] = L[l] || []).push(k); (Rr[r] = Rr[r] || []).push(k); });
   const gaps = [...document.querySelectorAll('.lm-say')].map(s => { const lb = s.querySelector('.lm-lb'), tx = s.querySelector('.lm-text'); const nx = s.nextElementSibling || s.parentElement.nextElementSibling;
     return [Math.round(tx.getBoundingClientRect().top - lb.getBoundingClientRect().bottom), nx ? Math.round(nx.getBoundingClientRect().top - s.getBoundingClientRect().bottom) : null]; });
-  const h1 = document.querySelector('.lm-h1'), say = document.querySelector('.lm-open .lm-say');
-  const fs = getComputedStyle(h1);
-  const W = document.querySelector('.lm-W').getBoundingClientRect().width;
+  const h1 = document.querySelector('.lm-ex-h, .lm-h1');                       // round 4: the opening's one line (.lm-ex-h)
+  const fs = h1 ? getComputedStyle(h1) : null;
+  const Wel = document.querySelector('.lm-W'), W = Wel ? Wel.getBoundingClientRect().width : 0;
   const vids = [...document.querySelectorAll('video')].map(v => (v.getAttribute('src') || '-').split('/').pop());
   const rows = [...document.querySelectorAll('.lm-row')].map(r => getComputedStyle(r).transform);
   const car = document.querySelector('.lm-row:first-child .lm-car:nth-child(10)');
   return { sw: document.documentElement.scrollWidth - innerWidth, H: document.documentElement.scrollHeight, W: Math.round(W), lefts: Object.keys(L), rights: Object.keys(Rr), gaps: JSON.stringify(gaps),
-    h1: [Math.round(h1.getBoundingClientRect().width), fs.fontSize, fs.fontStretch, Math.round(say.getBoundingClientRect().left)], hdr: getComputedStyle(document.documentElement).getPropertyValue('--hdr'),
+    h1: h1 ? [Math.round(h1.getBoundingClientRect().width), fs.fontSize, fs.fontWeight, Math.round(h1.getBoundingClientRect().left)] : null, hdr: getComputedStyle(document.documentElement).getPropertyValue('--hdr'),
     vids: vids.filter(v => v !== '-'), revuelto: car ? Math.round(car.getBoundingClientRect().left) : null, tile: car ? Math.round(car.getBoundingClientRect().width) : null,
-    caps: [...document.querySelectorAll('.lm-cap')].map(c => { const t = c.querySelector('.lm-car img').getBoundingClientRect(), w = c.querySelector('.lm-cap-w').getBoundingClientRect(), f = c.querySelector('.lm-cap-w :is(.lm-h1, .lm-lb)').getBoundingClientRect(), nx = c.nextElementSibling.getBoundingClientRect(), cb = c.getBoundingClientRect();
+    caps: [...document.querySelectorAll('.lm-cap')].filter(c => c.querySelector('.lm-car img') && c.querySelector('.lm-cap-w :is(.lm-h1, .lm-lb)') && c.nextElementSibling).map(c => { const t = c.querySelector('.lm-car img').getBoundingClientRect(), w = c.querySelector('.lm-cap-w').getBoundingClientRect(), f = c.querySelector('.lm-cap-w :is(.lm-h1, .lm-lb)').getBoundingClientRect(), nx = c.nextElementSibling.getBoundingClientRect(), cb = c.getBoundingClientRect();
       return { tile: [Math.round(t.width), Math.round(t.height), Math.round(t.top + scrollY), Math.round(t.bottom + scrollY)], wordsLeft: Math.round(w.left - t.right), firstTop: Math.round(f.top - t.top), recTop: Math.round(nx.top + scrollY), gapToRec: Math.round(nx.top - cb.bottom) }; }),
     three: [...document.querySelectorAll('.lm-three img')].map(i => { const b = i.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.width), Math.round(b.height)]; }),
     long: (() => { const i = document.querySelector('.lm-long img'); if (!i || !i.offsetWidth) return null; const b = i.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height), i.naturalWidth, i.naturalHeight]; })(),
     pairs: [...document.querySelectorAll('.lm-pair')].map(pr => [...pr.children].filter(e => e.offsetWidth).map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.width), Math.round(b.height), Math.round(b.top + scrollY), Math.round(b.bottom + scrollY)]; })),
-    type: (() => { const lb = getComputedStyle(document.querySelector('.lm-lb')), tx = getComputedStyle(document.querySelector('.lm-text')), h = getComputedStyle(document.querySelector('.lm-h1')); return { lb: lb.fontSize + '/' + lb.lineHeight + '/' + lb.fontWeight, tx: tx.fontSize + '/' + tx.lineHeight + ' ' + tx.color + ' ' + Math.round(document.querySelector('.lm-text').getBoundingClientRect().width), h1: h.fontSize + '/' + h.lineHeight }; })() };
+    type: (() => { const lb = getComputedStyle(document.querySelector('.lm-lb')), tx = getComputedStyle(document.querySelector('.lm-text')), h = h1 ? getComputedStyle(h1) : { fontSize: '-', lineHeight: '-' }; return { lb: lb.fontSize + '/' + lb.lineHeight + '/' + lb.fontWeight, tx: tx.fontSize + '/' + tx.lineHeight + ' ' + tx.color + ' ' + Math.round(document.querySelector('.lm-text').getBoundingClientRect().width), h1: h.fontSize + '/' + h.lineHeight }; })() };
 });
 console.log(w + 'x' + h, mode, JSON.stringify(r), 'errs', errs.length, errs.slice(0, 4).join(' | '));
 if (shots) {

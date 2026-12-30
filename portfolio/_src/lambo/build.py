@@ -68,6 +68,23 @@ out = re.sub(r'\{\{CAR:(\w+)\}\}', lambda m: tile(m.group(1), '(max-width: 767px
 out = re.sub(r'\{\{REC:([\w-]+):([^}]+)\}\}', lambda m: rec(m.group(1), m.group(2)), out)
 out = re.sub(r'\{\{PH:([\w-]+):([^}:]+)(?::([\w-]+))?\}\}', lambda m: ph(m.group(1), m.group(2), m.group(3) or ''), out)
 out = re.sub(r'\{\{V:([^}]+)\}\}', lambda m: V(m.group(1)), out)
+# Round 4: the still of the explode (reduced motion, no-JS) carries its notes as text, placed from its capture (hero/still.json,
+# written by the capture with the live explode held, ?lm-ex=1): % of the still's box
+ST = json.load(open(os.path.join(PF, M, 'hero', 'still.json')))
+def pos(m):
+    lst, key = m.group(1), m.group(2)
+    k = 'm' if lst == 'm' else 'd'
+    x, y, w = ST[k][f'{k}-{key}']
+    return f'<li class="lm-ex-n" data-for="{key}" style="--sx:{x}%;--sy:{y}%;--sw:{w}%">'
+def place_notes(html_):
+    i = html_.index('lm-ex-notes--d'); j = html_.index('lm-ex-notes--m'); k = html_.index('</ol>', j)
+    d = re.sub(r'<li class="lm-ex-n" data-for="(\w+)">', lambda m: pos(type('M', (), {'group': lambda s, n: ('d', m.group(1))[n - 1]})()), html_[i:j])
+    mm = re.sub(r'<li class="lm-ex-n" data-for="(\w+)">', lambda m: pos(type('M', (), {'group': lambda s, n: ('m', m.group(1))[n - 1]})()), html_[j:k])
+    return html_[:i] + d + mm + html_[k:]
+if 'lm-ex-notes--d' in out:
+    out = place_notes(out)
+    h1d, h1m = ST['d']['h1'], ST['m']['h1']
+    out = out.replace('<h1 class="lm-ex-h" id="lm-ex-h">', f'<h1 class="lm-ex-h" id="lm-ex-h" style="--sx:{h1d[0]}%;--sy:{h1d[1]}%;--mx:{h1m[0]}%;--my:{h1m[1]}%;--mw:{h1m[2]}%">')
 out = (out.replace('{{M}}', M)
           .replace('{{VCSS}}', ver('lamborghini-miami.css')).replace('{{VJS}}', ver('lamborghini-miami.js'))
           .replace('{{VHCSS}}', ver('lamborghini-miami-hero.css')).replace('{{VHJS}}', ver('lamborghini-miami-hero.js')))
