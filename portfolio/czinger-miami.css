@@ -49,7 +49,7 @@ html.lenis, html.lenis body { height: auto; }
 .cz-rec { position: relative; aspect-ratio: 16 / 10; background: #0b0b0b; }
 .cz-rec video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .cz-rec::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line-rule); pointer-events: none; }
-:is([data-ground="light"], [data-ground="white"]) .cz-rec::after { border-color: rgba(0, 0, 0, .16); }
+:is([data-ground="light"], [data-ground="white"]) .cz-rec::after { content: none; }   /* no hairline on the grey: the recording's own edge is enough */
 
 /* ---------- a real phone: the Blender body (screen 1066 x 2303 at 67, 67 in 1200 x 2437); a status bar above the page ---------- */
 .cz-ph { position: relative; aspect-ratio: 1200 / 2437; container-type: inline-size; }
@@ -62,21 +62,20 @@ html.lenis, html.lenis body { height: auto; }
 .cz-ph-isl { position: absolute; left: 50%; top: 2.4cqi; width: 26cqi; height: 7cqi; margin-left: -13cqi; border-radius: 3.5cqi; background: #000; box-shadow: 0 0 0 1px #151515; }
 .cz-ph-scr video { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; cursor: pointer; }
 
-/* ---------- 01 home: the recording on 8 of 12 columns, the phone on its foot line, its top lower than the frame's ---------- */
-.cz-duo { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gap); align-items: end; }
-.cz-duo > .cz-ph { justify-self: end; width: calc((100cqi - var(--gap)) * 8 / 12 * 10 / 16 * .86 * 1200 / 2437); }
+/* ---------- 01 home: the recording wide, the phone standing on its foot line and lapping its lower right corner (0.7 of its height) ---------- */
+.cz-duo { position: relative; --rw: calc(100cqi / (1 + .55 * .7 * .625 * 1200 / 2437)); }
+.cz-duo > .cz-rec { width: var(--rw); }
+.cz-duo > .cz-ph { position: absolute; right: 0; bottom: 0; z-index: 2; width: calc(var(--rw) * .625 * .7 * 1200 / 2437); }
 @media (max-width: 767.98px) {
-  .cz-duo { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
-  .cz-duo > .cz-ph { justify-self: center; width: min(62%, 240px); }
+  .cz-duo { display: grid; row-gap: var(--s-7); --rw: 100cqi; }
+  .cz-duo > .cz-ph { position: relative; justify-self: center; width: min(62%, 240px); }
 }
 
-/* ---------- 02 the bench: the recording at full frame width, the site's outlines under its foot ---------- */
-/* 02 the bench: the words in the left column (label on the frame's top line, the sentence on its foot line), the recording on 9 */
-.cz-bench { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); align-items: stretch; }
-.cz-say--side { align-content: space-between; }
-.cz-say--side + * { margin-top: 0; }
-.cz-say--side .cz-tx { font-size: clamp(20px, 1.5vw, 24px); line-height: 1.33; }
-@media (max-width: 991.98px) { .cz-bench { grid-template-columns: minmax(0, 1fr); } .cz-say--side + * { margin-top: var(--s-7); } .cz-say--side .cz-tx { font-size: var(--cz-tx); line-height: var(--cz-tx-lh); } }
+/* ---------- 02 the bench: the recording alone at the full frame width, its words under it; the 360's studio follows on the grey ---------- */
+.cz-bench-sec { padding-bottom: 0; }
+.cz-say--foot { margin-top: var(--s-7); grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); align-items: baseline; }
+.cz-bench > .cz-say--foot { margin-top: var(--s-7); }
+@media (max-width: 991.98px) { .cz-say--foot { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 03 the 360, the peak: the studio's own grey, full bleed, pinned; scroll + drag turn it ---------- */
 .cz-spin { position: relative; height: 400svh; background: var(--cz-grey); color: #000; }
@@ -91,9 +90,10 @@ html.lenis, html.lenis body { height: auto; }
 .cz-spin-l { display: grid; row-gap: var(--s-4); }
 .cz-spin-tag { font: 400 var(--cz-tx)/var(--cz-tx-lh) var(--font-text); color: #000; min-height: calc(var(--cz-tx) * var(--cz-tx-lh)); }
 .cz-spin-names { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.cz-spin-names button { font: 500 var(--t-label)/1 var(--font-text); color: var(--on-l); background: none; border: 1px solid transparent;
-  padding: var(--s-3) var(--s-4); cursor: pointer; white-space: nowrap; transition: color .3s ease, border-color .3s ease; }
-.cz-spin-names button[aria-pressed="true"] { color: #000; border-color: rgba(0, 0, 0, .5); }
+.cz-spin-names { gap: 0 var(--s-2); margin-left: calc(-1 * var(--s-4)); }
+.cz-spin-names button { font: 400 var(--t-label)/1 var(--font-text); color: rgba(0, 0, 0, .72); background: none; border: 0;
+  padding: var(--s-4); min-height: 44px; cursor: pointer; white-space: nowrap; transition: color .3s ease; }
+.cz-spin-names button[aria-pressed="true"] { color: #000; font-weight: 600; }
 .cz-spin-names button:hover { color: #000; }
 .cz-spin-names button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .cz-spin-r { display: flex; align-items: baseline; gap: var(--s-5); font: 500 var(--t-label)/1.43 var(--font-text); color: var(--on-l); white-space: nowrap; }
@@ -102,6 +102,7 @@ html.lenis, html.lenis body { height: auto; }
   .cz-spin { height: 340svh; }
   .cz-spin-foot { bottom: var(--s-6); flex-direction: column; align-items: stretch; gap: var(--s-4); }
   .cz-spin-r { justify-content: space-between; }
+  .cz-spin-names { margin-left: calc(-1 * var(--s-3)); }
   .cz-spin-names button { padding: var(--s-3); }
 }
 
@@ -116,20 +117,38 @@ html.lenis, html.lenis body { height: auto; }
   background: linear-gradient(to top, rgba(0, 0, 0, .58) 30%, rgba(0, 0, 0, 0)); }
 .cz-film-box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none;
   background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.97) 8%, rgba(10, 10, 10, 0.9) 16%, rgba(10, 10, 10, 0.78) 25%, rgba(10, 10, 10, 0.62) 34%, rgba(10, 10, 10, 0.45) 43%, rgba(10, 10, 10, 0.29) 52%, rgba(10, 10, 10, 0.16) 61%, rgba(10, 10, 10, 0.07) 70%, rgba(10, 10, 10, 0.02) 78%, rgba(10, 10, 10, 0) 86%); }
-.cz-film-say { position: absolute; left: 0; right: 0; bottom: calc(14% + var(--s-6)); margin-inline: auto; z-index: 3; display: grid; row-gap: var(--s-4); }
+.cz-film-say { position: absolute; left: 0; right: 0; bottom: max(calc(14% + var(--s-6)), calc(var(--s-9) + var(--s-7))); margin-inline: auto; z-index: 3; display: grid; row-gap: var(--s-4); }
 .cz-film-say .cz-lb { color: var(--tx-read); }
-.cz-after-film { padding-top: var(--s-7); }
+.cz-after-film { margin-top: calc(-1 * var(--s-9)); padding-top: 0; z-index: 3; background: transparent; }
 
-/* ---------- 06 model pages: the three pages large, hung uneven (left, right, left) on 9 of 12 columns ---------- */
-.cz-three { display: grid; row-gap: var(--s-8); }
-.cz-three > .cz-rec { width: calc((100cqi - 11 * var(--gap)) * 9 / 12 + 8 * var(--gap)); }
-.cz-three > .cz-rec:nth-child(2) { justify-self: end; }
-@media (max-width: 767.98px) { .cz-three { row-gap: var(--s-6); } .cz-three > .cz-rec { width: 100%; } }
+/* ---------- 06 model pages: ONE held stage at the full frame width; the next page rises over the one held (the script moves them).
+   Phone, reduced motion, no JS: the three stacked. ---------- */
+.cz-stack { margin-top: var(--s-7); }
+.cz-stack-in { display: grid; row-gap: var(--s-7); }
+.cz-stack-in > .cz-rec { width: 100%; }
+@media (min-width: 768px) {
+  html.js:not(.rm) .cz-stack { height: calc(var(--fh, 60vw) + 2 * 100svh); }
+  html.js:not(.rm) .cz-stack-in { position: sticky; top: calc(var(--hdr) + var(--s-7)); display: block; aspect-ratio: 16 / 10; }
+  html.js:not(.rm) .cz-stack-in > .cz-rec { position: absolute; inset: 0; will-change: transform; }
+  html.js:not(.rm) .cz-stack-in > .cz-rec + .cz-rec { transform: translate3d(0, 110vh, 0); }
+}
+@media (max-width: 767.98px) { .cz-stack-in { row-gap: var(--s-6); } }
 
-/* ---------- 07 three phones, same scale, one top and foot line ---------- */
-.cz-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); justify-items: center; }
-.cz-phones .cz-ph { width: min(100%, (100svh - var(--hdr) - 2 * var(--s-7)) * 1200 / 2437, 320px); }
-@media (max-width: 767.98px) { .cz-phones { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); } .cz-phones .cz-ph { width: min(72%, 300px); } }
+/* ---------- 07 three phones at three heights: the middle one in front and larger, lapping its neighbours ---------- */
+.cz-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; align-items: start; --pw: min(100% , (100svh - var(--hdr) - 2 * var(--s-7)) * 1200 / 2437 * .9, 300px); }
+.cz-phones > li { position: relative; width: 100%; display: flex; justify-content: center; }
+.cz-phones .cz-ph { width: var(--pw); }
+.cz-phones > li:nth-child(1) { margin-top: 18%; justify-content: flex-end; z-index: 1; }
+.cz-phones > li:nth-child(1) .cz-ph { margin-right: -14%; }
+.cz-phones > li:nth-child(2) { z-index: 2; }
+.cz-phones > li:nth-child(2) .cz-ph { width: calc(var(--pw) * 1.12); }
+.cz-phones > li:nth-child(3) { margin-top: 36%; justify-content: flex-start; z-index: 1; }
+.cz-phones > li:nth-child(3) .cz-ph { margin-left: -14%; }
+@media (max-width: 767.98px) {
+  .cz-phones { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  .cz-phones > li:nth-child(n) { margin-top: 0; justify-content: center; }
+  .cz-phones > li:nth-child(n) .cz-ph { width: min(72%, 300px); margin: 0; }
+}
 
 /* ---------- 08 kit and close ---------- */
 .cz-kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: end; }
@@ -161,34 +180,42 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 991.98px) { .cz-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cz-kit { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); } }
 @media (max-width: 479.98px) { .cz-facts { grid-template-columns: minmax(0, 1fr); } .cz-faces { gap: var(--s-7); } .cz-pal li { padding: var(--s-4); } }
 
-/* ---------- OPENING: slide 02 live, one screen; the marks in the dark wall above the car; the photograph melts into 01's ink ---------- */
+/* ---------- OPENING: slide 02 live, one screen. The car is the dominant; the Czinger Miami lockup one mass in the dark wall above
+   it, the quieter row (Prestige Imports, Case study, the line) on the melt at the foot. The script gives the photograph its box
+   (canvas, still and both melts share it) and the melt into ink sits inside the picture. ---------- */
 .cz-op { position: relative; background: var(--cz-ink); }
 .cz-op-stage { position: relative; height: calc(100svh + var(--s-10)); min-height: calc(600px + var(--s-10)); overflow: hidden; background: var(--cz-ink); }
-.cz-op-gl, .cz-op-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.cz-op-still { object-fit: cover; object-position: 50% 30%; }
+.cz-op-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cz-op-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 30%; max-width: none; }
+.cz-op-still.is-boxed { inset: auto; object-fit: fill; }
 html.js:not(.rm):not(.cz-nogl) .cz-op-still { visibility: hidden; }
 html.rm .cz-op-gl, html.cz-nogl .cz-op-gl, html:not(.js) .cz-op-gl { display: none; }
 .cz-op-melt { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none;
   background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.97) 8%, rgba(10, 10, 10, 0.9) 16%, rgba(10, 10, 10, 0.78) 25%, rgba(10, 10, 10, 0.62) 34%, rgba(10, 10, 10, 0.45) 43%, rgba(10, 10, 10, 0.29) 52%, rgba(10, 10, 10, 0.16) 61%, rgba(10, 10, 10, 0.07) 70%, rgba(10, 10, 10, 0.02) 78%, rgba(10, 10, 10, 0) 86%); }
-.cz-op-say { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--hdr) + var(--s-7)); display: grid; justify-items: center; text-align: center; padding-inline: var(--s-5); }
-.cz-op-mark { display: grid; justify-items: center; font: inherit; }
-.cz-op-lk { display: block; height: clamp(76px, 11svh, 116px); width: auto; }
-.cz-op-pi { display: block; margin-top: var(--s-5); width: clamp(104px, 9vw, 136px); height: auto; }
-.cz-op-cs { margin-top: var(--s-6); font: 500 14px/1.43 var(--font-text); color: var(--tx-read); }
-.cz-op-tx { margin-top: var(--s-3); font: 400 18px/1.45 var(--font-text); color: #fff; white-space: nowrap; }
+.cz-op-melt-t { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 2; pointer-events: none; }
+.cz-op-say { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--hdr) + var(--s-7)); display: grid; justify-items: center; padding-inline: var(--s-5); }
+.cz-op-mark { display: block; font: inherit; line-height: 0; }
+.cz-op-lk { display: block; width: min(clamp(240px, 27.8vw, 460px), 38svh * 170 / 80); height: auto; }   /* by the width, never taller than 19 % of the screen */
+.cz-op-sub { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(var(--s-10) + var(--s-7)); display: flex; justify-content: center; align-items: center;
+  gap: var(--s-6); padding-inline: var(--s-5); text-align: center; }
+.cz-op-pi { display: block; width: 96px; height: auto; flex: none; }
+.cz-op-cs { font: 500 14px/1.43 var(--font-text); color: var(--tx-read); white-space: nowrap; }
+.cz-op-tx { font: 400 18px/1.45 var(--font-text); color: #fff; white-space: nowrap; }
 @keyframes cz-op-up { from { opacity: 0; transform: translateY(56px); clip-path: inset(100% 0 -20% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
-html.cz-m .cz-op-say :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { opacity: 0; }
-html.cz-m .cz-op-say.is-in :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { animation: cz-op-up 1.6s cubic-bezier(.19, 1, .22, 1) both; }
-html.cz-m .cz-op-say.is-in .cz-op-pi { animation-delay: .2s; }
-html.cz-m .cz-op-say.is-in .cz-op-cs { animation-delay: .44s; }
-html.cz-m .cz-op-say.is-in .cz-op-tx { animation-delay: .58s; }
-/* 01's words sit on the photograph's foot, in the melt (the Lambo 03 rule): no band between the two */
+html.cz-m .cz-op :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { opacity: 0; }
+html.cz-m .cz-op.is-in :is(.cz-op-lk, .cz-op-pi, .cz-op-cs, .cz-op-tx) { animation: cz-op-up 1.6s cubic-bezier(.19, 1, .22, 1) both; }
+html.cz-m .cz-op.is-in .cz-op-pi { animation-delay: .08s; }
+html.cz-m .cz-op.is-in .cz-op-cs { animation-delay: .16s; }
+html.cz-m .cz-op.is-in .cz-op-tx { animation-delay: .24s; }
+/* 01's words below the first screen, on the ink the melt ends in: no band between the two */
 .cz-after-op { margin-top: calc(-1 * var(--s-10)); padding-top: 0; z-index: 3; background: transparent; }
 @media (max-width: 767.98px) {
-  .cz-op-say { top: auto; bottom: calc(var(--s-10) + var(--s-8)); }
-  .cz-op-lk { height: 84px; }
+  /* the car across the width at 45 % of the screen; the marks stacked at its foot */
+  .cz-op-say { top: auto; bottom: calc(var(--s-10) + var(--s-7) + var(--op-sub, 132px) + var(--s-6)); }
+  .cz-op-lk { width: min(68vw, 280px, 38svh * 170 / 80); }
+  .cz-op-sub { flex-direction: column; gap: var(--s-3); }
+  .cz-op-pi { width: 88px; margin-bottom: var(--s-3); }
   .cz-op-tx { white-space: normal; font-size: 16px; max-width: 30ch; }
-  .cz-op-still { inset: auto; position: absolute; object-fit: fill; max-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); width: 154vw; height: auto; left: -26.23vw; top: calc(30% - 154vw * .75 * .61); }
 }
 html.rm .cz-spin { height: auto; }
 html.rm .cz-spin-stage { position: relative; height: 100svh; }

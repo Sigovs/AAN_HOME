@@ -3,7 +3,7 @@
    heroDistort: the band displacement, the chromatic split, the x-ray windows over the car box, CALM 2.4 s / WAVE 1.4 s).
    One addition: uSz / uOff, the photograph's box given by the page (cover on the case and the card, as the site; on a phone the
    car box uv x .19-.80 spans the screen width), so the skeleton stays registered in every fit (it shares the uv). Nothing else
-   is added: no scan, no band, no intro (Alex, 2026-12-30: the hero is the site's own slide 02).
+   is added (Alex, 2026-12-30: the hero is the site's own slide 02, nothing over it).
    Used by czinger-miami.html (the opening) and the portfolio's featured card. Runs only while on screen and while
    the tab is visible; never constructed under reduced motion (the callers show the still). */
 (function () {
@@ -52,7 +52,7 @@
   }
   function load(src) { return new Promise(function (res, rej) { var i = new Image(); i.decoding = 'async'; i.onload = function () { res(i); }; i.onerror = rej; i.src = src; }); }
 
-  /* opts: base (folder of the hero files), fit ('cover' | 'phone' | fn), ky / cy / minTop (framing), dpr cap, onReady(), t (fixed cycle time, for a poster) */
+  /* opts: base (folder of the hero files), box() (the photograph's box in CSS px, wins), fit ('cover' | 'phone' | fn), ky / cy / minTop (framing), dpr cap, onReady(), t (fixed cycle time, for a poster) */
   window.CzHero = function (cv, opts) {
     opts = opts || {};
     var gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: !!opts.keep });
@@ -77,7 +77,9 @@
       var r = cv.getBoundingClientRect(); Wp = Math.max(1, Math.round(r.width * D)); Hp = Math.max(1, Math.round(r.height * D));
       cv.width = Wp; cv.height = Hp; gl.viewport(0, 0, Wp, Hp);
       var sz, off;
-      if ((typeof opts.fit === 'function' ? opts.fit() : opts.fit) === 'phone') {  // the car box spans 94 % of the width, the car's centre at 44 % of the height
+      var bx = opts.box && opts.box();                                              // the page's own box for the photograph, CSS px [x, y, w, h]
+      if (bx) { sz = [bx[2] * D, bx[3] * D]; off = [bx[0] * D, bx[1] * D]; }
+      else if ((typeof opts.fit === 'function' ? opts.fit() : opts.fit) === 'phone') {  // the car box spans 94 % of the width, the car's centre at 44 % of the height
         var sx = Wp * .94 / .61; sz = [sx, sx * .75]; off = [Wp * .5 - .495 * sz[0], Hp * (opts.cy || .44) - .61 * sz[1]];
       } else { var s = Math.max(Wp / 2400, Hp / 1800); sz = [2400 * s, 1800 * s]; off = [(Wp - sz[0]) * .5, (Hp - sz[1]) * (opts.ky != null ? opts.ky : .55)];
         if (opts.minTop) off[1] = Math.max(off[1], opts.minTop() * D - .45 * sz[1]); }   // the car's top (uv y .45) never under the words

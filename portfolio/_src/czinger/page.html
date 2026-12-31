@@ -28,54 +28,56 @@
 <main class="cz" id="case">
 
   <!-- OPENING: slide 02 of the site's hero, live, exactly as the site plays it (its own shader, distortion and x-ray cycle). The
-       picture is there from the first frame. The client's own marks stand in the dark wall above the car (the Czinger Miami lockup
-       from the site, Prestige Imports under it) and rise from the foot. The photograph melts into the ink of 01.
-       Reduced motion / no WebGL: the slide's photograph. -->
+       picture is there from the first frame; the car is the dominant (about 80 % of the width on a desktop). The Czinger Miami lockup
+       is one mass in the dark wall above it; Prestige Imports, "Case study" and the line are a quieter row on the melt at the foot.
+       The photograph melts into ink inside the picture (the page sets its box). Reduced motion / no WebGL: the same photograph, same box. -->
   <section class="cz-op" data-ground="ink" aria-labelledby="cz-h">
     <div class="cz-op-stage">
       <img class="cz-op-still" src="{{M}}/hero/hero-desktop-1600.webp?v={{V:hero/hero-desktop-1600.webp}}" srcset="{{M}}/hero/hero-desktop-1600.webp?v={{V:hero/hero-desktop-1600.webp}} 1600w, {{M}}/hero/hero-desktop-2400.webp?v={{V:hero/hero-desktop-2400.webp}} 2400w" sizes="(max-width: 767.98px) 154vw, 100vw" width="2400" height="1800"
         alt="The 21C Spyder in profile on a studio floor, slide 02 of the site's hero">
       <canvas class="cz-op-gl" aria-hidden="true"></canvas>
+      <div class="cz-op-melt-t" aria-hidden="true"></div>
       <div class="cz-op-melt" aria-hidden="true"></div>
       <div class="cz-op-say">
-        <h1 class="cz-op-mark" id="cz-h">
-          <img class="cz-op-lk" src="{{M}}/brand/czinger-miami-lockup.svg?v={{V:brand/czinger-miami-lockup.svg}}" width="170" height="80" alt="Czinger Miami">
-          <img class="cz-op-pi" src="{{M}}/brand/prestige-imports-white.png?v={{V:brand/prestige-imports-white.png}}" width="296" height="125" alt="Prestige Imports">
-        </h1>
+        <h1 class="cz-op-mark" id="cz-h"><img class="cz-op-lk" src="{{M}}/brand/czinger-miami-lockup.svg?v={{V:brand/czinger-miami-lockup.svg}}" width="170" height="80" alt="Czinger Miami"></h1>
+      </div>
+      <div class="cz-op-sub">
+        <img class="cz-op-pi" src="{{M}}/brand/prestige-imports-white.png?v={{V:brand/prestige-imports-white.png}}" width="296" height="125" alt="Prestige Imports">
         <p class="cz-op-cs">Case study</p>
         <p class="cz-op-tx">czingerofmiami.com, designed and built by All Auto Network.</p>
       </div>
     </div>
   </section>
 
-  <!-- 01 HOME, ink: its words on the opening photograph's foot; the whole home page, and the phone on the frame's foot line -->
+  <!-- 01 HOME, ink: its words on the opening's melt; the home page from the bench to the Miami film (the hero is the opening, so the
+       recording starts past it); the phone stands on the recording's foot line and laps its lower right corner -->
   <section class="cz-sec cz-after-op" data-ground="ink" aria-labelledby="c01">
     <div class="cz-W">
-      <header class="cz-say"><h2 class="cz-lb" id="c01">01 / Home</h2><p class="cz-tx">From the studio floor to the streets of Miami, in one scroll.</p></header>
+      <header class="cz-say"><h2 class="cz-lb" id="c01">01 / Home</h2><p class="cz-tx">The whole 21C story on one page, told at the pace the buyer scrolls.</p></header>
       <div class="cz-duo">
-        {{REC:r1-home:the Czinger Miami home page from hero slide 02 to the Miami film}}
-        {{PH:p1-home:the home page on a phone, from hero slide 02 to the records}}
+        {{REC:r1-home:the Czinger Miami home page from Engineering to its closing film}}
+        {{PH:p1-home:the home page on a phone, from its hero to the records}}
       </div>
     </div>
   </section>
 
-  <!-- 02 THE BENCH, bench grey (the site's own): the bench recording large on the right; the words in the left column, the label on the frame's top line,
-       the sentence on its foot line -->
-  <section class="cz-sec" data-ground="light" aria-labelledby="c02">
+  <!-- 02 THE BENCH, bench grey (the site's own): the recording alone at the full frame width, nothing beside it; the words under
+       its foot. No padding under it: the 360's studio follows on the same grey. -->
+  <section class="cz-sec cz-bench-sec" data-ground="light" aria-labelledby="c02">
     <div class="cz-W cz-bench">
-      <header class="cz-say cz-say--side"><h2 class="cz-lb" id="c02">02 / The bench</h2><p class="cz-tx">One car, three expressions. A slanted scan carries one 21C into the next, its figures counting with it.</p></header>
-      {{REC:r2-bench:the bench on the home page, the 21C HDF, VMax and Spyder in turn, each carried into the next by a slanted scan}}
+      {{REC:r2-bench:the bench on the home page, the 21C HDF, VMax and Spyder in turn, each with its own figures}}
+      <header class="cz-say cz-say--foot"><h2 class="cz-lb" id="c02">02 / The bench</h2><p class="cz-tx">Three expressions side by side, so a buyer compares them on one stand.</p></header>
     </div>
   </section>
 
   <!-- 03 360, the peak: the model pages' 36-frame turntable, all three expressions on one camera. Scroll turns it, drag adds to it,
-       the expression changes under the scan at the angle it was left. -->
+       the expression dissolves into the next at the angle it was left. -->
   <section class="cz-spin" data-ground="light" aria-labelledby="c03">
     <div class="cz-spin-stage">
       <canvas class="cz-spin-cv" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="36" aria-valuenow="16" aria-valuetext="21C HDF, frame 16 of 36" aria-label="Turn the 21C: drag, or the left and right arrow keys"></canvas>
       <img class="cz-spin-still" src="{{M}}/spin/hdf/hdf-spin-d15.webp?v={{V:spin/hdf/hdf-spin-d15.webp}}" width="1600" height="1200" alt="The 21C HDF on the configurator's studio floor, side view">
       <div class="cz-spin-top cz-W">
-        <header class="cz-say"><h2 class="cz-lb" id="c03">03 / 360</h2><p class="cz-tx">Drag to turn. 36 studio frames per expression, on all three model pages.</p></header>
+        <header class="cz-say"><h2 class="cz-lb" id="c03">03 / 360</h2><p class="cz-tx">Every expression turns a full circle in the buyer&rsquo;s hand.</p></header>
       </div>
       <div class="cz-spin-foot cz-W">
         <div class="cz-spin-l">
@@ -94,7 +96,7 @@
   <!-- 04 ENGINEERING, ink: the site's film, then the CG chassis the scroll takes apart -->
   <section class="cz-sec" data-ground="ink" aria-labelledby="c04">
     <div class="cz-W">
-      <header class="cz-say"><h2 class="cz-lb" id="c04">04 / Engineering</h2><p class="cz-tx">Under the skin. A film, then the chassis taken apart by the scroll: Human-AI designed, printed where it carries load.</p></header>
+      <header class="cz-say"><h2 class="cz-lb" id="c04">04 / Engineering</h2><p class="cz-tx">What sets the 21C apart is under the skin, and the page takes it apart for the buyer.</p></header>
       {{REC:r3-eng:the engineering film and the scroll-scrubbed CG chassis with its stops}}
     </div>
   </section>
@@ -107,32 +109,36 @@
         poster="{{M}}/trio.webp?v={{V:trio.webp}}" data-poster-m="{{M}}/trio-m.webp?v={{V:trio-m.webp}}" aria-label="Three 21Cs driven through Miami Beach"></video>
       <div class="cz-film-say cz-W">
         <h2 class="cz-lb" id="c05">05 / Miami</h2>
-        <p class="cz-tx">The site&rsquo;s opening film, shot in Miami Beach.</p>
+        <p class="cz-tx">The 21C, at home in Miami Beach.</p>
       </div>
     </div>
   </section>
 
-  <!-- 06 MODEL PAGES, ink: the three model pages themselves, each recorded from its own hero film to its 360 and its figures,
-       hung large and uneven (left, right, left); the model's mark only where each page sets it -->
+  <!-- 06 MODEL PAGES, ink: its words start on the film's melt; then ONE held stage at the full frame width: the HDF page holds,
+       the VMax page rises over it, then the Spyder page. Each page recorded from its own hero film to its 360 and its figures.
+       Phone, reduced motion, no JS: the three stacked. -->
   <section class="cz-sec cz-after-film" data-ground="ink" aria-labelledby="c06">
     <div class="cz-W">
-      <header class="cz-say"><h2 class="cz-lb" id="c06">06 / Model pages</h2><p class="cz-tx">Each expression has a page of its own.</p></header>
-      <div class="cz-three">
-        {{REC:r7-hdf:the 21C HDF page: its hero film, the 360 turned by the pointer, its figures}}
-        {{REC:r8-vmax:the 21C VMax page: its hero film, the 360 turned by the pointer, its figures}}
-        {{REC:r4-spyder:the 21C Spyder page: its hero film, the 360 turned by the pointer, its figures}}
+      <header class="cz-say"><h2 class="cz-lb" id="c06">06 / Model pages</h2><p class="cz-tx">Each expression has its own page: its film, its 360 and its full specification.</p></header>
+    </div>
+    <div class="cz-stack">
+      <div class="cz-stack-in cz-W">
+        {{REC:r7-hdf:the 21C HDF page: its hero film, its 360 turning, its figures}}
+        {{REC:r8-vmax:the 21C VMax page: its hero film, its 360 turning, its figures}}
+        {{REC:r4-spyder:the 21C Spyder page: its hero film, its 360 turning, its figures}}
       </div>
     </div>
   </section>
 
-  <!-- 07 PHONE, bench grey: three real phones (the Blender body, a status bar above every page), one top and foot line -->
+  <!-- 07 PHONE, bench grey: three real phones (the Blender body, a status bar above every page) at three heights, the middle one
+       in front and lapping its neighbours -->
   <section class="cz-sec" data-ground="light" aria-labelledby="c07">
     <div class="cz-W">
-      <header class="cz-say"><h2 class="cz-lb" id="c07">07 / Phone</h2><p class="cz-tx">On a phone the name holds one line and the actions sit under the thumb.</p></header>
+      <header class="cz-say"><h2 class="cz-lb" id="c07">07 / Phone</h2><p class="cz-tx">On a phone, the enquiry is always one thumb away.</p></header>
       <ul class="cz-phones">
         {{PHL:p1-home:the home page on a phone}}
-        {{PHL:p2-spyder:the 21C Spyder page on a phone, the 360 turned by a finger}}
-        {{PHL:p3-hdf:the 21C HDF page on a phone, the 360 turned by a finger}}
+        {{PHL:p2-spyder:the 21C Spyder page on a phone, its hero film and the cockpit}}
+        {{PHL:p3-hdf:the 21C HDF page on a phone, its hero film and the specifications}}
       </ul>
     </div>
   </section>

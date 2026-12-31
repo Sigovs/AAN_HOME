@@ -1,3 +1,21 @@
+> **REVISED AGAIN 2026-12-30, after the design critic's 4/10 (one scheme repeated in seven chapters). Overrides the notes below.**
+> - **Hero presence:** the car is the dominant, about 80 % of the width (desktop), the whole car inside the frame at 768; the
+>   lockup is one mass (about 400 px at 1440) in the dark wall; Prestige Imports + "Case study" + the line are a quieter row on
+>   the melt at the foot, arriving with the lockup. The page computes one box for the photograph (canvas, still and melts).
+> - **Phone hero:** the car across the width at 45 % of the screen, the photograph melting into ink inside the picture (no grey
+>   fog band), the marks stacked at the foot, 01's words below on the ink.
+> - **Captions:** one statement per chapter about what the site does for the buyer; no narration of the medium; "Drag to turn"
+>   appears once, in the 360's own control.
+> - **Rhythm, not a list of framed clips:** 01 = the recording wide with the phone standing on its foot line, lapping its corner;
+>   02 = the bench alone at the full frame width, its words under it, the 360 straight after on the same grey; 06 = ONE held
+>   stage, each model page at the full frame width, the next rising over the held one (which darkens); 07 = three phones at three
+>   heights. 05's film melts straight into 06's words.
+> - **360:** the car at about 74 % of the width; the studio's radial light taken down to the ground by one smooth exposure field
+>   (tools/plate.py + tools/grade.py; originals in the scratchpad), the frame's edge feathered into the ground; controls by
+>   colour and weight only (no box), inactive names at 72 % black.
+> - **Recordings:** r1 starts past the hero (the case opens on slide 02 itself); quick moves between composed holds; on the
+>   model pages the 360 turns with no ring and the site's grab cursor hidden.
+
 > **REVISED 2026-12-30, after Alex's review of the first build. This overrides everything below where they differ.**
 > - **The scan line as the signature is dead** ("intro v hero 1/10 ... chto eto za idiotskaja polosa projehala"). No scan
 >   entrance, no slanted line, no x-ray band anywhere: hero, featured card and the 360 swap (now a plain dissolve).

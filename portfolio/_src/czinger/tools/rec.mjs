@@ -20,7 +20,7 @@ await ctx.route(/hero-banner\.js/, async r => { const res = await r.fetch(); con
 await ctx.addInitScript({ path: path.join(HERE, 'clock.js') });
 await ctx.addInitScript(() => {
   const s = document.createElement('style');
-  s.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}.grecaptcha-badge,.hero__dot-pause,[data-hero-pause],.vid__toggle,[data-vid-toggle],#back-to-top,.back-to-top{visibility:hidden!important}#__ring{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.35);background:rgba(255,255,255,.12);pointer-events:none;z-index:2147483647;opacity:0}';
+  s.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}.grecaptcha-badge,.hero__dot-pause,[data-hero-pause],.vid__toggle,[data-vid-toggle],#back-to-top,.back-to-top,.mf-grab{visibility:hidden!important}#__ring{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.35);background:rgba(255,255,255,.12);pointer-events:none;z-index:2147483647;opacity:0}';
   document.addEventListener('DOMContentLoaded', () => { document.head.appendChild(s); const r = document.createElement('div'); r.id = '__ring'; document.body.appendChild(r); });
   document.addEventListener('submit', e => { e.preventDefault(); e.stopImmediatePropagation(); }, true);   // NEVER a real lead
 });
@@ -59,14 +59,16 @@ const api = {
     await ring(x, y, 0);
   },
   /* a drag across an element: the ring follows the pointer / finger; dx in CSS px over s seconds */
-  drag: async (sel, dx, s) => {
+  /* quiet: no ring at all (the model pages' 360, Alex/critic 2026-12-30: no drag ring in the frame) */
+  drag: async (sel, dx, s, quiet) => {
+    const R = quiet ? async () => {} : ring;
     const [x0, y] = await center(sel); const n = Math.round(s * FPS), xs = x0 - dx / 2;
-    for (let i = 1; i <= 8; i++) { await ring(xs, y, i / 8, 1.1 - .1 * i / 8); await step(); }
+    for (let i = 1; i <= 8; i++) { await R(xs, y, i / 8, 1.1 - .1 * i / 8); await step(); }
     if (phone) await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: xs, y }] }); else { await p.mouse.move(xs, y); await p.mouse.down(); }
-    for (let i = 1; i <= n; i++) { const x = xs + dx * ease(i / n); if (phone) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); else await p.mouse.move(x, y); await ring(x, y, 1, .9); await step(); }
+    for (let i = 1; i <= n; i++) { const x = xs + dx * ease(i / n); if (phone) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); else await p.mouse.move(x, y); await R(x, y, 1, .9); await step(); }
     if (phone) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); else await p.mouse.up();
-    const xe = xs + dx; for (let i = 1; i <= 8; i++) { await ring(xe, y, 1 - i / 8, .9 + .2 * i / 8); await step(); }
-    await ring(xe, y, 0);
+    const xe = xs + dx; for (let i = 1; i <= 8; i++) { await R(xe, y, 1 - i / 8, .9 + .2 * i / 8); await step(); }
+    await R(xe, y, 0);
   },
   run: (fn, arg) => p.evaluate(fn, arg), step,
 };

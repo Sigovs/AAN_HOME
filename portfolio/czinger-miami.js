@@ -56,17 +56,41 @@
   }
   if (phone.addEventListener) phone.addEventListener('change', function () { vids.forEach(function (v) { if (v.getAttribute('src')) { var p = !v.paused; arm(v); if (p) play(v); } else pick(v); }); });
 
-  /* 3. the opening */
-  var op = $('.cz-op'), opSay = $('.cz-op-say'), hero = null;
-  var sayIn = function () { if (opSay) opSay.classList.add('is-in'); };
-  /* the photograph's car stays clear of the marks: its top (uv y .45) at least 64 px under the words' last line */
-  var wordsFoot = function () { var t = $('.cz-op-tx'); return t ? t.getBoundingClientRect().bottom - op.getBoundingClientRect().top + 64 : 0; };
+  /* 3. the opening: one box for the photograph (the canvas, the still and both melts share it). The car (uv x .211-.789,
+     y .527-.712 of the 2400 x 1800 slide) is the dominant: about 80 % of the width on a desktop, between the lockup and the
+     quiet row at the foot; on a phone it spans the width at 45 % of the screen's height, the marks at the foot. Under it the
+     photograph melts into ink inside the picture (the 11 stops of the Lambo film), so no grey band ever shows below it. */
+  var op = $('.cz-op'), opSay = $('.cz-op-say'), opSub = $('.cz-op-sub'), hero = null;
+  var stage = $('.cz-op-stage'), still = $('.cz-op-still'), meltB = $('.cz-op-melt'), meltT = $('.cz-op-melt-t');
+  var STOPS = [[1, 0], [.97, .08], [.9, .16], [.78, .25], [.62, .34], [.45, .43], [.29, .52], [.16, .61], [.07, .7], [.02, .78], [0, .86]];
+  /* the melt down from y0 (clear) to y1 (ink), then ink to the stage's foot */
+  function meltDown(y0, y1) { var L = y1 - y0; return 'linear-gradient(to bottom, ' + STOPS.slice().reverse().map(function (q) {
+    return 'rgba(10, 10, 10, ' + q[0] + ') ' + (y0 + L * (1 - q[1] / .86)).toFixed(1) + 'px'; }).join(', ') + ')'; }
+  var CW = .578, CT = .527, CB = .712;                       // the car in the slide: width share, top and foot (uv)
+  function opBox() {
+    if (!stage || !opSay || !opSub) return null;
+    stage.style.setProperty('--op-sub', opSub.offsetHeight + 'px');
+    var SW = stage.clientWidth, SH = stage.clientHeight, vh = Math.max(innerHeight, phone.matches ? 560 : 600), lk = $('.cz-op-lk');
+    var lkT = opSay.offsetTop + lk.offsetTop, lkB = lkT + lk.offsetHeight, sbT = opSub.offsetTop;   // offsets: the entrance transforms don't count
+    var f, top, mEnd, ch = function (f) { return (CB - CT) * .75 * f * SW / CW; };
+    if (phone.matches) { f = .9; top = vh * .45 - ch(f) / 2; mEnd = lkT - 8; }
+    else { var rT = lkB + 64, rB = sbT - 140, av = rB - rT; f = clamp(av * CW / ((CB - CT) * .75 * SW), CW, .8); top = rT + (av - ch(f)) / 2; mEnd = sbT - 8; }
+    var sx = Math.max(SW, f * SW / CW), sh = sx * .75, oy = top - CT * sh, ox = SW / 2 - sx / 2;
+    var mS = Math.min(oy + CB * sh - .008 * sh, mEnd - 96);   // from the tyres down to the marks: a long melt, never a line
+    if (meltB) { meltB.style.cssText = 'top:0;bottom:0;height:auto;background:' + meltDown(mS, mEnd); }
+    if (meltT) { var t0 = Math.max(0, oy), t1 = t0 + .2 * sh;   // the photograph's top edge (it sits inside the stage on tall screens)
+      meltT.style.cssText = oy > -2 ? 'height:' + t1.toFixed(1) + 'px;background:linear-gradient(to bottom, ' + STOPS.map(function (q) {
+        return 'rgba(10, 10, 10, ' + q[0] + ') ' + (t0 + (t1 - t0) * q[1] / .86).toFixed(1) + 'px'; }).join(', ') + ')' : 'display:none'; }
+    if (still) { still.classList.add('is-boxed'); still.style.cssText = 'left:' + ox.toFixed(1) + 'px;top:' + oy.toFixed(1) + 'px;width:' + sx.toFixed(1) + 'px;height:' + sh.toFixed(1) + 'px'; }
+    return [ox, oy, sx, sh];
+  }
+  var sayIn = function () { if (op) op.classList.add('is-in'); };
+  if (op) { opBox(); addEventListener('resize', opBox); addEventListener('load', opBox); if (document.fonts) document.fonts.ready.then(opBox); }
   if (op && !RM && window.CzHero) {
     var cv = $('.cz-op-gl', op);
     /* slide 02 exactly as the site plays it (its own distortion and x-ray cycle, its own pace); the picture is there from the first
        frame, only the words rise */
-    hero = window.CzHero(cv, { base: op.dataset.base || cv.dataset.base || 'media/case/czinger-miami/hero/',
-      fit: function () { return phone.matches ? 'phone' : 'cover'; }, ky: .3, cy: .3, minTop: function () { return phone.matches ? 0 : wordsFoot(); },
+    hero = window.CzHero(cv, { base: op.dataset.base || cv.dataset.base || 'media/case/czinger-miami/hero/', box: opBox,
       onReady: function (api) { sayIn(); addEventListener('load', api.refit); if (document.fonts) document.fonts.ready.then(api.refit); },
       onFail: function () { root.classList.add('cz-nogl'); sayIn(); } });
     if (!hero) { root.classList.add('cz-nogl'); sayIn(); }
@@ -85,12 +109,12 @@
     var tag = $('.cz-spin-tag', sp), names = $$('.cz-spin-names button', sp), cnt = $('.cz-spin-n', sp);
     var cur = 0, from = 0, to = 0, t0 = -1, DUR = 600, ang = 15, tgt = 15, drag = 0, vel = 0, down = null, dirty = true, D = 1, Wc = 0, Hc = 0;
     function fit() { D = Math.min(devicePixelRatio || 1, 2); var r = cv.getBoundingClientRect(); Wc = r.width; Hc = r.height; cv.width = Math.round(Wc * D); cv.height = Math.round(Hc * D); dirty = true; }
-    /* the frame's box: the car (y 182-1127, x 78-1528 of 1600 x 1200) between the chapter's words; on a phone it spans the width */
+    /* the frame's box: the car (y 182-1127, x 78-1528 of 1600 x 1200) as the dominant; on a phone it spans the width */
     function box() {
       var s;
       if (phone.matches) { s = Wc / 1450 * .98; var cy = Hc * .47; return [Wc / 2 - 803 * s, cy - 654 * s, 1600 * s, 1200 * s]; }
-      var topY = HDR + 140, botY = Hc - 150, ch = Math.max(200, botY - topY);
-      s = Math.min(ch / 945, Wc * .78 / 1450); var cyy = (topY + botY) / 2;
+      /* the peak: the car at about 74 % of the width (never under 70 %); the words may lie on the floor around it */
+      s = Math.min(Wc * .74 / 1450, (Hc - HDR) * 1.02 / 945); var cyy = HDR + (Hc - HDR) * .5;
       return [Wc / 2 - 803 * s, cyy - 654.5 * s, 1600 * s, 1200 * s];
     }
     function frameOf(a) { return ((Math.round(a) % 36) + 36) % 36; }
@@ -105,6 +129,12 @@
         if (B) { ctx.globalAlpha = io(k); ctx.drawImage(B, b[0], b[1], b[2], b[3]); ctx.globalAlpha = 1; }
         if (k >= 1) { t0 = -1; from = to; cur = to; dirty = true; }
       }
+      /* the frame's own edge never shows: its outer tenth fades into the stage's ground */
+      var g, e = .1, x0 = b[0], y0 = b[1], x1 = b[0] + b[2], y1 = b[1] + b[3], ex = b[2] * e, ey = b[3] * e;
+      [[x0, 0, x0 + ex, 0], [x1, 0, x1 - ex, 0], [0, y0, 0, y0 + ey], [0, y1, 0, y1 - ey]].forEach(function (q) {
+        g = ctx.createLinearGradient(q[0], q[1], q[2], q[3]); g.addColorStop(0, 'rgba(206,208,209,1)'); g.addColorStop(1, 'rgba(206,208,209,0)');
+        ctx.fillStyle = g; ctx.fillRect(Math.min(q[0], q[2]) || 0, Math.min(q[1], q[3]) || 0, q[0] === q[2] ? Wc : ex, q[1] === q[3] ? Hc : ey); });
+      ctx.fillStyle = '#CED0D1'; if (x0 > 0) ctx.fillRect(0, 0, x0, Hc); if (x1 < Wc) ctx.fillRect(x1, 0, Wc - x1, Hc); if (y0 > 0) ctx.fillRect(0, 0, Wc, y0); if (y1 < Hc) ctx.fillRect(0, y1, Wc, Hc - y1);
       if (cnt) cnt.textContent = (f + 1) + ' / 36';
       cv.setAttribute('aria-valuenow', f + 1); cv.setAttribute('aria-valuetext', X[t0 >= 0 ? to : from].n + ', frame ' + (f + 1) + ' of 36');
     }
@@ -156,15 +186,32 @@
 
   /* the opening's words leave straight up a little faster than the page, gone by a third of a screen (the nav steps away on the
      first move down, so they never pass under it) */
-  function opWords() { if (!opSay || RM) return; var y = Math.max(0, scrollY), k = clamp(y / (VH * .33), 0, 1);
-    opSay.style.transform = y ? 'translate3d(0,' + (-y * .35).toFixed(1) + 'px,0)' : ''; opSay.style.opacity = (1 - out(k)).toFixed(3); }
+  function opWords() { if (!opSay || RM) return; var y = Math.max(0, scrollY), k = clamp(y / (VH * .33), 0, 1), o = (1 - out(k)).toFixed(3);
+    [opSay, opSub].forEach(function (e, i) { if (!e) return; e.style.transform = y ? 'translate3d(0,' + (-y * (i ? .2 : .35)).toFixed(1) + 'px,0)' : ''; e.style.opacity = o; }); }
+
+  /* 6a. 06, the model pages as one held stage (desktop): the HDF page holds, the VMax page rises over it from under the screen,
+     holds, then the Spyder page. Scroll-linked, damped; the page under it stays as it is (no dimming, no effect on the footage). */
+  var stk = $('.cz-stack'), stkIn = stk && $('.cz-stack-in', stk), stkR = stkIn ? $$('.cz-rec', stkIn) : [], stkOn = false, stkY = [0, 0, 0];
+  function stackFit() { if (!stk) return; stkOn = !RM && !phone.matches; stk.style.setProperty('--fh', (stkIn.clientWidth * 10 / 16).toFixed(1) + 'px');
+    if (!stkOn) stkR.forEach(function (r) { r.style.transform = ''; }); }
+  function stack() {
+    if (!stkOn) return;
+    var r = stk.getBoundingClientRect(), top = parseFloat(getComputedStyle(stkIn).top) || 0, run = Math.max(1, stk.offsetHeight - stkIn.offsetHeight);
+    var p = clamp((top - r.top) / run, 0, 1), from = VH - top + 24;
+    stkR.forEach(function (el, i) { if (!i) return;
+      var a = i === 1 ? .12 : .58, k = clamp((p - a) / .3, 0, 1), y = (1 - io(k)) * from;
+      stkY[i] += (y - stkY[i]) * .2; if (Math.abs(y - stkY[i]) < .3) stkY[i] = y;
+      el.style.transform = 'translate3d(0,' + stkY[i].toFixed(1) + 'px,0)';
+      var cov = clamp(1 - stkY[i] / from, 0, 1), under = stkR[i - 1]; if (under) under.style.filter = cov > .001 ? 'brightness(' + (1 - .6 * cov).toFixed(3) + ')' : ''; });
+  }
+  if (stk) { stackFit(); addEventListener('resize', stackFit); stkY = [0, VH, VH]; }
 
   /* 6. entrances and exits */
   var items = [];
   if (!RM && root.classList.contains('cz-m')) {
     window.__czM = true;
     $$('.cz-sec .cz-say > *, .cz-film-say > *, .cz-kit, .cz-facts, .cz-credit, .cz-next').forEach(function (el) { el.setAttribute('data-w', ''); items.push({ el: el, w: true, t0: null }); });
-    $$('.cz-sec .cz-rec, .cz-sec .cz-ph').forEach(function (el) { el.setAttribute('data-f', ''); var grp = el.parentElement, ix = [].indexOf.call(grp.children, el); items.push({ el: el, w: false, t0: null, lag: el.classList.contains('cz-ph') || ix > 0 ? Math.min(ix, 3) * (el.closest('.cz-phones') ? 140 : 160) : 0 }); });
+    $$('.cz-sec .cz-rec, .cz-sec .cz-ph').filter(function (el) { return !(stkOn && el.closest('.cz-stack')); }).forEach(function (el) { el.setAttribute('data-f', ''); var grp = el.parentElement, ix = [].indexOf.call(grp.children, el); items.push({ el: el, w: false, t0: null, lag: el.classList.contains('cz-ph') || ix > 0 ? Math.min(ix, 3) * (el.closest('.cz-phones') ? 140 : 160) : 0 }); });
     $$('.cz-spin-top .cz-say > *, .cz-spin-foot').forEach(function (el) { el.setAttribute('data-w', ''); items.push({ el: el, w: true, t0: null, fixed: true }); });
   }
   function motion(now) {
@@ -180,5 +227,5 @@
   }
 
   /* one ticker */
-  (function tick(now) { opWords(); if (items.length) motion(now); requestAnimationFrame(tick); })(performance.now());
+  (function tick(now) { opWords(); stack(); if (items.length) motion(now); requestAnimationFrame(tick); })(performance.now());
 })();
